@@ -24,7 +24,7 @@ class GovernorTest(unittest.TestCase):
         rng = np.random.default_rng(0)
         bounds = np.array([[0, 2*np.pi], [0, np.pi], [0, 2*np.pi], [-.5671, 1.8764],
                            [0, 2*np.pi], [.2618, 2.5307], [-np.pi/2, np.pi/2]])
-        margin, step, leash = np.deg2rad(1.), .02, .1
+        margin, step, leash = np.deg2rad([5., 1., 5., 5., 5., 5., 5.]), .02, .1
         interior = (bounds[:, 0]+margin, bounds[:, 1]-margin)
         for _ in range(2000):
             r = rng.uniform(interior[0], interior[1])

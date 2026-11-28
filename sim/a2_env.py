@@ -56,7 +56,9 @@ class A2Config:
     episode_s: float = 30.
     max_reference_speed_rad_s: float = 2.
     tracking_leash_rad: float = .10
-    joint_margin_rad: float = float(np.deg2rad(1.))
+    # Reference interior margin per joint. 1 deg exposed J3/J5 limit-contact
+    # faults (overshoot); J1 stays 1 deg because the guard is 1.7 deg off 0.
+    joint_margin_rad: tuple = tuple(np.deg2rad([5., 1., 5., 5., 5., 5., 5.]).tolist())
     exact_check: bool = False
 
 
@@ -116,50 +118,97 @@ def govern(q, r, action, interior, step, leash):
     return np.clip(desired, low, high), (desired < low) | (desired > high)
 
 
+def _batched_distances(centers, starts, ends, radii):
+    """Distances from each owner's 3 centres to its sections: (2,3,N)."""
+    axis = ends-starts
+    length = np.linalg.norm(axis, axis=2)
+    direction = axis/length[..., None]
+    offset = centers[:, :, None, :]-starts[:, None]
+    axial = np.sum(offset*direction[:, None], axis=3)
+    radial = offset-axial[..., None]*direction[:, None]
+    radial_distance = np.linalg.norm(radial, axis=3)
+    return np.hypot(np.maximum(0., radial_distance-radii[:, None]),
+                    np.maximum(np.maximum(0., -axial), axial-length[:, None]))
+
+
+def _batched_bound(s0, e0, s1, e1, radii):
+    """``_motion_bound_arrays`` for both owners at once: (2,) or None."""
+    axis = e0-s0
+    delta = (e1-s1)-axis
+    dd = np.sum(delta*delta, axis=2)
+    fraction = np.zeros_like(dd)
+    np.divide(-np.sum(axis*delta, axis=2), dd, out=fraction, where=dd != 0)
+    fraction = np.clip(fraction, 0., 1.)
+    minimum_length = np.linalg.norm(axis+fraction[..., None]*delta, axis=2)
+    if np.any(minimum_length <= 1e-10):
+        return None
+    speed = np.maximum(np.linalg.norm(s1-s0, axis=2), np.linalg.norm(e1-e0, axis=2))
+    return np.max(speed+radii*np.linalg.norm(delta, axis=2)/minimum_length, axis=1)
+
+
 class SweptRegionScorer:
     """Three-region version of ``FirstTouchScorer.update`` on arrays.
 
     One independent armed/unarmed state per (attacker, region), as in
     ``audit_recorded_triangle``. ``update`` returns the (attacker, region)
     outside->inside entries certified in this physics step.
+
+    Fast path: one batched distance pass per tick at the exact new blade
+    positions (reused as the next tick's exact sample(0)) and the original
+    first-interval test with a 1e-12 m safety margin. Anything that is not
+    clearly crossing-free runs the original search code (``_search``).
     """
+    SAFETY_M = 1e-12
+
     def __init__(self, centers, radius, radii):
         self.centers = {s: np.asarray(centers[s], float) for s in SLOTS}   # (3,3) per attacker
+        self.C = np.stack([self.centers[s] for s in SLOTS])
         self.radius, self.radii = float(radius), radii
+        self.R = np.stack([radii[s] for s in SLOTS])
         self.armed = {s: [None]*len(REGIONS) for s in SLOTS}
         self.initial_overlap, self.failure, self.prev = [], None, None
         self.clearance = {s: np.full(len(REGIONS), np.inf) for s in SLOTS}
 
+    def _gaps(self, S, E):
+        return _batched_distances(self.C, S, E, self.R).min(axis=2)-self.radius
+
     def start(self, blades):
         self.prev = blades
-        self.update(blades, initial=True)
-
-    def update(self, blades, initial=False):
-        entries = []
-        for s in SLOTS:
-            s0, e0 = self.prev[s]
-            s1, e1 = blades[s]
-            radii, centers = self.radii[s], self.centers[s]
-            ds, de = s1-s0, e1-e0
-            bound = _motion_bound_arrays(s0, e0, s1, e1, radii)
-            # sample(0) and sample(1) exactly as the original interpolates them.
-            f0 = _point_distances(centers, s0+0.*ds, e0+0.*de, radii).min(axis=1)-self.radius
-            f1 = _point_distances(centers, s0+1.*ds, e0+1.*de, radii).min(axis=1)-self.radius
-            self.clearance[s] = f1
+        self.S0 = np.stack([blades[s][0] for s in SLOTS])
+        self.E0 = np.stack([blades[s][1] for s in SLOTS])
+        self.g0 = self._gaps(self.S0, self.E0)
+        for i, s in enumerate(SLOTS):
+            self.clearance[s] = self.g0[i]
             for r in range(len(REGIONS)):
-                if self.armed[s][r] is None:
-                    self.armed[s][r] = bool(f0[r] > _DISTANCE_EPS_M)
-                    if not self.armed[s][r]:
-                        self.initial_overlap.append((s, REGIONS[r]))
-                if initial:
-                    continue
+                self.armed[s][r] = bool(self.g0[i, r] > _DISTANCE_EPS_M)
+                if not self.armed[s][r]:
+                    self.initial_overlap.append((s, REGIONS[r]))
+
+    def update(self, blades):
+        entries = []
+        S1 = np.stack([blades[s][0] for s in SLOTS])
+        E1 = np.stack([blades[s][1] for s in SLOTS])
+        g1 = self._gaps(S1, E1)
+        bound = _batched_bound(self.S0, self.E0, S1, E1, self.R)
+        eps, margin = _DISTANCE_EPS_M, self.SAFETY_M
+        for i, s in enumerate(SLOTS):
+            self.clearance[s] = g1[i]
+            for r in range(len(REGIONS)):
                 sign = 1. if self.armed[s][r] else -1.
-                a, b = sign*f0[r], sign*f1[r]
-                # First checks of _first_strictly_negative on [0, 1].
-                if a >= -_DISTANCE_EPS_M and (bound <= 1e-15 or .5*(a+b-bound)-1e-14 >= -_DISTANCE_EPS_M):
+                a, b = sign*self.g0[i, r], sign*g1[i, r]
+                if bound is not None and a >= -eps and .5*(a+b-bound[i])-1e-14 >= -eps+margin:
                     continue
-                entries.extend((s, REGIONS[r]) for _ in range(self._search(s, r, s0, e0, ds, de, radii, bound)))
-        self.prev = blades
+                s0, e0 = self.prev[s]
+                s1, e1 = blades[s]
+                ds, de = s1-s0, e1-e0
+                try:
+                    exact_bound = _motion_bound_arrays(s0, e0, s1, e1, self.radii[s])
+                except _UnresolvedSweep as error:
+                    self.failure = str(error)
+                    continue
+                entries.extend((s, REGIONS[r]) for _ in range(
+                    self._search(s, r, s0, e0, ds, de, self.radii[s], exact_bound)))
+        self.prev, self.S0, self.E0, self.g0 = blades, S1, E1, g1
         return entries
 
     def _search(self, s, r, s0, e0, ds, de, radii, bound):
@@ -248,7 +297,10 @@ class A2Duel:
         self.bounds = model.jnt_range[jid].copy()
         self.lo, self.hi = self.bounds[:, 0], self.bounds[:, 1]
         self.mid, self.half = self.bounds.mean(1), .5*(self.hi-self.lo)
-        self.interior = (self.lo+config.joint_margin_rad, self.hi-config.joint_margin_rad)
+        margin = np.broadcast_to(np.asarray(config.joint_margin_rad, float), (7,))
+        self.interior = (self.lo+margin, self.hi-margin)
+        if np.any(self.guard <= self.interior[0]) or np.any(self.guard >= self.interior[1]):
+            raise ValueError('Common guard must lie inside the governor interior')
         self.caps = np.minimum(-model.actuator_forcerange[:, 0], model.actuator_forcerange[:, 1])
         self.blade_ids = {s: np.asarray(blade_collision_geom_ids(model, agents[s]['prefix']), int) for s in SLOTS}
         self.blade_r = {s: model.geom_size[self.blade_ids[s], 0].copy() for s in SLOTS}
