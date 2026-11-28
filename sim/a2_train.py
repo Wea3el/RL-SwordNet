@@ -203,7 +203,7 @@ class Worker:
         obs = self.env.reset(goal)
         record = [slot, OTHER[slot]] if kind == 'latest' else [slot]
         self.ep = {'slot': slot, 'opp': opponent, 'label': kind, 'goal': goal, 'obs': obs, 'record': record,
-                   'frag': {s: Fragment() for s in record}, 'shaped': 0.,
+                   'frag': {s: Fragment() for s in record}, 'shaped': 0., 'min_clear': self.env.attack_clearance(slot),
                    'phi': {s: -msg['shaping']*self.env.attack_clearance(s) for s in SLOTS}}
 
     def segment(self, msg):
@@ -235,6 +235,7 @@ class Worker:
                 ep['phi'][s] = phi_next
                 if s == slot:
                     ep['shaped'] += shaped
+                    ep['min_clear'] = min(ep['min_clear'], self.env.attack_clearance(s))
                 if s in ep['frag']:
                     ep['frag'][s].add(ep['obs'][s], actions[s], logps[s], rewards[s]+shaped, rewards[s])
             steps += 1
@@ -243,6 +244,7 @@ class Worker:
                 out += [f.close(True, nxt[s]) for s, f in ep['frag'].items()]
                 stats.append({'status': outcome(info, slot), 'opponent': ep['label'], 'goal': ep['goal'],
                               'slot': slot, 'tick': info['tick'], 'shaped_return': ep['shaped'],
+                              'min_clear': ep['min_clear'],
                               'fouls': info.get('fouls')})
                 self.ep = None
         if self.ep is not None:
@@ -363,7 +365,9 @@ def summarize(stats):
     return {'episodes': len(stats), 'invalid': len(stats)-len(valid), 'faults': dict(faults),
             'outcomes': {k: dict(v) for k, v in by_opp.items()},
             'mean_episode_s': float(np.mean([s['tick'] for s in valid]))/1000 if valid else None,
-            'mean_shaped_return': float(np.mean([s['shaped_return'] for s in valid])) if valid else None}
+            'mean_shaped_return': float(np.mean([s['shaped_return'] for s in valid])) if valid else None,
+            'mean_min_clearance_m': float(np.mean([s['min_clear'] for s in valid])) if valid else None,
+            'hit_rate': float(np.mean([s['status'] == 'hit_win' for s in valid])) if valid else None}
 
 
 def main():
@@ -444,7 +448,8 @@ def main():
             log.write(json.dumps(row)+'\n')
             log.flush()
             print(json.dumps({k: row[k] for k in ('update', 'env_steps', 'sps', 'std', 'kl', 'explained_var',
-                                                   'invalid', 'outcomes', 'mean_episode_s', 'mean_shaped_return')}),
+                                                   'invalid', 'outcomes', 'mean_episode_s', 'hit_rate',
+                                                   'mean_min_clearance_m')}),
                   flush=True)
     finally:
         learner.save(run/'latest.tmp')
