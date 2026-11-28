@@ -9,8 +9,14 @@ Team rules this follows (AGENTS.md / docs/a2_system_design_zh.md):
     opponents come from frozen snapshots ('latest' = the current weights
     frozen for the rollout, 'pool' = historical snapshots, 'static' = holds
     the common guard); no A1 skill or trajectory is used anywhere;
-  * the optional potential-based distance term (stage 'strike', or annealed
-    in 'duel') is labelled pretraining shaping and logged separately.
+  * the optional distance term (stage 'strike', annealed to zero in 'duel')
+    is labelled pretraining shaping and logged separately. It is the
+    progress k*(c_prev - c_next) of the own blade's clearance c to the active
+    opponent region, with NO refund at termination, so an episode's shaping
+    total is k*(c_start - c_end). This is deliberately not potential-
+    invariant: it rewards ending closer. k = 0.8/m (c_start ~ 0.86 m) keeps
+    hit (~+1.7) > approach without hit (< +0.7) > stand still (0) > foul
+    near the target (~ -0.3) > foul far away (-1).
 Rollouts are fixed-length segments; an episode cut by a segment boundary is
 bootstrapped with the critic (see ``Worker``). Steps before a numerical fault
 were already used with bootstrapped values (no outcome reward); the faulting
@@ -41,10 +47,10 @@ ACT_DIM = 7
 STAGES = {
     # Pretraining: hit a static guard, public target region (or any region).
     'strike': dict(episode_s=10., opponents={'static': 1.}, free_goal_prob=.25,
-                   shaping=2., shaping_anneal=(0, 0)),
+                   shaping=.8, shaping_anneal=(0, 0)),
     # Self-play on the common rules; shaping fades out over the first updates.
     'duel': dict(episode_s=30., opponents={'latest': .5, 'pool': .4, 'static': .1},
-                 free_goal_prob=1., shaping=1., shaping_anneal=(0, 150)),
+                 free_goal_prob=1., shaping=.8, shaping_anneal=(0, 150)),
 }
 
 
@@ -123,7 +129,7 @@ def run_episode(env, policies, record, rngs, goal, shaping, deterministic=False)
         if info['status'] == 'invalid':
             return None, info
         for s in record:
-            phi_next = 0. if done else -shaping*env.attack_clearance(s)
+            phi_next = -shaping*env.attack_clearance(s)
             b = buf[s]
             b['obs'].append(obs[s])
             b['act'].append(actions[s])
@@ -230,7 +236,7 @@ class Worker:
                 self.ep = None
                 continue
             for s in SLOTS:
-                phi_next = 0. if done else -k*self.env.attack_clearance(s)
+                phi_next = -k*self.env.attack_clearance(s)
                 shaped = GAMMA*phi_next-ep['phi'][s]
                 ep['phi'][s] = phi_next
                 if s == slot:
