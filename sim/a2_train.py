@@ -373,7 +373,12 @@ def summarize(stats):
             'mean_episode_s': float(np.mean([s['tick'] for s in valid]))/1000 if valid else None,
             'mean_shaped_return': float(np.mean([s['shaped_return'] for s in valid])) if valid else None,
             'mean_min_clearance_m': float(np.mean([s['min_clear'] for s in valid])) if valid else None,
-            'hit_rate': float(np.mean([s['status'] == 'hit_win' for s in valid])) if valid else None}
+            'hit_rate': float(np.mean([s['status'] == 'hit_win' for s in valid])) if valid else None,
+            'by_goal': {str(g): {'n': len(rows), 'hit_rate': float(np.mean([r['status'] == 'hit_win' for r in rows])),
+                                 'foul_loss': float(np.mean([r['status'] == 'foul_loss' for r in rows])),
+                                 'min_clear_m': float(np.mean([r['min_clear'] for r in rows]))}
+                        for g in sorted({str(s.get('goal')) for s in valid})
+                        for rows in [[s for s in valid if str(s.get('goal')) == g]]}}
 
 
 def main():
