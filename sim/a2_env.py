@@ -56,9 +56,11 @@ class A2Config:
     episode_s: float = 30.
     max_reference_speed_rad_s: float = 2.
     tracking_leash_rad: float = .10
-    # Reference interior margin per joint. 1 deg exposed J3/J5 limit-contact
-    # faults (overshoot); J1 stays 1 deg because the guard is 1.7 deg off 0.
-    joint_margin_rad: tuple = tuple(np.deg2rad([5., 1., 5., 5., 5., 5., 5.]).tolist())
+    # Reference interior margin per joint. J1 and J5 keep 1 deg: the common guard sits 1.7 deg from the J1 limit and A1's
+    # cut_down_center (the only library attack on 'upper') comes within 1.43 deg of the
+    # J5 lower limit, so 5 deg made 'upper' unreachable. 5 deg elsewhere (J3/J5 limit
+    # faults at 1 deg in the pilot; A1 stays >9.6 deg from those limits).
+    joint_margin_rad: tuple = tuple(np.deg2rad([5., 1., 5., 5., 5., 1., 5.]).tolist())
     exact_check: bool = False
 
 
