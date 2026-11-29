@@ -490,6 +490,8 @@ def main():
     finally:
         learner.save(run/'latest.tmp')
         os.replace(run/'latest.tmp', run/'latest.pt')
+        if learner.update_index >= args.updates:
+            (run/'finished').write_text(str(learner.update_index))
         for pipe in pipes:
             try:
                 pipe.send(None)
