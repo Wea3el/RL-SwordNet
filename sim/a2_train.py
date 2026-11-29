@@ -204,7 +204,7 @@ class Worker:
             goal = None
         else:
             if not self.goals:
-                self.goals = list(self.choice.permutation(REGIONS))
+                self.goals = list(self.choice.permutation(msg['goal_bag']))
             goal = self.goals.pop()
         obs = self.env.reset(goal)
         record = [slot, OTHER[slot]] if kind == 'latest' else [slot]
@@ -230,9 +230,19 @@ class Worker:
                 actions[opp], logps[opp] = ep['opp'].act(ep['obs'][opp], self.rngs[opp])
             nxt, rewards, done, info = self.env.step(actions)
             if info['status'] == 'invalid':
-                # Void episode: no outcome, its current fragments are dropped.
+                # Void episode: no game outcome (the referee result stays "invalid").
+                # Default: its current fragments are dropped. With ``void_reward``
+                # set, training scores the void like a double foul for every
+                # recorded side, so exploration learns to stay inside the
+                # simulator's valid envelope instead of never seeing these games.
                 stats.append({'status': 'invalid', 'fault': info['fault'], 'opponent': ep['label'],
-                              'tick': info['tick']})
+                              'goal': ep['goal'], 'tick': info['tick']})
+                if msg.get('void_reward') is not None:
+                    r = float(msg['void_reward'])
+                    for s, f in ep['frag'].items():
+                        f.add(ep['obs'][s], actions[s], logps[s], r, r)
+                        out.append(f.close(True, ep['obs'][s]))
+                    steps += 1
                 self.ep = None
                 continue
             for s in SLOTS:
@@ -368,7 +378,9 @@ def summarize(stats):
     for s in stats:
         by_opp[s['opponent']][s['status']] += 1
     faults = Counter(f for s in stats if s['status'] == 'invalid' for f in s['fault'])
+    void_goal = Counter(str(s.get('goal')) for s in stats if s['status'] == 'invalid')
     return {'episodes': len(stats), 'invalid': len(stats)-len(valid), 'faults': dict(faults),
+            'invalid_by_goal': dict(void_goal),
             'outcomes': {k: dict(v) for k, v in by_opp.items()},
             'mean_episode_s': float(np.mean([s['tick'] for s in valid]))/1000 if valid else None,
             'mean_shaped_return': float(np.mean([s['shaped_return'] for s in valid])) if valid else None,
@@ -402,8 +414,17 @@ def main():
     p.add_argument('--snapshot-every', type=int, default=10)
     p.add_argument('--pool-size', type=int, default=30, help='most recent snapshots used as pool opponents')
     p.add_argument('--seed', type=int, default=0)
+    p.add_argument('--void-reward', type=float, default=None,
+                   help='training-only score for a voided game (default: drop its data)')
+    p.add_argument('--init-log-std', type=float, default=None,
+                   help='with --init: reset the policy log_std (re-open exploration)')
+    p.add_argument('--goal-bag', default=','.join(REGIONS),
+                   help='targeted-goal sampling bag, e.g. left,right,upper,upper')
     args = p.parse_args()
     stage = STAGES[args.stage]
+    goal_bag = args.goal_bag.split(',')
+    if not goal_bag or set(goal_bag)-set(REGIONS):
+        raise SystemExit(f'--goal-bag entries must be in {REGIONS}')
     run = Path(args.run)
     (run/'pool').mkdir(parents=True, exist_ok=True)
     torch.manual_seed(args.seed)
@@ -414,7 +435,10 @@ def main():
         print(f'resumed {run} at update {learner.update_index}', flush=True)
     elif args.init:
         learner.load(args.init, weights_only=True)
-        print(f'initialised from {args.init}', flush=True)
+        if args.init_log_std is not None:
+            with torch.no_grad():
+                learner.actor.log_std.fill_(args.init_log_std)
+        print(f'initialised from {args.init} (log_std reset: {args.init_log_std})', flush=True)
     (run/'config.json').write_text(json.dumps({'args': vars(args), 'stage': stage, 'gamma_per_decision': GAMMA,
                                                'obs_dim': OBS_DIM}, indent=1))
     ctx = mp.get_context('spawn')   # no fork after torch/OpenMP init
@@ -436,7 +460,8 @@ def main():
             msg = {'actor': {k: v.clone() for k, v in learner.actor.state_dict().items()},
                    'norm': learner.norm.state(), 'opponents': stage['opponents'],
                    'pool': learner.pool[-args.pool_size:],
-                   'free_goal_prob': stage['free_goal_prob'], 'shaping': shaping, 'min_steps': args.min_steps}
+                   'free_goal_prob': stage['free_goal_prob'], 'shaping': shaping, 'min_steps': args.min_steps,
+                   'void_reward': args.void_reward, 'goal_bag': goal_bag}
             for pipe in pipes:
                 pipe.send(msg)
             results = [pipe.recv() for pipe in pipes]
