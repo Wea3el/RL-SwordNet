@@ -29,7 +29,7 @@ if [ ! -f "$RUN/strike/done" ]; then
   $PY -m sim.a2_train --stage strike --run "$RUN/strike" $SINIT --workers $WORKERS --hours "$(left)" \
       --updates "${A2_STRIKE_UPDATES:-1200}" --min-steps 600 --seed $SEED ${A2_STRIKE_ARGS:-}
   if [ -f "$RUN/strike/finished" ]; then
-    $PY -m sim.a2_eval --ckpt "$(ls -1 $RUN/strike/pool/*.pt | tail -1)" --episodes 20 --workers $WORKERS \
+    $PY -m sim.a2_eval --ckpt "$RUN/strike/latest.pt" --episodes 20 --workers $WORKERS \
         --episode-s 10 --out "$RUN/strike/gate_eval.json" | tail -40
     touch "$RUN/strike/done"
   fi
