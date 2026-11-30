@@ -8,7 +8,7 @@ matchups (cross-seed duel finals, strike vs strike) and logs per game: outcome,
 fault, peak blade-blade depth, closing speed at onset, peak blade normal force,
 MuJoCo warnings and simulation speed. Also re-runs the A1 attack replay and a
 zero-action guard hold under each variant as sanity checks.
-Usage: python -m tools.a2_contact_study OUT.json [workers] [games_per_matchup]
+Usage: python -m tools.a2_contact_study OUT.json [workers] [games_per_matchup] [study: v1|v2]
 """
 import json
 import multiprocessing as mp
@@ -19,13 +19,15 @@ import mujoco
 import numpy as np
 import torch
 
-VARIANTS = {
-    'baseline_tc20ms': {},
-    'blade_tc5ms': {'solref': (.005, 1.)},
-    'blade_tc3ms': {'solref': (.003, 1.)},
-    'blade_tc2ms': {'solref': (.002, 1.)},
-    'blade_imp_0.99': {'solimp': (.99, .999, .001, .5, 2.)},
+STUDIES = {
+    'v1': {'baseline_tc20ms': {}, 'blade_tc5ms': {'solref': (.005, 1.)}, 'blade_tc3ms': {'solref': (.003, 1.)},
+           'blade_tc2ms': {'solref': (.002, 1.)}, 'blade_imp_0.99': {'solimp': (.99, .999, .001, .5, 2.)}},
+    # v2: also stiffen the sword guards (tsuba); blade-on-guard is a legal neutral contact too
+    'v2': {'bladeguard_tc3ms': {'solref': (.003, 1.), 'guard': True},
+           'bladeguard_tc2.5ms': {'solref': (.0025, 1.), 'guard': True}},
 }
+ALL_VARIANTS = {k: v for study in STUDIES.values() for k, v in study.items()}   # workers look up here
+VARIANTS = dict(STUDIES['v1'])                                                    # the study being run
 R = 'outputs/a2_runs'
 SNAP = {'v2s0': f'{R}/main_v2_s0/duel/pool/u02620.pt', 'v2s1': f'{R}/main_v2_s1/duel/pool/u01890.pt',
         'v2s2': f'{R}/main_v2_s2/duel/pool/u02720.pt',
@@ -40,17 +42,32 @@ def _env():
     if 'env' not in _W:
         from sim.a2_env import A2Config, A2Duel
         env = A2Duel('outputs/a2_scene', A2Config(episode_s=10.))
-        ids = np.concatenate([env.blade_ids[s] for s in ('a1', 'a2')])
-        _W.update(env=env, ids=ids, solref=env.scene.model.geom_solref[ids].copy(),
-                  solimp=env.scene.model.geom_solimp[ids].copy())
+        _register(env)
+        _W['env'] = env
     return _W['env']
+
+
+def _register(env):
+    if 'ids' in _W:
+        return
+    m = env.scene.model
+    owner = {}
+    for s in ('a1', 'a2'):
+        for g in env.blade_ids[s]:
+            owner[int(g)] = s
+        owner[mujoco.mj_name2id(m, mujoco.mjtObj.mjOBJ_GEOM, f'{s}_shinai_guard_collision')] = s
+    ids = np.array(sorted(owner))
+    blades = np.concatenate([env.blade_ids[s] for s in ('a1', 'a2')])
+    _W.update(ids=ids, blades=blades, owner=owner, solref=m.geom_solref[ids].copy(), solimp=m.geom_solimp[ids].copy())
 
 
 def apply(env, variant):
     m, ids = env.scene.model, _W['ids']
     m.geom_solref[ids] = _W['solref']
     m.geom_solimp[ids] = _W['solimp']
-    v = VARIANTS[variant]
+    v = ALL_VARIANTS[variant]
+    if not v.get('guard'):
+        ids = _W['blades']
     if 'solref' in v:
         m.geom_solref[ids] = v['solref']
     if 'solimp' in v:
@@ -73,7 +90,7 @@ def game(task):
     env = _env()
     apply(env, variant)
     m, d = env.scene.model, env.scene.data
-    blade = set(_W['ids'].tolist())
+    owner = _W['owner']
     f6, vel = np.zeros(6), np.zeros(6)
     st = {'peak_bb_mm': 0., 'peak_any_mm': 0., 'peak_any_pair': None, 'onset_closing_m_s': [], 'peak_bb_fn': 0.,
           'bb_ticks': 0, 'warnings': 0}
@@ -90,7 +107,7 @@ def game(task):
         bb = False
         for i in range(d.ncon):
             c = d.contact[i]
-            if c.geom1 in blade and c.geom2 in blade and (c.geom1 in _W['ids'][:len(_W['ids'])//2]) != (c.geom2 in _W['ids'][:len(_W['ids'])//2]):
+            if c.geom1 in owner and c.geom2 in owner and owner[c.geom1] != owner[c.geom2]:
                 bb = True
                 st['peak_bb_mm'] = max(st['peak_bb_mm'], float(-c.dist*1e3))
                 mujoco.mj_contactForce(m, d, i, f6)
@@ -129,10 +146,7 @@ def sanity(variant):
 
     def init(self, *a, **k):
         orig_init(self, *a, **k)
-        if 'ids' not in _W:
-            ids = np.concatenate([self.blade_ids[s] for s in SLOTS])
-            _W.update(ids=ids, solref=self.scene.model.geom_solref[ids].copy(),
-                      solimp=self.scene.model.geom_solimp[ids].copy())
+        _register(self)
         apply(self, variant)
     A2Duel.__init__ = init
     try:
@@ -153,6 +167,9 @@ def sanity(variant):
 
 if __name__ == '__main__':
     out = sys.argv[1]
+    if len(sys.argv) > 4:
+        VARIANTS.clear()
+        VARIANTS.update(STUDIES[sys.argv[4]])
     workers = int(sys.argv[2]) if len(sys.argv) > 2 else 16
     games = int(sys.argv[3]) if len(sys.argv) > 3 else 5
     tasks = [(v, a, b, k) for v in VARIANTS for a, b in MATCHUPS for k in range(games)]
