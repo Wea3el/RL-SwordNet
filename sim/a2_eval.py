@@ -134,7 +134,8 @@ def _episode(task):
     trajs, info = run_episode(env, policies, (slot,), rngs, goal, 0., cfg['deterministic'])
     result = outcome(info, slot) if trajs is not None else 'invalid'
     return {'slot': slot, 'goal': goal, 'opponent': opponent, 'outcome': result,
-            'time_s': info['tick']/1000, 'fault': info.get('fault'), 'fouls': info.get('fouls')}
+            'time_s': info['tick']/1000, 'fault': info.get('fault'), 'fouls': info.get('fouls'),
+            'entries': info.get('entries', [])[:2]}
 
 
 def main():
