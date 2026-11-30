@@ -303,7 +303,12 @@ class Learner:
         self.opt = torch.optim.Adam([*self.actor.parameters(), *self.critic.parameters()], lr=args.lr, eps=1e-5)
         self.norm, self.update_index, self.pool, self.env_steps = ObsNorm(), 0, [], 0
 
+    def finite(self):
+        return all(torch.isfinite(q).all() for q in (*self.actor.parameters(), *self.critic.parameters()))
+
     def save(self, path):
+        if not self.finite():
+            raise RuntimeError('refusing to save non-finite weights')
         torch.save({'actor': self.actor.state_dict(), 'critic': self.critic.state_dict(),
                     'opt': self.opt.state_dict(), 'norm': self.norm.state(), 'update': self.update_index,
                     'pool': self.pool, 'env_steps': self.env_steps, 'args': vars(self.args)}, path)
@@ -340,8 +345,9 @@ class Learner:
         for epoch in range(a.epochs):
             perm = torch.randperm(n)
             kls = []
-            for lo in range(0, n, a.minibatch):
-                idx = perm[lo:lo+a.minibatch]
+            # Even split: a 1-sample tail minibatch made ADV.std() NaN, and the
+            # NaN went through clip_grad_norm_ into the weights (v2 s0/s1 crash).
+            for idx in torch.tensor_split(perm, max(1, round(n/a.minibatch))):
                 dist = self.actor.dist(O[idx])
                 logp = dist.log_prob(A[idx]).sum(-1)
                 ratio = (logp-L[idx]).exp()
@@ -352,8 +358,15 @@ class Learner:
                 ent = dist.entropy().sum(-1).mean()
                 loss = pg+a.vf_coef*vloss-a.ent_coef*ent
                 self.opt.zero_grad()
+                if not torch.isfinite(loss):
+                    logs['nonfinite_skips'].append(1.)
+                    continue
                 loss.backward()
-                nn.utils.clip_grad_norm_([*self.actor.parameters(), *self.critic.parameters()], .5)
+                gnorm = nn.utils.clip_grad_norm_([*self.actor.parameters(), *self.critic.parameters()], .5)
+                if not torch.isfinite(gnorm):
+                    self.opt.zero_grad()
+                    logs['nonfinite_skips'].append(1.)
+                    continue
                 self.opt.step()
                 with torch.no_grad():
                     kl = ((ratio-1)-(logp-L[idx])).mean().item()
@@ -367,6 +380,7 @@ class Learner:
         var_ret = ret.var()
         ev = float(1-np.var(ret-values)/var_ret) if var_ret > 0 else float('nan')
         out = {k: float(np.mean(v)) for k, v in logs.items()}
+        out['nonfinite_skips'] = len(logs['nonfinite_skips'])
         out.update(epochs=epoch+1, explained_var=ev, samples=n,
                    std=float(self.actor.log_std.detach().clamp(-3, .5).exp().mean()))
         return out
@@ -488,8 +502,9 @@ def main():
                                                    'mean_min_clearance_m')}),
                   flush=True)
     finally:
-        learner.save(run/'latest.tmp')
-        os.replace(run/'latest.tmp', run/'latest.pt')
+        if learner.finite():          # never overwrite the last good state with NaN weights
+            learner.save(run/'latest.tmp')
+            os.replace(run/'latest.tmp', run/'latest.pt')
         if learner.update_index >= args.updates:
             (run/'finished').write_text(str(learner.update_index))
         for pipe in pipes:
