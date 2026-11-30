@@ -23,7 +23,7 @@ mkdir -p "$RUN"
 echo "$SLURM_JOB_ID $(git rev-parse HEAD) $(date -Is)" >> "$RUN/links.txt"
 env | grep '^A2_' > "$RUN/job_env.txt" || true
 left() { python3 -c "print(max(0., $LINK_H - $SECONDS/3600))"; }
-if [ ! -f "$RUN/strike/done" ]; then
+if [ -z "${A2_DUEL_INIT:-}" ] && [ ! -f "$RUN/strike/done" ]; then
   SINIT=""
   [ -n "${A2_STRIKE_INIT:-}" ] && [ ! -f "$RUN/strike/latest.pt" ] && SINIT="--init $A2_STRIKE_INIT"
   $PY -m sim.a2_train --stage strike --run "$RUN/strike" $SINIT --workers $WORKERS --hours "$(left)" \
@@ -34,7 +34,7 @@ if [ ! -f "$RUN/strike/done" ]; then
     touch "$RUN/strike/done"
   fi
 fi
-if [ -f "$RUN/strike/done" ] && python3 -c "import sys; sys.exit(not $(left) > .25)"; then
+if { [ -f "$RUN/strike/done" ] || [ -n "${A2_DUEL_INIT:-}" ]; } && python3 -c "import sys; sys.exit(not $(left) > .25)"; then
   INIT=""
   [ -f "$RUN/duel/latest.pt" ] || INIT="--init ${A2_DUEL_INIT:-$RUN/strike/latest.pt}"
   $PY -m sim.a2_train --stage duel --run "$RUN/duel" $INIT --workers $WORKERS --min-steps 1000 --seed $SEED \

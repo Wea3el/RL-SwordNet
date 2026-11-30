@@ -37,6 +37,9 @@ import numpy as np
 import torch
 import torch.nn as nn
 
+import glob
+from collections import OrderedDict
+
 from .a2_env import A2Config, A2Duel, OBS_DIM, OTHER, SLOTS
 from .triangle_task import REGIONS
 
@@ -181,7 +184,7 @@ class Worker:
         self.env = A2Duel(cfg['scene'], A2Config(episode_s=cfg['episode_s']))
         self.rngs = {s: np.random.default_rng([cfg['seed'], rank, i]) for i, s in enumerate(SLOTS)}
         self.choice = np.random.default_rng([cfg['seed'], rank, 99])
-        self.goals, self.cache, self.index, self.ep = [], {}, rank, None
+        self.goals, self.cache, self.index, self.ep = [], OrderedDict(), rank, None
 
     def start(self, msg, learner):
         slot = SLOTS[self.index % 2]
@@ -190,12 +193,19 @@ class Worker:
         kind = kinds[self.choice.choice(len(kinds), p=np.asarray(probs)/sum(probs))]
         if kind == 'pool' and not msg['pool']:
             kind = 'latest'
-        if kind == 'pool':
-            path = msg['pool'][self.choice.integers(len(msg['pool']))]
-            if path not in self.cache:
-                snap = torch.load(path, weights_only=False)
-                self.cache[path] = Policy(snap['actor'], snap['norm'])
-            opponent = self.cache[path]
+        if kind == 'league' and not any(msg.get('league', [])):
+            kind = 'pool' if msg['pool'] else 'latest'
+        if kind in ('pool', 'league'):
+            if kind == 'pool':
+                path = msg['pool'][self.choice.integers(len(msg['pool']))]
+            else:      # pick a league group (one other run/stage) uniformly, then a snapshot in it
+                groups = [g for g in msg['league'] if g]
+                group = groups[self.choice.integers(len(groups))]
+                path = group[self.choice.integers(len(group))]
+            try:
+                opponent = self._snapshot(path)
+            except Exception:                       # unreadable snapshot: use the frozen latest
+                kind, opponent = 'latest', Policy(msg['actor'], msg['norm'])
         elif kind == 'latest':
             opponent = Policy(msg['actor'], msg['norm'])     # frozen copy for this episode
         else:
@@ -211,6 +221,16 @@ class Worker:
         self.ep = {'slot': slot, 'opp': opponent, 'label': kind, 'goal': goal, 'obs': obs, 'record': record,
                    'frag': {s: Fragment() for s in record}, 'shaped': 0., 'min_clear': self.env.attack_clearance(slot),
                    'phi': {s: -msg['shaping']*self.env.attack_clearance(s) for s in SLOTS}}
+
+    def _snapshot(self, path, keep=64):
+        if path in self.cache:
+            self.cache.move_to_end(path)
+        else:
+            snap = torch.load(path, weights_only=False)
+            self.cache[path] = Policy(snap['actor'], snap['norm'])
+            while len(self.cache) > keep:
+                self.cache.popitem(last=False)
+        return self.cache[path]
 
     def segment(self, msg):
         learner = Policy(msg['actor'], msg['norm'])
@@ -368,6 +388,9 @@ class Learner:
                     logs['nonfinite_skips'].append(1.)
                     continue
                 self.opt.step()
+                if a.min_log_std is not None:
+                    with torch.no_grad():
+                        self.actor.log_std.clamp_(min=a.min_log_std)
                 with torch.no_grad():
                     kl = ((ratio-1)-(logp-L[idx])).mean().item()
                 kls.append(kl)
@@ -432,10 +455,22 @@ def main():
                    help='training-only score for a voided game (default: drop its data)')
     p.add_argument('--init-log-std', type=float, default=None,
                    help='with --init: reset the policy log_std (re-open exploration)')
+    p.add_argument('--free-goal-prob', type=float, default=None, help='override the stage free-goal probability')
+    p.add_argument('--opponents', default=None,
+                   help='override opponent mix, e.g. latest=.3,pool=.2,league=.4,static=.1')
+    p.add_argument('--league', nargs='*', default=[],
+                   help='snapshot globs (one group each, re-globbed every update), e.g. other runs\' pools')
+    p.add_argument('--min-log-std', type=float, default=None, help='floor on the policy log_std (exploration)')
     p.add_argument('--goal-bag', default=','.join(REGIONS),
                    help='targeted-goal sampling bag, e.g. left,right,upper,upper')
     args = p.parse_args()
-    stage = STAGES[args.stage]
+    stage = dict(STAGES[args.stage])
+    if args.free_goal_prob is not None:
+        stage['free_goal_prob'] = args.free_goal_prob
+    if args.opponents:
+        stage['opponents'] = {k: float(v) for k, v in (kv.split('=') for kv in args.opponents.split(','))}
+        if set(stage['opponents'])-{'latest', 'pool', 'league', 'static'}:
+            raise SystemExit('--opponents kinds: latest, pool, league, static')
     goal_bag = args.goal_bag.split(',')
     if not goal_bag or set(goal_bag)-set(REGIONS):
         raise SystemExit(f'--goal-bag entries must be in {REGIONS}')
@@ -475,7 +510,8 @@ def main():
                    'norm': learner.norm.state(), 'opponents': stage['opponents'],
                    'pool': learner.pool[-args.pool_size:],
                    'free_goal_prob': stage['free_goal_prob'], 'shaping': shaping, 'min_steps': args.min_steps,
-                   'void_reward': args.void_reward, 'goal_bag': goal_bag}
+                   'void_reward': args.void_reward, 'goal_bag': goal_bag,
+                   'league': [sorted(glob.glob(g)) for g in args.league]}
             for pipe in pipes:
                 pipe.send(msg)
             results = [pipe.recv() for pipe in pipes]
@@ -487,8 +523,10 @@ def main():
             learner.env_steps += sum(len(t['rew']) for t in trajs)
             if learner.update_index % args.snapshot_every == 0:
                 path = run/'pool'/f'u{learner.update_index:05d}.pt'
+                # atomic: other runs may read this pool as league opponents
                 torch.save({'actor': learner.actor.state_dict(), 'norm': learner.norm.state(),
-                            'update': learner.update_index}, path)
+                            'update': learner.update_index}, path.with_suffix('.tmp'))
+                os.replace(path.with_suffix('.tmp'), path)
                 learner.pool.append(str(path))
                 learner.save(run/'latest.tmp')
                 os.replace(run/'latest.tmp', run/'latest.pt')
