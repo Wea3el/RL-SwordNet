@@ -1,0 +1,1 @@
+v3: outputs/a2_runs/main_v3_s0/duel/pool/u05290.pt outputs/a2_runs/main_v3_s1/duel/pool/u05130.pt outputs/a2_runs/main_v3_s2/duel/pool/u05790.pt | v2: outputs/a2_runs/main_v2_s0/duel/pool/u02620.pt outputs/a2_runs/main_v2_s1/duel/pool/u01890.pt outputs/a2_runs/main_v2_s2/duel/pool/u02720.pt

@@ -1,0 +1,55 @@
+{
+ "left_robot_a1": "v3 seed 0",
+ "right_robot_a2": "static common guard",
+ "public_goal": "right",
+ "episode_s": 10.0,
+ "status": "timeout",
+ "outcome_for_a1": "timeout",
+ "game_end_s": 10.0,
+ "entries": [],
+ "fault": null,
+ "fouls": null,
+ "region_centers": {
+  "a1": [
+   [
+    1.43,
+    -0.2,
+    0.93
+   ],
+   [
+    1.43,
+    0.2,
+    0.93
+   ],
+   [
+    1.43,
+    -0.0,
+    1.22
+   ]
+  ],
+  "a2": [
+   [
+    0.32,
+    0.2,
+    0.93
+   ],
+   [
+    0.32,
+    -0.2,
+    0.93
+   ],
+   [
+    0.32,
+    0.0,
+    1.22
+   ]
+  ]
+ },
+ "region_radius": 0.1,
+ "regions": [
+  "left",
+  "right",
+  "upper"
+ ],
+ "base_distance_m": 1.75
+}

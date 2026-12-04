@@ -1,0 +1,57 @@
+{
+ "left_robot_a1": "v3 seed 0",
+ "right_robot_a2": "v3 seed 2",
+ "public_goal": null,
+ "episode_s": 30.0,
+ "status": "invalid",
+ "outcome_for_a1": "invalid",
+ "game_end_s": 0.509,
+ "entries": [],
+ "fault": [
+  "excessive_proxy_penetration"
+ ],
+ "fouls": null,
+ "region_centers": {
+  "a1": [
+   [
+    1.43,
+    -0.2,
+    0.93
+   ],
+   [
+    1.43,
+    0.2,
+    0.93
+   ],
+   [
+    1.43,
+    -0.0,
+    1.22
+   ]
+  ],
+  "a2": [
+   [
+    0.32,
+    0.2,
+    0.93
+   ],
+   [
+    0.32,
+    -0.2,
+    0.93
+   ],
+   [
+    0.32,
+    0.0,
+    1.22
+   ]
+  ]
+ },
+ "region_radius": 0.1,
+ "regions": [
+  "left",
+  "right",
+  "upper"
+ ],
+ "base_distance_m": 1.75
+}
