@@ -1,0 +1,283 @@
+{
+  "schema_version": 1,
+  "videos": {
+    "s2_strike_left": {
+      "left_robot_a1": "v3 seed 2",
+      "right_robot_a2": "static common guard",
+      "public_goal": "left",
+      "episode_s": 10.0,
+      "status": "target_win",
+      "outcome_for_a1": "hit_win",
+      "game_end_s": 1.06,
+      "entries": [
+        [
+          1060,
+          "a1",
+          "left"
+        ]
+      ],
+      "fault": null,
+      "fouls": [],
+      "region_radius": 0.1,
+      "regions": [
+        "left",
+        "right",
+        "upper"
+      ],
+      "base_distance_m": 1.75,
+      "file": "s2_strike_left.mp4",
+      "preview": "s2_strike_left.gif",
+      "video_sha256": "d5b395c6e58a50a72467a2829b34feece0998cb02076495cbbbed2b6e8f1ab13",
+      "fps": 25,
+      "playback_speed": 0.5,
+      "frames": 91,
+      "video_duration_s": 3.64,
+      "shown_game_s": 1.06,
+      "caption": "HIT: the policy enters the LEFT target at 1.06 s",
+      "states_sha256": "b41d297fb7c3a87959e483a37c385b516cd523ccc2d11593a16e31cc850cb3ed"
+    },
+    "s2_strike_upper": {
+      "left_robot_a1": "v3 seed 2",
+      "right_robot_a2": "static common guard",
+      "public_goal": "upper",
+      "episode_s": 10.0,
+      "status": "timeout",
+      "outcome_for_a1": "timeout",
+      "game_end_s": 10.0,
+      "entries": [],
+      "fault": null,
+      "fouls": null,
+      "region_radius": 0.1,
+      "regions": [
+        "left",
+        "right",
+        "upper"
+      ],
+      "base_distance_m": 1.75,
+      "file": "s2_strike_upper.mp4",
+      "preview": "s2_strike_upper.gif",
+      "video_sha256": "402733ac54f2f70fd51367c7670f40d8053161fbcb20446cd2d362eb1ef39e33",
+      "fps": 25,
+      "playback_speed": 0.5,
+      "frames": 338,
+      "video_duration_s": 13.52,
+      "shown_game_s": 6.0,
+      "caption": "NO HIT in the 10 s game (first 6 s shown)",
+      "states_sha256": "2509e0d0745cf2d1994881ba7e95a485e8aa3df89a1423eae5b0c352b035b294"
+    },
+    "s2_strike_right": {
+      "left_robot_a1": "v3 seed 2",
+      "right_robot_a2": "static common guard",
+      "public_goal": "right",
+      "episode_s": 10.0,
+      "status": "timeout",
+      "outcome_for_a1": "timeout",
+      "game_end_s": 10.0,
+      "entries": [],
+      "fault": null,
+      "fouls": null,
+      "region_radius": 0.1,
+      "regions": [
+        "left",
+        "right",
+        "upper"
+      ],
+      "base_distance_m": 1.75,
+      "file": "s2_strike_right.mp4",
+      "preview": "s2_strike_right.gif",
+      "video_sha256": "db9546f332a23c4de75016027bcdc76b8242fc5fad61e81b8dd397bfa8b5f864",
+      "fps": 25,
+      "playback_speed": 0.5,
+      "frames": 338,
+      "video_duration_s": 13.52,
+      "shown_game_s": 6.0,
+      "caption": "NO HIT in the 10 s game (first 6 s shown)",
+      "states_sha256": "85fb548594542adec24ba5949d674bbe6da550ed9015e080701f3720b97e7f87"
+    },
+    "s0_strike_upper": {
+      "left_robot_a1": "v3 seed 0",
+      "right_robot_a2": "static common guard",
+      "public_goal": "upper",
+      "episode_s": 10.0,
+      "status": "target_win",
+      "outcome_for_a1": "hit_win",
+      "game_end_s": 1.605,
+      "entries": [
+        [
+          1605,
+          "a1",
+          "upper"
+        ]
+      ],
+      "fault": null,
+      "fouls": [],
+      "region_radius": 0.1,
+      "regions": [
+        "left",
+        "right",
+        "upper"
+      ],
+      "base_distance_m": 1.75,
+      "file": "s0_strike_upper.mp4",
+      "preview": "s0_strike_upper.gif",
+      "video_sha256": "0ed33b79cb9cbfd9d7d90fa98c2a287451d849c95b70571138aab6080cd1f926",
+      "fps": 25,
+      "playback_speed": 0.5,
+      "frames": 119,
+      "video_duration_s": 4.76,
+      "shown_game_s": 1.605,
+      "caption": "HIT: the policy enters the UPPER target at 1.60 s",
+      "states_sha256": "8ac8b6184cc8777adb8c17d50c7949643035e9ebb2b962e5bcc08c224c06bd66"
+    },
+    "s0_strike_left": {
+      "left_robot_a1": "v3 seed 0",
+      "right_robot_a2": "static common guard",
+      "public_goal": "left",
+      "episode_s": 10.0,
+      "status": "target_win",
+      "outcome_for_a1": "hit_win",
+      "game_end_s": 5.189,
+      "entries": [
+        [
+          5189,
+          "a1",
+          "left"
+        ]
+      ],
+      "fault": null,
+      "fouls": [],
+      "region_radius": 0.1,
+      "regions": [
+        "left",
+        "right",
+        "upper"
+      ],
+      "base_distance_m": 1.75,
+      "file": "s0_strike_left.mp4",
+      "preview": "s0_strike_left.gif",
+      "video_sha256": "5e6bdf2e837e6ada588d677c1c353666d002ab0bed1f91a90d86334e763cd776",
+      "fps": 25,
+      "playback_speed": 0.5,
+      "frames": 298,
+      "video_duration_s": 11.92,
+      "shown_game_s": 5.189,
+      "caption": "HIT: the policy enters the LEFT target at 5.19 s",
+      "states_sha256": "fca974e285e56679e899cb510ee1cecf2fb7b13a6858d1d0caabebe53275a562"
+    },
+    "s0_strike_right": {
+      "left_robot_a1": "v3 seed 0",
+      "right_robot_a2": "static common guard",
+      "public_goal": "right",
+      "episode_s": 10.0,
+      "status": "timeout",
+      "outcome_for_a1": "timeout",
+      "game_end_s": 10.0,
+      "entries": [],
+      "fault": null,
+      "fouls": null,
+      "region_radius": 0.1,
+      "regions": [
+        "left",
+        "right",
+        "upper"
+      ],
+      "base_distance_m": 1.75,
+      "file": "s0_strike_right.mp4",
+      "preview": "s0_strike_right.gif",
+      "video_sha256": "dc86cf29a1cf896772a5cfd471889774686c19bb894fd31a072a803a7fa2797f",
+      "fps": 25,
+      "playback_speed": 0.5,
+      "frames": 338,
+      "video_duration_s": 13.52,
+      "shown_game_s": 6.0,
+      "caption": "NO HIT in the 10 s game (first 6 s shown)",
+      "states_sha256": "1480c63b16ed4c6c2aa25455cc8ecd3d24d67cff2864980851e8e476f3a90654"
+    },
+    "duel_s2_vs_s1": {
+      "left_robot_a1": "v3 seed 2",
+      "right_robot_a2": "v3 seed 1",
+      "public_goal": null,
+      "episode_s": 30.0,
+      "status": "target_win",
+      "outcome_for_a1": "hit_win",
+      "game_end_s": 0.848,
+      "entries": [
+        [
+          848,
+          "a1",
+          "left"
+        ]
+      ],
+      "fault": null,
+      "fouls": [],
+      "region_radius": 0.1,
+      "regions": [
+        "left",
+        "right",
+        "upper"
+      ],
+      "base_distance_m": 1.75,
+      "file": "duel_s2_vs_s1.mp4",
+      "preview": "duel_s2_vs_s1.gif",
+      "video_sha256": "02fbdc8e630b22ca58d85d60db512a4935fc9341add9042523cf6b10e0708528",
+      "fps": 25,
+      "playback_speed": 0.5,
+      "frames": 81,
+      "video_duration_s": 3.24,
+      "shown_game_s": 0.848,
+      "caption": "HIT: v3 seed 2 enters the LEFT target at 0.85 s",
+      "states_sha256": "e5f9804df30e01a2ab432c29e21c312d0ecc6eee88e94c1f57e2030b6c5a2e93"
+    },
+    "duel_s0_vs_s2": {
+      "left_robot_a1": "v3 seed 0",
+      "right_robot_a2": "v3 seed 2",
+      "public_goal": null,
+      "episode_s": 30.0,
+      "status": "invalid",
+      "outcome_for_a1": "invalid",
+      "game_end_s": 0.509,
+      "entries": [],
+      "fault": [
+        "excessive_proxy_penetration"
+      ],
+      "fouls": null,
+      "region_radius": 0.1,
+      "regions": [
+        "left",
+        "right",
+        "upper"
+      ],
+      "base_distance_m": 1.75,
+      "file": "duel_s0_vs_s2.mp4",
+      "preview": "duel_s0_vs_s2.gif",
+      "video_sha256": "8be498213775f025a44331161b17d152272eb57df573fc3bc9b732f1ca196808",
+      "fps": 25,
+      "playback_speed": 0.5,
+      "frames": 64,
+      "video_duration_s": 2.56,
+      "shown_game_s": 0.509,
+      "caption": "VOID at 0.51 s: blades overlap > 5 mm (shared rule) - game voided",
+      "states_sha256": "f07a39b1cfc194e96e35824fb182649e584b6477ad10c5dbbd6d61011c645d54"
+    }
+  },
+  "trained_policy": true,
+  "deterministic_mean_action": true,
+  "sampling": "nearest recorded actual qpos after each 20 ms decision; no interpolation; drawing uses kinematics only (mj_forward), the game itself ran with full physics",
+  "git_head": "6446bcf3acf2af569a57f1723280bc5e4f56a97b",
+  "scene_meta_sha256": "a64c12d81970b97f2c15e34b74d441a2687618bd620885b3a075bfb5a9c4d45d",
+  "rules_version": "whole_blade_first_touch_v2",
+  "checkpoints": {
+    "v3 seed 0": {
+      "path": "checkpoints/a2_v3/a2_v3_s0_u05290.pt",
+      "sha256": "3c4ca78f66f337ce9bdf1ca867d0c1897667aa5830dcc1af52334beb9bc638e3"
+    },
+    "v3 seed 1": {
+      "path": "checkpoints/a2_v3/a2_v3_s1_u05130.pt",
+      "sha256": "6d202b21cd95789ee119b619425ece76cc2753ae5dba506358f943b2ce7c84c8"
+    },
+    "v3 seed 2": {
+      "path": "checkpoints/a2_v3/a2_v3_s2_u05790.pt",
+      "sha256": "763587486a6d3759b7e31b94d626a134d59dad30e93a7e6fba978e85610d9988"
+    }
+  }
+}

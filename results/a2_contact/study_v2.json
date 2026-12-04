@@ -1,0 +1,4385 @@
+{
+ "variants": {
+  "bladeguard_tc3ms": {
+   "solref": [
+    0.003,
+    1.0
+   ],
+   "guard": true
+  },
+  "bladeguard_tc2.5ms": {
+   "solref": [
+    0.0025,
+    1.0
+   ],
+   "guard": true
+  }
+ },
+ "matchups": [
+  [
+   "v2s0",
+   "v2s1"
+  ],
+  [
+   "v2s1",
+   "v2s0"
+  ],
+  [
+   "v2s0",
+   "v2s2"
+  ],
+  [
+   "v2s2",
+   "v2s0"
+  ],
+  [
+   "v2s1",
+   "v2s2"
+  ],
+  [
+   "v2s2",
+   "v2s1"
+  ],
+  [
+   "v2s0_strike",
+   "v2s1_strike"
+  ],
+  [
+   "v1s0_strike",
+   "v1s1_strike"
+  ]
+ ],
+ "snapshots": {
+  "v2s0": "outputs/a2_runs/main_v2_s0/duel/pool/u02620.pt",
+  "v2s1": "outputs/a2_runs/main_v2_s1/duel/pool/u01890.pt",
+  "v2s2": "outputs/a2_runs/main_v2_s2/duel/pool/u02720.pt",
+  "v2s0_strike": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+  "v2s1_strike": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+  "v1s0_strike": "outputs/a2_runs/main_s0/strike/latest.pt",
+  "v1s1_strike": "outputs/a2_runs/main_s1/strike/latest.pt"
+ },
+ "games": [
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s0",
+   "a2": "v2s1",
+   "k": 0,
+   "deterministic": true,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 3.233,
+   "wall_per_sim_s": 1.6005483161838954,
+   "peak_bb_mm": 3.341710424083171,
+   "peak_any_mm": 3.341710424083171,
+   "peak_any_pair": "a1_shinai_blade_collision_76|a2_shinai_blade_collision_51",
+   "onset_closing_m_s": [
+    2.146,
+    2.418,
+    2.195,
+    2.435,
+    2.429,
+    0.027
+   ],
+   "peak_bb_fn": 270.9448818650011,
+   "bb_ticks": 755,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s0",
+   "a2": "v2s1",
+   "k": 1,
+   "deterministic": false,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 1.989,
+   "wall_per_sim_s": 1.5519811257218044,
+   "peak_bb_mm": 2.226144568932692,
+   "peak_any_mm": 2.226144568932692,
+   "peak_any_pair": "a1_shinai_blade_collision_75|a2_shinai_blade_collision_50",
+   "onset_closing_m_s": [
+    1.316,
+    1.314,
+    0.201,
+    0.091,
+    0.066,
+    0.019
+   ],
+   "peak_bb_fn": 208.9516958019519,
+   "bb_ticks": 173,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s0",
+   "a2": "v2s1",
+   "k": 2,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1819,
+     "a2",
+     "right"
+    ]
+   ],
+   "sim_s": 1.819,
+   "wall_per_sim_s": 1.43327629127104,
+   "peak_bb_mm": 3.626259325796669,
+   "peak_any_mm": 3.626259325796669,
+   "peak_any_pair": "a1_shinai_blade_collision_77|a2_shinai_blade_collision_50",
+   "onset_closing_m_s": [
+    2.493,
+    2.496,
+    0.032,
+    0.073,
+    0.004,
+    0.006
+   ],
+   "peak_bb_fn": 302.63752802675884,
+   "bb_ticks": 239,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s0",
+   "a2": "v2s1",
+   "k": 3,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a1",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1265,
+     "a1",
+     "left"
+    ]
+   ],
+   "sim_s": 1.265,
+   "wall_per_sim_s": 1.48657960854029,
+   "peak_bb_mm": 2.8740639728901964,
+   "peak_any_mm": 2.8740639728901964,
+   "peak_any_pair": "a1_shinai_blade_collision_78|a2_shinai_blade_collision_50",
+   "onset_closing_m_s": [
+    1.471,
+    1.55,
+    1.525,
+    0.03,
+    0.011,
+    0.007
+   ],
+   "peak_bb_fn": 206.7417844950815,
+   "bb_ticks": 263,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s0",
+   "a2": "v2s1",
+   "k": 4,
+   "deterministic": false,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 1.167,
+   "wall_per_sim_s": 1.5505745355758078,
+   "peak_bb_mm": 2.701725415684683,
+   "peak_any_mm": 2.701725415684683,
+   "peak_any_pair": "a1_shinai_blade_collision_77|a2_shinai_blade_collision_51",
+   "onset_closing_m_s": [
+    2.416,
+    2.39,
+    0.046,
+    0.042,
+    0.043,
+    0.042
+   ],
+   "peak_bb_fn": 198.38731130059625,
+   "bb_ticks": 333,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s0",
+   "a2": "v2s1",
+   "k": 5,
+   "deterministic": false,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 1.292,
+   "wall_per_sim_s": 1.56709025887882,
+   "peak_bb_mm": 3.033089114004677,
+   "peak_any_mm": 3.033089114004677,
+   "peak_any_pair": "a1_shinai_blade_collision_77|a2_shinai_blade_collision_50",
+   "onset_closing_m_s": [
+    2.318,
+    2.492,
+    2.343,
+    0.025,
+    0.018,
+    0.002
+   ],
+   "peak_bb_fn": 281.89492511387357,
+   "bb_ticks": 362,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s0",
+   "a2": "v2s1",
+   "k": 6,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1853,
+     "a2",
+     "right"
+    ]
+   ],
+   "sim_s": 1.853,
+   "wall_per_sim_s": 1.4272768048421796,
+   "peak_bb_mm": 2.968387471880823,
+   "peak_any_mm": 2.968387471880823,
+   "peak_any_pair": "a1_shinai_blade_collision_77|a2_shinai_blade_collision_50",
+   "onset_closing_m_s": [
+    2.504,
+    2.516,
+    0.132,
+    0.012,
+    0.026,
+    0.007
+   ],
+   "peak_bb_fn": 293.2855873227805,
+   "bb_ticks": 212,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s0",
+   "a2": "v2s1",
+   "k": 7,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a1",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     2065,
+     "a1",
+     "left"
+    ]
+   ],
+   "sim_s": 2.065,
+   "wall_per_sim_s": 1.5345817039434326,
+   "peak_bb_mm": 2.883465883187471,
+   "peak_any_mm": 2.883465883187471,
+   "peak_any_pair": "a1_shinai_blade_collision_77|a2_shinai_blade_collision_50",
+   "onset_closing_m_s": [
+    2.441,
+    2.465,
+    0.037,
+    0.019,
+    0.003,
+    0.023
+   ],
+   "peak_bb_fn": 277.5722658661651,
+   "bb_ticks": 455,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s1",
+   "a2": "v2s0",
+   "k": 0,
+   "deterministic": true,
+   "status": "target_win",
+   "winner": "a1",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     2340,
+     "a1",
+     "left"
+    ]
+   ],
+   "sim_s": 2.34,
+   "wall_per_sim_s": 1.6121629975799823,
+   "peak_bb_mm": 3.342430177464931,
+   "peak_any_mm": 3.342430177464931,
+   "peak_any_pair": "a1_shinai_blade_collision_51|a2_shinai_blade_collision_76",
+   "onset_closing_m_s": [
+    2.128,
+    2.437,
+    2.418,
+    2.429,
+    2.196,
+    0.027
+   ],
+   "peak_bb_fn": 1702.3052686477029,
+   "bb_ticks": 685,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s1",
+   "a2": "v2s0",
+   "k": 1,
+   "deterministic": false,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 1.307,
+   "wall_per_sim_s": 1.5795592050472105,
+   "peak_bb_mm": 2.5465560534831835,
+   "peak_any_mm": 2.5465560534831835,
+   "peak_any_pair": "a1_shinai_blade_collision_52|a2_shinai_blade_collision_75",
+   "onset_closing_m_s": [
+    2.315,
+    2.3,
+    0.046,
+    0.002,
+    0.018,
+    0.002
+   ],
+   "peak_bb_fn": 270.57061482066837,
+   "bb_ticks": 402,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s1",
+   "a2": "v2s0",
+   "k": 2,
+   "deterministic": false,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 2.001,
+   "wall_per_sim_s": 1.4436760882864232,
+   "peak_bb_mm": 2.284942674275976,
+   "peak_any_mm": 2.284942674275976,
+   "peak_any_pair": "a1_shinai_blade_collision_50|a2_shinai_blade_collision_75",
+   "onset_closing_m_s": [
+    1.423,
+    1.441,
+    0.114,
+    0.124,
+    0.023,
+    0.008
+   ],
+   "peak_bb_fn": 209.8734941484742,
+   "bb_ticks": 214,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s1",
+   "a2": "v2s0",
+   "k": 3,
+   "deterministic": false,
+   "status": "invalid",
+   "winner": null,
+   "fault": [
+    "unidentified_joint_limit_assistance:a1_J5"
+   ],
+   "fouls": null,
+   "entries": [],
+   "sim_s": 0.926,
+   "wall_per_sim_s": 1.5659710758448162,
+   "peak_bb_mm": 2.6708386779049533,
+   "peak_any_mm": 2.6708386779049533,
+   "peak_any_pair": "a1_shinai_blade_collision_51|a2_shinai_blade_collision_77",
+   "onset_closing_m_s": [
+    2.396,
+    2.375,
+    0.035,
+    0.01,
+    0.011,
+    0.007
+   ],
+   "peak_bb_fn": 668.6421888208489,
+   "bb_ticks": 253,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s1",
+   "a2": "v2s0",
+   "k": 4,
+   "deterministic": false,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 1.273,
+   "wall_per_sim_s": 1.544673706917714,
+   "peak_bb_mm": 2.8584011884731075,
+   "peak_any_mm": 2.8584011884731075,
+   "peak_any_pair": "a1_shinai_blade_collision_51|a2_shinai_blade_collision_77",
+   "onset_closing_m_s": [
+    2.426,
+    2.399,
+    0.022,
+    0.032,
+    0.001,
+    0.008
+   ],
+   "peak_bb_fn": 298.5332388884152,
+   "bb_ticks": 370,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s1",
+   "a2": "v2s0",
+   "k": 5,
+   "deterministic": false,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 1.874,
+   "wall_per_sim_s": 1.4225997690711738,
+   "peak_bb_mm": 3.1990640908113837,
+   "peak_any_mm": 3.1990640908113837,
+   "peak_any_pair": "a1_shinai_blade_collision_51|a2_shinai_blade_collision_76",
+   "onset_closing_m_s": [
+    1.427,
+    1.389,
+    1.315,
+    1.421,
+    1.272,
+    1.267
+   ],
+   "peak_bb_fn": 187.05179923572877,
+   "bb_ticks": 261,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s1",
+   "a2": "v2s0",
+   "k": 6,
+   "deterministic": false,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 1.899,
+   "wall_per_sim_s": 1.4513686432720423,
+   "peak_bb_mm": 3.14209976052676,
+   "peak_any_mm": 3.14209976052676,
+   "peak_any_pair": "a1_shinai_blade_collision_50|a2_shinai_blade_collision_78",
+   "onset_closing_m_s": [
+    2.583,
+    2.581,
+    2.425,
+    2.592,
+    0.074,
+    0.066
+   ],
+   "peak_bb_fn": 272.489017243927,
+   "bb_ticks": 279,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s1",
+   "a2": "v2s0",
+   "k": 7,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1315,
+     "a2",
+     "left"
+    ]
+   ],
+   "sim_s": 1.315,
+   "wall_per_sim_s": 1.484084038680044,
+   "peak_bb_mm": 3.159075467547051,
+   "peak_any_mm": 3.159075467547051,
+   "peak_any_pair": "a1_shinai_blade_collision_50|a2_shinai_blade_collision_77",
+   "onset_closing_m_s": [
+    2.418,
+    2.436,
+    0.032,
+    0.027,
+    0.005,
+    0.012
+   ],
+   "peak_bb_fn": 292.29520164915505,
+   "bb_ticks": 254,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s0",
+   "a2": "v2s2",
+   "k": 0,
+   "deterministic": true,
+   "status": "target_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1384,
+     "a2",
+     "right"
+    ]
+   ],
+   "sim_s": 1.384,
+   "wall_per_sim_s": 1.3948484307768718,
+   "peak_bb_mm": 3.0608462938310748,
+   "peak_any_mm": 3.0608462938310748,
+   "peak_any_pair": "a1_shinai_blade_collision_78|a2_shinai_blade_collision_69",
+   "onset_closing_m_s": [
+    2.539,
+    2.637,
+    2.411,
+    2.083,
+    0.154,
+    0.142
+   ],
+   "peak_bb_fn": 255.84381181094662,
+   "bb_ticks": 81,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s0",
+   "a2": "v2s2",
+   "k": 1,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a1",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1185,
+     "a1",
+     "left"
+    ]
+   ],
+   "sim_s": 1.185,
+   "wall_per_sim_s": 1.4256642337589827,
+   "peak_bb_mm": 2.6143392798288447,
+   "peak_any_mm": 2.6143392798288447,
+   "peak_any_pair": "a1_shinai_blade_collision_78|a2_shinai_blade_collision_64",
+   "onset_closing_m_s": [
+    1.49,
+    0.953,
+    1.483,
+    1.368,
+    0.154,
+    0.042
+   ],
+   "peak_bb_fn": 207.9009502021654,
+   "bb_ticks": 138,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s0",
+   "a2": "v2s2",
+   "k": 2,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a1",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1230,
+     "a1",
+     "left"
+    ]
+   ],
+   "sim_s": 1.23,
+   "wall_per_sim_s": 1.439347887426857,
+   "peak_bb_mm": 2.522225905829584,
+   "peak_any_mm": 2.522225905829584,
+   "peak_any_pair": "a1_shinai_blade_collision_79|a2_shinai_blade_collision_68",
+   "onset_closing_m_s": [
+    2.131,
+    1.81,
+    1.803,
+    0.296,
+    0.186,
+    0.142
+   ],
+   "peak_bb_fn": 230.58771022110548,
+   "bb_ticks": 145,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s0",
+   "a2": "v2s2",
+   "k": 3,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1222,
+     "a2",
+     "right"
+    ]
+   ],
+   "sim_s": 1.222,
+   "wall_per_sim_s": 1.4170140954749675,
+   "peak_bb_mm": 3.0745305252062054,
+   "peak_any_mm": 3.0745305252062054,
+   "peak_any_pair": "a1_shinai_blade_collision_77|a2_shinai_blade_collision_64",
+   "onset_closing_m_s": [
+    1.642,
+    1.368,
+    1.289,
+    1.288,
+    0.105,
+    0.224
+   ],
+   "peak_bb_fn": 248.9889520172874,
+   "bb_ticks": 106,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s0",
+   "a2": "v2s2",
+   "k": 4,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1386,
+     "a2",
+     "right"
+    ]
+   ],
+   "sim_s": 1.386,
+   "wall_per_sim_s": 1.3831998362685696,
+   "peak_bb_mm": 1.9293373282429092,
+   "peak_any_mm": 1.9293373282429092,
+   "peak_any_pair": "a1_shinai_blade_collision_77|a2_shinai_blade_collision_71",
+   "onset_closing_m_s": [
+    1.878,
+    1.501,
+    1.515,
+    0.439,
+    0.361,
+    0.202
+   ],
+   "peak_bb_fn": 204.556254111278,
+   "bb_ticks": 59,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s0",
+   "a2": "v2s2",
+   "k": 5,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a1",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1206,
+     "a1",
+     "left"
+    ]
+   ],
+   "sim_s": 1.206,
+   "wall_per_sim_s": 1.408008398305915,
+   "peak_bb_mm": 2.713294407084441,
+   "peak_any_mm": 2.713294407084441,
+   "peak_any_pair": "a1_shinai_blade_collision_78|a2_shinai_blade_collision_74",
+   "onset_closing_m_s": [
+    2.0,
+    1.351,
+    1.467,
+    0.412,
+    0.402,
+    0.221
+   ],
+   "peak_bb_fn": 217.47069564605252,
+   "bb_ticks": 72,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s0",
+   "a2": "v2s2",
+   "k": 6,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1105,
+     "a2",
+     "right"
+    ]
+   ],
+   "sim_s": 1.105,
+   "wall_per_sim_s": 1.3900316678560698,
+   "peak_bb_mm": 1.8102278303437276,
+   "peak_any_mm": 1.8102278303437276,
+   "peak_any_pair": "a1_shinai_blade_collision_76|a2_shinai_blade_collision_70",
+   "onset_closing_m_s": [
+    1.553,
+    1.483,
+    0.187,
+    0.019,
+    0.121,
+    0.017
+   ],
+   "peak_bb_fn": 191.65215653848543,
+   "bb_ticks": 37,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s0",
+   "a2": "v2s2",
+   "k": 7,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a1",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1290,
+     "a1",
+     "left"
+    ]
+   ],
+   "sim_s": 1.29,
+   "wall_per_sim_s": 1.4426002206728439,
+   "peak_bb_mm": 2.783806490718,
+   "peak_any_mm": 2.783806490718,
+   "peak_any_pair": "a1_shinai_blade_collision_78|a2_shinai_blade_collision_63",
+   "onset_closing_m_s": [
+    1.406,
+    1.25,
+    1.082,
+    0.15,
+    0.11,
+    0.039
+   ],
+   "peak_bb_fn": 203.5698998004705,
+   "bb_ticks": 165,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s2",
+   "a2": "v2s0",
+   "k": 0,
+   "deterministic": true,
+   "status": "target_win",
+   "winner": "a1",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1370,
+     "a1",
+     "right"
+    ]
+   ],
+   "sim_s": 1.37,
+   "wall_per_sim_s": 1.404469204645087,
+   "peak_bb_mm": 3.0599919086958463,
+   "peak_any_mm": 3.0599919086958463,
+   "peak_any_pair": "a1_shinai_blade_collision_69|a2_shinai_blade_collision_78",
+   "onset_closing_m_s": [
+    2.504,
+    2.637,
+    2.111,
+    2.415,
+    0.574,
+    0.034
+   ],
+   "peak_bb_fn": 255.84699729310768,
+   "bb_ticks": 84,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s2",
+   "a2": "v2s0",
+   "k": 1,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a1",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1999,
+     "a1",
+     "left"
+    ]
+   ],
+   "sim_s": 1.999,
+   "wall_per_sim_s": 1.3748657232287407,
+   "peak_bb_mm": 3.5784380105150557,
+   "peak_any_mm": 3.5784380105150557,
+   "peak_any_pair": "a1_shinai_blade_collision_75|a2_shinai_blade_collision_77",
+   "onset_closing_m_s": [
+    2.517,
+    2.734,
+    0.061,
+    0.131,
+    0.048,
+    0.189
+   ],
+   "peak_bb_fn": 252.30410320337137,
+   "bb_ticks": 70,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s2",
+   "a2": "v2s0",
+   "k": 2,
+   "deterministic": false,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 2.04,
+   "wall_per_sim_s": 1.355491081873576,
+   "peak_bb_mm": 2.5178287055146127,
+   "peak_any_mm": 2.5178287055146127,
+   "peak_any_pair": "a1_shinai_blade_collision_73|a2_shinai_blade_collision_79",
+   "onset_closing_m_s": [
+    2.617,
+    0.15,
+    0.051,
+    0.143,
+    0.134,
+    0.07
+   ],
+   "peak_bb_fn": 231.35742660938274,
+   "bb_ticks": 82,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s2",
+   "a2": "v2s0",
+   "k": 3,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1136,
+     "a2",
+     "left"
+    ]
+   ],
+   "sim_s": 1.136,
+   "wall_per_sim_s": 1.3363802097213102,
+   "peak_bb_mm": 2.826253484211013,
+   "peak_any_mm": 2.826253484211013,
+   "peak_any_pair": "a1_shinai_blade_collision_74|a2_shinai_blade_collision_76",
+   "onset_closing_m_s": [
+    1.722,
+    1.496,
+    1.451,
+    1.396,
+    0.449,
+    0.028
+   ],
+   "peak_bb_fn": 196.92616076030563,
+   "bb_ticks": 45,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s2",
+   "a2": "v2s0",
+   "k": 4,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1181,
+     "a2",
+     "left"
+    ]
+   ],
+   "sim_s": 1.181,
+   "wall_per_sim_s": 1.420916994177215,
+   "peak_bb_mm": 2.629944357739071,
+   "peak_any_mm": 2.629944357739071,
+   "peak_any_pair": "a1_shinai_blade_collision_68|a2_shinai_blade_collision_79",
+   "onset_closing_m_s": [
+    1.582,
+    2.194,
+    1.591,
+    0.235,
+    0.121,
+    0.151
+   ],
+   "peak_bb_fn": 253.19676640658795,
+   "bb_ticks": 124,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s2",
+   "a2": "v2s0",
+   "k": 5,
+   "deterministic": false,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 1.466,
+   "wall_per_sim_s": 1.5002201231244805,
+   "peak_bb_mm": 4.025874815907571,
+   "peak_any_mm": 4.025874815907571,
+   "peak_any_pair": "a1_shinai_blade_collision_53|a2_shinai_blade_collision_80",
+   "onset_closing_m_s": [
+    3.322,
+    3.023,
+    2.97,
+    2.948,
+    0.156,
+    0.029
+   ],
+   "peak_bb_fn": 402.116509692156,
+   "bb_ticks": 276,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s2",
+   "a2": "v2s0",
+   "k": 6,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a1",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1181,
+     "a1",
+     "right"
+    ]
+   ],
+   "sim_s": 1.181,
+   "wall_per_sim_s": 1.3815125199720881,
+   "peak_bb_mm": 2.0733369745093113,
+   "peak_any_mm": 2.0733369745093113,
+   "peak_any_pair": "a1_shinai_blade_collision_73|a2_shinai_blade_collision_75",
+   "onset_closing_m_s": [
+    1.037,
+    1.365,
+    1.168,
+    0.333,
+    0.186,
+    0.137
+   ],
+   "peak_bb_fn": 162.5649907720242,
+   "bb_ticks": 32,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s2",
+   "a2": "v2s0",
+   "k": 7,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a1",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     2224,
+     "a1",
+     "left"
+    ]
+   ],
+   "sim_s": 2.224,
+   "wall_per_sim_s": 1.4698532202260957,
+   "peak_bb_mm": 2.6085418947859083,
+   "peak_any_mm": 2.6085418947859083,
+   "peak_any_pair": "a1_shinai_blade_collision_65|a2_shinai_blade_collision_78",
+   "onset_closing_m_s": [
+    2.977,
+    2.577,
+    2.556,
+    0.06,
+    0.058,
+    0.059
+   ],
+   "peak_bb_fn": 320.992088546457,
+   "bb_ticks": 228,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s1",
+   "a2": "v2s2",
+   "k": 0,
+   "deterministic": true,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 1.803,
+   "wall_per_sim_s": 1.6010098502296115,
+   "peak_bb_mm": 1.779640999730554,
+   "peak_any_mm": 1.779640999730554,
+   "peak_any_pair": "a1_shinai_blade_collision_97|a2_shinai_blade_collision_61",
+   "onset_closing_m_s": [
+    2.245,
+    2.198,
+    2.15,
+    0.137,
+    0.134,
+    0.013
+   ],
+   "peak_bb_fn": 206.95631702279184,
+   "bb_ticks": 579,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s1",
+   "a2": "v2s2",
+   "k": 1,
+   "deterministic": false,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 1.556,
+   "wall_per_sim_s": 1.6129441310323602,
+   "peak_bb_mm": 3.2564111609837734,
+   "peak_any_mm": 3.2564111609837734,
+   "peak_any_pair": "a1_shinai_blade_collision_99|a2_shinai_blade_collision_63",
+   "onset_closing_m_s": [
+    2.807,
+    2.675,
+    2.746,
+    2.61,
+    2.615,
+    0.063
+   ],
+   "peak_bb_fn": 228.51032505663179,
+   "bb_ticks": 544,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s1",
+   "a2": "v2s2",
+   "k": 2,
+   "deterministic": false,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 1.562,
+   "wall_per_sim_s": 1.5884656149049727,
+   "peak_bb_mm": 3.137908445817454,
+   "peak_any_mm": 3.137908445817454,
+   "peak_any_pair": "a1_shinai_blade_collision_83|a2_shinai_blade_collision_67",
+   "onset_closing_m_s": [
+    2.815,
+    0.077,
+    0.0,
+    0.059,
+    0.065,
+    0.027
+   ],
+   "peak_bb_fn": 221.19967687156316,
+   "bb_ticks": 466,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s1",
+   "a2": "v2s2",
+   "k": 3,
+   "deterministic": false,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 1.511,
+   "wall_per_sim_s": 1.5816175724637975,
+   "peak_bb_mm": 3.622565877679782,
+   "peak_any_mm": 3.622565877679782,
+   "peak_any_pair": "a1_shinai_blade_collision_83|a2_shinai_blade_collision_64",
+   "onset_closing_m_s": [
+    2.455,
+    2.684,
+    2.286,
+    2.333,
+    2.23,
+    2.225
+   ],
+   "peak_bb_fn": 224.6817570633935,
+   "bb_ticks": 432,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s1",
+   "a2": "v2s2",
+   "k": 4,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1805,
+     "a2",
+     "right"
+    ]
+   ],
+   "sim_s": 1.805,
+   "wall_per_sim_s": 1.5441684511559823,
+   "peak_bb_mm": 2.740460483447397,
+   "peak_any_mm": 2.740460483447397,
+   "peak_any_pair": "a1_shinai_blade_collision_99|a2_shinai_blade_collision_63",
+   "onset_closing_m_s": [
+    1.697,
+    1.685,
+    1.646,
+    1.618,
+    1.578,
+    1.552
+   ],
+   "peak_bb_fn": 109.03068282672706,
+   "bb_ticks": 448,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s1",
+   "a2": "v2s2",
+   "k": 5,
+   "deterministic": false,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 1.496,
+   "wall_per_sim_s": 1.536691252560539,
+   "peak_bb_mm": 1.4877000615857874,
+   "peak_any_mm": 1.4877000615857874,
+   "peak_any_pair": "a1_shinai_blade_collision_97|a2_shinai_blade_collision_60",
+   "onset_closing_m_s": [
+    1.33,
+    1.318,
+    1.304,
+    1.285,
+    1.279,
+    1.229
+   ],
+   "peak_bb_fn": 252.0411939874545,
+   "bb_ticks": 381,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s1",
+   "a2": "v2s2",
+   "k": 6,
+   "deterministic": false,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 1.461,
+   "wall_per_sim_s": 1.5347968381533141,
+   "peak_bb_mm": 2.5286490583042927,
+   "peak_any_mm": 2.5286490583042927,
+   "peak_any_pair": "a1_shinai_blade_collision_82|a2_shinai_blade_collision_60",
+   "onset_closing_m_s": [
+    1.596,
+    1.548,
+    1.54,
+    1.502,
+    0.108,
+    0.007
+   ],
+   "peak_bb_fn": 166.10097591260302,
+   "bb_ticks": 357,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s1",
+   "a2": "v2s2",
+   "k": 7,
+   "deterministic": false,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 1.603,
+   "wall_per_sim_s": 1.5513822575769645,
+   "peak_bb_mm": 3.0134081792703604,
+   "peak_any_mm": 3.0134081792703604,
+   "peak_any_pair": "a1_shinai_blade_collision_82|a2_shinai_blade_collision_57",
+   "onset_closing_m_s": [
+    1.377,
+    1.36,
+    1.313,
+    1.315,
+    0.093,
+    0.141
+   ],
+   "peak_bb_fn": 163.2817409075989,
+   "bb_ticks": 493,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s2",
+   "a2": "v2s1",
+   "k": 0,
+   "deterministic": true,
+   "status": "target_win",
+   "winner": "a1",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1862,
+     "a1",
+     "right"
+    ]
+   ],
+   "sim_s": 1.862,
+   "wall_per_sim_s": 1.5050706750724292,
+   "peak_bb_mm": 1.7841157597986017,
+   "peak_any_mm": 1.7841157597986017,
+   "peak_any_pair": "a1_shinai_blade_collision_61|a2_shinai_blade_collision_97",
+   "onset_closing_m_s": [
+    2.242,
+    2.196,
+    2.164,
+    0.137,
+    0.135,
+    0.013
+   ],
+   "peak_bb_fn": 150.37389664642242,
+   "bb_ticks": 454,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s2",
+   "a2": "v2s1",
+   "k": 1,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a1",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1793,
+     "a1",
+     "right"
+    ]
+   ],
+   "sim_s": 1.793,
+   "wall_per_sim_s": 1.5101894212713205,
+   "peak_bb_mm": 2.8047525762740935,
+   "peak_any_mm": 2.8047525762740935,
+   "peak_any_pair": "a1_shinai_blade_collision_61|a2_shinai_blade_collision_98",
+   "onset_closing_m_s": [
+    1.433,
+    1.432,
+    1.431,
+    1.431,
+    1.337,
+    1.331
+   ],
+   "peak_bb_fn": 160.92229225917183,
+   "bb_ticks": 451,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s2",
+   "a2": "v2s1",
+   "k": 2,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     2100,
+     "a2",
+     "right"
+    ]
+   ],
+   "sim_s": 2.1,
+   "wall_per_sim_s": 1.5809549604143414,
+   "peak_bb_mm": 3.727721438425104,
+   "peak_any_mm": 3.727721438425104,
+   "peak_any_pair": "a1_shinai_blade_collision_66|a2_shinai_blade_collision_104",
+   "onset_closing_m_s": [
+    1.509,
+    1.526,
+    1.729,
+    1.429,
+    0.023,
+    0.013
+   ],
+   "peak_bb_fn": 2286.0558709534944,
+   "bb_ticks": 739,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s2",
+   "a2": "v2s1",
+   "k": 3,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a1",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1907,
+     "a1",
+     "right"
+    ]
+   ],
+   "sim_s": 1.907,
+   "wall_per_sim_s": 1.5120033700239865,
+   "peak_bb_mm": 3.109038855588722,
+   "peak_any_mm": 3.109038855588722,
+   "peak_any_pair": "a1_shinai_blade_collision_67|a2_shinai_blade_collision_98",
+   "onset_closing_m_s": [
+    2.539,
+    2.376,
+    2.328,
+    2.54,
+    2.535,
+    2.526
+   ],
+   "peak_bb_fn": 223.0637937903865,
+   "bb_ticks": 445,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s2",
+   "a2": "v2s1",
+   "k": 4,
+   "deterministic": false,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 1.513,
+   "wall_per_sim_s": 1.544139594804823,
+   "peak_bb_mm": 2.8180767506077475,
+   "peak_any_mm": 2.8180767506077475,
+   "peak_any_pair": "a1_shinai_blade_collision_60|a2_shinai_blade_collision_97",
+   "onset_closing_m_s": [
+    1.562,
+    1.547,
+    1.542,
+    1.537,
+    1.518,
+    1.515
+   ],
+   "peak_bb_fn": 128.29480036646905,
+   "bb_ticks": 410,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s2",
+   "a2": "v2s1",
+   "k": 5,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a1",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1761,
+     "a1",
+     "right"
+    ]
+   ],
+   "sim_s": 1.761,
+   "wall_per_sim_s": 1.5272325172402654,
+   "peak_bb_mm": 3.9012123492308834,
+   "peak_any_mm": 3.9012123492308834,
+   "peak_any_pair": "a1_shinai_blade_collision_66|a2_shinai_blade_collision_103",
+   "onset_closing_m_s": [
+    2.732,
+    2.856,
+    2.762,
+    2.831,
+    2.73,
+    0.044
+   ],
+   "peak_bb_fn": 12714.273075914587,
+   "bb_ticks": 454,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s2",
+   "a2": "v2s1",
+   "k": 6,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     2077,
+     "a2",
+     "left"
+    ]
+   ],
+   "sim_s": 2.077,
+   "wall_per_sim_s": 1.569946511295706,
+   "peak_bb_mm": 2.6172976283953715,
+   "peak_any_mm": 2.6172976283953715,
+   "peak_any_pair": "a1_shinai_blade_collision_64|a2_shinai_blade_collision_98",
+   "onset_closing_m_s": [
+    1.689,
+    1.689,
+    1.685,
+    1.684,
+    1.578,
+    1.531
+   ],
+   "peak_bb_fn": 204.33113948003407,
+   "bb_ticks": 659,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s2",
+   "a2": "v2s1",
+   "k": 7,
+   "deterministic": false,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 1.516,
+   "wall_per_sim_s": 1.5524794055163702,
+   "peak_bb_mm": 2.7637517570541172,
+   "peak_any_mm": 2.7637517570541172,
+   "peak_any_pair": "a1_shinai_blade_collision_59|a2_shinai_blade_collision_100",
+   "onset_closing_m_s": [
+    2.687,
+    2.633,
+    2.625,
+    0.176,
+    0.122,
+    0.029
+   ],
+   "peak_bb_fn": 238.8681762568922,
+   "bb_ticks": 459,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s0_strike",
+   "a2": "v2s1_strike",
+   "k": 0,
+   "deterministic": true,
+   "status": "foul_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_floor_contact",
+     "single_foul",
+     "a1"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 5.824,
+   "wall_per_sim_s": 1.3646520674228668,
+   "peak_bb_mm": 0.9746188414849287,
+   "peak_any_mm": 0.9746188414849287,
+   "peak_any_pair": "a1_shinai_blade_collision_83|a2_shinai_blade_collision_50",
+   "onset_closing_m_s": [
+    0.809,
+    0.773,
+    0.09,
+    0.061,
+    0.013,
+    0.069
+   ],
+   "peak_bb_fn": 112.90991465654125,
+   "bb_ticks": 33,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s0_strike",
+   "a2": "v2s1_strike",
+   "k": 1,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a1",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     7096,
+     "a1",
+     "left"
+    ]
+   ],
+   "sim_s": 7.096,
+   "wall_per_sim_s": 1.36564838308358,
+   "peak_bb_mm": 1.2955413039898231,
+   "peak_any_mm": 1.2955413039898231,
+   "peak_any_pair": "a1_shinai_blade_collision_80|a2_shinai_blade_collision_49",
+   "onset_closing_m_s": [
+    0.829,
+    0.513,
+    0.688,
+    0.695,
+    0.048,
+    0.006
+   ],
+   "peak_bb_fn": 106.51125961382026,
+   "bb_ticks": 57,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s0_strike",
+   "a2": "v2s1_strike",
+   "k": 2,
+   "deterministic": false,
+   "status": "double_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "double_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 0.804,
+   "wall_per_sim_s": 1.3732334867638734,
+   "peak_bb_mm": 0.0,
+   "peak_any_mm": 1.3943145646718307,
+   "peak_any_pair": "a1_arm_proxy_3|a2_shinai_blade_collision_104",
+   "onset_closing_m_s": [],
+   "peak_bb_fn": 0.0,
+   "bb_ticks": 0,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s0_strike",
+   "a2": "v2s1_strike",
+   "k": 3,
+   "deterministic": false,
+   "status": "double_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "double_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 1.503,
+   "wall_per_sim_s": 1.3652948720885054,
+   "peak_bb_mm": 0.0,
+   "peak_any_mm": 0.5892049812621231,
+   "peak_any_pair": "a2_arm_proxy_3|a1_shinai_blade_collision_104",
+   "onset_closing_m_s": [],
+   "peak_bb_fn": 0.0,
+   "bb_ticks": 0,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s0_strike",
+   "a2": "v2s1_strike",
+   "k": 4,
+   "deterministic": false,
+   "status": "double_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "double_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 6.668,
+   "wall_per_sim_s": 1.2789276379915362,
+   "peak_bb_mm": 0.0,
+   "peak_any_mm": 0.915421442399969,
+   "peak_any_pair": "a1_shinai_blade_collision_104|a2_adapter_plate_collision",
+   "onset_closing_m_s": [],
+   "peak_bb_fn": 0.0,
+   "bb_ticks": 0,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s0_strike",
+   "a2": "v2s1_strike",
+   "k": 5,
+   "deterministic": false,
+   "status": "double_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "double_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 0.598,
+   "wall_per_sim_s": 1.3483822545080282,
+   "peak_bb_mm": 0.0,
+   "peak_any_mm": 0.11067780267879496,
+   "peak_any_pair": "a1_arm_proxy_3|a2_shinai_blade_collision_104",
+   "onset_closing_m_s": [],
+   "peak_bb_fn": 0.0,
+   "bb_ticks": 0,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s0_strike",
+   "a2": "v2s1_strike",
+   "k": 6,
+   "deterministic": false,
+   "status": "double_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "double_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 5.028,
+   "wall_per_sim_s": 1.2705653265723182,
+   "peak_bb_mm": 0.0,
+   "peak_any_mm": 1.4383136688015186,
+   "peak_any_pair": "a1_shinai_blade_collision_97|a2_shinai_handle_collision_1",
+   "onset_closing_m_s": [],
+   "peak_bb_fn": 0.0,
+   "bb_ticks": 0,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v2s0_strike",
+   "a2": "v2s1_strike",
+   "k": 7,
+   "deterministic": false,
+   "status": "invalid",
+   "winner": null,
+   "fault": [
+    "unidentified_joint_limit_assistance:a2_J3"
+   ],
+   "fouls": null,
+   "entries": [],
+   "sim_s": 5.427,
+   "wall_per_sim_s": 1.26060904423264,
+   "peak_bb_mm": 0.0,
+   "peak_any_mm": 0.0,
+   "peak_any_pair": null,
+   "onset_closing_m_s": [],
+   "peak_bb_fn": 0.0,
+   "bb_ticks": 0,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v1s0_strike",
+   "a2": "v1s1_strike",
+   "k": 0,
+   "deterministic": true,
+   "status": "foul_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_floor_contact",
+     "single_foul",
+     "a1"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 4.327,
+   "wall_per_sim_s": 1.2612791901128464,
+   "peak_bb_mm": 0.0,
+   "peak_any_mm": 0.29334605561202354,
+   "peak_any_pair": "floor|a1_shinai_handle_collision_0",
+   "onset_closing_m_s": [],
+   "peak_bb_fn": 0.0,
+   "bb_ticks": 0,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v1s0_strike",
+   "a2": "v1s1_strike",
+   "k": 1,
+   "deterministic": false,
+   "status": "double_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "double_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 3.605,
+   "wall_per_sim_s": 1.2734395290380047,
+   "peak_bb_mm": 0.0,
+   "peak_any_mm": 0.25164325937793164,
+   "peak_any_pair": "a2_arm_proxy_3|a1_shinai_blade_collision_78",
+   "onset_closing_m_s": [],
+   "peak_bb_fn": 0.0,
+   "bb_ticks": 0,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v1s0_strike",
+   "a2": "v1s1_strike",
+   "k": 2,
+   "deterministic": false,
+   "status": "foul_win",
+   "winner": "a1",
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_self_contact",
+     "single_foul",
+     "a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 5.23,
+   "wall_per_sim_s": 1.3000878959495294,
+   "peak_bb_mm": 0.0,
+   "peak_any_mm": 0.019571589595396288,
+   "peak_any_pair": "a2_arm_proxy_3|a2_shinai_guard_collision",
+   "onset_closing_m_s": [],
+   "peak_bb_fn": 0.0,
+   "bb_ticks": 0,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v1s0_strike",
+   "a2": "v1s1_strike",
+   "k": 3,
+   "deterministic": false,
+   "status": "foul_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_floor_contact",
+     "single_foul",
+     "a1"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 2.867,
+   "wall_per_sim_s": 1.2930733508085763,
+   "peak_bb_mm": 0.0,
+   "peak_any_mm": 0.02167960365834134,
+   "peak_any_pair": "floor|a1_shinai_blade_collision_104",
+   "onset_closing_m_s": [],
+   "peak_bb_fn": 0.0,
+   "bb_ticks": 0,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v1s0_strike",
+   "a2": "v1s1_strike",
+   "k": 4,
+   "deterministic": false,
+   "status": "foul_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_floor_contact",
+     "single_foul",
+     "a1"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 3.379,
+   "wall_per_sim_s": 1.3079822469159814,
+   "peak_bb_mm": 0.0,
+   "peak_any_mm": 0.553144865859249,
+   "peak_any_pair": "floor|a1_shinai_blade_collision_104",
+   "onset_closing_m_s": [],
+   "peak_bb_fn": 0.0,
+   "bb_ticks": 0,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v1s0_strike",
+   "a2": "v1s1_strike",
+   "k": 5,
+   "deterministic": false,
+   "status": "foul_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_floor_contact",
+     "single_foul",
+     "a1"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 6.012,
+   "wall_per_sim_s": 1.3199723805892651,
+   "peak_bb_mm": 0.0,
+   "peak_any_mm": 0.38024592868938534,
+   "peak_any_pair": "floor|a1_shinai_blade_collision_104",
+   "onset_closing_m_s": [],
+   "peak_bb_fn": 0.0,
+   "bb_ticks": 0,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v1s0_strike",
+   "a2": "v1s1_strike",
+   "k": 6,
+   "deterministic": false,
+   "status": "foul_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_floor_contact",
+     "single_foul",
+     "a1"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 4.082,
+   "wall_per_sim_s": 1.313561204015946,
+   "peak_bb_mm": 0.0,
+   "peak_any_mm": 0.22750331513464797,
+   "peak_any_pair": "floor|a1_shinai_handle_collision_0",
+   "onset_closing_m_s": [],
+   "peak_bb_fn": 0.0,
+   "bb_ticks": 0,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1": "v1s0_strike",
+   "a2": "v1s1_strike",
+   "k": 7,
+   "deterministic": false,
+   "status": "foul_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_floor_contact",
+     "single_foul",
+     "a1"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 2.145,
+   "wall_per_sim_s": 1.334345979846163,
+   "peak_bb_mm": 0.0,
+   "peak_any_mm": 1.2896572176031156,
+   "peak_any_pair": "floor|a1_shinai_handle_collision_0",
+   "onset_closing_m_s": [],
+   "peak_bb_fn": 0.0,
+   "bb_ticks": 0,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s0",
+   "a2": "v2s1",
+   "k": 0,
+   "deterministic": true,
+   "status": "target_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     2210,
+     "a2",
+     "left"
+    ]
+   ],
+   "sim_s": 2.21,
+   "wall_per_sim_s": 1.544619901147903,
+   "peak_bb_mm": 2.9076271774497706,
+   "peak_any_mm": 2.9076271774497706,
+   "peak_any_pair": "a1_shinai_blade_collision_76|a2_shinai_blade_collision_51",
+   "onset_closing_m_s": [
+    2.082,
+    2.343,
+    2.124,
+    2.361,
+    2.353,
+    0.012
+   ],
+   "peak_bb_fn": 769.4712698479732,
+   "bb_ticks": 627,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s0",
+   "a2": "v2s1",
+   "k": 1,
+   "deterministic": false,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 2.012,
+   "wall_per_sim_s": 1.3985622000267681,
+   "peak_bb_mm": 1.778730279225355,
+   "peak_any_mm": 1.778730279225355,
+   "peak_any_pair": "a1_shinai_blade_collision_75|a2_shinai_blade_collision_50",
+   "onset_closing_m_s": [
+    1.124,
+    1.121,
+    0.177,
+    0.004,
+    0.056,
+    0.011
+   ],
+   "peak_bb_fn": 225.99924812859632,
+   "bb_ticks": 183,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s0",
+   "a2": "v2s1",
+   "k": 2,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1840,
+     "a2",
+     "right"
+    ]
+   ],
+   "sim_s": 1.84,
+   "wall_per_sim_s": 1.4192358307216477,
+   "peak_bb_mm": 3.1570844534317817,
+   "peak_any_mm": 3.1570844534317817,
+   "peak_any_pair": "a1_shinai_blade_collision_77|a2_shinai_blade_collision_50",
+   "onset_closing_m_s": [
+    2.412,
+    2.415,
+    0.115,
+    0.02,
+    0.021,
+    0.001
+   ],
+   "peak_bb_fn": 358.616033917969,
+   "bb_ticks": 238,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s0",
+   "a2": "v2s1",
+   "k": 3,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a1",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1301,
+     "a1",
+     "left"
+    ]
+   ],
+   "sim_s": 1.301,
+   "wall_per_sim_s": 1.4636305824414664,
+   "peak_bb_mm": 2.3352684111551736,
+   "peak_any_mm": 2.3352684111551736,
+   "peak_any_pair": "a1_shinai_blade_collision_78|a2_shinai_blade_collision_50",
+   "onset_closing_m_s": [
+    1.269,
+    1.339,
+    0.048,
+    0.012,
+    0.011,
+    0.019
+   ],
+   "peak_bb_fn": 999.7422948632269,
+   "bb_ticks": 247,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s0",
+   "a2": "v2s1",
+   "k": 4,
+   "deterministic": false,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 1.185,
+   "wall_per_sim_s": 1.5165669002613438,
+   "peak_bb_mm": 2.2390595502363655,
+   "peak_any_mm": 2.2390595502363655,
+   "peak_any_pair": "a1_shinai_blade_collision_77|a2_shinai_blade_collision_51",
+   "onset_closing_m_s": [
+    2.349,
+    2.322,
+    0.103,
+    0.1,
+    0.038,
+    0.037
+   ],
+   "peak_bb_fn": 427.6718699511943,
+   "bb_ticks": 307,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s0",
+   "a2": "v2s1",
+   "k": 5,
+   "deterministic": false,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 1.321,
+   "wall_per_sim_s": 1.5278997789450797,
+   "peak_bb_mm": 2.5345018904416103,
+   "peak_any_mm": 2.5345018904416103,
+   "peak_any_pair": "a1_shinai_blade_collision_77|a2_shinai_blade_collision_50",
+   "onset_closing_m_s": [
+    2.251,
+    2.42,
+    2.274,
+    0.037,
+    0.013,
+    0.007
+   ],
+   "peak_bb_fn": 331.5262604887432,
+   "bb_ticks": 333,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s0",
+   "a2": "v2s1",
+   "k": 6,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1879,
+     "a2",
+     "right"
+    ]
+   ],
+   "sim_s": 1.879,
+   "wall_per_sim_s": 1.4141568990385616,
+   "peak_bb_mm": 2.521694010281805,
+   "peak_any_mm": 2.521694010281805,
+   "peak_any_pair": "a1_shinai_blade_collision_77|a2_shinai_blade_collision_50",
+   "onset_closing_m_s": [
+    2.431,
+    2.442,
+    0.036,
+    0.047,
+    0.032,
+    0.015
+   ],
+   "peak_bb_fn": 344.4905698454996,
+   "bb_ticks": 180,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s0",
+   "a2": "v2s1",
+   "k": 7,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     2459,
+     "a2",
+     "right"
+    ]
+   ],
+   "sim_s": 2.459,
+   "wall_per_sim_s": 1.6231528139056204,
+   "peak_bb_mm": 2.412918606168746,
+   "peak_any_mm": 2.412918606168746,
+   "peak_any_pair": "a1_shinai_blade_collision_77|a2_shinai_blade_collision_50",
+   "onset_closing_m_s": [
+    2.371,
+    2.395,
+    0.02,
+    0.007,
+    0.019,
+    0.017
+   ],
+   "peak_bb_fn": 325.7729316236839,
+   "bb_ticks": 666,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s1",
+   "a2": "v2s0",
+   "k": 0,
+   "deterministic": true,
+   "status": "target_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     2236,
+     "a2",
+     "left"
+    ]
+   ],
+   "sim_s": 2.236,
+   "wall_per_sim_s": 1.598077404690983,
+   "peak_bb_mm": 2.9083901580704703,
+   "peak_any_mm": 2.9083901580704703,
+   "peak_any_pair": "a1_shinai_blade_collision_51|a2_shinai_blade_collision_76",
+   "onset_closing_m_s": [
+    2.065,
+    2.362,
+    2.343,
+    2.353,
+    2.126,
+    0.012
+   ],
+   "peak_bb_fn": 324.1655466712539,
+   "bb_ticks": 662,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s1",
+   "a2": "v2s0",
+   "k": 1,
+   "deterministic": false,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 1.291,
+   "wall_per_sim_s": 1.6028131282578875,
+   "peak_bb_mm": 2.1001231422337687,
+   "peak_any_mm": 2.1001231422337687,
+   "peak_any_pair": "a1_shinai_blade_collision_52|a2_shinai_blade_collision_75",
+   "onset_closing_m_s": [
+    2.251,
+    2.236,
+    0.081,
+    0.01,
+    0.026,
+    0.008
+   ],
+   "peak_bb_fn": 316.869046726353,
+   "bb_ticks": 390,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s1",
+   "a2": "v2s0",
+   "k": 2,
+   "deterministic": false,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 1.992,
+   "wall_per_sim_s": 1.4538945682556275,
+   "peak_bb_mm": 1.8092286457891187,
+   "peak_any_mm": 1.8092286457891187,
+   "peak_any_pair": "a1_shinai_blade_collision_50|a2_shinai_blade_collision_75",
+   "onset_closing_m_s": [
+    1.236,
+    1.251,
+    0.114,
+    0.124,
+    0.057,
+    0.005
+   ],
+   "peak_bb_fn": 227.05058829799287,
+   "bb_ticks": 190,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s1",
+   "a2": "v2s0",
+   "k": 3,
+   "deterministic": false,
+   "status": "invalid",
+   "winner": null,
+   "fault": [
+    "unidentified_joint_limit_assistance:a1_J5"
+   ],
+   "fouls": null,
+   "entries": [],
+   "sim_s": 0.942,
+   "wall_per_sim_s": 1.5896951063929596,
+   "peak_bb_mm": 2.212152878246741,
+   "peak_any_mm": 2.212152878246741,
+   "peak_any_pair": "a1_shinai_blade_collision_51|a2_shinai_blade_collision_77",
+   "onset_closing_m_s": [
+    2.329,
+    2.308,
+    0.034,
+    0.003,
+    0.007,
+    0.028
+   ],
+   "peak_bb_fn": 761.5060965801899,
+   "bb_ticks": 264,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s1",
+   "a2": "v2s0",
+   "k": 4,
+   "deterministic": false,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 1.269,
+   "wall_per_sim_s": 1.576004486745319,
+   "peak_bb_mm": 2.3771789172750544,
+   "peak_any_mm": 2.3771789172750544,
+   "peak_any_pair": "a1_shinai_blade_collision_51|a2_shinai_blade_collision_77",
+   "onset_closing_m_s": [
+    2.358,
+    2.331,
+    0.001,
+    0.011,
+    0.006,
+    0.003
+   ],
+   "peak_bb_fn": 278.0350349777085,
+   "bb_ticks": 350,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s1",
+   "a2": "v2s0",
+   "k": 5,
+   "deterministic": false,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 1.881,
+   "wall_per_sim_s": 1.4432185130953346,
+   "peak_bb_mm": 2.6710093870963156,
+   "peak_any_mm": 2.6710093870963156,
+   "peak_any_pair": "a1_shinai_blade_collision_51|a2_shinai_blade_collision_76",
+   "onset_closing_m_s": [
+    1.213,
+    1.182,
+    1.113,
+    1.205,
+    1.075,
+    1.064
+   ],
+   "peak_bb_fn": 206.27756565819328,
+   "bb_ticks": 262,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s1",
+   "a2": "v2s0",
+   "k": 6,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a1",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     2621,
+     "a1",
+     "right"
+    ]
+   ],
+   "sim_s": 2.621,
+   "wall_per_sim_s": 1.4761936023279894,
+   "peak_bb_mm": 2.676422597489324,
+   "peak_any_mm": 2.676422597489324,
+   "peak_any_pair": "a1_shinai_blade_collision_50|a2_shinai_blade_collision_78",
+   "onset_closing_m_s": [
+    2.508,
+    2.506,
+    2.353,
+    2.516,
+    0.111,
+    0.101
+   ],
+   "peak_bb_fn": 332.96380161576536,
+   "bb_ticks": 378,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s1",
+   "a2": "v2s0",
+   "k": 7,
+   "deterministic": false,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 1.29,
+   "wall_per_sim_s": 1.4912487000458,
+   "peak_bb_mm": 2.730004504130854,
+   "peak_any_mm": 2.730004504130854,
+   "peak_any_pair": "a1_shinai_blade_collision_50|a2_shinai_blade_collision_77",
+   "onset_closing_m_s": [
+    2.344,
+    2.361,
+    0.104,
+    0.018,
+    0.017,
+    0.019
+   ],
+   "peak_bb_fn": 344.67038280221203,
+   "bb_ticks": 251,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s0",
+   "a2": "v2s2",
+   "k": 0,
+   "deterministic": true,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 1.997,
+   "wall_per_sim_s": 1.3808344505283314,
+   "peak_bb_mm": 2.539140493818634,
+   "peak_any_mm": 2.539140493818634,
+   "peak_any_pair": "a1_shinai_blade_collision_78|a2_shinai_blade_collision_69",
+   "onset_closing_m_s": [
+    2.454,
+    2.543,
+    2.326,
+    1.994,
+    0.932,
+    0.744
+   ],
+   "peak_bb_fn": 301.6198758570698,
+   "bb_ticks": 70,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s0",
+   "a2": "v2s2",
+   "k": 1,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a1",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1191,
+     "a1",
+     "left"
+    ]
+   ],
+   "sim_s": 1.191,
+   "wall_per_sim_s": 1.4274901046560753,
+   "peak_bb_mm": 2.176106454598139,
+   "peak_any_mm": 2.176106454598139,
+   "peak_any_pair": "a1_shinai_blade_collision_78|a2_shinai_blade_collision_64",
+   "onset_closing_m_s": [
+    1.206,
+    0.71,
+    1.209,
+    1.084,
+    0.007,
+    0.007
+   ],
+   "peak_bb_fn": 224.31431155265136,
+   "bb_ticks": 105,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s0",
+   "a2": "v2s2",
+   "k": 2,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a1",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1225,
+     "a1",
+     "left"
+    ]
+   ],
+   "sim_s": 1.225,
+   "wall_per_sim_s": 1.4284852086281288,
+   "peak_bb_mm": 1.8938836041093174,
+   "peak_any_mm": 1.8938836041093174,
+   "peak_any_pair": "a1_shinai_blade_collision_79|a2_shinai_blade_collision_68",
+   "onset_closing_m_s": [
+    1.881,
+    1.534,
+    1.528,
+    0.106,
+    0.063,
+    0.191
+   ],
+   "peak_bb_fn": 252.05896770414827,
+   "bb_ticks": 123,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s0",
+   "a2": "v2s2",
+   "k": 3,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1204,
+     "a2",
+     "right"
+    ]
+   ],
+   "sim_s": 1.204,
+   "wall_per_sim_s": 1.4081068609244007,
+   "peak_bb_mm": 2.6526538876770145,
+   "peak_any_mm": 2.6526538876770145,
+   "peak_any_pair": "a1_shinai_blade_collision_77|a2_shinai_blade_collision_64",
+   "onset_closing_m_s": [
+    1.358,
+    1.096,
+    1.019,
+    1.018,
+    0.041,
+    0.048
+   ],
+   "peak_bb_fn": 266.0554118720131,
+   "bb_ticks": 90,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s0",
+   "a2": "v2s2",
+   "k": 4,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a1",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1141,
+     "a1",
+     "left"
+    ]
+   ],
+   "sim_s": 1.141,
+   "wall_per_sim_s": 1.37467618368886,
+   "peak_bb_mm": 1.5037549136912753,
+   "peak_any_mm": 1.5037549136912753,
+   "peak_any_pair": "a1_shinai_blade_collision_77|a2_shinai_blade_collision_71",
+   "onset_closing_m_s": [
+    1.645,
+    1.267,
+    1.278,
+    0.067,
+    0.062,
+    0.329
+   ],
+   "peak_bb_fn": 222.681349932106,
+   "bb_ticks": 41,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s0",
+   "a2": "v2s2",
+   "k": 5,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a1",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1163,
+     "a1",
+     "left"
+    ]
+   ],
+   "sim_s": 1.163,
+   "wall_per_sim_s": 1.3750714673528563,
+   "peak_bb_mm": 2.297586957115755,
+   "peak_any_mm": 2.297586957115755,
+   "peak_any_pair": "a1_shinai_blade_collision_78|a2_shinai_blade_collision_74",
+   "onset_closing_m_s": [
+    1.751,
+    1.095,
+    1.2,
+    0.038,
+    0.037,
+    0.155
+   ],
+   "peak_bb_fn": 237.46782096251656,
+   "bb_ticks": 39,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s0",
+   "a2": "v2s2",
+   "k": 6,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1056,
+     "a2",
+     "right"
+    ]
+   ],
+   "sim_s": 1.056,
+   "wall_per_sim_s": 1.360724369684855,
+   "peak_bb_mm": 1.4159329163006587,
+   "peak_any_mm": 1.4159329163006587,
+   "peak_any_pair": "a1_shinai_blade_collision_76|a2_shinai_blade_collision_70",
+   "onset_closing_m_s": [
+    1.296,
+    1.237,
+    0.458,
+    0.189,
+    0.027,
+    0.091
+   ],
+   "peak_bb_fn": 205.58603966143914,
+   "bb_ticks": 23,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s0",
+   "a2": "v2s2",
+   "k": 7,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a1",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1226,
+     "a1",
+     "left"
+    ]
+   ],
+   "sim_s": 1.226,
+   "wall_per_sim_s": 1.4210204315807846,
+   "peak_bb_mm": 2.3315945417620547,
+   "peak_any_mm": 2.3315945417620547,
+   "peak_any_pair": "a1_shinai_blade_collision_78|a2_shinai_blade_collision_63",
+   "onset_closing_m_s": [
+    1.122,
+    0.984,
+    0.804,
+    0.446,
+    0.437,
+    0.087
+   ],
+   "peak_bb_fn": 219.66649458975127,
+   "bb_ticks": 142,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s2",
+   "a2": "v2s0",
+   "k": 0,
+   "deterministic": true,
+   "status": "target_win",
+   "winner": "a1",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1741,
+     "a1",
+     "right"
+    ]
+   ],
+   "sim_s": 1.741,
+   "wall_per_sim_s": 1.3689800352286086,
+   "peak_bb_mm": 2.539067816894839,
+   "peak_any_mm": 2.539067816894839,
+   "peak_any_pair": "a1_shinai_blade_collision_69|a2_shinai_blade_collision_78",
+   "onset_closing_m_s": [
+    2.418,
+    2.543,
+    2.022,
+    2.329,
+    0.923,
+    0.565
+   ],
+   "peak_bb_fn": 301.62350572083847,
+   "bb_ticks": 67,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s2",
+   "a2": "v2s0",
+   "k": 1,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a1",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     2002,
+     "a1",
+     "left"
+    ]
+   ],
+   "sim_s": 2.002,
+   "wall_per_sim_s": 1.3693431755165002,
+   "peak_bb_mm": 3.036896277442734,
+   "peak_any_mm": 3.036896277442734,
+   "peak_any_pair": "a1_shinai_blade_collision_75|a2_shinai_blade_collision_77",
+   "onset_closing_m_s": [
+    2.424,
+    2.634,
+    0.372,
+    0.01,
+    0.078,
+    0.102
+   ],
+   "peak_bb_fn": 297.9498755864496,
+   "bb_ticks": 63,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s2",
+   "a2": "v2s0",
+   "k": 2,
+   "deterministic": false,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 1.999,
+   "wall_per_sim_s": 1.3957098760027595,
+   "peak_bb_mm": 2.026940212426925,
+   "peak_any_mm": 2.026940212426925,
+   "peak_any_pair": "a1_shinai_blade_collision_73|a2_shinai_blade_collision_79",
+   "onset_closing_m_s": [
+    2.529,
+    0.041,
+    0.025,
+    0.161,
+    0.254,
+    0.056
+   ],
+   "peak_bb_fn": 270.9668471544914,
+   "bb_ticks": 83,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s2",
+   "a2": "v2s0",
+   "k": 3,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1109,
+     "a2",
+     "left"
+    ]
+   ],
+   "sim_s": 1.109,
+   "wall_per_sim_s": 1.4175338934304158,
+   "peak_bb_mm": 2.3821399509457373,
+   "peak_any_mm": 2.3821399509457373,
+   "peak_any_pair": "a1_shinai_blade_collision_74|a2_shinai_blade_collision_76",
+   "onset_closing_m_s": [
+    1.431,
+    1.208,
+    1.177,
+    1.112,
+    0.067,
+    0.154
+   ],
+   "peak_bb_fn": 212.5906765277923,
+   "bb_ticks": 42,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s2",
+   "a2": "v2s0",
+   "k": 4,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a1",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1236,
+     "a1",
+     "right"
+    ]
+   ],
+   "sim_s": 1.236,
+   "wall_per_sim_s": 1.4267866665491395,
+   "peak_bb_mm": 2.199495763580593,
+   "peak_any_mm": 2.199495763580593,
+   "peak_any_pair": "a1_shinai_blade_collision_68|a2_shinai_blade_collision_79",
+   "onset_closing_m_s": [
+    1.307,
+    1.934,
+    1.312,
+    0.558,
+    0.175,
+    0.174
+   ],
+   "peak_bb_fn": 272.2928999771996,
+   "bb_ticks": 76,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s2",
+   "a2": "v2s0",
+   "k": 5,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a1",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1201,
+     "a1",
+     "right"
+    ]
+   ],
+   "sim_s": 1.201,
+   "wall_per_sim_s": 1.472821541372485,
+   "peak_bb_mm": 3.3874513402811917,
+   "peak_any_mm": 3.3874513402811917,
+   "peak_any_pair": "a1_shinai_blade_collision_53|a2_shinai_blade_collision_80",
+   "onset_closing_m_s": [
+    3.209,
+    2.91,
+    2.859,
+    2.837,
+    0.489,
+    0.204
+   ],
+   "peak_bb_fn": 475.1839578176282,
+   "bb_ticks": 124,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s2",
+   "a2": "v2s0",
+   "k": 6,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1096,
+     "a2",
+     "left"
+    ]
+   ],
+   "sim_s": 1.096,
+   "wall_per_sim_s": 1.3998490180412346,
+   "peak_bb_mm": 1.711072719428786,
+   "peak_any_mm": 1.711072719428786,
+   "peak_any_pair": "a1_shinai_blade_collision_73|a2_shinai_blade_collision_75",
+   "onset_closing_m_s": [
+    1.133,
+    0.923,
+    0.021,
+    0.094,
+    0.027,
+    0.051
+   ],
+   "peak_bb_fn": 175.13188217370308,
+   "bb_ticks": 21,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s2",
+   "a2": "v2s0",
+   "k": 7,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a1",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     2363,
+     "a1",
+     "left"
+    ]
+   ],
+   "sim_s": 2.363,
+   "wall_per_sim_s": 1.4905339320534323,
+   "peak_bb_mm": 2.126951035896057,
+   "peak_any_mm": 2.126951035896057,
+   "peak_any_pair": "a1_shinai_blade_collision_65|a2_shinai_blade_collision_78",
+   "onset_closing_m_s": [
+    2.89,
+    2.493,
+    2.472,
+    0.007,
+    0.02,
+    0.246
+   ],
+   "peak_bb_fn": 374.7045823628747,
+   "bb_ticks": 280,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s1",
+   "a2": "v2s2",
+   "k": 0,
+   "deterministic": true,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 1.667,
+   "wall_per_sim_s": 1.5627725723623584,
+   "peak_bb_mm": 1.4456266274244212,
+   "peak_any_mm": 1.4456266274244212,
+   "peak_any_pair": "a1_shinai_blade_collision_97|a2_shinai_blade_collision_61",
+   "onset_closing_m_s": [
+    2.176,
+    2.129,
+    2.082,
+    0.043,
+    0.021,
+    0.004
+   ],
+   "peak_bb_fn": 176.28369761067532,
+   "bb_ticks": 404,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s1",
+   "a2": "v2s2",
+   "k": 1,
+   "deterministic": false,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 1.553,
+   "wall_per_sim_s": 1.557327284017687,
+   "peak_bb_mm": 2.708452041126039,
+   "peak_any_mm": 2.708452041126039,
+   "peak_any_pair": "a1_shinai_blade_collision_99|a2_shinai_blade_collision_63",
+   "onset_closing_m_s": [
+    2.726,
+    2.597,
+    2.665,
+    2.531,
+    2.535,
+    0.062
+   ],
+   "peak_bb_fn": 269.0146953321782,
+   "bb_ticks": 460,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s1",
+   "a2": "v2s2",
+   "k": 2,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1829,
+     "a2",
+     "right"
+    ]
+   ],
+   "sim_s": 1.829,
+   "wall_per_sim_s": 1.501883099547105,
+   "peak_bb_mm": 2.6568618058026843,
+   "peak_any_mm": 2.6568618058026843,
+   "peak_any_pair": "a1_shinai_blade_collision_83|a2_shinai_blade_collision_67",
+   "onset_closing_m_s": [
+    2.731,
+    0.266,
+    0.161,
+    0.135,
+    0.049,
+    0.022
+   ],
+   "peak_bb_fn": 260.4546764443436,
+   "bb_ticks": 432,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s1",
+   "a2": "v2s2",
+   "k": 3,
+   "deterministic": false,
+   "status": "invalid",
+   "winner": null,
+   "fault": [
+    "unidentified_joint_limit_assistance:a1_J5"
+   ],
+   "fouls": null,
+   "entries": [],
+   "sim_s": 1.572,
+   "wall_per_sim_s": 1.5629495069877488,
+   "peak_bb_mm": 3.1236756741697853,
+   "peak_any_mm": 3.1236756741697853,
+   "peak_any_pair": "a1_shinai_blade_collision_83|a2_shinai_blade_collision_64",
+   "onset_closing_m_s": [
+    2.376,
+    2.597,
+    2.207,
+    2.251,
+    2.152,
+    2.145
+   ],
+   "peak_bb_fn": 306.74395977183076,
+   "bb_ticks": 495,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s1",
+   "a2": "v2s2",
+   "k": 4,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1795,
+     "a2",
+     "right"
+    ]
+   ],
+   "sim_s": 1.795,
+   "wall_per_sim_s": 1.4671793223091487,
+   "peak_bb_mm": 2.147771220841194,
+   "peak_any_mm": 2.147771220841194,
+   "peak_any_pair": "a1_shinai_blade_collision_99|a2_shinai_blade_collision_63",
+   "onset_closing_m_s": [
+    1.485,
+    1.476,
+    1.407,
+    1.386,
+    1.342,
+    1.32
+   ],
+   "peak_bb_fn": 117.11253753956352,
+   "bb_ticks": 421,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s1",
+   "a2": "v2s2",
+   "k": 5,
+   "deterministic": false,
+   "status": "invalid",
+   "winner": null,
+   "fault": [
+    "unidentified_joint_limit_assistance:a1_J5"
+   ],
+   "fouls": null,
+   "entries": [],
+   "sim_s": 1.472,
+   "wall_per_sim_s": 1.472311337356982,
+   "peak_bb_mm": 1.227861597958678,
+   "peak_any_mm": 1.227861597958678,
+   "peak_any_pair": "a1_shinai_blade_collision_97|a2_shinai_blade_collision_60",
+   "onset_closing_m_s": [
+    1.163,
+    1.114,
+    1.101,
+    1.1,
+    1.07,
+    1.059
+   ],
+   "peak_bb_fn": 435.5392926182675,
+   "bb_ticks": 366,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s1",
+   "a2": "v2s2",
+   "k": 6,
+   "deterministic": false,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 1.465,
+   "wall_per_sim_s": 1.454059093071739,
+   "peak_bb_mm": 1.9860998001971457,
+   "peak_any_mm": 1.9860998001971457,
+   "peak_any_pair": "a1_shinai_blade_collision_82|a2_shinai_blade_collision_60",
+   "onset_closing_m_s": [
+    1.376,
+    1.347,
+    1.324,
+    1.29,
+    0.044,
+    0.04
+   ],
+   "peak_bb_fn": 177.54411276461832,
+   "bb_ticks": 323,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s1",
+   "a2": "v2s2",
+   "k": 7,
+   "deterministic": false,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 1.585,
+   "wall_per_sim_s": 1.4859080690690771,
+   "peak_bb_mm": 2.599493326803602,
+   "peak_any_mm": 2.599493326803602,
+   "peak_any_pair": "a1_shinai_blade_collision_82|a2_shinai_blade_collision_57",
+   "onset_closing_m_s": [
+    1.143,
+    1.128,
+    1.093,
+    1.08,
+    0.218,
+    0.04
+   ],
+   "peak_bb_fn": 176.93624499907312,
+   "bb_ticks": 407,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s2",
+   "a2": "v2s1",
+   "k": 0,
+   "deterministic": true,
+   "status": "target_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     2470,
+     "a2",
+     "left"
+    ]
+   ],
+   "sim_s": 2.47,
+   "wall_per_sim_s": 1.5377319776094875,
+   "peak_bb_mm": 1.4473720424681744,
+   "peak_any_mm": 1.4473720424681744,
+   "peak_any_pair": "a1_shinai_blade_collision_61|a2_shinai_blade_collision_97",
+   "onset_closing_m_s": [
+    2.173,
+    2.127,
+    2.096,
+    0.043,
+    0.02,
+    0.004
+   ],
+   "peak_bb_fn": 212.07383581384425,
+   "bb_ticks": 749,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s2",
+   "a2": "v2s1",
+   "k": 1,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a1",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1816,
+     "a1",
+     "right"
+    ]
+   ],
+   "sim_s": 1.816,
+   "wall_per_sim_s": 1.4704043119489358,
+   "peak_bb_mm": 2.336823804302704,
+   "peak_any_mm": 2.336823804302704,
+   "peak_any_pair": "a1_shinai_blade_collision_61|a2_shinai_blade_collision_98",
+   "onset_closing_m_s": [
+    1.233,
+    1.231,
+    1.229,
+    1.227,
+    1.126,
+    1.12
+   ],
+   "peak_bb_fn": 172.54906612330151,
+   "bb_ticks": 430,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s2",
+   "a2": "v2s1",
+   "k": 2,
+   "deterministic": false,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 2.504,
+   "wall_per_sim_s": 1.502756017465561,
+   "peak_bb_mm": 3.0849337868974063,
+   "peak_any_mm": 3.0849337868974063,
+   "peak_any_pair": "a1_shinai_blade_collision_66|a2_shinai_blade_collision_104",
+   "onset_closing_m_s": [
+    1.302,
+    1.312,
+    1.477,
+    1.226,
+    0.03,
+    0.026
+   ],
+   "peak_bb_fn": 224.41640824215608,
+   "bb_ticks": 659,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s2",
+   "a2": "v2s1",
+   "k": 3,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a1",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1852,
+     "a1",
+     "right"
+    ]
+   ],
+   "sim_s": 1.852,
+   "wall_per_sim_s": 1.4800882493960419,
+   "peak_bb_mm": 2.660644603067759,
+   "peak_any_mm": 2.660644603067759,
+   "peak_any_pair": "a1_shinai_blade_collision_67|a2_shinai_blade_collision_98",
+   "onset_closing_m_s": [
+    2.461,
+    2.3,
+    2.252,
+    2.461,
+    2.455,
+    2.447
+   ],
+   "peak_bb_fn": 263.40436769870263,
+   "bb_ticks": 427,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s2",
+   "a2": "v2s1",
+   "k": 4,
+   "deterministic": false,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 1.514,
+   "wall_per_sim_s": 1.4998286057022479,
+   "peak_bb_mm": 2.3140878830930243,
+   "peak_any_mm": 2.3140878830930243,
+   "peak_any_pair": "a1_shinai_blade_collision_60|a2_shinai_blade_collision_97",
+   "onset_closing_m_s": [
+    1.336,
+    1.325,
+    1.316,
+    1.307,
+    1.295,
+    1.288
+   ],
+   "peak_bb_fn": 163.09168838198707,
+   "bb_ticks": 367,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s2",
+   "a2": "v2s1",
+   "k": 5,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a1",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1772,
+     "a1",
+     "right"
+    ]
+   ],
+   "sim_s": 1.772,
+   "wall_per_sim_s": 1.489148452104349,
+   "peak_bb_mm": 3.371319013142866,
+   "peak_any_mm": 3.371319013142866,
+   "peak_any_pair": "a1_shinai_blade_collision_66|a2_shinai_blade_collision_103",
+   "onset_closing_m_s": [
+    2.648,
+    2.766,
+    2.672,
+    2.741,
+    2.641,
+    0.033
+   ],
+   "peak_bb_fn": 286.98326085176404,
+   "bb_ticks": 429,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s2",
+   "a2": "v2s1",
+   "k": 6,
+   "deterministic": false,
+   "status": "target_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     2194,
+     "a2",
+     "left"
+    ]
+   ],
+   "sim_s": 2.194,
+   "wall_per_sim_s": 1.51274697608913,
+   "peak_bb_mm": 2.0850451198007165,
+   "peak_any_mm": 2.0850451198007165,
+   "peak_any_pair": "a1_shinai_blade_collision_64|a2_shinai_blade_collision_98",
+   "onset_closing_m_s": [
+    1.477,
+    1.476,
+    1.471,
+    1.366,
+    1.344,
+    1.077
+   ],
+   "peak_bb_fn": 180.71524395465985,
+   "bb_ticks": 585,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s2",
+   "a2": "v2s1",
+   "k": 7,
+   "deterministic": false,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 1.533,
+   "wall_per_sim_s": 1.529499664854086,
+   "peak_bb_mm": 2.31237925009127,
+   "peak_any_mm": 2.31237925009127,
+   "peak_any_pair": "a1_shinai_blade_collision_59|a2_shinai_blade_collision_100",
+   "onset_closing_m_s": [
+    2.614,
+    2.56,
+    2.552,
+    0.074,
+    0.008,
+    0.008
+   ],
+   "peak_bb_fn": 279.53415915365173,
+   "bb_ticks": 413,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s0_strike",
+   "a2": "v2s1_strike",
+   "k": 0,
+   "deterministic": true,
+   "status": "foul_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_floor_contact",
+     "single_foul",
+     "a1"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 6.474,
+   "wall_per_sim_s": 1.3305394046277885,
+   "peak_bb_mm": 0.7222666714453424,
+   "peak_any_mm": 0.7222666714453424,
+   "peak_any_pair": "a1_shinai_blade_collision_83|a2_shinai_blade_collision_50",
+   "onset_closing_m_s": [
+    0.777,
+    0.742,
+    0.036,
+    0.02,
+    0.048,
+    0.009
+   ],
+   "peak_bb_fn": 131.97944581363814,
+   "bb_ticks": 27,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s0_strike",
+   "a2": "v2s1_strike",
+   "k": 1,
+   "deterministic": false,
+   "status": "ambiguous_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 6.799,
+   "wall_per_sim_s": 1.3310703429637156,
+   "peak_bb_mm": 1.1160690850968358,
+   "peak_any_mm": 1.611663827062633,
+   "peak_any_pair": "a2_arm_proxy_3|a1_shinai_blade_collision_100",
+   "onset_closing_m_s": [
+    0.712,
+    0.405,
+    0.57,
+    0.577,
+    0.157,
+    0.013
+   ],
+   "peak_bb_fn": 114.83734710299402,
+   "bb_ticks": 47,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s0_strike",
+   "a2": "v2s1_strike",
+   "k": 2,
+   "deterministic": false,
+   "status": "double_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "double_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 0.804,
+   "wall_per_sim_s": 1.307138459599433,
+   "peak_bb_mm": 0.0,
+   "peak_any_mm": 1.392045970933932,
+   "peak_any_pair": "a1_arm_proxy_3|a2_shinai_blade_collision_104",
+   "onset_closing_m_s": [],
+   "peak_bb_fn": 0.0,
+   "bb_ticks": 0,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s0_strike",
+   "a2": "v2s1_strike",
+   "k": 3,
+   "deterministic": false,
+   "status": "double_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "double_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 1.503,
+   "wall_per_sim_s": 1.3084667012918338,
+   "peak_bb_mm": 0.0,
+   "peak_any_mm": 0.5876298706314065,
+   "peak_any_pair": "a2_arm_proxy_3|a1_shinai_blade_collision_104",
+   "onset_closing_m_s": [],
+   "peak_bb_fn": 0.0,
+   "bb_ticks": 0,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s0_strike",
+   "a2": "v2s1_strike",
+   "k": 4,
+   "deterministic": false,
+   "status": "double_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "double_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 6.668,
+   "wall_per_sim_s": 1.29433388329582,
+   "peak_bb_mm": 0.0,
+   "peak_any_mm": 0.9131867769551562,
+   "peak_any_pair": "a1_shinai_blade_collision_104|a2_adapter_plate_collision",
+   "onset_closing_m_s": [],
+   "peak_bb_fn": 0.0,
+   "bb_ticks": 0,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s0_strike",
+   "a2": "v2s1_strike",
+   "k": 5,
+   "deterministic": false,
+   "status": "double_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "double_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 0.598,
+   "wall_per_sim_s": 1.3146448294853288,
+   "peak_bb_mm": 0.0,
+   "peak_any_mm": 0.11067780267879496,
+   "peak_any_pair": "a1_arm_proxy_3|a2_shinai_blade_collision_104",
+   "onset_closing_m_s": [],
+   "peak_bb_fn": 0.0,
+   "bb_ticks": 0,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s0_strike",
+   "a2": "v2s1_strike",
+   "k": 6,
+   "deterministic": false,
+   "status": "double_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "double_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 5.028,
+   "wall_per_sim_s": 1.2887346905759147,
+   "peak_bb_mm": 0.0,
+   "peak_any_mm": 1.4352465862988948,
+   "peak_any_pair": "a1_shinai_blade_collision_97|a2_shinai_handle_collision_1",
+   "onset_closing_m_s": [],
+   "peak_bb_fn": 0.0,
+   "bb_ticks": 0,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v2s0_strike",
+   "a2": "v2s1_strike",
+   "k": 7,
+   "deterministic": false,
+   "status": "invalid",
+   "winner": null,
+   "fault": [
+    "unidentified_joint_limit_assistance:a2_J3"
+   ],
+   "fouls": null,
+   "entries": [],
+   "sim_s": 5.427,
+   "wall_per_sim_s": 1.317872732235227,
+   "peak_bb_mm": 0.0,
+   "peak_any_mm": 0.0,
+   "peak_any_pair": null,
+   "onset_closing_m_s": [],
+   "peak_bb_fn": 0.0,
+   "bb_ticks": 0,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v1s0_strike",
+   "a2": "v1s1_strike",
+   "k": 0,
+   "deterministic": true,
+   "status": "foul_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_floor_contact",
+     "single_foul",
+     "a1"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 4.327,
+   "wall_per_sim_s": 1.3183196918336795,
+   "peak_bb_mm": 0.0,
+   "peak_any_mm": 0.29334605561202354,
+   "peak_any_pair": "floor|a1_shinai_handle_collision_0",
+   "onset_closing_m_s": [],
+   "peak_bb_fn": 0.0,
+   "bb_ticks": 0,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v1s0_strike",
+   "a2": "v1s1_strike",
+   "k": 1,
+   "deterministic": false,
+   "status": "double_foul",
+   "winner": null,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "double_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 3.605,
+   "wall_per_sim_s": 1.3091773166735856,
+   "peak_bb_mm": 0.0,
+   "peak_any_mm": 0.25164325937793164,
+   "peak_any_pair": "a2_arm_proxy_3|a1_shinai_blade_collision_78",
+   "onset_closing_m_s": [],
+   "peak_bb_fn": 0.0,
+   "bb_ticks": 0,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v1s0_strike",
+   "a2": "v1s1_strike",
+   "k": 2,
+   "deterministic": false,
+   "status": "foul_win",
+   "winner": "a1",
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_self_contact",
+     "single_foul",
+     "a2"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 5.23,
+   "wall_per_sim_s": 1.306719624973392,
+   "peak_bb_mm": 0.0,
+   "peak_any_mm": 0.019537377037304182,
+   "peak_any_pair": "a2_arm_proxy_3|a2_shinai_guard_collision",
+   "onset_closing_m_s": [],
+   "peak_bb_fn": 0.0,
+   "bb_ticks": 0,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v1s0_strike",
+   "a2": "v1s1_strike",
+   "k": 3,
+   "deterministic": false,
+   "status": "foul_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_floor_contact",
+     "single_foul",
+     "a1"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 2.867,
+   "wall_per_sim_s": 1.2879707607858721,
+   "peak_bb_mm": 0.0,
+   "peak_any_mm": 0.02167960365834134,
+   "peak_any_pair": "floor|a1_shinai_blade_collision_104",
+   "onset_closing_m_s": [],
+   "peak_bb_fn": 0.0,
+   "bb_ticks": 0,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v1s0_strike",
+   "a2": "v1s1_strike",
+   "k": 4,
+   "deterministic": false,
+   "status": "foul_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_floor_contact",
+     "single_foul",
+     "a1"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 3.379,
+   "wall_per_sim_s": 1.3266249004995092,
+   "peak_bb_mm": 0.0,
+   "peak_any_mm": 0.5519291546469002,
+   "peak_any_pair": "floor|a1_shinai_blade_collision_104",
+   "onset_closing_m_s": [],
+   "peak_bb_fn": 0.0,
+   "bb_ticks": 0,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v1s0_strike",
+   "a2": "v1s1_strike",
+   "k": 5,
+   "deterministic": false,
+   "status": "foul_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_floor_contact",
+     "single_foul",
+     "a1"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 6.012,
+   "wall_per_sim_s": 1.3399547683502624,
+   "peak_bb_mm": 0.0,
+   "peak_any_mm": 0.37872856705446767,
+   "peak_any_pair": "floor|a1_shinai_blade_collision_104",
+   "onset_closing_m_s": [],
+   "peak_bb_fn": 0.0,
+   "bb_ticks": 0,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v1s0_strike",
+   "a2": "v1s1_strike",
+   "k": 6,
+   "deterministic": false,
+   "status": "foul_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_floor_contact",
+     "single_foul",
+     "a1"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 4.082,
+   "wall_per_sim_s": 1.3381110167515038,
+   "peak_bb_mm": 0.0,
+   "peak_any_mm": 0.22750331513464797,
+   "peak_any_pair": "floor|a1_shinai_handle_collision_0",
+   "onset_closing_m_s": [],
+   "peak_bb_fn": 0.0,
+   "bb_ticks": 0,
+   "warnings": 0
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1": "v1s0_strike",
+   "a2": "v1s1_strike",
+   "k": 7,
+   "deterministic": false,
+   "status": "foul_win",
+   "winner": "a2",
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_floor_contact",
+     "single_foul",
+     "a1"
+    ]
+   ],
+   "entries": [],
+   "sim_s": 2.145,
+   "wall_per_sim_s": 1.3321007326210572,
+   "peak_bb_mm": 0.0,
+   "peak_any_mm": 1.2896572176031156,
+   "peak_any_pair": "floor|a1_shinai_handle_collision_0",
+   "onset_closing_m_s": [],
+   "peak_bb_fn": 0.0,
+   "bb_ticks": 0,
+   "warnings": 0
+  }
+ ],
+ "sanity": [
+  {
+   "variant": "bladeguard_tc3ms",
+   "a1_replay": [
+    [
+     "cut_down_left_to_right",
+     "a1",
+     "hit_win",
+     4.139,
+     null
+    ],
+    [
+     "cut_down_left_to_right",
+     "a2",
+     "hit_win",
+     4.139,
+     null
+    ],
+    [
+     "cut_up_right_to_left",
+     "a1",
+     "hit_win",
+     3.829,
+     null
+    ],
+    [
+     "cut_up_right_to_left",
+     "a2",
+     "hit_win",
+     3.829,
+     null
+    ],
+    [
+     "cut_down_right_to_left",
+     "a1",
+     "foul_loss",
+     2.886,
+     null
+    ],
+    [
+     "cut_down_right_to_left",
+     "a2",
+     "foul_loss",
+     2.886,
+     null
+    ],
+    [
+     "cut_up_left_to_right",
+     "a1",
+     "foul_loss",
+     4.345,
+     null
+    ],
+    [
+     "cut_up_left_to_right",
+     "a2",
+     "foul_loss",
+     4.345,
+     null
+    ],
+    [
+     "cut_down_center",
+     "a1",
+     "hit_win",
+     5.422,
+     null
+    ],
+    [
+     "cut_down_center",
+     "a2",
+     "hit_win",
+     5.422,
+     null
+    ],
+    [
+     "thrust_center",
+     "a1",
+     "foul_loss",
+     4.653,
+     null
+    ],
+    [
+     "thrust_center",
+     "a2",
+     "foul_loss",
+     4.653,
+     null
+    ]
+   ],
+   "guard_hold": {
+    "status": "ongoing",
+    "ncon": 0,
+    "max_q_dev_rad": 0.0
+   }
+  },
+  {
+   "variant": "bladeguard_tc2.5ms",
+   "a1_replay": [
+    [
+     "cut_down_left_to_right",
+     "a1",
+     "hit_win",
+     4.139,
+     null
+    ],
+    [
+     "cut_down_left_to_right",
+     "a2",
+     "hit_win",
+     4.139,
+     null
+    ],
+    [
+     "cut_up_right_to_left",
+     "a1",
+     "hit_win",
+     3.829,
+     null
+    ],
+    [
+     "cut_up_right_to_left",
+     "a2",
+     "hit_win",
+     3.829,
+     null
+    ],
+    [
+     "cut_down_right_to_left",
+     "a1",
+     "foul_loss",
+     2.886,
+     null
+    ],
+    [
+     "cut_down_right_to_left",
+     "a2",
+     "foul_loss",
+     2.886,
+     null
+    ],
+    [
+     "cut_up_left_to_right",
+     "a1",
+     "foul_loss",
+     4.345,
+     null
+    ],
+    [
+     "cut_up_left_to_right",
+     "a2",
+     "foul_loss",
+     4.345,
+     null
+    ],
+    [
+     "cut_down_center",
+     "a1",
+     "hit_win",
+     5.422,
+     null
+    ],
+    [
+     "cut_down_center",
+     "a2",
+     "hit_win",
+     5.422,
+     null
+    ],
+    [
+     "thrust_center",
+     "a1",
+     "foul_loss",
+     4.653,
+     null
+    ],
+    [
+     "thrust_center",
+     "a2",
+     "foul_loss",
+     4.653,
+     null
+    ]
+   ],
+   "guard_hold": {
+    "status": "ongoing",
+    "ncon": 0,
+    "max_q_dev_rad": 0.0
+   }
+  }
+ ]
+}

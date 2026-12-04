@@ -68,4 +68,4 @@
 
 - **碰撞诊断：** `tools/a2_probe_voids.py`，逐 tick 记录最深接触、闭合速度和法向力。
 - **参数扫描：** `python -m tools.a2_contact_study OUT.json [workers] [games] [v1|v2]`，见 `tools/a2_contact_study.py`。
-- **结果文件：** `outputs/a2_contact/study_v1.json`、`study_v2.json`，不在 git 中，位于 Wesley 的 `/scratch/wz2445/RL-SwordNet-a2`。
+- **结果文件：** [`results/a2_contact/study_v1.json`](../results/a2_contact/study_v1.json)、[`study_v2.json`](../results/a2_contact/study_v2.json)（由 `outputs/a2_contact/` 复制入库）。
