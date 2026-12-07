@@ -7,6 +7,32 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-07, 17:10: frozen evaluation of the v6b final snapshots
+
+Files: `results/a2_v6b/final/` (snapshots seed 0 `u01800`, seed 1 `u02000`, seed 2 `u01770`; same protocol as `results/a2_v6b/u1600/`).
+
+**Strike against the static guard** (hits out of 40 per target, left / right / upper / free):
+
+| Seed | Mean action, shared rules | Sampled action, shared rules | Mean action, C2 |
+|---|---|---|---|
+| 0 | 40 / 40 / 40 / 40 | 40 / 40 / 40 / 40 | 40 / 40 / 40 / 40 |
+| 1 | 40 / **0** / 40 / 40 | 34 / 36 / 28 / 39 | 40 / **0** / 40 / 40 |
+| 2 | 40 / 40 / 40 / 40 | 40 / 39 / 40 / 40 | 40 / 40 / 40 / 40 |
+
+Seeds 0 and 2 hold the strike on every target. Seed 1 lost the right target with the mean action: all 40 games end in the same foul at 1.19 s (`illegal_cross_robot_nonblade_contact`, its arm touches the guard's arm on the way in). With sampled actions it still hits 36/40, so its path passes within noise distance of the guard's arm. At `u01790` the same seed was 40/40. Seed 1 also fouls in 12/40 sampled upper strikes.
+
+**Defence** (C2 candidate physics, v2 strike attackers at full speed, 42 games per cell; v5 final -> v6b u1600 -> v6b final):
+
+| Seed | Left | Right | Upper |
+|---|---|---|---|
+| 0 | 0 -> 14 -> 14 (attacker fouls after blade contact) | 31 -> 37 -> 35 (10 blade blocks, 25 arm/body blocks) | 41 -> 24 -> 28 (all blade blocks) |
+| 1 | 0 -> 0 -> 0 | 25 -> 0 -> 0 | 0 -> 0 -> 0 |
+| 2 | 0 -> 0 -> 0 | 26 -> 22 -> 25 (8 blade blocks, 17 attacker fouls after contact) | 42 -> 27 -> 30 (all blade blocks, 10 voids) |
+
+The last 200 updates of v6b moved defence by a few games at most; upper stays well below the v5 level (41 and 42). One gate cell: seed 0 right, worse slot 81 %, but 25 of its 35 are arm/body blocks. Held-out attackers (v1 strikes, A1 library replays): no real blocks beyond what the static guard gets by itself (upper 10/30 are attacks that miss by themselves), except seed 2 right 10/50. Shared rules: upper drills void 18/18 for seeds 0 and 2, as before.
+
+**v6c after 95 to 115 updates** (training games, sampled actions): seed 2 upper drills 456/520 defended (88 %; it was near 65 % at the end of v6b), seed 0 upper 454/695 (65 %, 71 voids), right 590/697 and 274/503, left 229/686 and 0/516. Strike practice: seed 0 404/408, seed 2 280/297. Seed 1: no defence, and its upper strike practice is at 47/73 (fouls), below the 80 % line; it is the weakest seed on both tasks and is not a candidate for the final table.
+
 ## 2026-12-07, 16:30: v6b finished, v6c (defence-heavy last link) running
 
 v6b ended with its third link at 16:12 (final pool snapshots: seed 0 `u01800`, seed 1 `u02000`, seed 2 `u01770`). v6c started from those end states at 16:12 (`initialised from outputs/a2_runs/main_v6b_sN/defend/latest.pt`, no log_std reset, no teacher, no shaping; mix practice .10 / drill .50) and runs one 6 h link, to about 22:20.

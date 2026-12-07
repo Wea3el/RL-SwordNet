@@ -1,0 +1,6 @@
+Snapshots evaluated in this directory (frozen; last pool snapshot of each v6b run, end of link 3, 2026-12-07 16:12):
+seed 0: outputs/a2_runs/main_v6b_s0/defend/pool/u01800.pt
+seed 1: outputs/a2_runs/main_v6b_s1/defend/pool/u02000.pt
+seed 2: outputs/a2_runs/main_v6b_s2/defend/pool/u01770.pt
+strike_det_*   mean action, shared physics      strike_st_*  sampled action, shared physics
+strike_detc2_* mean action, contact candidate C2 (not the shared rules)
