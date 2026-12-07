@@ -1,0 +1,14 @@
+{"about": "30 s showcase reel of the A2 work. Rebuild from the repo root: sbatch --account=torch_pr_1066_general tools/a2_record.sbatch reel media/a2_v6b/showcase_30s.json (writes showcase_30s.mp4, .gif, .manifest.json). Every clip is a recorded evaluation game (NAME.game.json + NAME.states.npz, see showcase_clips.txt), picked with eval= as the first evaluation seed whose game ended the way most games of its evaluation cell did, and shown in real time.",
+ "segments": [
+ {"card": ["RL-SwordNet A2", "a learned policy strikes a named target and blocks some attacks", "", "real evaluation games of frozen policies in MuJoCo, real time, referee outcomes on screen"], "seconds": 2.0},
+ {"clip": "media/a2_v5/v5s0_strike_right", "tag": "BEFORE", "speed": 1, "seconds": 3.0},
+ {"clip": "media/a2_v6b/v6bs0_strike_right", "tag": "AFTER", "speed": 1, "seconds": 4.6},
+ {"clip": "media/a2_v6b/v6bs0_strike_left", "speed": 1, "seconds": 2.6},
+ {"clip": "media/a2_v6b/v6bs0_strike_upper", "speed": 1, "seconds": 2.6},
+ {"clip": "media/a2_v6b/v6bs0_defend_upper", "speed": 1, "seconds": 5.0},
+ {"clip": "media/a2_v6b/v6bs2_defend_right", "speed": 1, "seconds": 5.0},
+ {"numbers": ["outputs/a2_eval/v5_final/strike_det_s0.json",
+              "outputs/a2_eval/v6b_u1600/strike_det_s0.json", "outputs/a2_eval/v6b_u1600/strike_det_s1.json", "outputs/a2_eval/v6b_u1600/strike_det_s2.json",
+              "outputs/a2_eval/v6b_u1600/strike_st_s0.json", "outputs/a2_eval/v6b_u1600/strike_st_s1.json", "outputs/a2_eval/v6b_u1600/strike_st_s2.json"],
+  "seconds": 5.2}
+]}

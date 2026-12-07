@@ -1,0 +1,11 @@
+# Source games of the 30 s showcase reel (media/a2_v6b/showcase_30s.json) that the v6b clip job did not record.
+# Recorded 2026-12-07, states and game.json only (no GL needed), inside a Slurm job with
+#   python -m tools.a2_record play media/a2_v6b @media/a2_v6b/showcase_clips.txt
+# The reel also uses v6bs0_strike_right (a2_record job of the v6b clips) and media/a2_v5/v5s0_strike_right.
+# eval=... picks the first evaluation seed whose game ended the way most games of that evaluation cell did.
+# 1. targeted strikes vs the static guard, shared rules, mean action
+v6bs0_strike_left,game=strike,goal=left,policy=outputs/a2_runs/main_v6b_s0/defend/pool/u01590.pt,eval=outputs/a2_eval/v6b_u1600/strike_det_s0.json
+v6bs0_strike_upper,game=strike,goal=upper,policy=outputs/a2_runs/main_v6b_s0/defend/pool/u01590.pt,eval=outputs/a2_eval/v6b_u1600/strike_det_s0.json
+# 2. defence drills under the C2 contact candidate (not the shared rules), attackers = main_v2 strike policies
+v6bs0_defend_upper,game=defend,goal=upper,contact=c2,policy=outputs/a2_runs/main_v6b_s0/defend/pool/u01590.pt,eval=outputs/a2_eval/v6b_u1600/gate_c2_v2attackers.json
+v6bs2_defend_right,game=defend,goal=right,contact=c2,policy=outputs/a2_runs/main_v6b_s2/defend/pool/u01560.pt,eval=outputs/a2_eval/v6b_u1600/gate_c2_v2attackers.json

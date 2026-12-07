@@ -1,0 +1,490 @@
+{
+  "file": "showcase_30s.mp4",
+  "preview": {
+    "file": "showcase_30s.gif",
+    "width": 480,
+    "fps": 8.333333333333334
+  },
+  "storyboard": "showcase_30s.json",
+  "fps": 25,
+  "frames": 750,
+  "video_duration_s": 30.0,
+  "video_sha256": "8937c68bbb0f109b238ef83c4c23d365d8e4d1f2e96906a9b924d29a67a93368",
+  "sampling": "nearest recorded actual qpos after each 20 ms decision; kinematics-only drawing of real games",
+  "git_head": "9556cf213c6c2c918f4bc53b64106339c1c09d1f",
+  "segments": [
+    {
+      "card": [
+        "RL-SwordNet A2",
+        "a learned policy strikes a named target and blocks some attacks",
+        "real evaluation games of frozen policies in MuJoCo, real time, referee outcomes on screen"
+      ],
+      "video_s": [
+        0.0,
+        2.0
+      ]
+    },
+    {
+      "clip": "media/a2_v5/v5s0_strike_right",
+      "tag": "BEFORE",
+      "video_s": [
+        2.0,
+        5.0
+      ],
+      "speed": 1,
+      "game_time_shown_s": [
+        0.0,
+        2.96
+      ],
+      "game_end_s": 10.0,
+      "hold_on_last_state_s": 0.0,
+      "headline": "BEFORE: v5 seed 0 strikes the RIGHT target",
+      "caption": "NO HIT in the 10 s game",
+      "evaluation_on_screen": "evaluation: \"no hit\" in 40/40 games of this cell",
+      "states_sha256": "881664e3a81ebc1322f2a42ac0c714cd8663ab0a5f563efa6c24000835646648",
+      "left_robot_a1": "main_v5_s0/defend/u02840",
+      "right_robot_a2": "static common guard",
+      "policy_slot": "a1",
+      "roles": {
+        "a1": "policy",
+        "a2": "static"
+      },
+      "actions": {
+        "a1": "mean",
+        "a2": "static"
+      },
+      "public_goal": "right",
+      "contact": "shared",
+      "physics": "shared",
+      "seed": 12345,
+      "status": "timeout",
+      "outcome": "timeout",
+      "kind": "timeout",
+      "checkpoints": {
+        "main_v5_s0/defend/u02840": {
+          "path": "outputs/a2_runs/main_v5_s0/defend/pool/u02840.pt",
+          "sha256": "12b7a7e09a244dd61ffbb02b63281f2310481e913bd52858d6da4002f94ab204"
+        }
+      },
+      "evaluation": {
+        "file": "outputs/a2_eval/v5_final/strike_det_s0.json",
+        "evaluated_checkpoint": "outputs/a2_runs/main_v5_s0/defend/pool/u02840.pt",
+        "cell": "same policy, public goal and physics; both slots",
+        "games": 40,
+        "outcomes": {
+          "timeout": 40
+        },
+        "most_common": "timeout",
+        "games_vs_this_opponent": 40,
+        "outcomes_vs_this_opponent": {
+          "timeout": 40
+        },
+        "row": {
+          "opponent": null,
+          "slot": "a1",
+          "seed": 12345,
+          "kind": "timeout",
+          "outcome": "timeout",
+          "time_s": 10.0
+        },
+        "clip_outcome": "timeout",
+        "rate": "40/40",
+        "rate_vs_this_opponent": "40/40",
+        "typical": true,
+        "reproduces_evaluation_game": true
+      }
+    },
+    {
+      "clip": "media/a2_v6b/v6bs0_strike_right",
+      "tag": "AFTER",
+      "video_s": [
+        5.0,
+        9.6
+      ],
+      "speed": 1,
+      "game_time_shown_s": [
+        0.0,
+        3.814
+      ],
+      "game_end_s": 3.814,
+      "hold_on_last_state_s": 0.75,
+      "headline": "AFTER: v6b seed 0 strikes the RIGHT target",
+      "caption": "HIT: the policy enters the RIGHT target at 3.81 s",
+      "evaluation_on_screen": "evaluation: \"hit\" in 40/40 games of this cell",
+      "states_sha256": "ec282d1ffdb7758aa9792c90892ade67a0d0c6b9154aebd5144c4c8105d3b31a",
+      "left_robot_a1": "main_v6b_s0/defend/u01590",
+      "right_robot_a2": "static common guard",
+      "policy_slot": "a1",
+      "roles": {
+        "a1": "policy",
+        "a2": "static"
+      },
+      "actions": {
+        "a1": "mean",
+        "a2": "static"
+      },
+      "public_goal": "right",
+      "contact": "shared",
+      "physics": "shared",
+      "seed": 12345,
+      "status": "target_win",
+      "outcome": "hit_win",
+      "kind": "hit_win",
+      "checkpoints": {
+        "main_v6b_s0/defend/u01590": {
+          "path": "outputs/a2_runs/main_v6b_s0/defend/pool/u01590.pt",
+          "sha256": "e6e3107e9a9c5cbd2348e49847c06d4ca391d9fb31c38a8fb6359fcfbe0a70d3"
+        }
+      },
+      "evaluation": {
+        "file": "outputs/a2_eval/v6b_u1600/strike_det_s0.json",
+        "evaluated_checkpoint": "outputs/a2_runs/main_v6b_s0/defend/pool/u01590.pt",
+        "cell": "same policy, public goal and physics; both slots",
+        "games": 40,
+        "outcomes": {
+          "hit_win": 40
+        },
+        "most_common": "hit_win",
+        "games_vs_this_opponent": 40,
+        "outcomes_vs_this_opponent": {
+          "hit_win": 40
+        },
+        "row": {
+          "opponent": null,
+          "slot": "a1",
+          "seed": 12345,
+          "kind": "hit_win",
+          "outcome": "hit_win",
+          "time_s": 3.814
+        },
+        "clip_outcome": "hit_win",
+        "rate": "40/40",
+        "rate_vs_this_opponent": "40/40",
+        "typical": true,
+        "reproduces_evaluation_game": true
+      }
+    },
+    {
+      "clip": "media/a2_v6b/v6bs0_strike_left",
+      "tag": null,
+      "video_s": [
+        9.6,
+        12.2
+      ],
+      "speed": 1,
+      "game_time_shown_s": [
+        0.0,
+        1.371
+      ],
+      "game_end_s": 1.371,
+      "hold_on_last_state_s": 1.19,
+      "headline": "v6b seed 0 strikes the LEFT target",
+      "caption": "HIT: the policy enters the LEFT target at 1.37 s",
+      "evaluation_on_screen": "evaluation: \"hit\" in 40/40 games of this cell",
+      "states_sha256": "11673ce78c27eb40f4a8ccf8354158742fb3acf9e1e04536ac1a975cf3342a7c",
+      "left_robot_a1": "main_v6b_s0/defend/u01590",
+      "right_robot_a2": "static common guard",
+      "policy_slot": "a1",
+      "roles": {
+        "a1": "policy",
+        "a2": "static"
+      },
+      "actions": {
+        "a1": "mean",
+        "a2": "static"
+      },
+      "public_goal": "left",
+      "contact": "shared",
+      "physics": "shared",
+      "seed": 12345,
+      "status": "target_win",
+      "outcome": "hit_win",
+      "kind": "hit_win",
+      "checkpoints": {
+        "main_v6b_s0/defend/u01590": {
+          "path": "outputs/a2_runs/main_v6b_s0/defend/pool/u01590.pt",
+          "sha256": "e6e3107e9a9c5cbd2348e49847c06d4ca391d9fb31c38a8fb6359fcfbe0a70d3"
+        }
+      },
+      "evaluation": {
+        "file": "outputs/a2_eval/v6b_u1600/strike_det_s0.json",
+        "evaluated_checkpoint": "outputs/a2_runs/main_v6b_s0/defend/pool/u01590.pt",
+        "cell": "same policy, public goal and physics; both slots",
+        "games": 40,
+        "outcomes": {
+          "hit_win": 40
+        },
+        "most_common": "hit_win",
+        "games_vs_this_opponent": 40,
+        "outcomes_vs_this_opponent": {
+          "hit_win": 40
+        },
+        "row": {
+          "opponent": null,
+          "slot": "a1",
+          "seed": 12345,
+          "kind": "hit_win",
+          "outcome": "hit_win",
+          "time_s": 1.371
+        },
+        "clip_outcome": "hit_win",
+        "rate": "40/40",
+        "rate_vs_this_opponent": "40/40",
+        "typical": true,
+        "reproduces_evaluation_game": true
+      }
+    },
+    {
+      "clip": "media/a2_v6b/v6bs0_strike_upper",
+      "tag": null,
+      "video_s": [
+        12.2,
+        14.799999999999999
+      ],
+      "speed": 1,
+      "game_time_shown_s": [
+        0.0,
+        1.303
+      ],
+      "game_end_s": 1.303,
+      "hold_on_last_state_s": 1.26,
+      "headline": "v6b seed 0 strikes the UPPER target",
+      "caption": "HIT: the policy enters the UPPER target at 1.30 s",
+      "evaluation_on_screen": "evaluation: \"hit\" in 40/40 games of this cell",
+      "states_sha256": "4eb2ff9b7e66afa76f90ba0f6a78cf991180d896eddcbb796e3a536cf3dca8a4",
+      "left_robot_a1": "main_v6b_s0/defend/u01590",
+      "right_robot_a2": "static common guard",
+      "policy_slot": "a1",
+      "roles": {
+        "a1": "policy",
+        "a2": "static"
+      },
+      "actions": {
+        "a1": "mean",
+        "a2": "static"
+      },
+      "public_goal": "upper",
+      "contact": "shared",
+      "physics": "shared",
+      "seed": 12345,
+      "status": "target_win",
+      "outcome": "hit_win",
+      "kind": "hit_win",
+      "checkpoints": {
+        "main_v6b_s0/defend/u01590": {
+          "path": "outputs/a2_runs/main_v6b_s0/defend/pool/u01590.pt",
+          "sha256": "e6e3107e9a9c5cbd2348e49847c06d4ca391d9fb31c38a8fb6359fcfbe0a70d3"
+        }
+      },
+      "evaluation": {
+        "file": "outputs/a2_eval/v6b_u1600/strike_det_s0.json",
+        "evaluated_checkpoint": "outputs/a2_runs/main_v6b_s0/defend/pool/u01590.pt",
+        "cell": "same policy, public goal and physics; both slots",
+        "games": 40,
+        "outcomes": {
+          "hit_win": 40
+        },
+        "most_common": "hit_win",
+        "games_vs_this_opponent": 40,
+        "outcomes_vs_this_opponent": {
+          "hit_win": 40
+        },
+        "row": {
+          "opponent": null,
+          "slot": "a1",
+          "seed": 12345,
+          "kind": "hit_win",
+          "outcome": "hit_win",
+          "time_s": 1.303
+        },
+        "clip_outcome": "hit_win",
+        "rate": "40/40",
+        "rate_vs_this_opponent": "40/40",
+        "typical": true,
+        "reproduces_evaluation_game": true
+      }
+    },
+    {
+      "clip": "media/a2_v6b/v6bs0_defend_upper",
+      "tag": null,
+      "video_s": [
+        14.8,
+        19.8
+      ],
+      "speed": 1,
+      "game_time_shown_s": [
+        0.0,
+        4.96
+      ],
+      "game_end_s": 8.0,
+      "hold_on_last_state_s": 0.0,
+      "headline": "v6b seed 0 defends its UPPER target",
+      "caption": "DEFENDED: no hit in the 8 s drill, blades in contact from 0.58 s",
+      "evaluation_on_screen": "evaluation: defended in 24/42 games of this cell; \"no hit, blade contact\" in 24/42 (3/14 vs this attacker)",
+      "states_sha256": "b71a0ec5f652787374e359211b4d50fc8f8d0323add45ec954cff92b67aad4f5",
+      "left_robot_a1": "main_v6b_s0/defend/u01590",
+      "right_robot_a2": "main_v2_s0/strike/latest",
+      "policy_slot": "a1",
+      "roles": {
+        "a1": "defender",
+        "a2": "attacker"
+      },
+      "actions": {
+        "a1": "mean",
+        "a2": "sampled"
+      },
+      "public_goal": "upper",
+      "contact": "c2",
+      "physics": "contact_candidate_bladeguard_solref_0.003_1",
+      "seed": 777,
+      "status": "timeout",
+      "outcome": "timeout",
+      "kind": "block",
+      "checkpoints": {
+        "main_v6b_s0/defend/u01590": {
+          "path": "outputs/a2_runs/main_v6b_s0/defend/pool/u01590.pt",
+          "sha256": "e6e3107e9a9c5cbd2348e49847c06d4ca391d9fb31c38a8fb6359fcfbe0a70d3"
+        },
+        "main_v2_s0/strike/latest": {
+          "path": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+          "sha256": "3069244fe1900dc6b4ca947dc9368d2b75823bf673d0d1b04973d85841ffbb1e"
+        }
+      },
+      "evaluation": {
+        "file": "outputs/a2_eval/v6b_u1600/gate_c2_v2attackers.json",
+        "evaluated_checkpoint": "outputs/a2_runs/main_v6b_s0/defend/pool/u01590.pt",
+        "cell": "same policy, public goal and physics; both slots, all attackers",
+        "games": 42,
+        "outcomes": {
+          "block": 24,
+          "ambig": 10,
+          "hit": 5,
+          "void": 3
+        },
+        "most_common": "block",
+        "games_vs_this_opponent": 14,
+        "outcomes_vs_this_opponent": {
+          "ambig": 6,
+          "hit": 5,
+          "block": 3
+        },
+        "row": {
+          "opponent": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+          "slot": "a1",
+          "seed": 777,
+          "kind": "block",
+          "outcome": "timeout",
+          "time_s": 8.0
+        },
+        "clip_outcome": "block",
+        "rate": "24/42",
+        "rate_vs_this_opponent": "3/14",
+        "typical": true,
+        "reproduces_evaluation_game": true
+      }
+    },
+    {
+      "clip": "media/a2_v6b/v6bs2_defend_right",
+      "tag": null,
+      "video_s": [
+        19.8,
+        24.8
+      ],
+      "speed": 1,
+      "game_time_shown_s": [
+        0.0,
+        4.96
+      ],
+      "game_end_s": 8.0,
+      "hold_on_last_state_s": 0.0,
+      "headline": "v6b seed 2 defends its RIGHT target",
+      "caption": "DEFENDED: no hit in the 8 s drill, blades in contact from 1.09 s",
+      "evaluation_on_screen": "evaluation: defended in 22/42 games of this cell; \"no hit, blade contact\" in 12/42 (11/14 vs this attacker)",
+      "states_sha256": "ff54a6357ad6b9132a4e12f7fe482d38a08028113e4370f7c06b74d528af9dfd",
+      "left_robot_a1": "main_v6b_s2/defend/u01560",
+      "right_robot_a2": "main_v2_s2/strike/latest",
+      "policy_slot": "a1",
+      "roles": {
+        "a1": "defender",
+        "a2": "attacker"
+      },
+      "actions": {
+        "a1": "mean",
+        "a2": "sampled"
+      },
+      "public_goal": "right",
+      "contact": "c2",
+      "physics": "contact_candidate_bladeguard_solref_0.003_1",
+      "seed": 777,
+      "status": "timeout",
+      "outcome": "timeout",
+      "kind": "block",
+      "checkpoints": {
+        "main_v6b_s2/defend/u01560": {
+          "path": "outputs/a2_runs/main_v6b_s2/defend/pool/u01560.pt",
+          "sha256": "4ae96063541d05afda19c29043cddb5d7a87654c95f8773cdcb521a338d0f5dc"
+        },
+        "main_v2_s2/strike/latest": {
+          "path": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+          "sha256": "8d292cca009595917170ca0eaf6b9e06d6b7ca58e4f2423554290e4adaa238a3"
+        }
+      },
+      "evaluation": {
+        "file": "outputs/a2_eval/v6b_u1600/gate_c2_v2attackers.json",
+        "evaluated_checkpoint": "outputs/a2_runs/main_v6b_s2/defend/pool/u01560.pt",
+        "cell": "same policy, public goal and physics; both slots, all attackers",
+        "games": 42,
+        "outcomes": {
+          "block": 12,
+          "ambig": 11,
+          "foulB": 10,
+          "void": 6,
+          "hit": 3
+        },
+        "most_common": "block",
+        "games_vs_this_opponent": 14,
+        "outcomes_vs_this_opponent": {
+          "block": 11,
+          "hit": 2,
+          "ambig": 1
+        },
+        "row": {
+          "opponent": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+          "slot": "a1",
+          "seed": 777,
+          "kind": "block",
+          "outcome": "timeout",
+          "time_s": 8.0
+        },
+        "clip_outcome": "block",
+        "rate": "12/42",
+        "rate_vs_this_opponent": "11/14",
+        "typical": true,
+        "reproduces_evaluation_game": true
+      }
+    },
+    {
+      "card": [
+        "Frozen evaluation",
+        "Targeted strike vs the static guard: hits / games per target",
+        "v5 seed 0, mean action, shared rules",
+        "LEFT 40/40     RIGHT 0/40     UPPER 0/40",
+        "v6b seeds 0, 1, 2, mean action, shared rules",
+        "LEFT 120/120     RIGHT 120/120     UPPER 120/120",
+        "v6b seeds 0, 1, 2, sampled actions, shared rules",
+        "LEFT 113/120     RIGHT 117/120     UPPER 117/120",
+        "Defence drills shown: defended / games of the cell",
+        "v6b seed 0 defends UPPER, C2 contact candidate, NOT the shared rules",
+        "24/42 defended (24 no hit, blade contact)",
+        "v6b seed 2 defends RIGHT, C2 contact candidate, NOT the shared rules",
+        "22/42 defended (12 no hit, blade contact)",
+        "all 9 cells of that evaluation (3 trained defenders x 3 targets): 124/378 defended",
+        "evaluation files: outputs/a2_eval/v5_final, outputs/a2_eval/v6b_u1600"
+      ],
+      "video_s": [
+        24.8,
+        30.0
+      ]
+    }
+  ]
+}

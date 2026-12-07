@@ -7,6 +7,27 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-07, 16:10: 30-second showcase reel
+
+![A2 showcase reel](../media/a2_v6b/showcase_30s.gif)
+
+`media/a2_v6b/showcase_30s.mp4` (30.0 s, 640x480; the GIF above is the same reel at lower frame rate). Every segment is a real evaluation game of a frozen policy, played in real time, with the policy, target, physics and the referee's outcome on screen.
+
+| Time | Segment | Outcome | How often in evaluation |
+|---|---|---|---|
+| 0-2 s | Title | | |
+| 2-5 s | Before: v5 seed 0 asked to strike the right target | no hit | no hit in 40/40 |
+| 5-9.6 s | After: v6b seed 0, right target | hit at 3.81 s | hit in 40/40 |
+| 9.6-12.2 s | v6b seed 0, left target | hit at 1.37 s | hit in 40/40 |
+| 12.2-14.8 s | v6b seed 0, upper target | hit at 1.30 s | hit in 40/40 |
+| 14.8-19.8 s | v6b seed 0 defends an upper attack (C2) | blade block | defended 24/42 |
+| 19.8-24.8 s | v6b seed 2 defends a right attack (C2) | blade block | defended 22/42, blade blocks 12/42 |
+| 24.8-30 s | Closing card with the evaluation numbers | | |
+
+Read the defence segments with care: both cells are defended in under 60 % of games (the rates are on screen), the right-side block of seed 2 works against one of the three attackers (11 of its 12 blocks), and both exist only under the C2 contact candidate. Under the shared rules those drills void.
+
+Rebuild: `sbatch --account=torch_pr_1066_general tools/a2_record.sbatch reel media/a2_v6b/showcase_30s.json` (storyboard in that json; `tools/a2_record.py` has a new `reel` step). The reel will be rebuilt from the final policies once v6c has been evaluated.
+
 ## 2026-12-07, 15:50: v6b defence evaluated; last training link switched to defence drills (v6c)
 
 **Frozen defence evaluation of the v6b snapshots** (same snapshots as the strike table below; C2 physics, the three first-stage attackers, 42 attacks per cell, defender uses the mean action). "Defended" = the attack is held off for the whole 8 s or the attacker fouls.

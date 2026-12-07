@@ -1,6 +1,6 @@
 """Record videos of frozen A2 policies playing real games in the shared environment.
 
-Three steps, because the compute nodes have no system OpenGL:
+Separate steps, because the compute nodes have no system OpenGL:
 
   play    (compute node) runs each game through the evaluators' own game functions
           (``sim.a2_eval._episode`` for strike/duel games, ``sim.a2_defence.game`` for
@@ -13,11 +13,15 @@ Three steps, because the compute nodes have no system OpenGL:
           physics and who plays which robot; the active public target is opaque,
           other regions faint. Outcome text is the referee's.
   summary stitches rendered clips into OUT_DIR/summary.mp4, a title card before each.
+  reel    (EGL) cuts recorded games into one short showcase video from a storyboard
+          file (see ``reel``): trimmed segments that keep policy, target, physics, the
+          referee's outcome and the evaluation rate on screen, plus text cards.
 
-Usage (from the repo root; tools/a2_record.sbatch runs all three):
+Usage (from the repo root; tools/a2_record.sbatch runs the first three, or the reel):
   python -m tools.a2_record play OUT_DIR [CLIP ...]
   MUJOCO_GL=egl python -m tools.a2_record render OUT_DIR [CLIP ...]
   python -m tools.a2_record summary OUT_DIR [CLIP ...]
+  MUJOCO_GL=egl python -m tools.a2_record reel STORYBOARD.json
 
 CLIP is a built-in name (the v3 README clips in ``CLIPS``), ``@FILE`` (one CLIP per
 line, '#' comments) or a spec written as one shell word:
@@ -85,7 +89,8 @@ KIND = {'block': 'no hit, blade contact', 'miss': 'no hit, no contact', 'foulB':
         'timeout': 'no hit', 'foul_win': 'opponent foul', 'foul_loss': 'own foul', 'invalid': 'void'}
 W, H, FPS, SPEED = 640, 480, 25, .5          # 25 fps at half speed = one frame per 20 ms decision
 MAX_SHOWN_S, HOLD_S, CARD_S = 6., 1.5, 5.
-GIF_MAX = 1.2e6                              # previews stay near the v3 README ones (largest 1.09 MB)
+GIF_MAX, REEL_GIF_MAX = 1.2e6, 3e6           # previews stay near the v3 README ones (largest 1.09 MB)
+DEFENDED = ('block', 'foulB', 'foulA', 'miss')    # drill classes counted as defended (tools/a2_defence_report.py)
 BAR, GOLD, PALE, WARN, GREY = (15, 22, 30), (255, 215, 130), (185, 225, 250), (255, 140, 100), (150, 160, 170)
 GOOD, BAD, MIXED = (150, 255, 160), (255, 150, 120), (255, 180, 120)
 
@@ -102,6 +107,12 @@ def label(path):
         return next(k for k, v in CKPT.items() if v == path)
     parts = Path(path).parts
     return '/'.join((*parts[parts.index('a2_runs')+1:][:2], Path(path).stem)) if 'a2_runs' in parts else Path(path).stem
+
+
+def short(name):
+    """'main_v6b_s0/defend/u01590' -> 'v6b seed 0' (run version and seed); other names unchanged."""
+    m = re.match(r'main_(\w+)_s(\d+)/', name)
+    return f'{m[1]} seed {m[2]}' if m else name
 
 
 # ------------------------------------------------------------------ clips
@@ -316,11 +327,13 @@ def with_defaults(g):
     return {**g, **{k: v for k, v in old.items() if k not in g}}
 
 
-def describe(g):
-    """The referee's result in words, and a colour: good, bad or mixed for the labelled policy."""
+def describe(g, cut=None):
+    """The referee's result in words, and a colour: good, bad or mixed for the labelled policy.
+    ``cut`` replaces the note that a clip shows only the first MAX_SHOWN_S of a longer game."""
     t, res, drill, slot = g['game_end_s'], g['outcome'], g['game'] == 'defend', g['policy_slot']
     names = {'a1': g['left_robot_a1'], 'a2': g['right_robot_a2']}
-    cut = f' (first {MAX_SHOWN_S:.0f} s shown)' if t > MAX_SHOWN_S else ''
+    if cut is None:
+        cut = f' (first {MAX_SHOWN_S:.0f} s shown)' if t > MAX_SHOWN_S else ''
     touch = g.get('first_weapon_contact_s')
     if res == 'invalid':
         why = ', '.join(g['fault'] or [])
@@ -408,17 +421,88 @@ def writer(path):
                               ffmpeg_params=['-threads', '2', '-movflags', '+faststart', '-pix_fmt', 'yuv420p'])
 
 
-def render(out_dir, names):
-    import mujoco
-    from PIL import Image, ImageDraw
-    from sim.a1_triangle_video import REGION_COLORS
+class Stage:
+    """Draws recorded states in the A1 video style: fixed camera, and the target spheres on the robot that owns
+    them for every robot that can score on them (the active public target opaque, other regions faint)."""
+    def __init__(self):
+        import mujoco
+        from sim.a1_triangle_video import REGION_COLORS
+        self.mujoco, self.colours = mujoco, REGION_COLORS
+        self.m = mujoco.MjModel.from_binary_path(str(SCENE/'scene.mjb'))
+        self.m.vis.global_.offwidth, self.m.vis.global_.offheight = W, H
+        self.d = mujoco.MjData(self.m)
+        self.option = mujoco.MjvOption()
+        self.option.geomgroup[3] = 0
+        self.option.sitegroup[:] = 0
+        self.renderer = mujoco.Renderer(self.m, height=H, width=W)
 
-    m = mujoco.MjModel.from_binary_path(str(SCENE/'scene.mjb'))
-    m.vis.global_.offwidth, m.vis.global_.offheight = W, H
-    rd = mujoco.MjData(m)
-    option = mujoco.MjvOption()
-    option.geomgroup[3] = 0
-    option.sitegroup[:] = 0
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self.renderer.close()
+
+    def image(self, g, qpos):
+        """Game ``g`` at the recorded state ``qpos`` as an RGB array (kinematics only)."""
+        mujoco, renderer, goal = self.mujoco, self.renderer, g['public_goal']
+        camera = mujoco.MjvCamera()
+        mujoco.mjv_defaultCamera(camera)
+        camera.lookat[:] = [g['base_distance_m']/2, 0., .8]
+        camera.azimuth, camera.elevation, camera.distance = 110, -18, 3.7
+        self.d.qpos[:] = qpos
+        self.d.qvel[:] = 0
+        mujoco.mj_forward(self.m, self.d)
+        renderer.update_scene(self.d, camera=camera, scene_option=self.option)
+        renderer.scene.flags[mujoco.mjtRndFlag.mjRND_SHADOW] = False
+        for attacker in (s for s in OTHER if g['roles'][s] in ('policy', 'attacker')):
+            for r, centre in zip(g['regions'], g['region_centers'][attacker]):
+                rgba = np.array(self.colours[r], dtype=np.float32)
+                rgba[3] = .5 if goal == r else (.08 if goal else .2)
+                k = renderer.scene.ngeom
+                mujoco.mjv_initGeom(renderer.scene.geoms[k], mujoco.mjtGeom.mjGEOM_SPHERE,
+                                    np.array([g['region_radius'], 0., 0.]), np.asarray(centre, float),
+                                    np.eye(3).reshape(-1), rgba)
+                renderer.scene.ngeom += 1
+        return renderer.render()
+
+
+def preview(frames, gif, limit, tries=((.5, 2), (.5, 3), (.5, 4))):
+    """GIF of ``frames``: the first (scale, frame step) of ``tries`` whose file is at most ``limit`` bytes, by
+    default half size with every 2nd, 3rd or 4th frame. Returns that pair, or None if the last one is too large."""
+    from PIL import Image
+    for scale, step in tries:
+        prev = [Image.fromarray(f).resize((round(W*scale), round(H*scale)), Image.LANCZOS) for f in frames[::step]]
+        prev = [p.convert('P', palette=Image.ADAPTIVE, colors=96) for p in prev]
+        prev[0].save(gif, save_all=True, append_images=prev[1:], duration=int(step*1000/FPS), loop=0, optimize=True)
+        if gif.stat().st_size <= limit:
+            return scale, step
+
+
+def card(lines, centred=False):
+    """A text frame. ``lines`` are (text, font size, colour), wrapped to the frame width."""
+    from PIL import Image, ImageDraw
+    img = Image.new('RGB', (W, H), BAR)
+    dr, rows = ImageDraw.Draw(img), []
+    for words, size, colour in lines:
+        line = ''
+        for word in [*words.split(' '), None]:      # greedy wrap to the frame width
+            longer = f'{line} {word}' if line else word
+            if word is not None and dr.textlength(longer, font=font(size)) <= W-48:
+                line = longer
+                continue
+            rows.append((line, size, colour))
+            line = word
+    y = (H-sum(int(size*1.5) for _, size, _ in rows))//2 if centred else 40
+    for line, size, colour in rows:
+        f = fit(dr, line, size, W-48)
+        dr.text(((W-dr.textlength(line, font=f))/2 if centred else 24, y), line, font=f, fill=colour)
+        y += int(size*1.5)
+    return np.asarray(img)
+
+
+def render(out_dir, names):
+    from PIL import Image, ImageDraw
+
     manifest_path = out_dir/'manifest.json'
     manifest = json.loads(manifest_path.read_text()) if manifest_path.exists() else {'schema_version': 1, 'videos': {}}
     meta = SCENE/'scene_meta.json'
@@ -434,36 +518,17 @@ def render(out_dir, names):
         'rules_version': json.loads(meta.read_text())['runtime_config']['rules_version'],
     })
     manifest.setdefault('checkpoints', {})
-    with mujoco.Renderer(m, height=H, width=W) as renderer:
+    with Stage() as stage:
         for name in names:
             g = load(out_dir, name)
             st = np.load(out_dir/f'{name}.states.npz')
             times, qpos = st['time_s'], st['qpos']
-            camera = mujoco.MjvCamera()
-            mujoco.mjv_defaultCamera(camera)
-            camera.lookat[:] = [g['base_distance_m']/2, 0., .8]
-            camera.azimuth, camera.elevation, camera.distance = 110, -18, 3.7
             shown = min(g['game_end_s'], MAX_SHOWN_S)
-            text, goal = texts(g), g['public_goal']
+            text = texts(g)
             frames = []
             for i in range(int(np.ceil(shown/SPEED*FPS))+1):
                 t_sim = min(i*SPEED/FPS, shown)
-                rd.qpos[:] = qpos[int(np.argmin(np.abs(times-t_sim)))]
-                rd.qvel[:] = 0
-                mujoco.mj_forward(m, rd)
-                renderer.update_scene(rd, camera=camera, scene_option=option)
-                renderer.scene.flags[mujoco.mjtRndFlag.mjRND_SHADOW] = False
-                # Regions are drawn on the robot that owns them, for every robot that can score on them.
-                for attacker in (s for s in OTHER if g['roles'][s] in ('policy', 'attacker')):
-                    for r, centre in zip(g['regions'], g['region_centers'][attacker]):
-                        rgba = np.array(REGION_COLORS[r], dtype=np.float32)
-                        rgba[3] = .5 if goal == r else (.08 if goal else .2)
-                        k = renderer.scene.ngeom
-                        mujoco.mjv_initGeom(renderer.scene.geoms[k], mujoco.mjtGeom.mjGEOM_SPHERE,
-                                            np.array([g['region_radius'], 0., 0.]), np.asarray(centre, float),
-                                            np.eye(3).reshape(-1), rgba)
-                        renderer.scene.ngeom += 1
-                img = Image.fromarray(renderer.render())
+                img = Image.fromarray(stage.image(g, qpos[int(np.argmin(np.abs(times-t_sim)))]))
                 dr = ImageDraw.Draw(img)
                 dr.rectangle((0, 0, W, 66), fill=BAR)
                 head = f"{text['title']} | {text['physics']}"
@@ -491,13 +556,7 @@ def render(out_dir, names):
                 for f in frames:
                     w.append_data(f)
             gif = out_dir/f'{name}.gif'                       # small inline preview for the README
-            for step in (2, 3, 4):                            # every 2nd frame, fewer if that is over GIF_MAX
-                prev = [Image.fromarray(f).resize((W//2, H//2), Image.LANCZOS) for f in frames[::step]]
-                prev = [p.convert('P', palette=Image.ADAPTIVE, colors=96) for p in prev]
-                prev[0].save(gif, save_all=True, append_images=prev[1:], duration=int(step*1000/FPS), loop=0,
-                             optimize=True)
-                if gif.stat().st_size <= GIF_MAX:
-                    break
+            preview(frames, gif, GIF_MAX)
             g.pop('region_centers')
             manifest['checkpoints'].update(g.pop('checkpoints'))
             manifest['videos'][name] = {**g, 'file': mp4.name, 'preview': gif.name, 'video_sha256': sha256(mp4),
@@ -516,7 +575,6 @@ def render(out_dir, names):
 def summary(out_dir, names):
     """OUT_DIR/summary.mp4: the rendered clips in the given order, each after a title card (no GL needed)."""
     import imageio.v2 as imageio
-    from PIL import Image, ImageDraw
 
     manifest_path = out_dir/'manifest.json'
     manifest = json.loads(manifest_path.read_text())
@@ -532,20 +590,9 @@ def summary(out_dir, names):
                      (f"this game{seed}: {text['caption']}", 15, text['colour']), ('', 8, GREY),
                      *((text[k], 13, PALE) for k in ('rate', 'cell', 'cell_vs') if text[k]),
                      *([(f"evaluation file: {g['evaluation']['file']}", 10, GREY)] if g['evaluation'] else [])]
-            img = Image.new('RGB', (W, H), BAR)
-            dr, y = ImageDraw.Draw(img), 40
-            for words, size, colour in lines:
-                line = ''
-                for word in [*words.split(' '), None]:      # greedy wrap to the frame width
-                    longer = f'{line} {word}' if line else word
-                    if word is not None and dr.textlength(longer, font=font(size)) <= W-48:
-                        line = longer
-                        continue
-                    dr.text((24, y), line, font=fit(dr, line, size, W-48), fill=colour)
-                    y, line = y+int(size*1.5), word
-            card = np.asarray(img)
+            title = card(lines)
             for _ in range(int(CARD_S*FPS)):
-                w.append_data(card)
+                w.append_data(title)
             with imageio.get_reader(str(out_dir/g['file'])) as clip:
                 for frame in clip:
                     w.append_data(frame)
@@ -557,11 +604,162 @@ def summary(out_dir, names):
     print('summary', f'{total/FPS:.1f}s', f'{mp4.stat().st_size/1e6:.2f}MB', *names, flush=True)
 
 
-if __name__ == '__main__':
-    cmd, out = sys.argv[1], Path(sys.argv[2])
+# ------------------------------------------------------------------ reel
+def numbers(eval_files, shown):
+    """Closing-card lines computed from evaluator outputs only: strike hits per target summed over the listed
+    sim.a2_eval files (consecutive files of one run version, action mode and physics are pooled over their seeds
+    and both slots), then the defended share of the evaluation cell of every drill among the games ``shown`` and of
+    all cells of those drill evaluations (every trained defender and target), so the choice of cells is visible."""
+    groups, lines, sources = [], [], [str(Path(f).parent) for f in eval_files]
+    for path in eval_files:
+        s = json.loads(Path(path).read_text())['summary']
+        version, _, seed = short(label(s['ckpt'])).partition(' seed ')
+        key = (version, s['deterministic'], s.get('physics', 'shared'))
+        if not groups or groups[-1][0] != key:
+            groups.append((key, [], Counter(), Counter()))
+        _, seeds, hits, games = groups[-1]
+        seeds.append(seed)
+        for case, tally in s['cases'].items():
+            kind, _, target = case.split('|')[0].partition('/')
+            if kind == 'strike' and target != 'free':
+                hits[target] += tally.get('hit_win', 0)
+                games[target] += sum(tally.values())
+    tint = lambda physics: PALE if physics == 'shared' else WARN
+    if groups:
+        lines.append(('Targeted strike vs the static guard: hits / games per target', 14, GOLD))
+    for (version, mean, physics), seeds, hits, games in groups:
+        lines += [(f"{version} seed{'s' * (len(seeds) > 1)} {', '.join(seeds)}, "
+                   f"{'mean action' if mean else 'sampled actions'}, {PHYSICS[physics]}", 12, tint(physics)),
+                  ('     '.join(f'{t.upper()} {hits[t]}/{games[t]}' for t in hits), 16, 'white')]
+    cells, whole = {}, {}
+    for g in shown:
+        if g['game'] == 'defend' and g['evaluation']:
+            ev, me = g['evaluation'], g['left_robot_a1' if g['policy_slot'] == 'a1' else 'right_robot_a2']
+            cells[me, g['public_goal'], g['contact']] = [
+                (f"{short(me)} defends {g['public_goal'].upper()}, {PHYSICS[g['contact']]}", 12, tint(g['contact'])),
+                (f"{sum(ev['outcomes'].get(k, 0) for k in DEFENDED)}/{ev['games']} defended"
+                 f" ({ev['outcomes'].get('block', 0)} {KIND['block']})", 16, 'white')]
+            sources.append(str(Path(ev['file']).parent))
+            whole[ev['file'], g['contact']] = None
+    for path, contact in whole:                      # every trained defender and target of that drill evaluation
+        from tools.a2_defence_report import kind as drill_kind
+        rows = [r for r in json.loads(Path(path).read_text())['games'] if r['defender'].endswith('.pt')
+                and r['attacker_mode'] == 'blind' and (r['physics'] == 'shared') == (contact == 'shared')]
+        whole[path, contact] = (
+            f"all {len({(r['defender'], r['goal']) for r in rows})} cells of that evaluation "
+            f"({len({r['defender'] for r in rows})} trained defenders x {len({r['goal'] for r in rows})} targets): "
+            f"{sum(drill_kind(r) in DEFENDED for r in rows)}/{len(rows)} defended", 12, tint(contact))
+    if cells:
+        lines += [('', 8, GREY), ('Defence drills shown: defended / games of the cell', 14, GOLD),
+                  *(line for cell in cells.values() for line in cell), *whole.values()]
+    return [*lines, ('', 8, GREY), ('evaluation files: ' + ', '.join(dict.fromkeys(sources)), 10, GREY)]
+
+
+def reel(storyboard):
+    """One showcase video cut from recorded games. ``storyboard`` is a JSON file {"segments": [...]} (other keys are
+    notes), paths relative to the working directory; the outputs take its name: NAME.mp4, NAME.manifest.json (source
+    game, shown part and evaluation rate of every segment) and NAME.gif (three-quarter size, half size if needed) if
+    that stays under REEL_GIF_MAX. Each segment has "seconds" of video and is one of
+      {"card": [LINE, ...]}          centred text, the first line large
+      {"clip": "DIR/CLIP"}           a game recorded by play (DIR/CLIP.game.json and .states.npz), shown from game
+                                     time "from" (default 0) at "speed" (default SPEED; 1 = real time) and then
+                                     held on its last state; an optional "tag" such as "BEFORE" leads the header
+      {"numbers": [EVAL.json, ...]}  closing card computed from evaluator outputs (see ``numbers``)
+    A game the referee ended (hit, foul, void) must reach that moment inside its segment; only a timeout may be
+    cut short, and the frame then says which part is shown. Policy version and seed, both robots, public target,
+    physics, speed, the referee's outcome and the evaluation rate stay on screen for the whole segment."""
+    from PIL import Image, ImageDraw
+
+    base = storyboard.with_suffix('')
+    frames, record, shown = [], [], []
+    with Stage() as stage:
+        for seg in json.loads(storyboard.read_text())['segments']:
+            n, at = round(seg['seconds']*FPS), len(frames)/FPS
+            if 'clip' not in seg:
+                if 'card' in seg:
+                    lines = [(t, *((28, GOLD), (18, 'white'), (13, PALE))[min(i, 2)]) for i, t in enumerate(seg['card'])]
+                else:
+                    lines = [(seg.get('title', 'Frozen evaluation'), 24, GOLD), ('', 8, GREY),
+                             *numbers(seg['numbers'], shown)]
+                frames += [card(lines, centred='card' in seg)]*n
+                record.append({'card': [t for t, _, _ in lines if t], 'video_s': [at, at+n/FPS]})
+                continue
+            g = with_defaults(json.loads(Path(seg['clip']+'.game.json').read_text()))
+            st = np.load(seg['clip']+'.states.npz')
+            speed, start, end = seg.get('speed', SPEED), seg.get('from', 0.), g['game_end_s']
+            stop = min(start+(n-1)*speed/FPS, end)
+            if g['status'] != 'timeout' and stop < end:
+                raise SystemExit(f"{seg['clip']}: the referee's outcome at {end} s is not reached, "
+                                 f"this segment needs {(end-start)/speed+1/FPS:.2f} s or more")
+            text, ev, drill, goal = texts(g), g['evaluation'], g['game'] == 'defend', g['public_goal']
+            caption, colour = describe(g, cut='')
+            me, foe = (short(x) for x in (g['left_robot_a1'], g['right_robot_a2'])[::1 if g['policy_slot'] == 'a1' else -1])
+            head = (f'{me} defends its {goal.upper()} target' if drill else f'{me} vs {foe}' if foe != STATIC else
+                    f"{me} strikes {f'the {goal.upper()} target' if goal else 'any target'}")
+            tag = f"{seg['tag']}: " if seg.get('tag') else ''
+            pace = 'real time' if speed == 1 else f'{speed:g}x speed'
+            part = '' if stop >= end else f' | game time {start:g}-{stop:g} s of {end:g} s shown'
+            rate = text['rate']
+            if rate and drill:
+                rate = (f"evaluation: defended in {sum(ev['outcomes'].get(k, 0) for k in DEFENDED)}/{ev['games']} games"
+                        f" of this cell; {rate.split(': ', 1)[1].replace(' games of this cell', '')}")
+            for i in range(n):
+                t = min(start+i*speed/FPS, end)
+                img = Image.fromarray(stage.image(g, st['qpos'][int(np.argmin(np.abs(st['time_s']-t)))]))
+                dr = ImageDraw.Draw(img)
+                dr.rectangle((0, 0, W, 74), fill=BAR)
+                f = fit(dr, tag+head, 16)
+                dr.text((9, 4), tag, font=f, fill=GOLD)
+                dr.text((9+dr.textlength(tag, font=f), 4), head, font=f, fill='white')
+                dr.text((9, 26), text['physics'], font=fit(dr, text['physics'], 12), fill=text['physics_colour'])
+                dr.text((9, 43), text['left'], font=fit(dr, text['left'], 11), fill=PALE)
+                dr.text((9, 57), text['right'], font=fit(dr, text['right'], 11), fill=PALE)
+                dr.rectangle((0, H-58, W, H), fill=BAR)
+                clock = f"{text['task']} | t = {t:5.2f} s | {pace}{part}"
+                dr.text((9, H-55), clock, font=fit(dr, clock, 12), fill=PALE)
+                reached = g['status'] == 'timeout' or t >= end-1e-9     # dim until the referee's moment is on screen
+                dr.text((9, H-38), caption, font=fit(dr, caption, 15), fill=colour if reached else GREY)
+                if rate:
+                    dr.text((9, H-17), rate, font=fit(dr, rate, 11), fill=PALE)
+                frames.append(np.asarray(img))
+            shown.append(g)
+            record.append({'clip': seg['clip'], 'tag': seg.get('tag'), 'video_s': [at, at+n/FPS], 'speed': speed,
+                           'game_time_shown_s': [start, round(stop, 3)], 'game_end_s': end,
+                           'hold_on_last_state_s': round(max(0., (n-1)/FPS-(end-start)/speed), 2), 'headline': tag+head,
+                           'caption': caption, 'evaluation_on_screen': rate,
+                           'states_sha256': sha256(seg['clip']+'.states.npz'),
+                           **{k: g.get(k) for k in ('left_robot_a1', 'right_robot_a2', 'policy_slot', 'roles', 'actions',
+                                                    'public_goal', 'contact', 'physics', 'seed', 'status', 'outcome',
+                                                    'kind', 'checkpoints', 'evaluation')}})
+    mp4, gif = Path(f'{base}.mp4'), Path(f'{base}.gif')
+    with writer(mp4) as w:
+        for f in frames:
+            w.append_data(f)
+    made = preview(frames, gif, REEL_GIF_MAX, ((.75, 3), (.75, 4), (.5, 2), (.5, 3), (.5, 4)))
+    if not made:
+        gif.unlink()                                 # no preview rather than one over the size limit
+    git = lambda *a: subprocess.run(['git', *a], capture_output=True, text=True, cwd=ROOT).stdout
+    Path(f'{base}.manifest.json').write_text(json.dumps({
+        'file': mp4.name, 'preview': made and {'file': gif.name, 'width': round(W*made[0]), 'fps': FPS/made[1]},
+        'storyboard': storyboard.name, 'fps': FPS,
+        'frames': len(frames), 'video_duration_s': round(len(frames)/FPS, 3), 'video_sha256': sha256(mp4),
+        'sampling': 'nearest recorded actual qpos after each 20 ms decision; kinematics-only drawing of real games',
+        'git_head': git('rev-parse', 'HEAD').strip(), 'segments': record}, indent=2, default=str)+'\n')
+    print('reel', mp4, f'{len(frames)/FPS:.1f}s', f'{mp4.stat().st_size/1e6:.2f}MB',
+          f'gif {gif.stat().st_size/1e6:.2f}MB {made}' if made else f'no gif (over {REEL_GIF_MAX/1e6:g} MB)', flush=True)
+
+
+def main(argv):
+    if argv[0] == 'reel':
+        return reel(Path(argv[1]))
+    cmd, out = argv[0], Path(argv[1])
     out.mkdir(parents=True, exist_ok=True)
-    args = expand(sys.argv[3:])
+    args = expand(argv[2:])
     if cmd == 'play':
         play(out, [parse(a) for a in args or CLIPS])
     else:
         {'render': render, 'summary': summary}[cmd](out, [a.split(',')[0] for a in args] or recorded(out))
+
+
+if __name__ == '__main__':
+    main(sys.argv[1:])
