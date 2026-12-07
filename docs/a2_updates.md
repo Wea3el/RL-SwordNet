@@ -34,7 +34,21 @@ What this shows:
 
 So with the current rules the 30 s clock is not what limits the bout: A2 bouts last about 0.4 to 2.5 s. Longer bouts with several exchanges need either policies that parry and then counter in the free match (training would have to make that pay, for example against opponents that rush), or the cumulative-score format, which keeps the bout going after a touch. A2 would have to be trained in that format: today's policies have only ever seen the bout end at the first touch.
 
-Videos of typical bouts (the first seed of each cell's most common ending) are being recorded into `media/a2_match30/` and will be linked here.
+Videos in [`media/a2_match30/`](../media/a2_match30/) (also `summary.mp4`, all five in one file). Each replays a bout from the table above by its seed (v6b final policies, both sampling actions, seed 0 always the left robot); each matches the measured bout's outcome and end time exactly. Clips play at half speed.
+
+| Clip | Bout | What happens |
+|---|---|---|
+| [m30_c2_s0_vs_s2.mp4](../media/a2_match30/m30_c2_s0_vs_s2.mp4) | seed 0 vs seed 2, C2 | both attack, blades meet at 0.42 s, seed 0 hits at 1.32 s (typical of 16 bouts) |
+| [m30_c2_s0_vs_s0.mp4](../media/a2_match30/m30_c2_s0_vs_s0.mp4) | seed 0 vs seed 0, C2 | blades meet at 0.56 s, left robot hits at 2.59 s |
+| [m30_c2_s2_vs_s2.mp4](../media/a2_match30/m30_c2_s2_vs_s2.mp4) | seed 2 vs seed 2, C2 | both rush, left robot touches first at 0.42 s, no blade contact |
+| [m30_shared_s0_vs_s2.mp4](../media/a2_match30/m30_shared_s0_vs_s2.mp4) | seed 0 vs seed 2, shared physics | first blade clash at 0.42 s voids the bout (penetration) |
+| [m30_c2_s0_vs_s1_longest.mp4](../media/a2_match30/m30_c2_s0_vs_s1_longest.mp4) | seed 0 vs seed 1, C2 | the longest bout: seed 0 misses at 0.64 s, comes back and scores at 4.78 s against the passive seed 1 |
+
+Seed 0 against seed 2 (C2): one attack each, one clash, bout over at 1.32 s:
+
+![seed 0 vs seed 2, 30 s match](../media/a2_match30/m30_c2_s0_vs_s2.gif)
+
+Recorded with `sbatch --account=torch_pr_1066_general tools/a2_record.sbatch media/a2_match30 @media/a2_match30/clips.txt` (job 25949591).
 
 ## 2026-12-07, 18:25: policies pushed
 

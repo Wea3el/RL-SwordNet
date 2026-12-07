@@ -1,0 +1,105 @@
+{
+ "left_robot_a1": "a2_v6b_s2_u01770",
+ "right_robot_a2": "a2_v6b_s2_u01770",
+ "public_goal": null,
+ "episode_s": 30.0,
+ "status": "target_win",
+ "outcome_for_a1": "hit_win",
+ "game_end_s": 0.422,
+ "entries": [
+  [
+   422,
+   "a1",
+   "left"
+  ]
+ ],
+ "fault": null,
+ "fouls": [],
+ "foul_contacts": [],
+ "region_centers": {
+  "a1": [
+   [
+    1.43,
+    -0.2,
+    0.93
+   ],
+   [
+    1.43,
+    0.2,
+    0.93
+   ],
+   [
+    1.43,
+    -0.0,
+    1.22
+   ]
+  ],
+  "a2": [
+   [
+    0.32,
+    0.2,
+    0.93
+   ],
+   [
+    0.32,
+    -0.2,
+    0.93
+   ],
+   [
+    0.32,
+    0.0,
+    1.22
+   ]
+  ]
+ },
+ "region_radius": 0.1,
+ "regions": [
+  "left",
+  "right",
+  "upper"
+ ],
+ "base_distance_m": 1.75,
+ "game": "duel",
+ "contact": "c2",
+ "physics": "contact_candidate_bladeguard_solref_0.003_1",
+ "policy_slot": "a1",
+ "roles": {
+  "a1": "policy",
+  "a2": "policy"
+ },
+ "actions": {
+  "a1": "sampled",
+  "a2": "sampled"
+ },
+ "seed": 12345,
+ "outcome": "hit_win",
+ "kind": "hit_win",
+ "winner": "a1",
+ "weapon_contact_ticks": 0,
+ "first_weapon_contact_s": null,
+ "checkpoints": {
+  "a2_v6b_s2_u01770": {
+   "path": "checkpoints/a2_v6b/a2_v6b_s2_u01770.pt",
+   "sha256": "268e8bcbaaaa90d6ce7751c922cb7dc31434b82a90a30da7434b24c79256f89b"
+  }
+ },
+ "evaluator": "sim.a2_eval._episode",
+ "evaluator_row": {
+  "slot": "a1",
+  "goal": null,
+  "opponent": "checkpoints/a2_v6b/a2_v6b_s2_u01770.pt",
+  "outcome": "hit_win",
+  "time_s": 0.422,
+  "fault": null,
+  "fouls": [],
+  "entries": [
+   [
+    422,
+    "a1",
+    "left"
+   ]
+  ]
+ },
+ "evaluation": null,
+ "spec": "m30_c2_s2_vs_s2,game=duel,policy=checkpoints/a2_v6b/a2_v6b_s2_u01770.pt,opponent=checkpoints/a2_v6b/a2_v6b_s2_u01770.pt,contact=c2,slot=a1,seed=12345,stochastic=1"
+}
