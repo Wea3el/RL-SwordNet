@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "name": "A1 complete-course opportunity definitions candidate v1",
+  "status": "candidate_definitions_pending_native_evidence",
+  "admitted_to_training": false,
+  "episode_s": 60,
+  "decision_dt_s": 0.02,
+  "start_delays_s": [0.0, 0.2, 0.4],
+  "continuous_cycle_gap_s": 0.2,
+  "reference_source": {
+    "filename": "a1_curriculum_v1.json",
+    "sha256": "29ade24a65a68236cf981f96ed2190fa9eef1a6c74ea606f409818be3ff01abc"
+  },
+  "interaction_profile": {
+    "filename": "shared_interaction_recovery_training_v2.json",
+    "sha256": "3f75c5d368fb9d164ea8ba5968dad74e59b490d9a5980f5c723747afa290ac97"
+  },
+  "templates": [
+    {"name": "common_left_single", "start_type": "common_initial", "reference_regions": ["left"]},
+    {"name": "common_right_single", "start_type": "common_initial", "reference_regions": ["right"]},
+    {"name": "common_upper_single", "start_type": "common_initial", "reference_regions": ["upper"]},
+    {"name": "teacher_left_single", "start_type": "teacher_prepared", "reference_regions": ["left"]},
+    {"name": "teacher_right_single", "start_type": "teacher_prepared", "reference_regions": ["right"]},
+    {"name": "common_left_right_continuous", "start_type": "common_initial", "reference_regions": ["left", "right"]},
+    {"name": "common_right_left_continuous", "start_type": "common_initial", "reference_regions": ["right", "left"]}
+  ],
+  "evidence_scope": {
+    "native_validation_status": "pending_for_each_exact_descriptor_and_physical_slot",
+    "upper_teacher_prepared_supported": false,
+    "topology_is_physical_admission": false,
+    "timing_tolerance_inherited": false,
+    "continuous_threat_after_first_settlement": "diagnostic_only_not_additional_match_reward",
+    "learner_observation_labels_added": false,
+    "learner_mask_restricted": false,
+    "learner_action_forced_during_interaction": false,
+    "action_rewards_added": false,
+    "mid_round_qpos_or_clock_reset": false
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "campaign_target_sim_seconds": 3600,
+  "extra_preparation_seconds": 0.1,
+  "name": "a1_entry_runtime_migration_lock_v1",
+  "parent": {
+    "archive_manifest_sha256": "633c21ee22e485de6351c575c8609797981100de485c58be38d2371218b6e9df",
+    "checkpoint_sha256": "1087fd556c8004a8976225d53382606df9bf0a6157ebd2c9d6e4481609297f70",
+    "completed_episodes": 32,
+    "completed_updates": 11,
+    "physical_budget": {
+      "aborted_attempts": 0,
+      "charged_budget_seconds": 963.8000000004413,
+      "completed_learning_physical_seconds": 960.0,
+      "measured_physical_seconds": 963.8000000004413,
+      "preparation_and_initialization_physical_seconds": 0.6000000000000003,
+      "unknown_attempt_reserved_seconds": 0.0
+    },
+    "source_identity_sha256": "d657a15f9145d6119f84f911603e9244b2577ffb0c5826db3d8e72762123a93b",
+    "summary_sha256": "7fdb208c46557a3db3916d586b2d1cea3f6a7403250da05a12fc145d49b1c430",
+    "weights_sha256": "18da3d094f838ff4d37a122b3f7d84b73958230c244723d7bedabf46cb4a7775"
+  },
+  "schema_version": 1,
+  "source_recovery": {
+    "accounting_sha256": "c5814b4604a1bd5073fe5590372e27a91660bf06e387b5d7615e7dafd601aa54"
+  }
+}

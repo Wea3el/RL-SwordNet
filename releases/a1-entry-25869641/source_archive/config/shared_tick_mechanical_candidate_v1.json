@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "shared_tick_mechanical_candidate_v1",
+  "status": "offline_candidate_not_adopted",
+  "safety_cost_per_agent": 0.25,
+  "mechanical_fault_scope": "existing_mechanical_stop_candidate_v1_complete_whitelist",
+  "priority": ["hard_numerical_or_evidence_error", "trusted_foul", "trusted_target_first_touch"],
+  "simultaneous_mechanical_handling": "preserve_trusted_match_result_and_add_common_cost",
+  "mechanical_attribution": "none_common_cost",
+  "training_admission": false,
+  "live_runner_changed": false
+}

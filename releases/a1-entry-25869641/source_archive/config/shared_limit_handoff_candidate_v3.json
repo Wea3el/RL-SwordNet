@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "name": "shared_limit_handoff_candidate_v3",
+  "status": "isolated_candidate_not_adopted",
+  "physical_slots": ["a1", "a2"],
+  "control_period_s": 0.01,
+  "enabled_by_default": false,
+  "inputs": ["own_q", "own_qdot", "own_nominal_reference", "own_grip_jacobian", "own_horizontal_radial_direction", "same_servo_gravity_compensation", "own_requested_reference_rate"],
+  "excluded_inputs": ["opponent_action", "future_state", "score", "skill_name", "contact_force"],
+  "parameters": {
+    "reserve_rad": 0.35,
+    "prediction_s": 0.2,
+    "minimum_outward_speed_rad_s": 0.05,
+    "reference_speed_rad_s": 2.0,
+    "inward_reference_speed_rad_s": 0.5,
+    "radial_retreat_m_s": 0.1,
+    "lift_m_s": 0.0,
+    "jacobian_damping_m": 0.02,
+    "managed_reference_acceleration_rad_s2": 2.0,
+    "settle_actual_speed_rad_s": 0.1,
+    "settle_reference_error_rad": 0.05,
+    "settle_reference_speed_rad_s": 0.05,
+    "settle_dwell_s": 0.1,
+    "rejoin_position_error_rad": 0.0001,
+    "rejoin_rate_error_rad_s": 0.02,
+    "rejoin_dwell_s": 0.1
+  },
+  "anti_accumulation": "managed_goal_in_same_servo_torque_corridor; speed_and_acceleration_prevent_instant_projection; any_transient_corridor_excess_is_reported_not_hidden",
+  "rejoin_reference_semantics": "explicit_own_intended_rate; phase_error_excludes_one_nominal_step; same_equation_for_absolute_and_incremental_inputs",
+  "physical_limits_torques_scoring": "unchanged",
+  "scope": "shared_reference_control_and_rejoin_diagnostic_only_not_formal_training"
+}

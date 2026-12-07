@@ -1,0 +1,136 @@
+{
+  "planning_schema_version": 1,
+  "document_type": "a1_feedback_stage_requirements_not_runtime_curriculum",
+  "name": "A1 feedback learning next-stage requirements candidate v2",
+  "status": "planning_only_pending_integration_and_evidence",
+  "admitted_to_launch": false,
+  "runtime_compatible": false,
+  "must_not_pass_as_current_curriculum_argument": true,
+  "frozen_baseline_commit": "68e4afd13ac33a5e51937287a93125d244fd6127",
+  "preserve_existing_files": [
+    "config/a1_curriculum_v1.json",
+    "config/a1_cluster_stage_v1.json",
+    "config/mechanical_stop_candidate_v1.json"
+  ],
+  "objective": "Learn useful choices and timing from currently observable opponent motion; demonstrate independent attack and parry capability without an action-name incentive or a fixed alternating sequence.",
+  "required_runtime_flags": {
+    "strict_reward_contract": true
+  },
+  "reward_requirements": {
+    "source": "unchanged physical match settlement minus the existing separately recorded safety cost",
+    "additional_action_execution_reward": 0,
+    "additional_action_switch_reward": 0,
+    "additional_weapon_contact_reward": 0,
+    "additional_action_repetition_reward_or_penalty": 0,
+    "additional_survival_time_reward": 0,
+    "additional_attack_or_defence_role_reward": 0,
+    "forced_attack_defence_alternation": false,
+    "role_based_action_mask": false,
+    "retain_actual_ready_and_legal_graph_mask": true,
+    "terminal_rules_changed": false,
+    "safety_rules_changed": false,
+    "mechanical_stop_candidate_remains_candidate": true,
+    "guarantees_learned_quality": false
+  },
+  "exposure_proposal": {
+    "status": "unvalidated_proposal_not_an_accepted_physical_curriculum",
+    "block_rounds": 48,
+    "historical_selfplay_rounds": 24,
+    "open_target_attack_practice_rounds": 12,
+    "credible_threat_defence_practice_rounds": 12,
+    "semantics": "Practice labels describe opponent/scenario exposure, not commanded learner actions, extra rewards, hidden target rules or permission to change the mask.",
+    "balance_requirements": [
+      "exchange learner slots",
+      "cover left, right and upper target/threat opportunities",
+      "randomize permitted onset timing without exposing the future schedule",
+      "record actual exposure rather than treating planned proportions as completed trials"
+    ],
+    "scenario_manifest": null,
+    "new_runtime_curriculum": null,
+    "launch_budget": null,
+    "automatic_launch_or_resubmission": false
+  },
+  "before_next_candidate_launch": [
+    {
+      "id": "strict_runtime_reward_contract",
+      "status": "guard_synthetic_checks_passed_native_next_stage_pending",
+      "requirements": [
+        "Explicitly enable --strict-reward-contract; its legacy default-off mode is not sufficient for this candidate.",
+        "Check actual runtime reward components, not only configuration declarations.",
+        "Reject unknown bonuses, nonterminal shaping, inconsistent settlement or action-dependent reward components.",
+        "Exercise allowed match settlements and the unchanged explicit safety candidate with positive and negative tests."
+      ],
+      "evidence": ["docs/a1_reward_guard_validation_20261203.json"]
+    },
+    {
+      "id": "physical_defence_opportunity",
+      "status": "not_yet_verified_for_this_proposal",
+      "requirements": [
+        "From the same declared initial conditions, a WAIT control is a genuine legal scoring threat.",
+        "At least one learner-callable legal parry path intercepts before entry and remains clean through complete attack, recovery and exit diagnostics.",
+        "Screen readily available counterhit paths from those same conditions; record legitimate first-hit counters separately and reject a claimed parry-training opportunity based solely on easy counterhit wins.",
+        "Do not claim that finite counterhit probes prove all possible counterattacks impossible.",
+        "Measure the observable cue, actual-ready gate, viable request window and physical interception; use no future script information or hidden mid-round reset.",
+        "Preserve late/wrong/no-response controls and failures; declare which states and directions remain uncovered."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "synchronized_common_readiness",
+      "status": "not_yet_verified_for_this_proposal",
+      "requirements": [
+        "Both families satisfy the same declared initial preparation condition before either policy receives a competitive action opportunity.",
+        "Specify and test preparation timing, bounded preparation failure and the common match clock without granting A1 extra hidden preparation or allowing A2 an early start.",
+        "Recheck the affected observations, reference state and initial-contact screening in selfplay and mixed A1/A2 execution."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "same_physical_input_semantics",
+      "status": "not_yet_verified_for_this_proposal",
+      "requirements": [
+        "For matched physical and own-executor states, A1 training and mixed-duel encoders produce the same features, legal masks and frozen-policy distributions.",
+        "Both policies read one completed physical-state snapshot before either action is applied.",
+        "Do not expose opponent skill IDs, future actions, policy identity, private targets or reference schedules.",
+        "Use the same local-frame, normalization, command-history and public-target semantics; keep A2 continuous outputs distinct from A1 graph IDs."
+      ],
+      "evidence": []
+    },
+    {
+      "id": "new_identity_and_short_run_contract",
+      "status": "pending_integration",
+      "requirements": [
+        "Create a separate executable curriculum only after its scenario evidence exists; this requirements file is never that curriculum.",
+        "Bind changed source, curriculum, preparation and observation contracts to a new explicit identity.",
+        "Reject exact resume of a baseline checkpoint across changed source/configuration/reward-guard identity; do not bypass this check. Any separately supported weight-only initialization must be an explicitly recorded migration, not claimed optimizer/RNG continuation.",
+        "Verify technical sampling, reward checks, update and full-state restoration for the new identity before broader rollout.",
+        "Keep learned capability testing after the short learning stage; do not require an untrained policy to pass learned-response tests before it can train."
+      ],
+      "evidence": []
+    }
+  ],
+  "after_short_stage_learned_capability_gates": {
+    "status": "pending_training_not_a_pretraining_ability_requirement",
+    "quantitative_thresholds": "not_frozen_here; define before inspecting the new stage results, with no invented physical detector thresholds",
+    "requirements": [
+      "Freeze weights and evaluate legal attack and genuine parry separately by direction, target and slot; counterattack-first is not a parry certificate.",
+      "Use same-prefix opponent branches, unseen randomized onset and legal nonthreatening motion to distinguish useful response from fixed timing.",
+      "Compare conditional action distributions at comparable own states/masks and repeated closed-loop outcomes; a single different stochastic action is not evidence.",
+      "Compare with explicit legal no-opponent-feedback controls; report actual choice time, interception time, long busy locks, repeated ineffective paths and recovery.",
+      "Retain all failures, timeouts, fouls and safety events; a wall-budget truncation is not silently a lost fight or a successful defence.",
+      "Separate diagnostic full-window outcomes from immutable first-hit match results and free-duel performance from public-target practice.",
+      "Use results to decide further training versus repairing missing physical opportunities; reward correctness alone does not certify learning."
+    ],
+    "evidence": []
+  },
+  "a2_and_final_comparison": {
+    "holdout_a2_is_not_a_training_template": true,
+    "future_action_or_target_leakage": false,
+    "requirements": [
+      "Preserve separately trained frozen A1/A2 baselines and shared physics, clocks, observations and outcome definitions.",
+      "Treat repeated A2-directed tuning as development exposure, not unseen final evaluation.",
+      "Any cross-family adaptation is a separately declared experiment with comparable exposure and budget plus fresh holdout opponents.",
+      "Revalidate changed common contracts for both families before claiming a fair final comparison."
+    ]
+  }
+}

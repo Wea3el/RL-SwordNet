@@ -1,0 +1,42 @@
+{
+  "schema_version": 2,
+  "name": "A1-Lite balanced formal-training curriculum candidate",
+  "status": "candidate_not_approved",
+  "admitted_to_training": false,
+  "episode_s": 60,
+  "block_rounds": 48,
+  "selfplay_pairs": 12,
+  "passive_pairs_per_region": 2,
+  "defence_pairs_per_region": 3,
+  "attack_regions": ["left", "right", "upper"],
+  "defence_regions": ["left", "right"],
+  "train_delays_s": [0.0],
+  "max_stage_rounds": 20000,
+  "max_stage_updates": 10000,
+  "max_stage_wall_seconds": 86400,
+  "target_charged_physics_seconds": 21600,
+  "reference_source": {
+    "filename": "a1_curriculum_v1.json",
+    "sha256": "29ade24a65a68236cf981f96ed2190fa9eef1a6c74ea606f409818be3ff01abc"
+  },
+  "required_identity": {
+    "package_manifest_sha256": "1dc6b4f2d68d998523d668bf999877a0e9a1798505e8a4f2667439b975b57e9a",
+    "attack_patch_sha256": "544bf740fa9ac03e3b3b00bc5a73b032afe000c9c0093d4f6b3f767f66e21f4b",
+    "action_subset_sha256": "019f393efecf11a761ad85a08f864ee64b5ee54acb418993281d90dc3097aaa3",
+    "contact_profile_sha256": "f4bd22e81a2f4320f42a087ce38f38e03d6c13e06a4a6a0b784ff0ff1ff86995",
+    "mechanical_stop_policy_sha256": "47ff64d43309d1e9216648d00498c54a3fac39594d0d4710f2a6a5f1a01fa0cf",
+    "common_preparation_version": "common_native_preparation_v1",
+    "reward_contract_version": "shared_physical_reward_contract_v1"
+  },
+  "evidence_scope": {
+    "native_prelude_regions": ["left", "right"],
+    "native_prelude_learner_slots": ["a1"],
+    "native_prelude_start_delays_s": [0.0],
+    "upper_defence_isolation_validated": false,
+    "arbitrary_reaction_tolerance_validated": false,
+    "counterattack_shortcut_excluded": false,
+    "learned_feedback_validated": false,
+    "future_delay_randomization_requires_new_native_probe": true,
+    "deterministic_reference_timing_memorization_risk": true
+  }
+}

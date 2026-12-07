@@ -8,3 +8,7 @@ outputs/
 /MUJOCO_LOG.TXT
 /mjmodel.xml
 /mjmodel.mjb
+
+# Reconstructed byte-pinned scene and peer-test outputs (compressed parts are tracked).
+/releases/a1-entry-25869641/scene/scene.mjb
+/releases/a1-entry-25869641/peer-output/

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "name": "sword_contact_safety_cutoff_candidate_v2",
+  "version": "sword_contact_depth_safety_cutoff_candidate_v2",
+  "allowed_contact_categories": [
+    "cross_blade_arm_proxy_1_5",
+    "cross_blade_handle"
+  ],
+  "native_penetration_limit_m": 0.005
+}

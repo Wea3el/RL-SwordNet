@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "status": "development_graph_integration_not_training_admission",
+  "package_manifest_sha256": "1dc6b4f2d68d998523d668bf999877a0e9a1798505e8a4f2667439b975b57e9a",
+  "files_sha256": {
+    "scene.mjb": "0d15d650850306d089d1aac5c16acb3a453d38546dc4a949d9d45c4fe786b51d",
+    "scene_meta.json": "a64c12d81970b97f2c15e34b74d441a2687618bd620885b3a075bfb5a9c4d45d"
+  }
+}

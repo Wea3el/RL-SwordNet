@@ -1,0 +1,180 @@
+{
+ "guard_qpos_rad": [
+  4.117286121077266,
+  0.0300000000000005,
+  3.931674128503362,
+  1.316210258577243,
+  2.1617176655848804,
+  0.5442330935569359,
+  -0.3894359312546132
+ ],
+ "initial_guard": "upright_side_ready",
+ "scoring": {
+  "base_distance": 1.75,
+  "regions": {
+   "left": {
+    "center": [
+     0.32,
+     0.2,
+     0.93
+    ],
+    "radius": 0.1
+   },
+   "right": {
+    "center": [
+     0.32,
+     -0.2,
+     0.93
+    ],
+    "radius": 0.1
+   },
+   "upper": {
+    "center": [
+     0.32,
+     0.0,
+     1.22
+    ],
+    "radius": 0.1
+   }
+  }
+ },
+ "agents": {
+  "a1": {
+   "prefix": "a1_",
+   "qpos_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "dof_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "actuator_ids": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+   ],
+   "sites": {
+    "floor_mount": 2,
+    "mount_face": 3,
+    "shinai_grip": 9,
+    "shinai_tip": 10,
+    "shinai_pommel": 11,
+    "shinai_guard": 12,
+    "shinai_guard_near": 13,
+    "shinai_guard_far": 14
+   },
+   "placement": {
+    "position_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "quaternion_wxyz": [
+     1.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "a2": {
+   "prefix": "a2_",
+   "qpos_ids": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "dof_ids": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "actuator_ids": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13
+   ],
+   "sites": {
+    "floor_mount": 15,
+    "mount_face": 16,
+    "shinai_grip": 22,
+    "shinai_tip": 23,
+    "shinai_pommel": 24,
+    "shinai_guard": 25,
+    "shinai_guard_near": 26,
+    "shinai_guard_far": 27
+   },
+   "placement": {
+    "position_m": [
+     1.75,
+     0.0,
+     0.0
+    ],
+    "quaternion_wxyz": [
+     0.0,
+     0.0,
+     0.0,
+     1.0
+    ]
+   }
+  }
+ },
+ "source_hashes": {
+  "robot.xml": "71e3f1591dba7f7fae24ccd51c5518087900c4da9e68d98c0b928ef1bf0f2f24",
+  "scene.xml": "be8507bc148da1829144d80a51a5dac4474577a8adf5a8dd8328166a55cd2a78",
+  "meshes/End_effector_Block.stl": "fdfec52add1da009897cb1d6d5cee667674b3e28f3d780bc4b84e554541fdb09",
+  "sim/blade_geometry.py": "53ac97e28334befc5f699f9b63967eb01593e0cd456279852e63b00a9712488b",
+  "sim/assembly.py": "2919785b5066b775e3a3d9d7c71f7ec0fac4444a6fda8ad34b0f31f27969c904",
+  "assets/shinai_profile.json": "f5650cb66745cb6eb2d4dba48f6ea8aed8e4bea7d7b00e99ca93ac5469c0d78b"
+ },
+ "runtime_config": {
+  "schema_version": 1,
+  "base_distance_m": 1.75,
+  "physics_timestep_s": 0.001,
+  "control_period_s": 0.01,
+  "decision_period_s": 0.02,
+  "scoring_tip_radius_m": 0.01,
+  "illegal_contact_force_threshold_n": 0.5,
+  "penetration_limit_m": 0.005,
+  "hypothetical_limit_force_ceiling_nm": 0.1,
+  "diagnostic_actual_speed_rad_s": 2.0,
+  "diagnostic_tracking_error_rad": 0.5,
+  "minimum_blade_force_n": 0.1,
+  "minimum_blade_impulse_ns": 0.02,
+  "initial_hold_s": 0.75,
+  "final_hold_s": 0.75,
+  "profile": "pose_and_game_feasibility_motor_speed_and_tracking_are_diagnostics_not_certification",
+  "scoring": "native finite blade cylinders enter the unchanged virtual target; no skill/phase gate; first-touch round with same-physics-step double touch; shadow entries continue for whole-skill validation",
+  "rules_version": "whole_blade_first_touch_v2",
+  "explicit_integrator": "RK4",
+  "numerical_profile": "shared_rk4_1ms_candidate",
+  "numerical_profile_sha256": "2632a42f1cedadd2688a01d903ca2f6e096089e17ba6419900c90097ba5b563d"
+ }
+}

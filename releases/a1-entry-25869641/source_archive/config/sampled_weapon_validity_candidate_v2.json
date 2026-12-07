@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "name": "sampled_blade_solid_validity_candidate_v2",
+  "status": "local_research_candidate_not_admitted",
+  "physics_timestep_s": 0.001,
+  "legacy_penetration_limit_m": 0.005,
+  "blade_guard_hard_limit_m": 0.006,
+  "blade_guard_over_legacy_per_encounter_s": 0.01,
+  "encounter_separation_dwell_s": 0.01,
+  "blade_blade_rule": "finite_axis_core_exclusion_and_positive_geometric_normal_reaction_and_sampled_history",
+  "history_rule": "every_native_frame; no_force_selected_direction; unknown_retained_until_encounter_closes",
+  "jump_rule": "sum_endpoint_displacements_must_be_less_than_minimum_adjacent_sample_axis_distance",
+  "strict_surface_witness_equality_required": false,
+  "sampled_engineering_convention_only": true,
+  "complete_RK4_interval_certificate": false,
+  "hardware_or_compliance_certification": false,
+  "same_endpoint_between_sample_excursion_may_be_unobserved": true,
+  "reward_or_physics_change": false
+}

@@ -1,5 +1,14 @@
 # RL-SwordNet — A1 motion-library baseline
 
+## Frozen trained A1 for peer testing — 8 December 2026
+
+[A1 entry-25869641](releases/a1-entry-25869641/README.md) includes the verified
+48-update checkpoint, its exact runtime/source identity, the original compiled
+scene in checked compressed parts, and an inference-only testing entry point.
+It uses 30-second cumulative scoring. This is a tested research baseline, not
+a global-best policy claim or an already validated A1-versus-A2 comparison.
+The historical motion-materials release below remains unchanged.
+
 Two original-size, floor-fixed, seven-joint robot arms with 1.080 m shinai. **A1 will learn to select and time finite continuous skills; A2 will learn continuous joint-target increments.** Each family trains by self-play before frozen cross-play under the same physics, observations and rules.
 
 **Release status — 25 November 2026:** current motion materials, scoped validation evidence, a named-edge development adapter and training strategy. **Not a trained policy and not a new-bank PPO training release.** The retained five-action trainer is incompatible with this bank. Do not start unattended training from its historical commands.

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "name": "a1_entry_timing_exposure_candidate_v1",
+  "status": "bounded_training_candidate_not_capability_certificate",
+  "episode_s": 30.0,
+  "weight_denominator": 1200,
+  "category_share_percent": {"selfplay": 50, "credible_threat": 35, "passive": 15},
+  "passive_region_weight": {"left": 120, "right": 30, "upper": 30},
+  "group_weights": {
+    "selfplay": 600,
+    "attack:left": 120,
+    "attack:right": 30,
+    "attack:upper": 30,
+    "threat:single:left": 35,
+    "threat:single:right": 140,
+    "threat:single:upper": 140,
+    "threat:continuous:left": 105
+  },
+  "max_stage_rounds": 20000,
+  "sampling_account": "actual_interaction_ticks_of_complete_physical_slot_pairs",
+  "scope": "passive_target_exposure_only_preserve_original_timed_courses",
+  "learner_actions_forced": false,
+  "learner_observation_changed": false,
+  "learner_mask_changed": false,
+  "reward_changed": false,
+  "physical_rules_changed": false,
+  "old_checkpoint_exact_resume_allowed": false
+}

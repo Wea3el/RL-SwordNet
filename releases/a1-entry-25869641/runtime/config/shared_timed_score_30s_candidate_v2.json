@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "name": "shared_timed_score_30s_candidate_v2",
+  "scope": "local_candidate_implementation_and_validation_only",
+  "admitted_to_training": false,
+  "admitted_to_formal_comparison": false,
+  "episode_s": 30.0,
+  "scoring": "cumulative_points_without_pose_reset",
+  "target_hit": "one_point_to_hitter_continue",
+  "simultaneous_target_hit": "one_point_each_continue",
+  "attributable_ordinary_foul": "one_point_to_opponent_continue_when_safe",
+  "mechanical_safety": "reliable_causal_attribution_loss_else_unresolved_safety_abort",
+  "numerical_or_evidence_fault": "invalid_hard_stop",
+  "reward": "score_difference_increment_no_action_bonus_no_terminal_bonus",
+  "public_observation_version": "shared_timed_score_public_v1",
+  "shared_observation_size": 89,
+  "rearm": {
+    "clearance_m": 0.002,
+    "continuous_dwell_s": 0.02,
+    "foul_clear_dwell_s": 0.02,
+    "scope": "all_active_opponent_target_regions_per_attacker",
+    "hit_geometry": "unchanged"
+  },
+  "base_profile": {
+    "path": "config/shared_interaction_recovery_training_v2.json",
+    "sha256": "3f75c5d368fb9d164ea8ba5968dad74e59b490d9a5980f5c723747afa290ac97"
+  },
+  "checkpoint_transition": "explicit_weights_only_migration_not_exact_resume",
+  "physical_dynamics_action_library_and_continuous_action_size": "unchanged",
+  "foul_event_deduplication": "settled_physical_component_pair_until_20ms_geometric_release_v2"
+}

@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "name": "A1-Lite bounded 75/12.5/12.5 opponent exposure pilot",
+  "status": "candidate_exposure_not_capability_admission",
+  "episode_s": 60,
+  "block_rounds": 48,
+  "selfplay_pairs": 18,
+  "stage_max_rounds": 96,
+  "stage_max_wall_seconds": 7200,
+  "train_delays_s": [0.0, 0.4, 0.8, 1.2],
+  "required_identity": {
+    "package_manifest_sha256": "1dc6b4f2d68d998523d668bf999877a0e9a1798505e8a4f2667439b975b57e9a",
+    "attack_patch_sha256": "544bf740fa9ac03e3b3b00bc5a73b032afe000c9c0093d4f6b3f767f66e21f4b",
+    "action_subset_sha256": "019f393efecf11a761ad85a08f864ee64b5ee54acb418993281d90dc3097aaa3",
+    "contact_profile_sha256": "f4bd22e81a2f4320f42a087ce38f38e03d6c13e06a4a6a0b784ff0ff1ff86995",
+    "mechanical_stop_policy_sha256": "47ff64d43309d1e9216648d00498c54a3fac39594d0d4710f2a6a5f1a01fa0cf"
+  },
+  "references": {
+    "left": {
+      "name": "left",
+      "initial_node": "upright_side_ready",
+      "chain": [{"action_id": 25, "not_before_s": 0.0}, {"action_id": 1, "not_before_s": 3.6}, {"action_id": 26, "not_before_s": 17.0}],
+      "provenance": {
+        "summary_path": "outputs/a1_lite_left_small_ordered_recovery_v1/defended/summary.json",
+        "summary_sha256": "c0b178bb23ee018302c2de975b215e677820aa02c2cfdaf194a9ace07009a21d",
+        "scope": "Exact declared attacker chain has 25-second paired evidence; delay variants are exposure candidates, not inherited physical certificates"
+      }
+    },
+    "right": {
+      "name": "right",
+      "initial_node": "upright_side_ready",
+      "chain": [{"action_id": 21, "not_before_s": 0.0}, {"action_id": 3, "not_before_s": 2.4}, {"action_id": 24, "not_before_s": 9.1}],
+      "provenance": {
+        "summary_path": "outputs/a1_lite_right_high_native_v2/matched_right__a1/defended/summary.json",
+        "summary_sha256": "012dd7483585ca77a0528d465204397c6d20b76b6ab93530d720411a0ac09a10",
+        "scope": "Exact declared attacker chain has bilateral 25-second paired evidence; delay variants are exposure candidates"
+      }
+    },
+    "upper": {
+      "name": "upper",
+      "initial_node": "upright_side_ready",
+      "chain": [{"action_id": 11, "not_before_s": 0.0}, {"action_id": 5, "not_before_s": 2.4}, {"action_id": 13, "not_before_s": 13.78}],
+      "provenance": {
+        "summary_path": "outputs/a1_lite_right_high_native_v2/matched_high__a1/defended/summary.json",
+        "summary_sha256": "ccdaf45506f9f4b513ff4c1a4d8232e8a2983f3d427e28f12384d14c3fae4ce7",
+        "scope": "Exact declared attacker chain has bilateral 25-second paired evidence; delay variants are exposure candidates"
+      }
+    }
+  }
+}

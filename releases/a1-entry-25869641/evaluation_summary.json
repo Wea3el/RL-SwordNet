@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "release": "a1-entry-25869641",
+  "status": "current_tested_baseline_not_global_best",
+  "capability_certified": false,
+  "formal_comparison_admitted": false,
+  "checkpoint": {
+    "training_job": "25869641",
+    "boundary": "final_complete_update_boundary",
+    "checkpoint_sha256": "ce12b877c0f1a1b90563bc30e6c6f8bc4bc4cca847327d83379346931ae576a9",
+    "weights_sha256": "b03eb40e6e56c2672576fe03c7160eedb068d42524152967d81880258b1aceff",
+    "training_source_identity_sha256": "f89134fb4153ec56e54314a572e106727816597f31fb245973ab580f163b5afd",
+    "phase_updates": 48,
+    "phase_episodes": 138,
+    "counts_are_lifetime_training_totals": false,
+    "counts_are_training_duration": false,
+    "initial_weights_sha256": "18da3d094f838ff4d37a122b3f7d84b73958230c244723d7bedabf46cb4a7775",
+    "parent_phase_updates": 11,
+    "parent_phase_episodes": 32,
+    "initialization": "weights_only_migration_not_exact_resume"
+  },
+  "interface": {
+    "public_observation_size": 89,
+    "a1_feature_size": 181,
+    "discrete_action_count": 36,
+    "own_graph_state_private": true,
+    "physics_period_s": 0.001,
+    "control_period_s": 0.01,
+    "decision_period_s": 0.02,
+    "competitive_episode_s": 30.0,
+    "response_182_feature_candidate": false,
+    "a2_v6_85_observation_mapping_validated": false
+  },
+  "scene_distribution": {
+    "format": "gzip-parts-v1",
+    "part_count": 7,
+    "maximum_part_bytes": 33554432,
+    "compressed_size_bytes": 205625178,
+    "compressed_sha256": "678b0684dc6c9bdd74afea3921d07e0d22e15cd5f3f75bdfab8ab081e0f98458",
+    "restored_size_bytes": 518834912,
+    "restored_sha256": "0d15d650850306d089d1aac5c16acb3a453d38546dc4a949d9d45c4fe786b51d",
+    "preparation": "peer.py prepare-scene restores and validates the original compiled MJB",
+    "xml_recompilation_byte_identical": false,
+    "restored_mjb_git_ignored": true
+  },
+  "peer_inference": {
+    "exact_training_resume": false,
+    "gpu_required": false,
+    "selfplay_opponents": "frozen_A1_vs_frozen_A1_not_A2",
+    "output_files_must_be_new": true,
+    "original_cluster_runtime_location": "release.json:original_runtime",
+    "tested_local_runtime": {
+      "python": "3.13.11",
+      "torch": "2.7.0+cu128",
+      "inference_device": "cpu",
+      "numpy": "2.5.4",
+      "scipy": "1.16.3",
+      "mujoco": "3.4.0",
+      "pillow": "11.3"
+    }
+  },
+  "evaluation": {
+    "job": "25879052",
+    "version": "a1_entry_25869641_fixed_comparison_v1",
+    "source_report_sha256": "3aa97dc14c064aa5824965ed9e420f1034b701f63d2dd53162a3f4518956de59",
+    "status": "completed_fixed_paired_diagnostics",
+    "scope": "one-seed paired fixed-condition diagnostics, not a success-rate estimate or held-out capability certificate",
+    "base_seed": 911,
+    "fixed_conditions": 14,
+    "executed_runs": 28,
+    "executed_runs_are_all_full_matches": false,
+    "initial": {
+      "runs": 14,
+      "full_30s_matches": 12,
+      "safety_aborted": 2,
+      "observed_own_target_hit_points_including_aborted_runs": 13,
+      "observed_opponent_target_hit_points_including_aborted_runs": 8
+    },
+    "final": {
+      "runs": 14,
+      "full_30s_matches": 12,
+      "safety_aborted": 2,
+      "observed_own_target_hit_points_including_aborted_runs": 13,
+      "observed_opponent_target_hit_points_including_aborted_runs": 8
+    },
+    "complete_pairs": 12,
+    "complete_pairs_with_changed_net_score": 0,
+    "complete_pairs_with_changed_own_target_hit_points": 0,
+    "incomplete_pair_conditions": [
+      {"condition": "threat_upper", "learner_slot": "a2", "initial_status": "safety_aborted", "final_status": "safety_aborted"},
+      {"condition": "fixed_initial_opponent", "learner_slot": "a2", "initial_status": "safety_aborted", "final_status": "safety_aborted"}
+    ],
+    "opponents": ["passive graph opponent", "fixed reference graph threats", "fixed initial A1 graph policy"],
+    "policy_weights_updated_during_evaluation": false,
+    "source_and_input_files_unchanged": true,
+    "per_case_initial_state_hash_checked": false,
+    "initial_state_comparison": "shared_deterministic_reset_protocol_only_no_per_case_state_hash",
+    "defence_success_rate": null,
+    "defence_success_rate_reason": "No matched WAIT threat-validity baseline or complete interception/recovery proof; contact or zero score alone is not defence success.",
+    "a1_vs_continuous_a2_tested": false,
+    "stronger_than_initial_demonstrated": false,
+    "aborted_scores_are_match_outcomes": false,
+    "runtime": {"python": "3.12.15", "torch": "2.7.0+cpu", "numpy": "2.5.5", "mujoco": "3.4.0", "scipy": "1.18.1"}
+  },
+  "rules": {
+    "profile": "shared_timed_score_30s_contact_review_candidate_v3",
+    "final_competition_rule": false,
+    "scoring": "cumulative_valid_whole_blade_entry_points_without_pose_reset",
+    "simultaneous_valid_hits": "one_point_each_continue",
+    "hit_rearm_clearance_m": 0.002,
+    "hit_rearm_dwell_s": 0.02,
+    "foul_rearm_geometric_release_s": 0.02,
+    "attributed_foul": "one_point_to_opponent_continue_when_safe",
+    "ambiguous_ordinary_contact": "record_without_points_continue_only_if_native_safety_passes",
+    "training_reward": "score_difference_increment_only",
+    "safety_abort_match_outcome": null,
+    "blade_guard_solref": [0.01, 1.0],
+    "wesley_c2_blade_guard_solref": [0.003, 1.0],
+    "same_as_wesley_c2": false
+  },
+  "provenance": {
+    "action_library": "versioned_team_motion_curves_with_source_provenance",
+    "raw_ase_motion_data_included": false
+  },
+  "limitations": [
+    "No global-best claim or demonstrated score improvement over this phase's initial policy.",
+    "No general attack/defence capability certificate or held-out success-rate estimate.",
+    "No frozen A1-versus-continuous-A2 evaluation.",
+    "A2 v6 observation, normalization and control compatibility remains unvalidated.",
+    "Safety-aborted runs are not wins, losses or draws; their scores are diagnostic only.",
+    "The newer 182-feature response candidate and older parent-v22 development weights are different artifacts."
+  ]
+}

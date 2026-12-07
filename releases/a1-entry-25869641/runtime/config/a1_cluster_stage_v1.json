@@ -1,0 +1,47 @@
+{
+  "schema_version": 1,
+  "name": "a1_lite_coverage_stage_v1",
+  "status": "candidate_bounded_training_not_final_adoption",
+  "package": "assets/a1_pose_bank_v1",
+  "selected_configs": {
+    "contact_profile": "config/contact_candidate_10ms.json",
+    "attack_patch": "config/a1_lite_motion_patch_v2_candidate.json",
+    "action_subset": "config/a1_lite_subset_v1.json",
+    "mechanical_stop_policy": "config/mechanical_stop_candidate_v1.json",
+    "curriculum": "config/a1_curriculum_v1.json"
+  },
+  "episode_seconds": 60,
+  "episodes_per_update": 2,
+  "seed": 0,
+  "smoke": {
+    "first_updates": 1,
+    "resume_updates": 1,
+    "phase_wall_seconds": 600,
+    "allocation_wall_seconds": 1800
+  },
+  "stage": {
+    "additional_updates": 46,
+    "additional_rounds": 92,
+    "total_updates_including_smoke": 48,
+    "total_rounds_including_smoke": 96,
+    "trainer_wall_seconds": 6600,
+    "allocation_wall_seconds": 7200,
+    "automatic_resubmission": false
+  },
+  "resources": {
+    "account": "torch_pr_1066_general",
+    "tasks": 1,
+    "cpus": 2,
+    "memory_gib": 16,
+    "gpus": 0,
+    "root": "/scratch/lj2634/RL-SwordNet-A1"
+  },
+  "gates": [
+    "verified SSH host identity before transfer",
+    "clean exact commit and selected configuration bytes",
+    "new cluster CPU environment smoke and exact full-state resume",
+    "bounded stage results reviewed before any additional training",
+    "independent attack and defence evaluation; no action-name rewards",
+    "common A1/A2 contract and A2 retraining or finetuning before final comparison"
+  ]
+}

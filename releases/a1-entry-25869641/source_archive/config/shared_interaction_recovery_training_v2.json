@@ -1,0 +1,32 @@
+{
+  "schema_version": 2,
+  "name": "shared_interaction_recovery_research_training_v2",
+  "research_training_authorized": true,
+  "authorization_scope": "this_round_research_training_and_bounded_native_validation_only",
+  "final_competition_rules_adopted": false,
+  "learned_capability_certified": false,
+  "reward_contract": "shared_physical_reward_contract_v2_interaction",
+  "episode_s": 60.0,
+  "physical_slots": ["a1", "a2"],
+  "supported_kinds": ["graph", "mixed", "a2"],
+  "shared_observation_size": 83,
+  "physics_control_poses_and_action_rewards": "unchanged_except_explicit_A1_recovery_selector",
+  "policies": {
+    "validity": {
+      "path": "config/sampled_weapon_validity_candidate_v2.json",
+      "sha256": "20debd0314201efdf132bd4062e2268251b49d5e3144dba08bc738d7fd933e8d"
+    },
+    "manifold": {
+      "path": "config/contact_manifold_candidate_v1.json",
+      "sha256": "af182179d19fa3ab8b58422108aa2aadd6c10f7300b93c5658966ed9015180da"
+    },
+    "same_tick_mechanical": {
+      "path": "config/shared_tick_mechanical_candidate_v1.json",
+      "sha256": "9954e0c4eb64e12d7af581d5173f0aade2a13bf4ea3764dc1cbd99d8d26a0279"
+    },
+    "a1_recovery": {
+      "path": "config/a1_explicit_recovery_candidate_v1.json",
+      "sha256": "745819168026ce0ba7bfcff88dacf02d0455bb8a0652babdd30482e7f3d4671b"
+    }
+  }
+}

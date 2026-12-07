@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "name": "continuous_manifold_attribution_candidate_v1",
+  "status": "candidate_not_final_adopted",
+  "scope": "both_physical_robot_slots",
+  "changed_material_identity": "not_tracked_no_motion_blame",
+  "cross_robot_convention": "ambiguous_foul_both_minus_one_no_winner",
+  "self_and_floor_convention": "reliable_contact_owner_is_responsible",
+  "unreliable_event_provenance": "hard_evidence_or_numerical_error",
+  "material_matching_roundoff_m": 1e-9,
+  "physics_force_gates_and_rewards": "unchanged"
+}

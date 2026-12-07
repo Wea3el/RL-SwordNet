@@ -1,0 +1,144 @@
+{
+  "planning_schema_version": 1,
+  "document_type": "formal_training_resource_and_budget_plan_not_runtime_curriculum",
+  "status": "formal_training_planned_preflight_and_integration_outstanding",
+  "admitted_to_launch": false,
+  "runtime_compatible": false,
+  "must_not_pass_as_current_curriculum_argument": true,
+  "prerequisite_requirements": "config/a1_feedback_stage_v2_candidate.json",
+  "purpose": "Prepare an actual bounded learning campaign, not replace it with endless smoke tests or demand trained capability from an untrained policy.",
+  "frozen_baseline_commit": "68e4afd13ac33a5e51937287a93125d244fd6127",
+  "observed_baseline": {
+    "job_id": "25479950",
+    "rounds": 4,
+    "ppo_updates": 2,
+    "wall_seconds": 408,
+    "total_cpu_seconds": 348.591,
+    "allocated_cpus": 2,
+    "whole_job_max_rss_gib": 4.910266876220703,
+    "native_simulated_seconds": 212.313,
+    "scope": "Single-worker whole-job smoke, including startup and serialization; neither per-worker steady-state memory nor parallel scaling is established.",
+    "evidence": "/home/ubuntu/桌面/RL project/A1-cluster-results/job-25479950/review/infrastructure_audit.json"
+  },
+  "hpc": {
+    "account": "torch_pr_1066_general",
+    "account_evidence": "User supplied account listing and successful smoke; current remaining quota and concurrency limits still need live verification.",
+    "manual_partition": null,
+    "transfer_mode": "User uploads through their trusted logged-in connection; no automatic transfer or host-verification bypass.",
+    "gpus_requested": 0,
+    "simulation_backend": "current native CPU MuJoCo",
+    "live_limits_verified": false,
+    "reported_qos_table": "docs/torch_qos_user_report_20261203.json",
+    "reported_cpu_short_limits": {"max_wall_hours": 6, "cpu_per_user": 32, "memory_gib_per_user": 120},
+    "proposed_three_job_total": {"cpu": 9, "memory_gib": 72},
+    "numeric_fit_is_not_account_access_or_available_capacity": true,
+    "live_receipts_required": [
+      "my_slurm_accounts",
+      "show_slurm_qos",
+      "myquota",
+      "current Slurm node/resource availability and applicable account/user constraints"
+    ],
+    "official_sources_checked_on": "2026-12-03",
+    "official_sources": [
+      "https://services.rt.nyu.edu/docs/hpc/submitting_jobs/slurm_submitting_jobs/",
+      "https://services.rt.nyu.edu/docs/hpc/tools_and_software/utils/",
+      "https://services.rt.nyu.edu/docs/hpc/spec_sheet/"
+    ]
+  },
+  "parallel_rollout_proposal": {
+    "implemented_and_verified": false,
+    "preferred_workers_per_seed": 2,
+    "episodes_per_update": 2,
+    "simulation_threads_per_worker": 1,
+    "coordinator_cpu_allowance_per_seed": 1,
+    "initial_job_cpus_per_seed": 3,
+    "initial_job_memory_gib_per_seed": 24,
+    "resource_numbers_status": "provisional sizing to be replaced or confirmed by a measured two-worker run and live allocation limits",
+    "preserve_single_actor_version_within_update": true,
+    "centralized_curriculum_assignment_and_update": true,
+    "independent_environment_and_rng_per_worker": true,
+    "ordered_result_collection_required": true,
+    "no_selective_resampling_of_failed_rounds": true,
+    "parallel_full_state_resume_required": true,
+    "primary_scaling_axis": "independent training seeds; three seeds use six rollout workers in total if three jobs can run concurrently",
+    "larger_per_seed_worker_counts": {
+      "candidates": [4, 8],
+      "enabled": false,
+      "reason": "More than two workers cannot fill a two-episode on-policy update without idling or changing batch/update semantics; any such change needs its own identity, learning and throughput checks."
+    },
+    "thousand_environment_launch_enabled": false,
+    "thousand_environment_note": "Cluster size alone does not make this CPU pipeline GPU-vectorized. Model/data memory, CPU quotas, IPC, evidence I/O, policy freshness and optimizer batch changes must be measured before large scaling."
+  },
+  "planned_learning_campaign": {
+    "status": "proposed_budget_not_a_convergence_guarantee_or_current_cli_configuration",
+    "independent_training_seeds": [0, 1, 2],
+    "episode_limit_seconds": 60,
+    "budget_unit": "charged native simulated seconds, including preparation and failed attempted interaction; not decision count or wall time",
+    "first_learning_tranche_target_sim_seconds_per_seed": 3600,
+    "total_target_sim_seconds_per_seed": 21600,
+    "total_target_sim_seconds_all_seeds": 64800,
+    "requested_wall_hours_per_job_candidate": 6,
+    "parallel_seed_jobs_if_allocation_allows": 3,
+    "physical_time_budget_tracking_implemented": false,
+    "round_and_update_safety_caps": {
+      "status": "proposed_finite_caps_not_convergence_targets",
+      "max_completed_rounds_per_seed": 20000,
+      "max_completed_updates_per_seed": 10000,
+      "stop_at_first_budget_or_cap": true
+    },
+    "automatic_unbounded_extension": false,
+    "note": "Wall allowance and finite safety caps remain planning values pending throughput measurement. The existing 96-round curriculum cap cannot be silently bypassed or called this campaign."
+  },
+  "checkpoint_and_evaluation_plan": {
+    "exact_checkpoint_each_completed_ppo_update": true,
+    "checkpoint_contains": [
+      "actor and critic weights",
+      "optimizer state",
+      "historical opponent pool",
+      "all coordinator and worker RNG states",
+      "curriculum cursor and assignments",
+      "completed update/round and charged physical-time counters",
+      "source, model, observation, reward, curriculum and orchestration identity"
+    ],
+    "immutable_milestone_checkpoints_sim_seconds_per_seed": [0, 3600, 10800, 21600],
+    "milestone_boundary": "First completed update crossing the target; record actual charged seconds and overshoot.",
+    "independent_nonlearning_evaluation_at_each_milestone": true,
+    "evaluation_budget_separate_from_training": true,
+    "development_evaluation": [
+      "per-direction and per-target attack, genuine parry and counterattack",
+      "both slots and declared sampled/greedy modes separately",
+      "unseen onset and physical response tests against legal fixed-sequence controls",
+      "recovery, switching, fouls, safety stops, timeouts and hard faults"
+    ],
+    "final_holdout_not_used_to_select_milestones": true,
+    "video": "Preselected raw-speed complete rounds plus recorded failures; no curated-only success claim."
+  },
+  "prelaunch_evidence_status": {
+    "strict_reward_contract_required": true,
+    "new_reward_contract_native_integration_verified": false,
+    "physical_defence_curriculum_verified": false,
+    "common_readiness_synchronized_and_verified": false,
+    "selfplay_mixed_input_semantics_verified": false,
+    "two_worker_rollout_and_resume_verified": false,
+    "formal_budget_tracking_and_caps_verified": false,
+    "new_identity_remote_smoke_verified": false,
+    "live_hpc_limits_verified": false
+  },
+  "learning_vs_preflight_boundary": {
+    "minimum_number_of_perfect_skills_required": null,
+    "require_untrained_policy_to_pass_final_attack_defence_gate": false,
+    "require_every_random_action_combination_to_succeed": false,
+    "normal_tactical_failure_enters_training": true,
+    "hard_numeric_or_evidence_failure_stops_and_preserves_evidence": true,
+    "checkpoint_or_wall_stop_is_not_a_match_loss": true,
+    "low_initial_win_rate_alone_is_not_a_launch_blocker": true,
+    "require_measured_feasible_actions_observable_cues_and_trustworthy_feedback_before_learning": true
+  },
+  "a2_comparison": {
+    "matching_physical_time_budget_required": true,
+    "report_design_and_compute_costs_separately": true,
+    "common_rules_and_observation_required": true,
+    "old_a2_weights_are_diagnostics_not_final_fair_comparison": true,
+    "a2_training_launched_by_this_plan": false
+  }
+}
