@@ -1,0 +1,134 @@
+{
+ "left_robot_a1": "main_v6b_s2/defend/u01770",
+ "right_robot_a2": "main_v2_s0/strike/latest",
+ "public_goal": "upper",
+ "episode_s": 8.0,
+ "status": "timeout",
+ "outcome_for_a1": "timeout",
+ "game_end_s": 8.0,
+ "entries": [],
+ "fault": null,
+ "fouls": null,
+ "foul_contacts": [],
+ "region_centers": {
+  "a1": [
+   [
+    1.43,
+    -0.2,
+    0.93
+   ],
+   [
+    1.43,
+    0.2,
+    0.93
+   ],
+   [
+    1.43,
+    -0.0,
+    1.22
+   ]
+  ],
+  "a2": [
+   [
+    0.32,
+    0.2,
+    0.93
+   ],
+   [
+    0.32,
+    -0.2,
+    0.93
+   ],
+   [
+    0.32,
+    0.0,
+    1.22
+   ]
+  ]
+ },
+ "region_radius": 0.1,
+ "regions": [
+  "left",
+  "right",
+  "upper"
+ ],
+ "base_distance_m": 1.75,
+ "game": "defend",
+ "contact": "c2",
+ "physics": "contact_candidate_bladeguard_solref_0.003_1",
+ "policy_slot": "a1",
+ "roles": {
+  "a1": "defender",
+  "a2": "attacker"
+ },
+ "actions": {
+  "a1": "mean",
+  "a2": "sampled"
+ },
+ "seed": 777,
+ "outcome": "timeout",
+ "kind": "block",
+ "winner": null,
+ "weapon_contact_ticks": 1019,
+ "first_weapon_contact_s": 0.421,
+ "checkpoints": {
+  "main_v6b_s2/defend/u01770": {
+   "path": "outputs/a2_runs/main_v6b_s2/defend/pool/u01770.pt",
+   "sha256": "268e8bcbaaaa90d6ce7751c922cb7dc31434b82a90a30da7434b24c79256f89b"
+  },
+  "main_v2_s0/strike/latest": {
+   "path": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "sha256": "3069244fe1900dc6b4ca947dc9368d2b75823bf673d0d1b04973d85841ffbb1e"
+  }
+ },
+ "evaluator": "sim.a2_defence.game",
+ "evaluator_row": {
+  "defender": "outputs/a2_runs/main_v6b_s2/defend/pool/u01770.pt",
+  "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+  "slot": "a1",
+  "goal": "upper",
+  "seed": 777,
+  "physics": "contact_candidate_bladeguard_solref_0.003_1",
+  "attacker_mode": "blind",
+  "outcome": "timeout",
+  "time_s": 8.0,
+  "defended": true,
+  "weapon_contact_ticks": 1019,
+  "first_weapon_contact_s": 0.421,
+  "min_threat_clearance_m": 0.006518049620498789,
+  "fault": null,
+  "fouls": null,
+  "entries": []
+ },
+ "evaluation": {
+  "file": "outputs/a2_eval/v6b_final/gate_c2_v2attackers.json",
+  "evaluated_checkpoint": "outputs/a2_runs/main_v6b_s2/defend/pool/u01770.pt",
+  "cell": "same policy, public goal and physics; both slots, all attackers",
+  "games": 42,
+  "outcomes": {
+   "block": 30,
+   "void": 10,
+   "hit": 2
+  },
+  "most_common": "block",
+  "games_vs_this_opponent": 14,
+  "outcomes_vs_this_opponent": {
+   "block": 12,
+   "hit": 2
+  },
+  "row": {
+   "opponent": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a1",
+   "seed": 777,
+   "kind": "block",
+   "outcome": "timeout",
+   "time_s": 8.0
+  },
+  "clip_outcome": "block",
+  "rate": "30/42",
+  "rate_vs_this_opponent": "12/14",
+  "typical": true,
+  "reproduces_evaluation_game": true
+ },
+ "spec": "v6bf_s2_defend_upper,game=defend,goal=upper,contact=c2,policy=outputs/a2_runs/main_v6b_s2/defend/pool/u01770.pt,eval=outputs/a2_eval/v6b_final/gate_c2_v2attackers.json"
+}
