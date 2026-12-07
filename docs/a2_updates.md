@@ -7,6 +7,22 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-07, 16:30: v6b finished, v6c (defence-heavy last link) running
+
+v6b ended with its third link at 16:12 (final pool snapshots: seed 0 `u01800`, seed 1 `u02000`, seed 2 `u01770`). v6c started from those end states at 16:12 (`initialised from outputs/a2_runs/main_v6b_sN/defend/latest.pt`, no log_std reset, no teacher, no shaping; mix practice .10 / drill .50) and runs one 6 h link, to about 22:20.
+
+First 26 to 35 updates of v6c, training games with sampled actions (not a frozen evaluation; "defended" = attacker did not score at full speed):
+
+| Seed | Strike practice hits (left / right / upper) | Drill defended left | right | upper |
+|---|---|---|---|---|
+| 0 | 20/20, 59/59, 39/39 | 56/189 | 156/189 | 116/188 (29 voids) |
+| 1 | 9/10, 33/33, 19/22 | 0/114 | 0/108 | 0/112 |
+| 2 | 15/15, 45/46, 27/29 | 0/142 | 65/137 | 123/149 (14 voids) |
+
+The strike holds at one tenth of the games so far. Seed 1 still has no defence.
+
+Queued on the two CPUs left under the cap: frozen defence and strike evaluation of the v6b final snapshots into `outputs/a2_eval/v6b_final` (jobs 25937504, 25937505). v6c gets the same evaluation when it ends.
+
 ## 2026-12-07, 16:10: 30-second showcase reel
 
 ![A2 showcase reel](../media/a2_v6b/showcase_30s.gif)
