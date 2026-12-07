@@ -1,0 +1,6 @@
+# 30 s match, A2 v6b final policies against each other, both sampling actions; seeds and outcomes from outputs/a2_match30/v6b_sampled.json
+m30_c2_s0_vs_s2,game=duel,policy=checkpoints/a2_v6b/a2_v6b_s0_u01800.pt,opponent=checkpoints/a2_v6b/a2_v6b_s2_u01770.pt,contact=c2,slot=a1,seed=12345,stochastic=1
+m30_c2_s0_vs_s0,game=duel,policy=checkpoints/a2_v6b/a2_v6b_s0_u01800.pt,opponent=checkpoints/a2_v6b/a2_v6b_s0_u01800.pt,contact=c2,slot=a1,seed=12345,stochastic=1
+m30_c2_s2_vs_s2,game=duel,policy=checkpoints/a2_v6b/a2_v6b_s2_u01770.pt,opponent=checkpoints/a2_v6b/a2_v6b_s2_u01770.pt,contact=c2,slot=a1,seed=12345,stochastic=1
+m30_shared_s0_vs_s2,game=duel,policy=checkpoints/a2_v6b/a2_v6b_s0_u01800.pt,opponent=checkpoints/a2_v6b/a2_v6b_s2_u01770.pt,contact=shared,slot=a1,seed=12345,stochastic=1
+m30_c2_s0_vs_s1_longest,game=duel,policy=checkpoints/a2_v6b/a2_v6b_s0_u01800.pt,opponent=checkpoints/a2_v6b/a2_v6b_s1_u02000.pt,contact=c2,slot=a1,seed=12345,stochastic=1

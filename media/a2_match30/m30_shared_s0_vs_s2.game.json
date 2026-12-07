@@ -1,0 +1,101 @@
+{
+ "left_robot_a1": "a2_v6b_s0_u01800",
+ "right_robot_a2": "a2_v6b_s2_u01770",
+ "public_goal": null,
+ "episode_s": 30.0,
+ "status": "invalid",
+ "outcome_for_a1": "invalid",
+ "game_end_s": 0.425,
+ "entries": [],
+ "fault": [
+  "excessive_proxy_penetration"
+ ],
+ "fouls": null,
+ "foul_contacts": [],
+ "region_centers": {
+  "a1": [
+   [
+    1.43,
+    -0.2,
+    0.93
+   ],
+   [
+    1.43,
+    0.2,
+    0.93
+   ],
+   [
+    1.43,
+    -0.0,
+    1.22
+   ]
+  ],
+  "a2": [
+   [
+    0.32,
+    0.2,
+    0.93
+   ],
+   [
+    0.32,
+    -0.2,
+    0.93
+   ],
+   [
+    0.32,
+    0.0,
+    1.22
+   ]
+  ]
+ },
+ "region_radius": 0.1,
+ "regions": [
+  "left",
+  "right",
+  "upper"
+ ],
+ "base_distance_m": 1.75,
+ "game": "duel",
+ "contact": "shared",
+ "physics": "shared",
+ "policy_slot": "a1",
+ "roles": {
+  "a1": "policy",
+  "a2": "policy"
+ },
+ "actions": {
+  "a1": "sampled",
+  "a2": "sampled"
+ },
+ "seed": 12345,
+ "outcome": "invalid",
+ "kind": "invalid",
+ "winner": null,
+ "weapon_contact_ticks": 3,
+ "first_weapon_contact_s": 0.423,
+ "checkpoints": {
+  "a2_v6b_s0_u01800": {
+   "path": "checkpoints/a2_v6b/a2_v6b_s0_u01800.pt",
+   "sha256": "133c021d82020bcfbabf7d24a3634dde58f0a6c506414b6997a914197e91c51f"
+  },
+  "a2_v6b_s2_u01770": {
+   "path": "checkpoints/a2_v6b/a2_v6b_s2_u01770.pt",
+   "sha256": "268e8bcbaaaa90d6ce7751c922cb7dc31434b82a90a30da7434b24c79256f89b"
+  }
+ },
+ "evaluator": "sim.a2_eval._episode",
+ "evaluator_row": {
+  "slot": "a1",
+  "goal": null,
+  "opponent": "checkpoints/a2_v6b/a2_v6b_s2_u01770.pt",
+  "outcome": "invalid",
+  "time_s": 0.425,
+  "fault": [
+   "excessive_proxy_penetration"
+  ],
+  "fouls": null,
+  "entries": []
+ },
+ "evaluation": null,
+ "spec": "m30_shared_s0_vs_s2,game=duel,policy=checkpoints/a2_v6b/a2_v6b_s0_u01800.pt,opponent=checkpoints/a2_v6b/a2_v6b_s2_u01770.pt,contact=shared,slot=a1,seed=12345,stochastic=1"
+}
