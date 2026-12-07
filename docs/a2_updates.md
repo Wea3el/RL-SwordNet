@@ -7,6 +7,22 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-07, 18:15: v6c halfway, defence in training drills
+
+v6c (the last 6 h link, more defence drills: practice .10 / drill .50, started 16:12 from the v6b end state, ends about 21:50) is at update 225 / 245 / 214 for seeds 0 / 1 / 2. These are training-drill counts over the last ~40 updates: full-speed blind attacks by the three v2 strike policies, C2 physics, sampled (not mean) actions, no shaping left. "Blade contact" counts the drills in which the blades touched at all.
+
+| Seed | Left defended | Right defended | Upper defended | Strike practice vs standing guard (left / right / upper) |
+|---|---|---|---|---|
+| 0 | 95/294 (32 %) | 235/288 (82 %), blade contact in 91 | 235/284 (83 %) | 27/27, 75/75, 51/53 |
+| 1 | 0/132 | 32/130 (25 %), blade contact in 23 | 0/136 | 11/12, 20/43, 9/31 (most misses are own fouls) |
+| 2 | 1/210 (0 %) | 153/226 (68 %) | 209/219 (95 %) | 27/27, 77/77, 51/52 |
+
+- Upper defence is coming back with the extra drills: seed 2 was about 65 % in training drills at the end of v6b and is at 95 %; seed 0 went from 61 % in the first hour of v6c to 83 %.
+- Seed 0's right "defence" is still mostly not a parry: the blades touched in 91 of 288 drills, and most of the rest end with the attacker's blade on the defender's handle or arm (an attacker foul under the shared referee), as the 18:00 clip shows.
+- Left is still not defended by seed 2 (blades touch, then it is hit), and only about a third of the time by seed 0.
+- Seed 1 is not defending and its strike is slipping in v6c (left and upper strikes now end mostly in its own fouls). It is not a candidate for the final table.
+- Training-drill numbers use sampled actions and are not the frozen evaluation. Frozen strike and defence evaluations of the v6c end state follow after 21:50 and go into `results/a2_v6c/final`, compared with `results/a2_v6b/final`.
+
 ## 2026-12-07, 18:00: videos of the v6b final snapshots
 
 One clip per cell of the 17:10 tables below, in `media/a2_v6b_final/` (also `summary.mp4`, all eleven in one file, 128 s). Each clip is the typical game of its evaluation cell: the first evaluation game that ended the way most games of the cell did, replayed with the same seed, so a cell that mostly fails is shown failing. All eleven reproduce their evaluation row exactly. Clips play at half speed; policy, target, physics, the referee's outcome and the cell's tally are on screen.
