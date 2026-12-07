@@ -1,0 +1,42 @@
+{
+ "ckpt": "outputs/a2_runs/main_v5_s2/defend/pool/u02830.pt",
+ "deterministic": true,
+ "exact_referee_checked": false,
+ "physics": "shared",
+ "episodes_per_case": 20,
+ "cases": {
+  "strike/free|a1": {
+   "hit_win": 20
+  },
+  "strike/free|a2": {
+   "hit_win": 20
+  },
+  "strike/left|a1": {
+   "hit_win": 20
+  },
+  "strike/left|a2": {
+   "hit_win": 20
+  },
+  "strike/right|a1": {
+   "timeout": 20
+  },
+  "strike/right|a2": {
+   "timeout": 20
+  },
+  "strike/upper|a1": {
+   "timeout": 20
+  },
+  "strike/upper|a2": {
+   "timeout": 20
+  }
+ },
+ "strike_gate_16_of_20": {
+  "strike/left|a1": true,
+  "strike/left|a2": true,
+  "strike/right|a1": false,
+  "strike/right|a2": false,
+  "strike/upper|a1": false,
+  "strike/upper|a2": false
+ },
+ "faults": {}
+}

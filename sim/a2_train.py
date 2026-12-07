@@ -40,7 +40,7 @@ import torch.nn as nn
 import glob
 from collections import OrderedDict
 
-from .a2_env import A2Config, A2Duel, OBS_DIM, OTHER, SLOTS
+from .a2_env import CONTACT_C2, OPPONENT_OBS, A2Config, A2Duel, OBS_DIM, OTHER, SLOTS
 from .triangle_task import REGIONS
 
 DECISION_S = .02
@@ -54,18 +54,57 @@ STAGES = {
     # Self-play on the common rules; shaping fades out over the first updates.
     'duel': dict(episode_s=30., opponents={'latest': .5, 'pool': .4, 'static': .1},
                  free_goal_prob=1., shaping=.8, shaping_anneal=(0, 150)),
+    # Duel plus defence drills: 'drill' = a frozen attacker (``--attackers``) attacks a
+    # public region and only its entries count; 'drill_latest' = the current weights
+    # attack (both sides recorded). No attack shaping (starts from duel policies).
+    'defend': dict(episode_s=30., opponents={'drill': .35, 'drill_latest': .15, 'latest': .15, 'pool': .1,
+                                             'league': .15, 'static': .1},
+                   free_goal_prob=.5, shaping=0., shaping_anneal=(0, 0)),
 }
+# 'practice' (any stage, off unless in --opponents): a targeted strike game against the
+# static guard, i.e. the 'strike' stage task inside a later stage, so targeted striking is
+# not forgotten. Goal from --practice-bag, length --practice-s, and its own training-only
+# distance shaping --practice-shaping (same term as stage 'strike', logged apart).
+# --practice-teacher: a frozen earlier A2 snapshot of the same lineage (its stage-1 strike
+# policy). On practice-game steps only, an auxiliary loss --practice-bc * |mu - mu_teacher|^2
+# pulls the action mean toward the teacher's at the states the learner itself visits
+# (self-distillation of a skill the lineage already had; no A1 data). Training-only, fades
+# to 0 over --practice-bc-anneal, logged as 'bc' / 'practice_bc'.
+OPPONENT_KINDS = {'latest', 'pool', 'league', 'static', 'drill', 'drill_latest', 'practice'}
 
 
-def mlp(out, hidden=256):
-    return nn.Sequential(nn.Linear(OBS_DIM, hidden), nn.Tanh(), nn.Linear(hidden, hidden), nn.Tanh(),
+def mlp(out, hidden=256, inputs=OBS_DIM):
+    return nn.Sequential(nn.Linear(inputs, hidden), nn.Tanh(), nn.Linear(hidden, hidden), nn.Tanh(),
                          nn.Linear(hidden, out))
 
 
+def input_dim(state):
+    return state['mu.0.weight'].shape[1] if 'mu.0.weight' in state else state['0.weight'].shape[1]
+
+
+def widen_state(state, prefix=''):
+    """Pad an 83-input layer with zero columns for the task-mode flags (same function)."""
+    key = prefix+'0.weight'
+    w = state[key]
+    if w.shape[1] < OBS_DIM:
+        state = dict(state)
+        state[key] = torch.cat([w, torch.zeros(w.shape[0], OBS_DIM-w.shape[1], dtype=w.dtype)], 1)
+    return state
+
+
+def widen_norm(norm):
+    n = len(norm['mean'])
+    if n >= OBS_DIM:
+        return norm
+    pad = OBS_DIM-n
+    return {'mean': np.concatenate([norm['mean'], np.zeros(pad)]), 'var': np.concatenate([norm['var'], np.ones(pad)]),
+            'std': np.concatenate([norm['std'], np.ones(pad)]), 'count': norm['count']}
+
+
 class Actor(nn.Module):
-    def __init__(self):
+    def __init__(self, inputs=OBS_DIM):
         super().__init__()
-        self.mu = mlp(ACT_DIM)
+        self.mu = mlp(ACT_DIM, inputs=inputs)
         self.log_std = nn.Parameter(torch.full((ACT_DIM,), -.5))
         nn.init.orthogonal_(self.mu[-1].weight, .01)
         nn.init.zeros_(self.mu[-1].bias)
@@ -101,18 +140,53 @@ def normalize(obs, norm):
 class Policy:
     """Frozen actor + its own normalization; sampling uses the slot's RNG."""
     def __init__(self, actor_state, norm):
-        self.actor = Actor()
+        self.dim = input_dim(actor_state)          # 83 for v1-v3 snapshots: they never see the flags
+        self.actor = Actor(self.dim)
         self.actor.load_state_dict(actor_state)
         self.actor.eval()
         self.norm = norm
 
     @torch.no_grad()
     def act(self, obs, rng, deterministic=False):
-        dist = self.actor.dist(torch.from_numpy(normalize(obs, self.norm))[None])
+        dist = self.actor.dist(torch.from_numpy(normalize(obs[:self.dim], self.norm))[None])
         mu, std = dist.loc[0].numpy(), dist.scale[0].numpy()
         u = mu if deterministic else mu+std*rng.standard_normal(ACT_DIM)
         logp = float(dist.log_prob(torch.as_tensor(u, dtype=torch.float32)[None]).sum())
         return u.astype(np.float32), logp
+
+
+class Blind:
+    """A frozen attacker that always sees its opponent holding the common guard.
+
+    Snapshots trained against a static guard react to a moving defender with
+    off-distribution motion and often foul by themselves, which is not a defence.
+    A blind attacker commits to its own attack (perturbed by action sampling); only
+    physical interception stops it. Training/evaluation opponent only.
+    """
+    def __init__(self, policy, guard_opponent_obs):
+        self.policy, self.guard = policy, guard_opponent_obs
+
+    def act(self, obs, rng, deterministic=False):
+        obs = obs.copy()
+        obs[OPPONENT_OBS] = self.guard
+        return self.policy.act(obs, rng, deterministic)
+
+
+class Scaled:
+    """Training curriculum only: a frozen drill attacker whose joint-target increments
+    are scaled by ``speed`` <= 1 (a slower attack; same governor, torque and leash, so
+    the same pushing force once in contact). Never used in evaluation."""
+    def __init__(self, policy, speed):
+        self.policy, self.speed = policy, speed
+
+    def act(self, obs, rng, deterministic=False):
+        a, logp = self.policy.act(obs, rng, deterministic)
+        return a*self.speed, logp
+
+
+def attacker_label(path):
+    parts = Path(path).parts
+    return parts[parts.index('a2_runs')+1] if 'a2_runs' in parts else Path(path).stem
 
 
 def run_episode(env, policies, record, rngs, goal, shaping, deterministic=False):
@@ -159,8 +233,8 @@ class Fragment:
     def __init__(self):
         self.b = defaultdict(list)
 
-    def add(self, obs, act, logp, rew, game):
-        for k, v in (('obs', obs), ('act', act), ('logp', logp), ('rew', rew), ('game', game)):
+    def add(self, obs, act, logp, rew, game, bc=0.):
+        for k, v in (('obs', obs), ('act', act), ('logp', logp), ('rew', rew), ('game', game), ('bc', bc)):
             self.b[k].append(v)
 
     def close(self, done, last_obs):
@@ -181,10 +255,12 @@ class Worker:
     """
     def __init__(self, rank, cfg):
         torch.set_num_threads(1)
-        self.env = A2Duel(cfg['scene'], A2Config(episode_s=cfg['episode_s']))
+        self.env = A2Duel(cfg['scene'], A2Config(episode_s=cfg['episode_s'], blade_contact_solref=cfg.get('contact')))
         self.rngs = {s: np.random.default_rng([cfg['seed'], rank, i]) for i, s in enumerate(SLOTS)}
         self.choice = np.random.default_rng([cfg['seed'], rank, 99])
         self.goals, self.cache, self.index, self.ep = [], OrderedDict(), rank, None
+        self.practice_goals = []
+        self.env.reset()                    # sets env.guard_opponent_obs (constant) for Blind attackers
 
     def start(self, msg, learner):
         slot = SLOTS[self.index % 2]
@@ -195,32 +271,66 @@ class Worker:
             kind = 'latest'
         if kind == 'league' and not any(msg.get('league', [])):
             kind = 'pool' if msg['pool'] else 'latest'
-        if kind in ('pool', 'league'):
+        if kind == 'drill' and not any(msg.get('attackers', [])):
+            kind = 'drill_latest'
+        speed, att = 1., None
+        if kind in ('pool', 'league', 'drill'):
             if kind == 'pool':
                 path = msg['pool'][self.choice.integers(len(msg['pool']))]
-            else:      # pick a league group (one other run/stage) uniformly, then a snapshot in it
-                groups = [g for g in msg['league'] if g]
+            else:      # pick a group (one other run/stage) uniformly, then a snapshot in it
+                groups = [g for g in msg['league' if kind == 'league' else 'attackers'] if g]
                 group = groups[self.choice.integers(len(groups))]
                 path = group[self.choice.integers(len(group))]
             try:
                 opponent = self._snapshot(path)
             except Exception:                       # unreadable snapshot: use the frozen latest
-                kind, opponent = 'latest', Policy(msg['actor'], msg['norm'])
-        elif kind == 'latest':
+                kind = 'drill_latest' if kind == 'drill' else 'latest'
+                opponent = Policy(msg['actor'], msg['norm'])
+            if kind == 'drill' and msg.get('blind_attackers', True):
+                opponent = Blind(opponent, self.env.guard_opponent_obs)
+            if kind == 'drill':
+                att = attacker_label(path)
+                lo = msg.get('drill_speed_lo', 1.)
+                if lo < 1. and self.choice.random() >= .25:      # >= 25 % of drills stay at full speed
+                    speed = float(self.choice.uniform(lo, 1.))
+                    opponent = Scaled(opponent, speed)
+        elif kind in ('latest', 'drill_latest'):
             opponent = Policy(msg['actor'], msg['norm'])     # frozen copy for this episode
         else:
             opponent = None
-        if self.choice.random() < msg['free_goal_prob']:
+        drill, practice = kind in ('drill', 'drill_latest'), kind == 'practice'
+        if practice:
+            if not self.practice_goals:
+                self.practice_goals = list(self.choice.permutation(msg['practice_bag']))
+            goal = self.practice_goals.pop()
+        elif not drill and self.choice.random() < msg['free_goal_prob']:
             goal = None
         else:
             if not self.goals:
                 self.goals = list(self.choice.permutation(msg['goal_bag']))
             goal = self.goals.pop()
-        obs = self.env.reset(goal)
-        record = [slot, OTHER[slot]] if kind == 'latest' else [slot]
+        obs = self.env.reset(goal, defender=slot if drill else None,
+                             episode_s=msg.get('drill_s') if drill else msg.get('practice_s') if practice else None)
+        record = [slot, OTHER[slot]] if kind in ('latest', 'drill_latest') else [slot]
         self.ep = {'slot': slot, 'opp': opponent, 'label': kind, 'goal': goal, 'obs': obs, 'record': record,
-                   'frag': {s: Fragment() for s in record}, 'shaped': 0., 'min_clear': self.env.attack_clearance(slot),
-                   'phi': {s: -msg['shaping']*self.env.attack_clearance(s) for s in SLOTS}}
+                   'drill': drill, 'practice': practice, 'frag': {s: Fragment() for s in record}, 'shaped': 0.,
+                   'attacker': att, 'att_speed': speed,
+                   'min_clear': self.env.attack_clearance(slot), 'min_threat': self.env.threat_clearance(slot),
+                   'min_gap': self.env.intercept_gap(slot) if drill else None}
+        self.ep['phi'] = {s: self._potential(s, msg) for s in SLOTS}
+
+    def _potential(self, s, msg):
+        """Training-only shaping potential. Attack: -k * own clearance to the active
+        target. Defender in a drill: +k_def * the attacker's clearance to the goal,
+        and with --intercept-shaping also -k_int * own blade gap to the interception
+        point between the goal and the attacker blade (A2Duel.intercept_gap)."""
+        if self.ep['drill'] and s == self.ep['slot']:
+            phi = msg.get('defend_shaping', 0.)*self.env.threat_clearance(s)
+            if msg.get('intercept_shaping'):
+                phi -= msg['intercept_shaping']*self.env.intercept_gap(s)
+            return phi
+        k = msg.get('practice_shaping', 0.) if self.ep['practice'] else msg['shaping']
+        return -k*self.env.attack_clearance(s)
 
     def _snapshot(self, path, keep=64):
         if path in self.cache:
@@ -256,31 +366,47 @@ class Worker:
                 # recorded side, so exploration learns to stay inside the
                 # simulator's valid envelope instead of never seeing these games.
                 stats.append({'status': 'invalid', 'fault': info['fault'], 'opponent': ep['label'],
-                              'goal': ep['goal'], 'tick': info['tick']})
+                              'goal': ep['goal'], 'tick': info['tick'], 'drill': ep['drill'],
+                              'attacker': ep['attacker'], 'att_speed': ep['att_speed'],
+                              'weapon_contact': self.env.weapon_contact_ticks > 0})
                 if msg.get('void_reward') is not None:
                     r = float(msg['void_reward'])
+                    # --void-blame: a joint-limit fault names its robot; only that side gets
+                    # the void score, the other side's data is dropped (a void is no result).
+                    blamed = {s for s in SLOTS if any(f'{s}_J' in f for f in info['fault'])}
+                    if not (msg.get('void_blame') and blamed):
+                        blamed = set(SLOTS)
                     for s, f in ep['frag'].items():
-                        f.add(ep['obs'][s], actions[s], logps[s], r, r)
+                        if s not in blamed:
+                            continue
+                        f.add(ep['obs'][s], actions[s], logps[s], r, r, float(ep['practice']))
                         out.append(f.close(True, ep['obs'][s]))
                     steps += 1
                 self.ep = None
                 continue
             for s in SLOTS:
-                phi_next = -k*self.env.attack_clearance(s)
+                phi_next = self._potential(s, msg)
                 shaped = GAMMA*phi_next-ep['phi'][s]
                 ep['phi'][s] = phi_next
                 if s == slot:
                     ep['shaped'] += shaped
                     ep['min_clear'] = min(ep['min_clear'], self.env.attack_clearance(s))
+                    ep['min_threat'] = min(ep['min_threat'], self.env.threat_clearance(s))
+                    if ep['drill']:
+                        ep['min_gap'] = min(ep['min_gap'], self.env.intercept_gap(s))
                 if s in ep['frag']:
-                    ep['frag'][s].add(ep['obs'][s], actions[s], logps[s], rewards[s]+shaped, rewards[s])
+                    ep['frag'][s].add(ep['obs'][s], actions[s], logps[s], rewards[s]+shaped, rewards[s],
+                                      float(ep['practice']))
             steps += 1
             ep['obs'] = nxt
             if done:
                 out += [f.close(True, nxt[s]) for s, f in ep['frag'].items()]
                 stats.append({'status': outcome(info, slot), 'opponent': ep['label'], 'goal': ep['goal'],
                               'slot': slot, 'tick': info['tick'], 'shaped_return': ep['shaped'],
-                              'min_clear': ep['min_clear'],
+                              'min_clear': ep['min_clear'], 'min_threat': ep['min_threat'], 'drill': ep['drill'],
+                              'min_gap': ep['min_gap'],
+                              'attacker': ep['attacker'], 'att_speed': ep['att_speed'],
+                              'weapon_contact': self.env.weapon_contact_ticks > 0,
                               'fouls': info.get('fouls')})
                 self.ep = None
         if self.ep is not None:
@@ -322,6 +448,7 @@ class Learner:
         self.actor, self.critic = Actor(), mlp(1)
         self.opt = torch.optim.Adam([*self.actor.parameters(), *self.critic.parameters()], lr=args.lr, eps=1e-5)
         self.norm, self.update_index, self.pool, self.env_steps = ObsNorm(), 0, [], 0
+        self.teacher = None                 # frozen Policy for --practice-teacher
 
     def finite(self):
         return all(torch.isfinite(q).all() for q in (*self.actor.parameters(), *self.critic.parameters()))
@@ -335,17 +462,30 @@ class Learner:
 
     def load(self, path, weights_only=False):
         ck = torch.load(path, weights_only=False)
-        self.actor.load_state_dict(ck['actor'])
-        self.critic.load_state_dict(ck['critic'])
-        self.norm.load(ck['norm'])
+        widened = input_dim(ck['actor']) < OBS_DIM      # v1-v3 checkpoint: add zero flag columns
+        if widened and not weights_only:
+            raise ValueError(f'{path}: {input_dim(ck["actor"])}-input checkpoint can only initialise a new run')
+        self.actor.load_state_dict(widen_state(ck['actor'], 'mu.'))
+        self.critic.load_state_dict(widen_state(ck['critic']))
+        self.norm.load(widen_norm(ck['norm']))
         if not weights_only:
             self.opt.load_state_dict(ck['opt'])
             self.update_index, self.pool, self.env_steps = ck['update'], ck['pool'], ck['env_steps']
 
-    def update(self, trajs):
+    def update(self, trajs, bc_beta=0.):
         a = self.args
         norm = self.norm.state()
         obs = np.concatenate([t['obs'] for t in trajs])
+        BC = TEACH = None
+        if self.teacher is not None and bc_beta > 0.:
+            flag = np.concatenate([t['bc'] for t in trajs]) > 0
+            if flag.any():
+                idx = np.flatnonzero(flag)
+                TEACH = torch.zeros(len(obs), ACT_DIM)
+                with torch.no_grad():
+                    TEACH[idx] = self.teacher.actor.mu(torch.from_numpy(
+                        normalize(obs[idx][:, :self.teacher.dim], self.teacher.norm)))
+                BC = torch.from_numpy(flag.astype(np.float32))
         last = np.stack([t['last_obs'] for t in trajs])
         with torch.no_grad():
             values = self.critic(torch.from_numpy(normalize(obs, norm))).squeeze(-1).numpy()
@@ -377,6 +517,10 @@ class Learner:
                 vloss = .5*((v-RET[idx])**2).mean()
                 ent = dist.entropy().sum(-1).mean()
                 loss = pg+a.vf_coef*vloss-a.ent_coef*ent
+                if BC is not None:      # mean over the whole minibatch: scales with the practice share
+                    bc = (((dist.loc-TEACH[idx])**2).sum(-1)*BC[idx]).mean()
+                    loss = loss+bc_beta*bc
+                    logs['bc'].append(bc.item())
                 self.opt.zero_grad()
                 if not torch.isfinite(loss):
                     logs['nonfinite_skips'].append(1.)
@@ -409,14 +553,44 @@ class Learner:
         return out
 
 
+def _defence(rows, key):
+    return {g: {'n': len(sub), 'defended': sum(r['status'] in ('timeout', 'foul_win') for r in sub),
+                'hit_loss': sum(r['status'] == 'hit_loss' for r in sub),
+                'invalid': sum(r['status'] == 'invalid' for r in sub),
+                'weapon_contact': sum(bool(r.get('weapon_contact')) for r in sub)}
+            for g in sorted({str(key(s)) for s in rows})
+            for sub in [[s for s in rows if str(key(s)) == g]]}
+
+
 def summarize(stats):
-    valid = [s for s in stats if s['status'] != 'invalid']
+    # 'defence': frozen-attacker drills only ('drill'); the current weights attacking
+    # itself ('drill_latest') is reported apart: a weak self-attack is no defence test.
+    drills = [s for s in stats if s.get('opponent') == 'drill']
+    full = [s for s in drills if s.get('att_speed', 1.) >= 1.]
+    defence = _defence(drills, lambda s: s['goal'])
+    extra = {'defence_full_speed': _defence(full, lambda s: s['goal']),
+             'defence_by_attacker': _defence(full, lambda s: s.get('attacker')),
+             'defence_self': _defence([s for s in stats if s.get('opponent') == 'drill_latest'], lambda s: s['goal']),
+             # how close the defender's blade got to the interception point (frozen drills, valid games)
+             'drill_mean_min_gap_m': float(np.mean(g)) if (g := [s['min_gap'] for s in drills
+                                                                  if s.get('min_gap') is not None]) else None}
     by_opp = defaultdict(Counter)
     for s in stats:
         by_opp[s['opponent']][s['status']] += 1
     faults = Counter(f for s in stats if s['status'] == 'invalid' for f in s['fault'])
     void_goal = Counter(str(s.get('goal')) for s in stats if s['status'] == 'invalid')
-    return {'episodes': len(stats), 'invalid': len(stats)-len(valid), 'faults': dict(faults),
+    n_all = len(stats)
+    practice = {g: {'n': len(sub), **{k: sum(r['status'] == k for r in sub)
+                                      for k in ('hit_win', 'timeout', 'foul_loss', 'invalid')},
+                    'min_clear_sum_m': float(sum(r.get('min_clear', 0.) for r in sub if r['status'] != 'invalid'))}
+                for g in sorted({str(s['goal']) for s in stats if s.get('opponent') == 'practice'})
+                for sub in [[s for s in stats if s.get('opponent') == 'practice' and str(s['goal']) == g]]}
+    extra['practice'] = practice
+    # attack statistics below: duel games only (no drills, no static-guard practice)
+    stats = [s for s in stats if not s.get('drill') and s.get('opponent') != 'practice']
+    valid = [s for s in stats if s['status'] != 'invalid']
+    return {'defence': defence, **extra, 'episodes': n_all, 'invalid': sum(c['invalid'] for c in by_opp.values()),
+            'faults': dict(faults),
             'invalid_by_goal': dict(void_goal),
             'outcomes': {k: dict(v) for k, v in by_opp.items()},
             'mean_episode_s': float(np.mean([s['tick'] for s in valid]))/1000 if valid else None,
@@ -463,17 +637,52 @@ def main():
     p.add_argument('--min-log-std', type=float, default=None, help='floor on the policy log_std (exploration)')
     p.add_argument('--goal-bag', default=','.join(REGIONS),
                    help='targeted-goal sampling bag, e.g. left,right,upper,upper')
+    p.add_argument('--practice-bag', default=','.join(REGIONS),
+                   help="goal sampling bag of 'practice' games, e.g. right,right,right,upper,upper,left")
+    p.add_argument('--practice-s', type=float, default=10., help="'practice' game length (s), as stage 'strike'")
+    p.add_argument('--practice-shaping', type=float, default=0.,
+                   help="training-only distance shaping k per metre in 'practice' games (stage 'strike' uses .8)")
+    p.add_argument('--practice-shaping-anneal', default='0,0', help='updates a0,a1 over which it fades to 0')
+    p.add_argument('--practice-teacher', help="frozen earlier A2 snapshot imitated on 'practice' steps (see OPPONENT_KINDS)")
+    p.add_argument('--practice-bc', type=float, default=0., help='weight of the practice-teacher loss')
+    p.add_argument('--practice-bc-anneal', default='0,0', help='updates a0,a1 over which it fades to 0')
+    p.add_argument('--attackers', nargs='*', default=[],
+                   help="frozen attacker snapshot globs for 'drill' games (one group each, re-globbed every update)")
+    p.add_argument('--drill-s', type=float, default=8., help='defence drill length (s)')
+    p.add_argument('--reactive-attackers', action='store_true',
+                   help="drill attackers see the defender (default: Blind, they see the common guard)")
+    p.add_argument('--defend-shaping', type=float, default=0.,
+                   help='training-only defence shaping k_def per metre of the attacker clearance to the goal')
+    p.add_argument('--defend-shaping-anneal', default='0,0', help='updates a0,a1 over which k_def (and k_int) fade to 0')
+    p.add_argument('--intercept-shaping', type=float, default=0.,
+                   help='training-only drill shaping k_int per metre of the defender blade gap to the interception '
+                        'point between the goal and the attacker blade (exploration aid; fades with k_def)')
+    p.add_argument('--drill-speed', default='1,1,0,0',
+                   help='training curriculum lo0,lo1,u0,u1: a drill attacker runs at speed U(lo,1) '
+                        '(25%% of drills at 1); lo goes linearly from lo0 to lo1 over updates u0..u1')
+    p.add_argument('--void-blame', action='store_true',
+                   help='with --void-reward: a joint-limit fault scores only the robot it names')
+    p.add_argument('--contact', choices=('shared', 'c2'), default='shared',
+                   help='c2 = blade/guard contact candidate solref (0.003, 1); NOT the shared rules')
     args = p.parse_args()
+    contact = CONTACT_C2 if args.contact == 'c2' else None
+    d0, d1 = (int(x) for x in args.defend_shaping_anneal.split(','))
+    sp = [float(x) for x in args.drill_speed.split(',')]
+    if len(sp) != 4 or not 0. < min(sp[:2]) <= max(sp[:2]) <= 1.:
+        raise SystemExit('--drill-speed lo0,lo1,u0,u1 with 0 < lo <= 1')
     stage = dict(STAGES[args.stage])
     if args.free_goal_prob is not None:
         stage['free_goal_prob'] = args.free_goal_prob
     if args.opponents:
         stage['opponents'] = {k: float(v) for k, v in (kv.split('=') for kv in args.opponents.split(','))}
-        if set(stage['opponents'])-{'latest', 'pool', 'league', 'static'}:
-            raise SystemExit('--opponents kinds: latest, pool, league, static')
+        if set(stage['opponents'])-OPPONENT_KINDS:
+            raise SystemExit(f'--opponents kinds: {sorted(OPPONENT_KINDS)}')
     goal_bag = args.goal_bag.split(',')
-    if not goal_bag or set(goal_bag)-set(REGIONS):
-        raise SystemExit(f'--goal-bag entries must be in {REGIONS}')
+    practice_bag = args.practice_bag.split(',')
+    if not goal_bag or not practice_bag or (set(goal_bag) | set(practice_bag))-set(REGIONS):
+        raise SystemExit(f'--goal-bag / --practice-bag entries must be in {REGIONS}')
+    p0, p1 = (int(x) for x in args.practice_shaping_anneal.split(','))
+    b0, b1 = (int(x) for x in args.practice_bc_anneal.split(','))
     run = Path(args.run)
     (run/'pool').mkdir(parents=True, exist_ok=True)
     torch.manual_seed(args.seed)
@@ -488,11 +697,16 @@ def main():
             with torch.no_grad():
                 learner.actor.log_std.fill_(args.init_log_std)
         print(f'initialised from {args.init} (log_std reset: {args.init_log_std})', flush=True)
+    if args.practice_teacher:
+        snap = torch.load(args.practice_teacher, weights_only=False)
+        learner.teacher = Policy(snap['actor'], snap['norm'])
+    physics = 'shared' if contact is None else 'contact_candidate_bladeguard_solref_%g_%g' % contact
     (run/'config.json').write_text(json.dumps({'args': vars(args), 'stage': stage, 'gamma_per_decision': GAMMA,
-                                               'obs_dim': OBS_DIM}, indent=1))
+                                               'obs_dim': OBS_DIM, 'physics': physics}, indent=1))
     ctx = mp.get_context('spawn')   # no fork after torch/OpenMP init
     pipes, procs = [], []
-    wcfg = {'scene': args.scene, 'episode_s': stage['episode_s'], 'seed': args.seed+1000*learner.update_index}
+    wcfg = {'scene': args.scene, 'episode_s': stage['episode_s'], 'seed': args.seed+1000*learner.update_index,
+            'contact': contact}
     for rank in range(args.workers):
         parent, child = ctx.Pipe()
         proc = ctx.Process(target=worker_main, args=(rank, wcfg, child), daemon=True)
@@ -511,14 +725,25 @@ def main():
                    'pool': learner.pool[-args.pool_size:],
                    'free_goal_prob': stage['free_goal_prob'], 'shaping': shaping, 'min_steps': args.min_steps,
                    'void_reward': args.void_reward, 'goal_bag': goal_bag,
-                   'league': [sorted(glob.glob(g)) for g in args.league]}
+                   'league': [sorted(glob.glob(g)) for g in args.league],
+                   'attackers': [sorted(glob.glob(g)) for g in args.attackers], 'drill_s': args.drill_s,
+                   'blind_attackers': not args.reactive_attackers, 'void_blame': args.void_blame,
+                   'drill_speed_lo': sp[0]+(sp[1]-sp[0])*(1. if sp[3] <= sp[2] else
+                                                         float(np.clip((u-sp[2])/(sp[3]-sp[2]), 0, 1))),
+                   'defend_shaping': args.defend_shaping*(fade := 1. if d1 <= d0 else
+                                                          float(np.clip(1-(u-d0)/(d1-d0), 0, 1))),
+                   'intercept_shaping': args.intercept_shaping*fade,
+                   'practice_bag': practice_bag, 'practice_s': args.practice_s,
+                   'practice_shaping': args.practice_shaping*(1. if p1 <= p0 else
+                                                              float(np.clip(1-(u-p0)/(p1-p0), 0, 1)))}
             for pipe in pipes:
                 pipe.send(msg)
             results = [pipe.recv() for pipe in pipes]
             trajs = [t for r in results for t in r['trajs']]
             stats = [s for r in results for s in r['stats']]
             t1 = time.time()
-            info = learner.update(trajs)
+            bc_beta = args.practice_bc*(1. if b1 <= b0 else float(np.clip(1-(u-b0)/(b1-b0), 0, 1)))
+            info = learner.update(trajs, bc_beta)
             learner.update_index += 1
             learner.env_steps += sum(len(t['rew']) for t in trajs)
             if learner.update_index % args.snapshot_every == 0:
@@ -531,13 +756,16 @@ def main():
                 learner.save(run/'latest.tmp')
                 os.replace(run/'latest.tmp', run/'latest.pt')
             row = {'update': learner.update_index, 'env_steps': learner.env_steps, 'shaping': shaping,
+                   'defend_shaping': msg['defend_shaping'], 'intercept_shaping': msg['intercept_shaping'],
+                   'drill_speed_lo': msg['drill_speed_lo'], 'practice_shaping': msg['practice_shaping'],
+                   'practice_bc': bc_beta,
                    'collect_s': t1-t0, 'learn_s': time.time()-t1,
                    'sps': info['samples']/(t1-t0), 'wall_h': (time.time()-start)/3600, **info, **summarize(stats)}
             log.write(json.dumps(row)+'\n')
             log.flush()
             print(json.dumps({k: row[k] for k in ('update', 'env_steps', 'sps', 'std', 'kl', 'explained_var',
                                                    'invalid', 'outcomes', 'mean_episode_s', 'hit_rate',
-                                                   'mean_min_clearance_m')}),
+                                                   'mean_min_clearance_m', 'defence', 'practice')}),
                   flush=True)
     finally:
         if learner.finite():          # never overwrite the last good state with NaN weights

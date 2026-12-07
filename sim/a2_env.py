@@ -48,7 +48,16 @@ OTHER = {'a1': 'a2', 'a2': 'a1'}
 # Observer frame: a2's base is a1's mirrored by the rigid 180-degree yaw.
 MIRROR = np.array([-1., -1., 1.])
 GAMMA_PER_S = 1/120.
-OBS_DIM = 83
+# 83 values (v1-v3) + 2 public task-mode flags: [own hits count, opponent hits count].
+# Old 83-input policies read obs[:83]; the flags are 1/1 in every ordinary game.
+OBS_DIM = 85
+LEGACY_OBS_DIM = 83
+# Observation entries that describe the opponent: its q, qd, grip/tip states and its
+# blade clearance to the observer's regions (see ``observe``).
+OPPONENT_OBS = np.r_[14:28, 61:73, 80:83]
+# Contact candidate C2 of docs/a2_blade_contact_proposal_zh.md (blade + sword-guard
+# collision geoms, solref (0.003, 1)). A CANDIDATE, not the shared rules: opt-in only.
+CONTACT_C2 = (.003, 1.)
 
 
 @dataclass
@@ -62,6 +71,9 @@ class A2Config:
     # faults at 1 deg in the pilot; A1 stays >9.6 deg from those limits).
     joint_margin_rad: tuple = tuple(np.deg2rad([5., 1., 5., 5., 5., 1., 5.]).tolist())
     exact_check: bool = False
+    # None = the shared scene unchanged. A (timeconst, dampratio) pair sets the solref of
+    # both sides' blade and sword-guard collision geoms (contact candidate, see CONTACT_C2).
+    blade_contact_solref: tuple | None = None
 
 
 def _runtime_cfg():
@@ -273,6 +285,14 @@ class GatedContactMonitor(TrainingContactMonitor):
         return {'verdicts': [], 'numerical_faults': [], 'contacts': []}
 
 
+def _nearest_on_segments(p, starts, ends):
+    """Point nearest to p on a set of segments (starts[i], ends[i])."""
+    d = ends-starts
+    t = np.clip(np.sum((p-starts)*d, 1)/np.maximum(np.sum(d*d, 1), 1e-12), 0., 1.)
+    q = starts+t[:, None]*d
+    return q[int(np.argmin(np.linalg.norm(q-p, axis=1)))]
+
+
 class A2Duel:
     """Two slots, each driven by a 7-D action in [-1,1] every 20 ms.
 
@@ -307,6 +327,21 @@ class A2Duel:
         self.blade_ids = {s: np.asarray(blade_collision_geom_ids(model, agents[s]['prefix']), int) for s in SLOTS}
         self.blade_r = {s: model.geom_size[self.blade_ids[s], 0].copy() for s in SLOTS}
         self.blade_h = {s: model.geom_size[self.blade_ids[s], 1, None].copy() for s in SLOTS}
+        guard_ids = {s: mujoco.mj_name2id(model, mujoco.mjtObj.mjOBJ_GEOM, f"{agents[s]['prefix']}shinai_guard_collision")
+                     for s in SLOTS}
+        # owner code (1 = a1, 2 = a2) of every blade/guard collision geom, 0 elsewhere
+        self.weapon_owner = np.zeros(model.ngeom, int)
+        for i, s in enumerate(SLOTS):
+            self.weapon_owner[self.blade_ids[s]] = i+1
+            if guard_ids[s] >= 0:
+                self.weapon_owner[guard_ids[s]] = i+1
+        if config.blade_contact_solref is not None:
+            ids = np.flatnonzero(self.weapon_owner)
+            if len(ids) != sum(len(self.blade_ids[s])+1 for s in SLOTS):
+                raise ValueError('blade/guard collision geoms not found')
+            model.geom_solref[ids] = np.asarray(config.blade_contact_solref, float)
+        self.physics_version = ('shared' if config.blade_contact_solref is None else
+                                'contact_candidate_bladeguard_solref_%g_%g' % tuple(config.blade_contact_solref))
         geometry = TriangleGeometry.from_mapping(self.meta['scoring'])
         # Attacker s scores on the OTHER slot's regions.
         self.region_centers = {s: np.array([geometry.world_center(r, OTHER[s]) for r in REGIONS]) for s in SLOTS}
@@ -392,7 +427,7 @@ class A2Duel:
         remaining = 1.-self.tick/self.episode_ticks
         # Own blade to the opponent's regions, and the opponent's blade to ours.
         parts += [goal, [remaining], np.minimum(self.scorer.clearance[slot], 1.),
-                  np.minimum(self.scorer.clearance[o], 1.)]
+                  np.minimum(self.scorer.clearance[o], 1.), [float(self.scoring[slot]), float(self.scoring[o])]]
         return np.concatenate(parts).astype(np.float32)
 
     def attack_clearance(self, slot):
@@ -401,10 +436,38 @@ class A2Duel:
         c = c[REGIONS.index(self.goal)] if self.goal is not None else c.min()
         return max(0., float(c))
 
+    def threat_clearance(self, slot):
+        """The opponent blade's clearance to this slot's active region(s), metres >= 0."""
+        return self.attack_clearance(OTHER[slot])
+
+    def intercept_gap(self, slot, standoff=.25):
+        """Training-shaping helper only (never read by the referee or the observation):
+        distance (m) from this slot's blade to the interception point P = C + s*u, where
+        C is this slot's active region centre (nearest to the opponent blade when no
+        goal is set), u the unit vector from C to the opponent-blade point nearest C,
+        and s = min(standoff, 0.8*|that distance|): a point between the target and
+        the incoming blade. Same construction as a2_defence.ScriptedBlock."""
+        o = OTHER[slot]
+        r = REGIONS.index(self.goal) if self.goal is not None else int(np.argmin(self.scorer.clearance[o]))
+        C = self.region_centers[o][r]
+        blades = self._blades()
+        Q = _nearest_on_segments(C, *blades[o])
+        u = Q-C
+        dist = float(np.linalg.norm(u))
+        P = C+min(standoff, .8*dist)*u/max(dist, 1e-9)
+        return float(np.linalg.norm(_nearest_on_segments(P, *blades[slot])-P))
+
     # -------------------------------------------------------------- episode
-    def reset(self, goal=None):
+    def reset(self, goal=None, defender=None, episode_s=None):
+        """``defender``: defence drill (public task mode in both observations).
+        Only the other slot's entries into the public ``goal`` region count; the
+        defender cannot score. Fouls, faults and timeout are unchanged."""
         if goal is not None and goal not in REGIONS:
             raise ValueError('Goal must be None (unrestricted) or a public region name')
+        if defender is not None and (defender not in SLOTS or goal is None):
+            raise ValueError('A defence drill needs a defender slot and a public goal')
+        self.scoring = {s: defender != s for s in SLOTS}
+        self.episode_ticks = int(round((episode_s or self.cfg.episode_s)/.001))
         m, d = self.scene.model, self.scene.data
         mujoco.mj_resetDataKeyframe(m, d, 0)
         for s in SLOTS:
@@ -430,7 +493,19 @@ class A2Duel:
         if faults:
             raise TrainingEnvironmentError({'status': 'reset_error', 'faults': faults})
         self.done = False
-        return {s: self.observe(s) for s in SLOTS}
+        self.weapon_contact_ticks, self.first_weapon_contact_tick = 0, None
+        obs = {s: self.observe(s) for s in SLOTS}
+        # Opponent entries of an opponent holding the common guard (identical for both slots).
+        self.guard_opponent_obs = obs['a1'][OPPONENT_OBS].copy()
+        return obs
+
+    def _weapon_contact(self):
+        d = self.scene.data
+        n = d.ncon
+        if not n:
+            return False
+        a, b = self.weapon_owner[d.contact.geom1[:n]], self.weapon_owner[d.contact.geom2[:n]]
+        return bool(np.any((a > 0) & (b > 0) & (a != b)))
 
     def step(self, actions):
         if self.done:
@@ -453,6 +528,10 @@ class A2Duel:
                 mujoco.mj_forward(m, d)
                 self.tick += 1
                 entries = self.scorer.update(self._blades())
+                if self.scene.data.ncon and self._weapon_contact():
+                    self.weapon_contact_ticks += 1
+                    if self.first_weapon_contact_tick is None:
+                        self.first_weapon_contact_tick = self.tick
                 try:
                     report = self.monitor.inspect(self.scene, self.tick)
                 except TrainingEnvironmentError as exc:
@@ -461,7 +540,7 @@ class A2Duel:
                 if self.cfg.exact_check:
                     self._exact_compare(entries, report)
                 active = REGIONS if self.goal is None else (self.goal,)
-                hits = sorted({s for s, r in entries if r in active})
+                hits = sorted({s for s, r in entries if r in active and self.scoring[s]})
                 info['entries'] += [(self.tick, s, r) for s, r in entries]
                 if report['verdicts'] or hits or faults:
                     try:

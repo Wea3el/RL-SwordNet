@@ -1,6 +1,6 @@
 # RL-SwordNet — A1 motion-library baseline
 
-> **Branch `a2` (December 2026):** adds trained A2 continuous-control policies, game videos and evaluation results; see [A2 policies: training results](#a2-policies-training-results). The A1 release notes after that section are unchanged apart from two status lines in "Remaining integration gates".
+> **Branch `a2` (December 2026):** adds trained A2 continuous-control policies, game videos and evaluation results; see [A2 policies: training results](#a2-policies-training-results) for v3 and **[docs/a2_updates.md](docs/a2_updates.md) for the latest status** (defence training, the restored targeted strike, newer videos). The A1 release notes after that section are unchanged apart from two status lines in "Remaining integration gates".
 
 Two original-size, floor-fixed, seven-joint robot arms with 1.080 m shinai. **A1 will learn to select and time finite continuous skills; A2 will learn continuous joint-target increments.** Each family trains by self-play before frozen cross-play under the same physics, observations and rules.
 

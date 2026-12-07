@@ -1,0 +1,14 @@
+# A2 v5 finals on the RIGHT target and in defence drills, recorded 2026-12-06 with
+#   sbatch --account=torch_pr_1066_general tools/a2_record.sbatch media/a2_v5 @media/a2_v5/clips.txt
+# One clip per line (syntax: tools/a2_record.py). eval=... picks the first evaluation seed whose game ended
+# the way most games of that evaluation cell did, and writes the cell's tally into manifest.json.
+# 1. RIGHT-target strike vs the static guard, shared rules, mean action
+v5s0_strike_right,game=strike,goal=right,policy=outputs/a2_runs/main_v5_s0/defend/pool/u02840.pt,eval=outputs/a2_eval/v5_final/strike_det_s0.json
+v5s2_strike_right,game=strike,goal=right,policy=outputs/a2_runs/main_v5_s2/defend/pool/u02830.pt,eval=outputs/a2_eval/v5_final/strike_det_s2.json
+# 2. contrast: the stage-1 strike policy (gate_eval.json evaluated its pool copy u01200.pt, same weights)
+v2s2_strike_right,game=strike,goal=right,policy=outputs/a2_runs/main_v2_s2/strike/latest.pt,eval=outputs/a2_runs/main_v2_s2/strike/gate_eval.json
+# 3. defence drills under the C2 contact candidate (not the shared rules), attackers = main_v2 strike policies
+v5s2_defend_upper,game=defend,goal=upper,contact=c2,policy=outputs/a2_runs/main_v5_s2/defend/pool/u02830.pt,eval=outputs/a2_eval/v5_final/gate_c2_v2attackers.json
+v5s2_defend_right,game=defend,goal=right,contact=c2,policy=outputs/a2_runs/main_v5_s2/defend/pool/u02830.pt,eval=outputs/a2_eval/v5_final/gate_c2_v2attackers.json
+v5s0_defend_right,game=defend,goal=right,contact=c2,policy=outputs/a2_runs/main_v5_s0/defend/pool/u02840.pt,eval=outputs/a2_eval/v5_final/gate_c2_v2attackers.json
+v5s2_defend_left,game=defend,goal=left,contact=c2,policy=outputs/a2_runs/main_v5_s2/defend/pool/u02830.pt,eval=outputs/a2_eval/v5_final/gate_c2_v2attackers.json

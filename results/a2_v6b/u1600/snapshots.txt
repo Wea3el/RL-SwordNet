@@ -1,0 +1,6 @@
+Snapshots evaluated in this directory (frozen, taken 2026-12-07 14:30 while training was still running):
+seed 0: outputs/a2_runs/main_v6b_s0/defend/pool/u01590.pt
+seed 1: outputs/a2_runs/main_v6b_s1/defend/pool/u01790.pt
+seed 2: outputs/a2_runs/main_v6b_s2/defend/pool/u01560.pt
+strike_det_*   mean action, shared physics      strike_st_*  sampled action, shared physics
+strike_detc2_* mean action, contact candidate C2 (not the shared rules)

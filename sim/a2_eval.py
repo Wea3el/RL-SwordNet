@@ -19,7 +19,7 @@ import mujoco
 import numpy as np
 import torch
 
-from .a2_env import A2Config, A2Duel, OTHER, SLOTS
+from .a2_env import CONTACT_C2, A2Config, A2Duel, OTHER, SLOTS
 from .a2_train import Policy, outcome, run_episode
 from .triangle_task import REGIONS
 
@@ -124,9 +124,10 @@ def scripted(scene, episode_s):
 def _episode(task):
     ckpt, opponent, slot, goal, seed, cfg = task
     torch.set_num_threads(1)
-    key = (cfg['scene'], cfg['episode_s'], cfg['exact'])
+    key = (cfg['scene'], cfg['episode_s'], cfg['exact'], cfg.get('contact'))
     if key not in _ENV:
-        _ENV[key] = A2Duel(cfg['scene'], A2Config(episode_s=cfg['episode_s'], exact_check=cfg['exact']))
+        _ENV[key] = A2Duel(cfg['scene'], A2Config(episode_s=cfg['episode_s'], exact_check=cfg['exact'],
+                                                  blade_contact_solref=CONTACT_C2 if cfg.get('contact') == 'c2' else None))
     env = _ENV[key]
     load = lambda p: Policy(*(lambda s: (s['actor'], s['norm']))(torch.load(p, weights_only=False)))
     policies = {slot: load(ckpt), OTHER[slot]: load(opponent) if opponent else None}
@@ -147,6 +148,8 @@ def main():
     p.add_argument('--opponents', nargs='*', default=[], help='snapshot paths for cross-play')
     p.add_argument('--workers', type=int, default=8)
     p.add_argument('--exact', action='store_true')
+    p.add_argument('--contact', choices=('shared', 'c2'), default='shared',
+                   help='c2 = blade/guard contact candidate (NOT the shared rules)')
     p.add_argument('--stochastic', action='store_true', help='sample actions instead of the mean')
     p.add_argument('--seed', type=int, default=12345)
     p.add_argument('--out')
@@ -161,7 +164,8 @@ def main():
         for row in replay_a1(a.scene, a.episode_s, a.replay_a1):
             print(json.dumps(row, default=str))
         return
-    cfg = {'scene': a.scene, 'episode_s': a.episode_s, 'exact': a.exact, 'deterministic': not a.stochastic}
+    cfg = {'scene': a.scene, 'episode_s': a.episode_s, 'exact': a.exact, 'deterministic': not a.stochastic,
+           'contact': a.contact}
     tasks = []
     for slot in SLOTS:
         for goal in (*REGIONS, None):
@@ -178,6 +182,7 @@ def main():
     gate = {k: v.get('hit_win', 0) for k, v in report.items() if k.split('|')[0].startswith('strike/')
             and not k.startswith('strike/free')}
     summary = {'ckpt': a.ckpt, 'deterministic': not a.stochastic, 'exact_referee_checked': a.exact,
+               'physics': a.contact,
                'episodes_per_case': a.episodes, 'cases': report,
                'strike_gate_16_of_20': {k: v >= .8*a.episodes for k, v in gate.items()},
                'faults': dict(Counter(f for r in rows if r['fault'] for f in r['fault']))}

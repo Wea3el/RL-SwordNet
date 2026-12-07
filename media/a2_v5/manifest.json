@@ -1,0 +1,765 @@
+{
+  "schema_version": 1,
+  "videos": {
+    "v5s0_strike_right": {
+      "left_robot_a1": "main_v5_s0/defend/u02840",
+      "right_robot_a2": "static common guard",
+      "public_goal": "right",
+      "episode_s": 10.0,
+      "status": "timeout",
+      "outcome_for_a1": "timeout",
+      "game_end_s": 10.0,
+      "entries": [],
+      "fault": null,
+      "fouls": null,
+      "foul_contacts": [],
+      "region_radius": 0.1,
+      "regions": [
+        "left",
+        "right",
+        "upper"
+      ],
+      "base_distance_m": 1.75,
+      "game": "strike",
+      "contact": "shared",
+      "physics": "shared",
+      "policy_slot": "a1",
+      "roles": {
+        "a1": "policy",
+        "a2": "static"
+      },
+      "actions": {
+        "a1": "mean",
+        "a2": "static"
+      },
+      "seed": 12345,
+      "outcome": "timeout",
+      "kind": "timeout",
+      "winner": null,
+      "weapon_contact_ticks": 0,
+      "first_weapon_contact_s": null,
+      "evaluator": "sim.a2_eval._episode",
+      "evaluator_row": {
+        "slot": "a1",
+        "goal": "right",
+        "opponent": null,
+        "outcome": "timeout",
+        "time_s": 10.0,
+        "fault": null,
+        "fouls": null,
+        "entries": []
+      },
+      "evaluation": {
+        "file": "outputs/a2_eval/v5_final/strike_det_s0.json",
+        "evaluated_checkpoint": "outputs/a2_runs/main_v5_s0/defend/pool/u02840.pt",
+        "cell": "same policy, public goal and physics; both slots",
+        "games": 40,
+        "outcomes": {
+          "timeout": 40
+        },
+        "most_common": "timeout",
+        "games_vs_this_opponent": 40,
+        "outcomes_vs_this_opponent": {
+          "timeout": 40
+        },
+        "row": {
+          "opponent": null,
+          "slot": "a1",
+          "seed": 12345,
+          "kind": "timeout",
+          "outcome": "timeout",
+          "time_s": 10.0
+        },
+        "clip_outcome": "timeout",
+        "rate": "40/40",
+        "rate_vs_this_opponent": "40/40",
+        "typical": true,
+        "reproduces_evaluation_game": true
+      },
+      "spec": "v5s0_strike_right,game=strike,goal=right,policy=outputs/a2_runs/main_v5_s0/defend/pool/u02840.pt,eval=outputs/a2_eval/v5_final/strike_det_s0.json",
+      "file": "v5s0_strike_right.mp4",
+      "preview": "v5s0_strike_right.gif",
+      "video_sha256": "a412caf09268a421522eb899c3ab7f2a1ea61079f17c8629bf2af75f65e1fdf3",
+      "fps": 25,
+      "playback_speed": 0.5,
+      "frames": 338,
+      "video_duration_s": 13.52,
+      "shown_game_s": 6.0,
+      "caption": "NO HIT in the 10 s game (first 6 s shown)",
+      "states_sha256": "881664e3a81ebc1322f2a42ac0c714cd8663ab0a5f563efa6c24000835646648"
+    },
+    "v5s2_strike_right": {
+      "left_robot_a1": "main_v5_s2/defend/u02830",
+      "right_robot_a2": "static common guard",
+      "public_goal": "right",
+      "episode_s": 10.0,
+      "status": "timeout",
+      "outcome_for_a1": "timeout",
+      "game_end_s": 10.0,
+      "entries": [],
+      "fault": null,
+      "fouls": null,
+      "foul_contacts": [],
+      "region_radius": 0.1,
+      "regions": [
+        "left",
+        "right",
+        "upper"
+      ],
+      "base_distance_m": 1.75,
+      "game": "strike",
+      "contact": "shared",
+      "physics": "shared",
+      "policy_slot": "a1",
+      "roles": {
+        "a1": "policy",
+        "a2": "static"
+      },
+      "actions": {
+        "a1": "mean",
+        "a2": "static"
+      },
+      "seed": 12345,
+      "outcome": "timeout",
+      "kind": "timeout",
+      "winner": null,
+      "weapon_contact_ticks": 0,
+      "first_weapon_contact_s": null,
+      "evaluator": "sim.a2_eval._episode",
+      "evaluator_row": {
+        "slot": "a1",
+        "goal": "right",
+        "opponent": null,
+        "outcome": "timeout",
+        "time_s": 10.0,
+        "fault": null,
+        "fouls": null,
+        "entries": []
+      },
+      "evaluation": {
+        "file": "outputs/a2_eval/v5_final/strike_det_s2.json",
+        "evaluated_checkpoint": "outputs/a2_runs/main_v5_s2/defend/pool/u02830.pt",
+        "cell": "same policy, public goal and physics; both slots",
+        "games": 40,
+        "outcomes": {
+          "timeout": 40
+        },
+        "most_common": "timeout",
+        "games_vs_this_opponent": 40,
+        "outcomes_vs_this_opponent": {
+          "timeout": 40
+        },
+        "row": {
+          "opponent": null,
+          "slot": "a1",
+          "seed": 12345,
+          "kind": "timeout",
+          "outcome": "timeout",
+          "time_s": 10.0
+        },
+        "clip_outcome": "timeout",
+        "rate": "40/40",
+        "rate_vs_this_opponent": "40/40",
+        "typical": true,
+        "reproduces_evaluation_game": true
+      },
+      "spec": "v5s2_strike_right,game=strike,goal=right,policy=outputs/a2_runs/main_v5_s2/defend/pool/u02830.pt,eval=outputs/a2_eval/v5_final/strike_det_s2.json",
+      "file": "v5s2_strike_right.mp4",
+      "preview": "v5s2_strike_right.gif",
+      "video_sha256": "cf469fc18bc6ffafe2982c5447a5ce8a7d2c956eb85ecb3d6c40c409b91d189d",
+      "fps": 25,
+      "playback_speed": 0.5,
+      "frames": 338,
+      "video_duration_s": 13.52,
+      "shown_game_s": 6.0,
+      "caption": "NO HIT in the 10 s game (first 6 s shown)",
+      "states_sha256": "f2af9fc9569b3518f7217523d8f6d7606a10c25caacffdb7a2f42985e5125ba5"
+    },
+    "v2s2_strike_right": {
+      "left_robot_a1": "main_v2_s2/strike/latest",
+      "right_robot_a2": "static common guard",
+      "public_goal": "right",
+      "episode_s": 10.0,
+      "status": "target_win",
+      "outcome_for_a1": "hit_win",
+      "game_end_s": 1.212,
+      "entries": [
+        [
+          1212,
+          "a1",
+          "right"
+        ]
+      ],
+      "fault": null,
+      "fouls": [],
+      "foul_contacts": [],
+      "region_radius": 0.1,
+      "regions": [
+        "left",
+        "right",
+        "upper"
+      ],
+      "base_distance_m": 1.75,
+      "game": "strike",
+      "contact": "shared",
+      "physics": "shared",
+      "policy_slot": "a1",
+      "roles": {
+        "a1": "policy",
+        "a2": "static"
+      },
+      "actions": {
+        "a1": "mean",
+        "a2": "static"
+      },
+      "seed": 12345,
+      "outcome": "hit_win",
+      "kind": "hit_win",
+      "winner": "a1",
+      "weapon_contact_ticks": 0,
+      "first_weapon_contact_s": null,
+      "evaluator": "sim.a2_eval._episode",
+      "evaluator_row": {
+        "slot": "a1",
+        "goal": "right",
+        "opponent": null,
+        "outcome": "hit_win",
+        "time_s": 1.212,
+        "fault": null,
+        "fouls": [],
+        "entries": [
+          [
+            1212,
+            "a1",
+            "right"
+          ]
+        ]
+      },
+      "evaluation": {
+        "file": "outputs/a2_runs/main_v2_s2/strike/gate_eval.json",
+        "evaluated_checkpoint": "outputs/a2_runs/main_v2_s2/strike/pool/u01200.pt",
+        "cell": "same policy, public goal and physics; both slots",
+        "games": 40,
+        "outcomes": {
+          "hit_win": 40
+        },
+        "most_common": "hit_win",
+        "games_vs_this_opponent": 40,
+        "outcomes_vs_this_opponent": {
+          "hit_win": 40
+        },
+        "row": {
+          "opponent": null,
+          "slot": "a1",
+          "seed": 12345,
+          "kind": "hit_win",
+          "outcome": "hit_win",
+          "time_s": 1.212
+        },
+        "clip_outcome": "hit_win",
+        "rate": "40/40",
+        "rate_vs_this_opponent": "40/40",
+        "typical": true,
+        "reproduces_evaluation_game": true
+      },
+      "spec": "v2s2_strike_right,game=strike,goal=right,policy=outputs/a2_runs/main_v2_s2/strike/latest.pt,eval=outputs/a2_runs/main_v2_s2/strike/gate_eval.json",
+      "file": "v2s2_strike_right.mp4",
+      "preview": "v2s2_strike_right.gif",
+      "video_sha256": "a8a06c3e9ff7217e59a0c0288910fe2e77414b63145a3157f1c7670494b02ecc",
+      "fps": 25,
+      "playback_speed": 0.5,
+      "frames": 99,
+      "video_duration_s": 3.96,
+      "shown_game_s": 1.212,
+      "caption": "HIT: the policy enters the RIGHT target at 1.21 s",
+      "states_sha256": "ad05a12f3296dd8c4e2d31d34a037e5c4ffcca7103bab79fa7566711a1cd7f3f"
+    },
+    "v5s2_defend_upper": {
+      "left_robot_a1": "main_v5_s2/defend/u02830",
+      "right_robot_a2": "main_v2_s0/strike/latest",
+      "public_goal": "upper",
+      "episode_s": 8.0,
+      "status": "timeout",
+      "outcome_for_a1": "timeout",
+      "game_end_s": 8.0,
+      "entries": [],
+      "fault": null,
+      "fouls": null,
+      "foul_contacts": [],
+      "region_radius": 0.1,
+      "regions": [
+        "left",
+        "right",
+        "upper"
+      ],
+      "base_distance_m": 1.75,
+      "game": "defend",
+      "contact": "c2",
+      "physics": "contact_candidate_bladeguard_solref_0.003_1",
+      "policy_slot": "a1",
+      "roles": {
+        "a1": "defender",
+        "a2": "attacker"
+      },
+      "actions": {
+        "a1": "mean",
+        "a2": "sampled"
+      },
+      "seed": 777,
+      "outcome": "timeout",
+      "kind": "block",
+      "winner": null,
+      "weapon_contact_ticks": 407,
+      "first_weapon_contact_s": 0.421,
+      "evaluator": "sim.a2_defence.game",
+      "evaluator_row": {
+        "defender": "outputs/a2_runs/main_v5_s2/defend/pool/u02830.pt",
+        "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+        "slot": "a1",
+        "goal": "upper",
+        "seed": 777,
+        "physics": "contact_candidate_bladeguard_solref_0.003_1",
+        "attacker_mode": "blind",
+        "outcome": "timeout",
+        "time_s": 8.0,
+        "defended": true,
+        "weapon_contact_ticks": 407,
+        "first_weapon_contact_s": 0.421,
+        "min_threat_clearance_m": 0.006043368015173051,
+        "fault": null,
+        "fouls": null,
+        "entries": []
+      },
+      "evaluation": {
+        "file": "outputs/a2_eval/v5_final/gate_c2_v2attackers.json",
+        "evaluated_checkpoint": "outputs/a2_runs/main_v5_s2/defend/pool/u02830.pt",
+        "cell": "same policy, public goal and physics; both slots, all attackers",
+        "games": 42,
+        "outcomes": {
+          "block": 42
+        },
+        "most_common": "block",
+        "games_vs_this_opponent": 14,
+        "outcomes_vs_this_opponent": {
+          "block": 14
+        },
+        "row": {
+          "opponent": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+          "slot": "a1",
+          "seed": 777,
+          "kind": "block",
+          "outcome": "timeout",
+          "time_s": 8.0
+        },
+        "clip_outcome": "block",
+        "rate": "42/42",
+        "rate_vs_this_opponent": "14/14",
+        "typical": true,
+        "reproduces_evaluation_game": true
+      },
+      "spec": "v5s2_defend_upper,game=defend,goal=upper,contact=c2,policy=outputs/a2_runs/main_v5_s2/defend/pool/u02830.pt,eval=outputs/a2_eval/v5_final/gate_c2_v2attackers.json",
+      "file": "v5s2_defend_upper.mp4",
+      "preview": "v5s2_defend_upper.gif",
+      "video_sha256": "296be1b41f7bb43c9022b5085ff023e3994e73d6025b3fbc13a2b711cab52fdc",
+      "fps": 25,
+      "playback_speed": 0.5,
+      "frames": 338,
+      "video_duration_s": 13.52,
+      "shown_game_s": 6.0,
+      "caption": "DEFENDED: no hit in the 8 s drill, blades in contact from 0.42 s (first 6 s shown)",
+      "states_sha256": "ed3a5f088aeca2bc2f70b8a40dac1ec4b97d1e1e80a832803fb4327ef1ccfd6a"
+    },
+    "v5s2_defend_right": {
+      "left_robot_a1": "main_v5_s2/defend/u02830",
+      "right_robot_a2": "main_v2_s2/strike/latest",
+      "public_goal": "right",
+      "episode_s": 8.0,
+      "status": "timeout",
+      "outcome_for_a1": "timeout",
+      "game_end_s": 8.0,
+      "entries": [],
+      "fault": null,
+      "fouls": null,
+      "foul_contacts": [],
+      "region_radius": 0.1,
+      "regions": [
+        "left",
+        "right",
+        "upper"
+      ],
+      "base_distance_m": 1.75,
+      "game": "defend",
+      "contact": "c2",
+      "physics": "contact_candidate_bladeguard_solref_0.003_1",
+      "policy_slot": "a1",
+      "roles": {
+        "a1": "defender",
+        "a2": "attacker"
+      },
+      "actions": {
+        "a1": "mean",
+        "a2": "sampled"
+      },
+      "seed": 777,
+      "outcome": "timeout",
+      "kind": "block",
+      "winner": null,
+      "weapon_contact_ticks": 2361,
+      "first_weapon_contact_s": 1.101,
+      "evaluator": "sim.a2_defence.game",
+      "evaluator_row": {
+        "defender": "outputs/a2_runs/main_v5_s2/defend/pool/u02830.pt",
+        "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+        "slot": "a1",
+        "goal": "right",
+        "seed": 777,
+        "physics": "contact_candidate_bladeguard_solref_0.003_1",
+        "attacker_mode": "blind",
+        "outcome": "timeout",
+        "time_s": 8.0,
+        "defended": true,
+        "weapon_contact_ticks": 2361,
+        "first_weapon_contact_s": 1.101,
+        "min_threat_clearance_m": 0.10065460902309956,
+        "fault": null,
+        "fouls": null,
+        "entries": []
+      },
+      "evaluation": {
+        "file": "outputs/a2_eval/v5_final/gate_c2_v2attackers.json",
+        "evaluated_checkpoint": "outputs/a2_runs/main_v5_s2/defend/pool/u02830.pt",
+        "cell": "same policy, public goal and physics; both slots, all attackers",
+        "games": 42,
+        "outcomes": {
+          "block": 15,
+          "hit": 13,
+          "foulB": 11,
+          "ambig": 2,
+          "void": 1
+        },
+        "most_common": "block",
+        "games_vs_this_opponent": 14,
+        "outcomes_vs_this_opponent": {
+          "block": 14
+        },
+        "row": {
+          "opponent": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+          "slot": "a1",
+          "seed": 777,
+          "kind": "block",
+          "outcome": "timeout",
+          "time_s": 8.0
+        },
+        "clip_outcome": "block",
+        "rate": "15/42",
+        "rate_vs_this_opponent": "14/14",
+        "typical": true,
+        "reproduces_evaluation_game": true
+      },
+      "spec": "v5s2_defend_right,game=defend,goal=right,contact=c2,policy=outputs/a2_runs/main_v5_s2/defend/pool/u02830.pt,eval=outputs/a2_eval/v5_final/gate_c2_v2attackers.json",
+      "file": "v5s2_defend_right.mp4",
+      "preview": "v5s2_defend_right.gif",
+      "video_sha256": "bf3d6c1d2f19cf07b461a65ef7c9425a26ced606061796b1dbf17048b0bea620",
+      "fps": 25,
+      "playback_speed": 0.5,
+      "frames": 338,
+      "video_duration_s": 13.52,
+      "shown_game_s": 6.0,
+      "caption": "DEFENDED: no hit in the 8 s drill, blades in contact from 1.10 s (first 6 s shown)",
+      "states_sha256": "3abe4448afd9c0dbb7ebd1fcb99143cf2a6154f37b76bf455d7579801dd3a067"
+    },
+    "v5s0_defend_right": {
+      "left_robot_a1": "main_v5_s0/defend/u02840",
+      "right_robot_a2": "main_v2_s0/strike/latest",
+      "public_goal": "right",
+      "episode_s": 8.0,
+      "status": "foul_win",
+      "outcome_for_a1": "foul_win",
+      "game_end_s": 1.259,
+      "entries": [],
+      "fault": null,
+      "fouls": [
+        [
+          "illegal_cross_robot_nonblade_contact",
+          "single_foul",
+          "a2"
+        ]
+      ],
+      "foul_contacts": [
+        [
+          "a1_arm_proxy_5",
+          "a2_shinai_blade_collision_77"
+        ],
+        [
+          "a1_arm_proxy_6",
+          "a2_shinai_blade_collision_76"
+        ],
+        [
+          "a1_arm_proxy_6",
+          "a2_shinai_blade_collision_77"
+        ]
+      ],
+      "region_radius": 0.1,
+      "regions": [
+        "left",
+        "right",
+        "upper"
+      ],
+      "base_distance_m": 1.75,
+      "game": "defend",
+      "contact": "c2",
+      "physics": "contact_candidate_bladeguard_solref_0.003_1",
+      "policy_slot": "a1",
+      "roles": {
+        "a1": "defender",
+        "a2": "attacker"
+      },
+      "actions": {
+        "a1": "mean",
+        "a2": "sampled"
+      },
+      "seed": 777,
+      "outcome": "foul_win",
+      "kind": "foulA",
+      "winner": "a1",
+      "weapon_contact_ticks": 0,
+      "first_weapon_contact_s": null,
+      "evaluator": "sim.a2_defence.game",
+      "evaluator_row": {
+        "defender": "outputs/a2_runs/main_v5_s0/defend/pool/u02840.pt",
+        "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+        "slot": "a1",
+        "goal": "right",
+        "seed": 777,
+        "physics": "contact_candidate_bladeguard_solref_0.003_1",
+        "attacker_mode": "blind",
+        "outcome": "foul_win",
+        "time_s": 1.259,
+        "defended": true,
+        "weapon_contact_ticks": 0,
+        "first_weapon_contact_s": null,
+        "min_threat_clearance_m": 0.24398543445049134,
+        "fault": null,
+        "fouls": [
+          [
+            "illegal_cross_robot_nonblade_contact",
+            "single_foul",
+            "a2"
+          ]
+        ],
+        "entries": []
+      },
+      "evaluation": {
+        "file": "outputs/a2_eval/v5_final/gate_c2_v2attackers.json",
+        "evaluated_checkpoint": "outputs/a2_runs/main_v5_s0/defend/pool/u02840.pt",
+        "cell": "same policy, public goal and physics; both slots, all attackers",
+        "games": 42,
+        "outcomes": {
+          "foulA": 22,
+          "block": 9,
+          "ambig": 8,
+          "void": 2,
+          "hit": 1
+        },
+        "most_common": "foulA",
+        "games_vs_this_opponent": 14,
+        "outcomes_vs_this_opponent": {
+          "foulA": 12,
+          "ambig": 2
+        },
+        "row": {
+          "opponent": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+          "slot": "a1",
+          "seed": 777,
+          "kind": "foulA",
+          "outcome": "foul_win",
+          "time_s": 1.259
+        },
+        "clip_outcome": "foulA",
+        "rate": "22/42",
+        "rate_vs_this_opponent": "12/14",
+        "typical": true,
+        "reproduces_evaluation_game": true
+      },
+      "spec": "v5s0_defend_right,game=defend,goal=right,contact=c2,policy=outputs/a2_runs/main_v5_s0/defend/pool/u02840.pt,eval=outputs/a2_eval/v5_final/gate_c2_v2attackers.json",
+      "file": "v5s0_defend_right.mp4",
+      "preview": "v5s0_defend_right.gif",
+      "video_sha256": "a76b4bb1110e80d08156795b0c88e5b051bb24fa88eef7418a9321d066a733d7",
+      "fps": 25,
+      "playback_speed": 0.5,
+      "frames": 101,
+      "video_duration_s": 4.04,
+      "shown_game_s": 1.259,
+      "caption": "ATTACKER FOUL at 1.26 s: attacker blade on defender arm, blades never touched",
+      "states_sha256": "5a0b7a58c644fd78fd075b768ab1ace294618009014d203a0e37071f247e8a9a"
+    },
+    "v5s2_defend_left": {
+      "left_robot_a1": "main_v5_s2/defend/u02830",
+      "right_robot_a2": "main_v2_s0/strike/latest",
+      "public_goal": "left",
+      "episode_s": 8.0,
+      "status": "target_win",
+      "outcome_for_a1": "hit_loss",
+      "game_end_s": 0.797,
+      "entries": [
+        [
+          782,
+          "a1",
+          "left"
+        ],
+        [
+          797,
+          "a2",
+          "left"
+        ]
+      ],
+      "fault": null,
+      "fouls": [],
+      "foul_contacts": [],
+      "region_radius": 0.1,
+      "regions": [
+        "left",
+        "right",
+        "upper"
+      ],
+      "base_distance_m": 1.75,
+      "game": "defend",
+      "contact": "c2",
+      "physics": "contact_candidate_bladeguard_solref_0.003_1",
+      "policy_slot": "a1",
+      "roles": {
+        "a1": "defender",
+        "a2": "attacker"
+      },
+      "actions": {
+        "a1": "mean",
+        "a2": "sampled"
+      },
+      "seed": 777,
+      "outcome": "hit_loss",
+      "kind": "hit",
+      "winner": "a2",
+      "weapon_contact_ticks": 0,
+      "first_weapon_contact_s": null,
+      "evaluator": "sim.a2_defence.game",
+      "evaluator_row": {
+        "defender": "outputs/a2_runs/main_v5_s2/defend/pool/u02830.pt",
+        "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+        "slot": "a1",
+        "goal": "left",
+        "seed": 777,
+        "physics": "contact_candidate_bladeguard_solref_0.003_1",
+        "attacker_mode": "blind",
+        "outcome": "hit_loss",
+        "time_s": 0.797,
+        "defended": false,
+        "weapon_contact_ticks": 0,
+        "first_weapon_contact_s": null,
+        "min_threat_clearance_m": 0.0,
+        "fault": null,
+        "fouls": [],
+        "entries": [
+          [
+            782,
+            "a1",
+            "left"
+          ],
+          [
+            797,
+            "a2",
+            "left"
+          ]
+        ]
+      },
+      "evaluation": {
+        "file": "outputs/a2_eval/v5_final/gate_c2_v2attackers.json",
+        "evaluated_checkpoint": "outputs/a2_runs/main_v5_s2/defend/pool/u02830.pt",
+        "cell": "same policy, public goal and physics; both slots, all attackers",
+        "games": 42,
+        "outcomes": {
+          "hit": 29,
+          "ambig": 9,
+          "own": 4
+        },
+        "most_common": "hit",
+        "games_vs_this_opponent": 14,
+        "outcomes_vs_this_opponent": {
+          "hit": 14
+        },
+        "row": {
+          "opponent": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+          "slot": "a1",
+          "seed": 777,
+          "kind": "hit",
+          "outcome": "hit_loss",
+          "time_s": 0.797
+        },
+        "clip_outcome": "hit",
+        "rate": "29/42",
+        "rate_vs_this_opponent": "14/14",
+        "typical": true,
+        "reproduces_evaluation_game": true
+      },
+      "spec": "v5s2_defend_left,game=defend,goal=left,contact=c2,policy=outputs/a2_runs/main_v5_s2/defend/pool/u02830.pt,eval=outputs/a2_eval/v5_final/gate_c2_v2attackers.json",
+      "file": "v5s2_defend_left.mp4",
+      "preview": "v5s2_defend_left.gif",
+      "video_sha256": "49af796a292f842775887d898ea45010de6f82b5683d9b64623e1b5c850d5b5c",
+      "fps": 25,
+      "playback_speed": 0.5,
+      "frames": 78,
+      "video_duration_s": 3.12,
+      "shown_game_s": 0.797,
+      "caption": "HIT: the attacker enters the LEFT target at 0.80 s, blades never touched",
+      "states_sha256": "3921c5e07b028ae842ef6515dffd990d1aae44df2305deb31be3ffc4effa584a"
+    }
+  },
+  "trained_policy": true,
+  "sampling": "nearest recorded actual qpos after each 20 ms decision; no interpolation; drawing uses kinematics only (mj_forward), the game itself ran with full physics",
+  "git_head": "5170a6a77619ca3c3516606b449c9f7e9e0513fb",
+  "git_uncommitted_sim_and_recorder": [
+    " M sim/a2_env.py",
+    " M sim/a2_eval.py",
+    " M sim/a2_train.py",
+    " M tools/a2_record.py",
+    "?? sim/a2_defence.py",
+    "?? tools/a2_defence_report.py"
+  ],
+  "scene_meta_sha256": "a64c12d81970b97f2c15e34b74d441a2687618bd620885b3a075bfb5a9c4d45d",
+  "rules_version": "whole_blade_first_touch_v2",
+  "checkpoints": {
+    "main_v5_s0/defend/u02840": {
+      "path": "outputs/a2_runs/main_v5_s0/defend/pool/u02840.pt",
+      "sha256": "12b7a7e09a244dd61ffbb02b63281f2310481e913bd52858d6da4002f94ab204"
+    },
+    "main_v5_s2/defend/u02830": {
+      "path": "outputs/a2_runs/main_v5_s2/defend/pool/u02830.pt",
+      "sha256": "97e0c6b1dabe2a82b906b1beca5f8101f293e4b798eef2dccd5cd247a0d408e2"
+    },
+    "main_v2_s2/strike/latest": {
+      "path": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+      "sha256": "8d292cca009595917170ca0eaf6b9e06d6b7ca58e4f2423554290e4adaa238a3"
+    },
+    "main_v2_s0/strike/latest": {
+      "path": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+      "sha256": "3069244fe1900dc6b4ca947dc9368d2b75823bf673d0d1b04973d85841ffbb1e"
+    }
+  },
+  "deterministic_mean_action": false,
+  "summary": {
+    "file": "summary.mp4",
+    "clips": [
+      "v5s0_strike_right",
+      "v5s2_strike_right",
+      "v2s2_strike_right",
+      "v5s2_defend_upper",
+      "v5s2_defend_right",
+      "v5s0_defend_right",
+      "v5s2_defend_left"
+    ],
+    "title_card_s": 5.0,
+    "fps": 25,
+    "frames": 2505,
+    "video_duration_s": 100.2,
+    "video_sha256": "97ed8f56afcc41bdaffcee92e31606814144600c1d631bfcf49782d31c4294b5"
+  }
+}
