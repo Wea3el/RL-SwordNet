@@ -7,6 +7,36 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-07, 18:00: videos of the v6b final snapshots
+
+One clip per cell of the 17:10 tables below, in `media/a2_v6b_final/` (also `summary.mp4`, all eleven in one file, 128 s). Each clip is the typical game of its evaluation cell: the first evaluation game that ended the way most games of the cell did, replayed with the same seed, so a cell that mostly fails is shown failing. All eleven reproduce their evaluation row exactly. Clips play at half speed; policy, target, physics, the referee's outcome and the cell's tally are on screen.
+
+| Clip | Game | Outcome in the clip | Evaluation cell |
+|---|---|---|---|
+| [v6bf_s0_strike_left.mp4](../media/a2_v6b_final/v6bf_s0_strike_left.mp4) | Seed 0 strikes the left target (shared rules) | hit at 1.73 s | hit in 40/40 |
+| [v6bf_s0_strike_right.mp4](../media/a2_v6b_final/v6bf_s0_strike_right.mp4) | Seed 0 strikes the right target (shared rules) | hit at 3.10 s | hit in 40/40 |
+| [v6bf_s0_strike_upper.mp4](../media/a2_v6b_final/v6bf_s0_strike_upper.mp4) | Seed 0 strikes the upper target (shared rules) | hit at 1.43 s | hit in 40/40 |
+| [v6bf_s2_strike_right.mp4](../media/a2_v6b_final/v6bf_s2_strike_right.mp4) | Seed 2 strikes the right target (shared rules) | hit at 1.00 s | hit in 40/40 |
+| [v6bf_s1_strike_right.mp4](../media/a2_v6b_final/v6bf_s1_strike_right.mp4) | Seed 1 strikes the right target (shared rules) | own foul at 1.19 s, arm on the guard's arm | own foul in 40/40 |
+| [v6bf_s0_defend_upper.mp4](../media/a2_v6b_final/v6bf_s0_defend_upper.mp4) | Seed 0 defends an upper attack (C2) | no hit in 8 s, blades in contact from 0.61 s | blade block in 28/42 |
+| [v6bf_s0_defend_right.mp4](../media/a2_v6b_final/v6bf_s0_defend_right.mp4) | Seed 0 defends a right attack (C2) | attacker foul at 1.24 s on the defender's handle, blades never touched | this kind of foul in 25/42 (defended 35/42) |
+| [v6bf_s0_defend_left.mp4](../media/a2_v6b_final/v6bf_s0_defend_left.mp4) | Seed 0 defends a left attack (C2) | attacker hits at 0.82 s after blade contact | hit in 28/42 |
+| [v6bf_s2_defend_upper.mp4](../media/a2_v6b_final/v6bf_s2_defend_upper.mp4) | Seed 2 defends an upper attack (C2) | no hit in 8 s, blades in contact from 0.42 s | blade block in 30/42 |
+| [v6bf_s2_defend_right.mp4](../media/a2_v6b_final/v6bf_s2_defend_right.mp4) | Seed 2 defends a right attack (C2) | attacker foul at 3.72 s (handle on floor) after blade contact | this kind of foul in 17/42 (defended 25/42) |
+| [v6bf_s2_defend_left.mp4](../media/a2_v6b_final/v6bf_s2_defend_left.mp4) | Seed 2 defends a left attack (C2) | attacker hits at 1.72 s after blade contact | hit in 30/42 |
+
+Seed 0, right target, hit in 40/40 (v5 was no hit in 40/40):
+
+![seed 0 strikes right](../media/a2_v6b_final/v6bf_s0_strike_right.gif)
+
+Seed 0 holds an upper attack on the blade for the full 8 s drill (C2 candidate physics, 28/42):
+
+![seed 0 defends upper](../media/a2_v6b_final/v6bf_s0_defend_upper.gif)
+
+What the clips make visible that the counts do not: seed 0's right-side "defence" is the attacker's blade landing on the defender's handle (a foul for the attacker, no parry); both seeds touch the blade on the left and are hit anyway; seed 1's right strike drags its arm across the guard's arm.
+
+Recorded with `sbatch --account=torch_pr_1066_general tools/a2_record.sbatch media/a2_v6b_final @media/a2_v6b_final/clips.txt` (job 25943016, 21 min on 2 CPUs).
+
 ## 2026-12-07, 17:10: frozen evaluation of the v6b final snapshots
 
 Files: `results/a2_v6b/final/` (snapshots seed 0 `u01800`, seed 1 `u02000`, seed 2 `u01770`; same protocol as `results/a2_v6b/u1600/`).

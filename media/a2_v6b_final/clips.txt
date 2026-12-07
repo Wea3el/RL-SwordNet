@@ -1,0 +1,19 @@
+# A2 v6b FINAL snapshots (seed 0 u01800, seed 1 u02000, seed 2 u01770): one clip per cell of the
+# 2026-12-07 17:10 evaluation tables in docs/a2_updates.md (results/a2_v6b/final). Recorded with
+#   sbatch --account=torch_pr_1066_general tools/a2_record.sbatch media/a2_v6b_final @media/a2_v6b_final/clips.txt
+# eval=... picks the first evaluation seed whose game ended the way most games of that evaluation
+# cell did (a typical game, not a hand-picked one) and writes the cell's tally into manifest.json.
+# 1. targeted strikes vs the static guard, shared rules, mean action
+v6bf_s0_strike_left,game=strike,goal=left,policy=outputs/a2_runs/main_v6b_s0/defend/pool/u01800.pt,eval=outputs/a2_eval/v6b_final/strike_det_s0.json
+v6bf_s0_strike_right,game=strike,goal=right,policy=outputs/a2_runs/main_v6b_s0/defend/pool/u01800.pt,eval=outputs/a2_eval/v6b_final/strike_det_s0.json
+v6bf_s0_strike_upper,game=strike,goal=upper,policy=outputs/a2_runs/main_v6b_s0/defend/pool/u01800.pt,eval=outputs/a2_eval/v6b_final/strike_det_s0.json
+v6bf_s2_strike_right,game=strike,goal=right,policy=outputs/a2_runs/main_v6b_s2/defend/pool/u01770.pt,eval=outputs/a2_eval/v6b_final/strike_det_s2.json
+# 2. the seed 1 regression: right target, mean action, foul at 1.19 s in 40/40
+v6bf_s1_strike_right,game=strike,goal=right,policy=outputs/a2_runs/main_v6b_s1/defend/pool/u02000.pt,eval=outputs/a2_eval/v6b_final/strike_det_s1.json
+# 3. defence drills under the C2 contact candidate (not the shared rules), attackers = main_v2 strike policies
+v6bf_s0_defend_upper,game=defend,goal=upper,contact=c2,policy=outputs/a2_runs/main_v6b_s0/defend/pool/u01800.pt,eval=outputs/a2_eval/v6b_final/gate_c2_v2attackers.json
+v6bf_s0_defend_right,game=defend,goal=right,contact=c2,policy=outputs/a2_runs/main_v6b_s0/defend/pool/u01800.pt,eval=outputs/a2_eval/v6b_final/gate_c2_v2attackers.json
+v6bf_s0_defend_left,game=defend,goal=left,contact=c2,policy=outputs/a2_runs/main_v6b_s0/defend/pool/u01800.pt,eval=outputs/a2_eval/v6b_final/gate_c2_v2attackers.json
+v6bf_s2_defend_upper,game=defend,goal=upper,contact=c2,policy=outputs/a2_runs/main_v6b_s2/defend/pool/u01770.pt,eval=outputs/a2_eval/v6b_final/gate_c2_v2attackers.json
+v6bf_s2_defend_right,game=defend,goal=right,contact=c2,policy=outputs/a2_runs/main_v6b_s2/defend/pool/u01770.pt,eval=outputs/a2_eval/v6b_final/gate_c2_v2attackers.json
+v6bf_s2_defend_left,game=defend,goal=left,contact=c2,policy=outputs/a2_runs/main_v6b_s2/defend/pool/u01770.pt,eval=outputs/a2_eval/v6b_final/gate_c2_v2attackers.json
