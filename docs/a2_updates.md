@@ -7,6 +7,15 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-07, 18:25: policies pushed
+
+Until now only the v3 policies were in the repository. Added:
+
+- [`checkpoints/a2_v6b/`](../checkpoints/a2_v6b/): the three v6b final policies, byte-identical to the snapshots evaluated at 17:10 (`results/a2_v6b/final`) and shown in the 18:00 videos. Seed 0 is the strongest: strike 40/40 on every target, defence (C2) 14 / 35 / 28 of 42 on left / right / upper.
+- [`checkpoints/a2_v6c/`](../checkpoints/a2_v6c/): the newest v6c snapshots (updates 240 / 260 / 220), marked in progress and not evaluated. They will be replaced by the v6c final policies after the run ends at about 21:50.
+
+Each folder has a README with SHA-256 values and how to load a policy.
+
 ## 2026-12-07, 18:15: v6c halfway, defence in training drills
 
 v6c (the last 6 h link, more defence drills: practice .10 / drill .50, started 16:12 from the v6b end state, ends about 21:50) is at update 225 / 245 / 214 for seeds 0 / 1 / 2. These are training-drill counts over the last ~40 updates: full-speed blind attacks by the three v2 strike policies, C2 physics, sampled (not mean) actions, no shaping left. "Blade contact" counts the drills in which the blades touched at all.
