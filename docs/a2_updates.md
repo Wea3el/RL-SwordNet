@@ -7,6 +7,32 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-07, 15:50: v6b defence evaluated; last training link switched to defence drills (v6c)
+
+**Frozen defence evaluation of the v6b snapshots** (same snapshots as the strike table below; C2 physics, the three first-stage attackers, 42 attacks per cell, defender uses the mean action). "Defended" = the attack is held off for the whole 8 s or the attacker fouls.
+
+| Defended out of 42 | Left attack | Right attack | Upper attack |
+|---|---|---|---|
+| Seed 0, v5 final | 0 | 31 (9 blade blocks, 22 attacker fouls on the defender's arm) | 41 (all blade blocks) |
+| Seed 0, v6b | 14 (attacker fouls after blade contact) | 37 (14 blade blocks, 23 arm) | 24 (all blade blocks) |
+| Seed 1, v5 final | 0 | 25 (all arm) | 0 |
+| Seed 1, v6b | 0 | 0 | 0 |
+| Seed 2, v5 final | 0 | 26 (15 blade blocks, 11 attacker fouls after blade contact) | 42 (all blade blocks) |
+| Seed 2, v6b | 0 | 22 (12 blade blocks, 10 attacker fouls after blade contact) | 27 (all blade blocks) |
+
+- **The strike practice cost upper defence.** Seed 0 went from 41 to 24 and seed 2 from 42 to 27, so the 80 % gate that both passed on upper in v5 is no longer met. The lost games are hits (5 each), ambiguous fouls (10, seed 0) and voids (3 and 10).
+- **Seed 0 improved elsewhere:** right 31 to 37 with more real blade blocks, and a first left-side result (14/42).
+- **Seed 1 has no defence left.**
+- **Shared physics is unchanged:** every upper drill of seeds 0 and 2 still voids (18/18 each).
+
+Files: `results/a2_v6b/u1600/gate_c2_v2attackers.json`, `gate_shared_v2attackers.json`, `heldout_c2.json`; table with `python tools/a2_defence_report.py <file>`.
+
+**Decision: the last 6-hour link runs as v6c.** v6b's fourth link was cancelled; v6c starts from each v6b run's state at the end of its third link and changes only the game mix: strike practice 25 % to 10 %, defence drills 35 % to 50 %. Practice stays hit-or-miss only. It answers two questions: does upper defence come back when the drill share is restored, and does the strike hold at a 10 % practice share. Script: `tools/a2_launch_v6c.sh`. It ends about 22:20 on Dec 7, then the final strike and defence evaluation of both the v6b end state and v6c.
+
+**Strike in training at the time of the switch** (last 100 updates, hit or miss only): right 93 to 98 %, upper 81 to 99 %, left 88 to 100 % across the three seeds.
+
+**New clips:** `media/a2_v6b/v6bs{0,1,2}_strike_right` and `v6bs2_strike_upper` (mp4, gif, recorded states, referee result). All four are hits; mean action, shared physics, first evaluation seed, shown at half speed. A 30-second showcase reel is being rendered.
+
 ## 2026-12-07, afternoon: the targeted strike is back (v6b)
 
 **Result.** Frozen evaluation of the v6b snapshots against the static guard, 40 games per target and seed (20 per side), 10 s games. Before this run the right target was 0/40 for every seed.
