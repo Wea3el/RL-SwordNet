@@ -1,0 +1,2194 @@
+{
+ "summary": {
+  "ckpt": "outputs/a2_runs/main_v5_s2/defend/pool/u02830.pt",
+  "deterministic": false,
+  "exact_referee_checked": false,
+  "physics": "shared",
+  "episodes_per_case": 20,
+  "cases": {
+   "strike/free|a1": {
+    "hit_win": 20
+   },
+   "strike/free|a2": {
+    "hit_win": 20
+   },
+   "strike/left|a1": {
+    "hit_win": 20
+   },
+   "strike/left|a2": {
+    "hit_win": 20
+   },
+   "strike/right|a1": {
+    "timeout": 20
+   },
+   "strike/right|a2": {
+    "timeout": 20
+   },
+   "strike/upper|a1": {
+    "timeout": 11,
+    "hit_win": 9
+   },
+   "strike/upper|a2": {
+    "timeout": 18,
+    "hit_win": 2
+   }
+  },
+  "strike_gate_16_of_20": {
+   "strike/left|a1": true,
+   "strike/left|a2": true,
+   "strike/right|a1": false,
+   "strike/right|a2": false,
+   "strike/upper|a1": false,
+   "strike/upper|a2": false
+  },
+  "faults": {}
+ },
+ "episodes": [
+  {
+   "slot": "a1",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.837,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1837,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.851,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1851,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.637,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1637,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.179,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1179,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.595,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1595,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.297,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1297,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.367,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1367,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.041,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1041,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.521,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1521,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.473,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1473,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.579,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1579,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.524,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1524,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.749,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1749,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.298,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1298,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.464,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1464,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.449,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1449,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.366,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1366,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.27,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1270,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.44,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1440,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.334,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1334,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a1",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a1",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a1",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a1",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a1",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a1",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a1",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a1",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a1",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a1",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a1",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a1",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a1",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a1",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a1",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a1",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a1",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a1",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a1",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a1",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a1",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a1",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 3.401,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     3401,
+     "a1",
+     "upper"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 2.928,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     2928,
+     "a1",
+     "upper"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 2.589,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     2589,
+     "a1",
+     "upper"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 2.383,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     2383,
+     "a1",
+     "upper"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 2.357,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     2357,
+     "a1",
+     "upper"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a1",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a1",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a1",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 2.574,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     2574,
+     "a1",
+     "upper"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 2.344,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     2344,
+     "a1",
+     "upper"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a1",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 3.08,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     3080,
+     "a1",
+     "upper"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a1",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a1",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a1",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 2.771,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     2771,
+     "a1",
+     "upper"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a1",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a1",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.097,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1097,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.478,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1478,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 0.871,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     871,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.117,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1117,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 0.864,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     864,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.117,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1117,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 0.825,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     825,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.256,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1256,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.191,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1191,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.184,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1184,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.66,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1660,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.293,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1293,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 0.713,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     713,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 0.938,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     938,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.085,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1085,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 0.895,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     895,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.128,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1128,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.159,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1159,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.131,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1131,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a1",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 0.694,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     694,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.46,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1460,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.68,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1680,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.469,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1469,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.688,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1688,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 2.02,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     2020,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.685,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1685,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.499,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1499,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.431,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1431,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.998,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1998,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.265,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1265,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.65,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1650,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.663,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1663,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.472,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1472,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.771,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1771,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.813,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1813,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.443,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1443,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.691,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1691,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.471,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1471,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.534,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1534,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": "left",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.295,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1295,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": "right",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 2.993,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     2993,
+     "a2",
+     "upper"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 3.472,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     3472,
+     "a2",
+     "upper"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": "upper",
+   "opponent": null,
+   "outcome": "timeout",
+   "time_s": 10.0,
+   "fault": null,
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "slot": "a2",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 0.723,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     723,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 0.937,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     937,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.277,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1277,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.611,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1611,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.401,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1401,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.142,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1142,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 0.676,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     676,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.328,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1328,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.096,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1096,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.437,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1437,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.103,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1103,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.339,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1339,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.114,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1114,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 0.667,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     667,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.094,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1094,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.351,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1351,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.4,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1400,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.07,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1070,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.444,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1444,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "slot": "a2",
+   "goal": null,
+   "opponent": null,
+   "outcome": "hit_win",
+   "time_s": 1.177,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1177,
+     "a2",
+     "left"
+    ]
+   ]
+  }
+ ]
+}

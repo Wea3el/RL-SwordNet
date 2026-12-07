@@ -1,0 +1,80 @@
+# A2 updates
+
+Running log of the A2 (continuous-control policy) work on branch `a2`, newest first. Each entry says what changed, what the numbers are, what is still running and where the files are. Older results are in the README section "A2 policies: training results" (v3).
+
+Two things to keep in mind when reading any number here:
+
+- **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
+- **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
+
+## 2026-12-07, afternoon: the targeted strike is back (v6b)
+
+**Result.** Frozen evaluation of the v6b snapshots against the static guard, 40 games per target and seed (20 per side), 10 s games. Before this run the right target was 0/40 for every seed.
+
+| Hits out of 40 | Left | Right | Upper | Any target |
+|---|---|---|---|---|
+| Seed 0, sampled actions | 40 | 39 | 40 | 40 |
+| Seed 1, sampled actions | 40 | 38 | 37 | 40 |
+| Seed 2, sampled actions | 33 | 40 | 40 | 39 |
+| All seeds, mean action, shared physics | 40 | 40 | 40 | 40 |
+| All seeds, mean action, C2 | 40 | 40 | 40 | 40 |
+| *v5 seed 0, sampled (before)* | *36* | *0* | *18* | *40* |
+| *v5 seed 1, sampled (before)* | *0* | *0* | *0* | *35* |
+| *v5 seed 2, sampled (before)* | *40* | *0* | *11* | *40* |
+
+Snapshots: seed 0 `u01590`, seed 1 `u01790`, seed 2 `u01560` (training still running when they were taken). Files: `results/a2_v6b/u1600/`.
+
+**How.** v6b continues the v5 defence policies and makes 25 % of training games targeted strike practice against the static guard (targets weighted right x3, upper x2, left x1). In those games only, two training aids are used and then removed:
+
+- a pull toward the action of the seed's own first-stage strike policy (`--practice-teacher`, weight 0.5 until update 300, zero from update 600);
+- the first-stage distance reward (`--practice-shaping`, 0.8 until update 600, zero from update 1200).
+
+After update 1200 the practice games are scored on hit or miss only. The snapshots above are 360 to 590 updates past that point, so the strike is holding without either aid. Launch script: `tools/a2_launch_v6b.sh`; trainer change: opponent kind `practice` in `sim/a2_train.py`.
+
+**Defence, from training drills (not yet the frozen evaluation).** Share of full-speed attacks defended in the last 150 updates, C2 physics, sampled actions, against the three first-stage attackers; in brackets the same measure at the start of v6.
+
+| Defended | Left attack | Right attack | Upper attack |
+|---|---|---|---|
+| Seed 0 | 31 % (0 %) | 86 % (73 %) | 78 % (88 %) |
+| Seed 1 | 0 % (0 %) | 1 % (52 %) | 0 % (2 %) |
+| Seed 2 | 0 % (0 %) | 58 % (63 %) | 65 % (90 %) |
+
+- Seed 0 gained a left defence it did not have and lost some upper defence.
+- Seed 2's upper defence eroded during the run; 20 % of its upper drills are now voided by a joint-limit fault (not blade penetration).
+- Seed 1 lost its right-side defence, which was arm blocks rather than blade blocks, and now defends nothing.
+- In seed 0's right-attack drills the blades touch in only 36 % of games, so most of that 86 % is the attacker fouling on the defender's arm, as in v5.
+
+**Still running.** Training ends about 22:00 on Dec 7 (fourth of four 6-hour links). Queued on the newest snapshots: the frozen defence evaluation, clips of the right-target strike (`media/a2_v6b/`), and a 30-second showcase reel.
+
+## 2026-12-06, night: v6 stalled on the right target and was replaced
+
+v6 was v5 plus the strike practice games with the distance reward only. By update 290 the right target was still 0 hits in every seed, and the blade's closest approach had been flat for 130 updates (`tools/a2_practice_probe.py`, `results/a2_v6/probe/`):
+
+| Seed | Closest approach to the right target | What blocks it |
+|---|---|---|
+| 0 | 0.49 m | arm against its joint margins (J1, J5, J6) |
+| 1 | 0.26 m | arm against its joint margins (J5, J6) |
+| 2 | 0.09 m | hovers short, no contact, no limits |
+
+The first-stage policy reaches the same target in 1.3 s by another path. The distance reward alone walked each policy into a dead end, so v6 was stopped at update 319 / 295 / 307 (runs kept) and v6b started from those states. Upper-target practice did recover under v6 alone (seed 2 to 100 %, seed 0 to about 70 %).
+
+## 2026-12-06: v5 final evaluation and videos
+
+Frozen evaluation of the v5 finals (`results/a2_v5/final/`):
+
+- **Strike:** right target 0/40 for every seed (all timeouts), upper regressed (table above, "before" rows).
+- **Defence under C2, 42 attacks per cell:** upper 41/42 (seed 0) and 42/42 (seed 2), which passes the 80 % gate; right 31 / 25 / 26, mostly not clean blade blocks; left 0 for every seed.
+- **Seed 2's right-side defence depends on the attacker:** 14/14 blocks against one first-stage attacker, attacker floor fouls against the second, 0/14 against the third.
+- **Under the shared physics** every upper block voids the game.
+- **Against attackers it did not train on** (older strike policies, A1 library attacks) it blocks essentially nothing.
+
+Videos of these policies: `media/a2_v5/` (seven clips and `summary.mp4`; `manifest.json` gives each clip's referee outcome next to the evaluation rate for that matchup). The recorder now takes any checkpoint from the command line: `tools/a2_record.sbatch`.
+
+Why the right strike was lost: in v3 to v5 a right-target game against the static guard was about 1 % of training games.
+
+## 2026-12-04 to 12-05: defence training (v4, v5)
+
+- **Why v3 could not defend:** fast parries void under the shared contact; with voids scored -1 a parry paid the same as being hit; duel training had no task where blocking pays; and strike-trained attackers fouled by themselves once the defender moved.
+- **New code:** defence drills (`reset(goal, defender=slot)`, stage `defend`), a Blind attacker wrapper, the opt-in C2 contact (`--contact c2`), two public task-mode flags in the observation (83 to 85 values), the evaluator `sim/a2_defence.py` and report `tools/a2_defence_report.py`.
+- **v4** (from the v3 finals): only seed 2 learned an upper block; training numbers were inflated because v3 policies are not real threats as attackers.
+- **v5** (from v4): attackers are the three first-stage strike policies, attack-speed curriculum, joint-limit voids blamed on the faulting robot only. Result in the entry above.

@@ -1,0 +1,119 @@
+{
+ "left_robot_a1": "main_v5_s2/defend/u02830",
+ "right_robot_a2": "static common guard",
+ "public_goal": "right",
+ "episode_s": 10.0,
+ "status": "timeout",
+ "outcome_for_a1": "timeout",
+ "game_end_s": 10.0,
+ "entries": [],
+ "fault": null,
+ "fouls": null,
+ "foul_contacts": [],
+ "region_centers": {
+  "a1": [
+   [
+    1.43,
+    -0.2,
+    0.93
+   ],
+   [
+    1.43,
+    0.2,
+    0.93
+   ],
+   [
+    1.43,
+    -0.0,
+    1.22
+   ]
+  ],
+  "a2": [
+   [
+    0.32,
+    0.2,
+    0.93
+   ],
+   [
+    0.32,
+    -0.2,
+    0.93
+   ],
+   [
+    0.32,
+    0.0,
+    1.22
+   ]
+  ]
+ },
+ "region_radius": 0.1,
+ "regions": [
+  "left",
+  "right",
+  "upper"
+ ],
+ "base_distance_m": 1.75,
+ "game": "strike",
+ "contact": "shared",
+ "physics": "shared",
+ "policy_slot": "a1",
+ "roles": {
+  "a1": "policy",
+  "a2": "static"
+ },
+ "actions": {
+  "a1": "mean",
+  "a2": "static"
+ },
+ "seed": 12345,
+ "outcome": "timeout",
+ "kind": "timeout",
+ "winner": null,
+ "weapon_contact_ticks": 0,
+ "first_weapon_contact_s": null,
+ "checkpoints": {
+  "main_v5_s2/defend/u02830": {
+   "path": "outputs/a2_runs/main_v5_s2/defend/pool/u02830.pt",
+   "sha256": "97e0c6b1dabe2a82b906b1beca5f8101f293e4b798eef2dccd5cd247a0d408e2"
+  }
+ },
+ "evaluator": "sim.a2_eval._episode",
+ "evaluator_row": {
+  "slot": "a1",
+  "goal": "right",
+  "opponent": null,
+  "outcome": "timeout",
+  "time_s": 10.0,
+  "fault": null,
+  "fouls": null,
+  "entries": []
+ },
+ "evaluation": {
+  "file": "outputs/a2_eval/v5_final/strike_det_s2.json",
+  "evaluated_checkpoint": "outputs/a2_runs/main_v5_s2/defend/pool/u02830.pt",
+  "cell": "same policy, public goal and physics; both slots",
+  "games": 40,
+  "outcomes": {
+   "timeout": 40
+  },
+  "most_common": "timeout",
+  "games_vs_this_opponent": 40,
+  "outcomes_vs_this_opponent": {
+   "timeout": 40
+  },
+  "row": {
+   "opponent": null,
+   "slot": "a1",
+   "seed": 12345,
+   "kind": "timeout",
+   "outcome": "timeout",
+   "time_s": 10.0
+  },
+  "clip_outcome": "timeout",
+  "rate": "40/40",
+  "rate_vs_this_opponent": "40/40",
+  "typical": true,
+  "reproduces_evaluation_game": true
+ },
+ "spec": "v5s2_strike_right,game=strike,goal=right,policy=outputs/a2_runs/main_v5_s2/defend/pool/u02830.pt,eval=outputs/a2_eval/v5_final/strike_det_s2.json"
+}

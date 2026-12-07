@@ -1,0 +1,49 @@
+{
+ "ckpt": "outputs/a2_runs/main_v5i_s1/defend/pool/u02480.pt",
+ "deterministic": false,
+ "exact_referee_checked": false,
+ "physics": "shared",
+ "episodes_per_case": 20,
+ "cases": {
+  "strike/free|a1": {
+   "hit_win": 16,
+   "timeout": 4
+  },
+  "strike/free|a2": {
+   "hit_win": 19,
+   "timeout": 1
+  },
+  "strike/left|a1": {
+   "timeout": 20
+  },
+  "strike/left|a2": {
+   "timeout": 20
+  },
+  "strike/right|a1": {
+   "timeout": 20
+  },
+  "strike/right|a2": {
+   "timeout": 20
+  },
+  "strike/upper|a1": {
+   "timeout": 19,
+   "invalid": 1
+  },
+  "strike/upper|a2": {
+   "timeout": 18,
+   "invalid": 1,
+   "foul_loss": 1
+  }
+ },
+ "strike_gate_16_of_20": {
+  "strike/left|a1": false,
+  "strike/left|a2": false,
+  "strike/right|a1": false,
+  "strike/right|a2": false,
+  "strike/upper|a1": false,
+  "strike/upper|a2": false
+ },
+ "faults": {
+  "excessive_proxy_penetration": 2
+ }
+}
