@@ -43,6 +43,46 @@ but both policies chose wait at all 1,500 decisions, finishing 0:0; this verifie
 the clock and interface, not active combat. The two-step interface check and
 24 pure tests passed; see [verification_summary.json](verification_summary.json).
 
+## A2 testing coordination and A1-only improvements
+
+We maintain A1; the A2 tester maintains A2. The released A1 is available for
+integration testing, but is not guaranteed to finish every interaction without
+a safety stop. The 4.049 s interruption above occurred in **A1 versus A1**, not
+in an A2 test. Its compact summary does not identify the underlying contact or
+joint fault; `sword_arm_safety_cutoff` is a shared status for several physical
+safety stops, not proof of a particular collision or of which agent caused it.
+
+For the first mixed-policy comparison, please:
+
+- Keep A2's checkpoint fixed and record both policy versions, the random seed
+  and the physical slot assignment. Use the same cases for the baseline and
+  updated A1, including swapped slots.
+- Confirm one agreed set of physics, control limits, timing, scoring and safety
+  rules, and validate the observation/control adapter before interpreting
+  results. Do not silently substitute either team's different environment.
+- If a round stops, preserve the full terminal diagnostics (including
+  `round_isolation.classification` and original fault details when present),
+  plus a short pre-stop trace of both agents' actions, joint positions/velocities
+  and nominal/effective control references. The published peer helper currently
+  saves a compact summary, not this complete failure trace.
+- Report safety-aborted rounds separately from completed rounds. Do not disable
+  safety checks to obtain a full match or assign responsibility from the stopped
+  robot's identity alone.
+
+Our proposed next step is to improve **A1 only** using reproducible cases against
+the frozen A2: first establish whether A1 had a legal way to avoid the state,
+then improve its timing, withdrawal and recovery choices. A missing usable exit
+is an action-interface gap, not something more training alone can fix. These
+are planned changes, not capabilities already demonstrated by this release.
+
+Training and evaluation must use the same declared A1 execution mechanisms;
+there will be no hidden automatic recovery or unilateral change to shared
+physics, torque limits or scoring. Compare completion and stop reasons alongside
+valid hits, hits conceded and active choices: waiting for the whole round is not
+an improvement in combat. A1-only changes cannot guarantee no safety stops
+against arbitrary A2 behaviour. Environment or A2-side causes require joint
+review rather than indefinitely weakening A1 to compensate.
+
 ## Start here
 
 Run native tests locally or on an allocated cluster compute node, not by default on a login node. These tools do not submit training jobs. From the repository root, install the release dependencies, restore the scene, then verify and run bounded frozen-policy tests:
