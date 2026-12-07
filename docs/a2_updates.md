@@ -7,6 +7,35 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-07, 19:00: A2 against A2 in the 30 s match: bouts end with the first attack
+
+Question from the A1 side: in the 30 s match, do two policies actually fence (attack, parry, attack again), or is the bout over after one attack? Measured here in the match A2 was trained on, the one from [scoring_spec_v3_proposal_zh.md](scoring_spec_v3_proposal_zh.md): free target (the whole three-sphere union), 30 s clock, first valid touch or foul ends the bout, timeout 0/0. A bout can therefore only last long if every attack before the end is stopped. The A1 side's 30 s match keeps scoring after a touch (cumulative score); aligning A2 with that format is a separate piece of work, and no A2 policy has been trained to play on after a hit yet.
+
+New tool [`tools/a2_match30.py`](../tools/a2_match30.py) plays frozen policies against each other in that match and logs every 20 ms each robot's blade clearance to the other's target union and whether the blades touched. An *attack* is the clearance dropping below 0.15 m (the guard posture sits about 0.8 m away); it counts as *withdrawn* if the blade goes back beyond 0.35 m before the bout ends. Games are set up exactly like `sim.a2_eval` duels, so each can be filmed with `tools/a2_record.sbatch` by its seed. Played: every ordered pair (self-play included, so both robots are covered) of the v6b final policies and of the in-progress v6c snapshots, 8 bouts each with both sides sampling actions, under shared and C2 physics, plus one mean-action bout per pair. Tables and per-bout data: [`results/a2_match30/`](../results/a2_match30/).
+
+v6b final policies, 8 bouts per ordered pair, both orders pooled (16 bouts for mixed pairs):
+
+| Pair | C2: bout length, median (max) | C2: how bouts end | Shared physics: bout length, median (max) | Shared: how bouts end |
+|---|---|---|---|---|
+| seed 0 vs seed 0 | 2.51 s (3.27 s) | 7 hits, 1 foul; blades touched in all 8 | 0.59 s (0.65 s) | all 8 void (blade penetration) |
+| seed 0 vs seed 2 | 1.36 s (1.74 s) | 15 hits, 1 foul; blades touched in all 16 | 0.42 s (0.44 s) | all 16 void (blade penetration) |
+| seed 2 vs seed 2 | 0.42 s (0.42 s) | 8 hits, no blade contact | 0.42 s (0.42 s) | 8 hits |
+| seed 0 vs seed 1 | 0.98 s (4.78 s) | 15 seed-0 hits, 1 foul | 0.98 s (4.15 s) | 15 hits, 1 void |
+| seed 1 vs seed 2 | 1.24 s (1.32 s) | 11 fouls (mostly seed 2's handle on the floor), 5 hits | same | same |
+| seed 1 vs seed 1 | 30 s | 7 timeouts, 1 void; neither robot ever attacks | 30 s | same |
+
+What this shows:
+
+- **Yes, a bout is one attack.** Leaving out seed 1 against itself, no v6b bout lasted longer than 4.8 s, and 55 of 64 C2 bouts were over within 2 s. Both robots start their attack at about 0.6 s. Bouts with two attacks are the two robots attacking at the same time: the starts are a median 0.14 s apart (v6b, C2). No bout has an attack that was parried and then followed by another attack. The 14 bouts with a "withdrawn" attack are near misses followed by the attacker's own foul, not parries.
+- The only bout with two attacks in sequence (the 4.8 s one) is seed 0 against the passive seed 1: seed 0 misses by 3 cm at 0.64 s, pulls back, attacks again at 3.22 s and scores at 4.78 s.
+- **The defence learned in drills is not used in free play.** In the drills the defender is told it is defending (task flag) and the attacker cannot be hit back. In the free match both policies race for the first touch. That is what first-touch scoring with no afterblow rewards when neither side can reliably parry and counter. Seed 1 is the opposite degenerate case: it never attacks, so two seed-1s stand for 30 s.
+- **Under the shared physics, the bouts that do clash void.** Every seed 0 vs seed 0 and seed 0 vs seed 2 bout voids at 0.4–0.6 s (blade penetration over 5 mm in the first clash), the same platform issue as in v3.
+- v6c (in progress, more defence drills) behaves the same: every bout except seed 1 vs seed 1 is over within 1.71 s; v6c seed 0 vs seed 2 now mostly ends in fouls at 0.64 s.
+
+So with the current rules the 30 s clock is not what limits the bout: A2 bouts last about 0.4 to 2.5 s. Longer bouts with several exchanges need either policies that parry and then counter in the free match (training would have to make that pay, for example against opponents that rush), or the cumulative-score format, which keeps the bout going after a touch. A2 would have to be trained in that format: today's policies have only ever seen the bout end at the first touch.
+
+Videos of typical bouts (the first seed of each cell's most common ending) are being recorded into `media/a2_match30/` and will be linked here.
+
 ## 2026-12-07, 18:25: policies pushed
 
 Until now only the v3 policies were in the repository. Added:
