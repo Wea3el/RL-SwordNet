@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "name": "shared_limit_retreat_candidate_v1",
+  "status": "candidate_not_adopted",
+  "enabled_by_default": false,
+  "physical_slots": ["a1", "a2"],
+  "inputs": ["own_q", "own_qdot", "own_current_reference", "own_grip_jacobian", "own_horizontal_radial_direction"],
+  "excluded_inputs": ["contact_force", "opponent_action", "future_state", "score", "skill_name"],
+  "control_period_s": 0.01,
+  "parameters": {
+    "reserve_rad": 0.35,
+    "prediction_s": 0.2,
+    "minimum_outward_speed_rad_s": 0.05,
+    "reference_speed_rad_s": 2.0,
+    "inward_reference_speed_rad_s": 0.5,
+    "radial_retreat_m_s": 0.1,
+    "lift_m_s": 0.0,
+    "jacobian_damping_m": 0.02
+  },
+  "physical_limits_torques_scoring": "unchanged",
+  "scope": "explicit_shared_reference_filter_candidate_not_training_or_competition_admission"
+}

@@ -1,0 +1,85 @@
+{
+  "opportunities": [
+    {
+      "evidence_file": "../outputs/complete_training_opportunity_proofs.json",
+      "evidence_sha256": "8fcfcac3a51508e93b3110216c0ce4fd2b01c071f9831a8556b90e08173a3d9c",
+      "learner_slot": "a1",
+      "opportunity_id": "common_upper_single_d000",
+      "status": "passed_native_opportunity",
+      "window_s": 60.0
+    },
+    {
+      "evidence_file": "../outputs/complete_training_opportunity_proofs.json",
+      "evidence_sha256": "8fcfcac3a51508e93b3110216c0ce4fd2b01c071f9831a8556b90e08173a3d9c",
+      "learner_slot": "a2",
+      "opportunity_id": "common_upper_single_d000",
+      "status": "passed_native_opportunity",
+      "window_s": 60.0
+    },
+    {
+      "evidence_file": "../outputs/complete_training_opportunity_proofs.json",
+      "evidence_sha256": "8fcfcac3a51508e93b3110216c0ce4fd2b01c071f9831a8556b90e08173a3d9c",
+      "learner_slot": "a1",
+      "opportunity_id": "common_upper_single_d020",
+      "status": "passed_native_opportunity",
+      "window_s": 60.0
+    },
+    {
+      "evidence_file": "../outputs/complete_training_opportunity_proofs.json",
+      "evidence_sha256": "8fcfcac3a51508e93b3110216c0ce4fd2b01c071f9831a8556b90e08173a3d9c",
+      "learner_slot": "a2",
+      "opportunity_id": "common_upper_single_d020",
+      "status": "passed_native_opportunity",
+      "window_s": 60.0
+    },
+    {
+      "evidence_file": "../outputs/complete_training_opportunity_proofs.json",
+      "evidence_sha256": "8fcfcac3a51508e93b3110216c0ce4fd2b01c071f9831a8556b90e08173a3d9c",
+      "learner_slot": "a1",
+      "opportunity_id": "common_left_single_d020",
+      "status": "passed_native_opportunity",
+      "window_s": 25.0
+    },
+    {
+      "evidence_file": "../outputs/complete_training_opportunity_proofs.json",
+      "evidence_sha256": "8fcfcac3a51508e93b3110216c0ce4fd2b01c071f9831a8556b90e08173a3d9c",
+      "learner_slot": "a2",
+      "opportunity_id": "common_left_single_d020",
+      "status": "passed_native_opportunity",
+      "window_s": 25.0
+    },
+    {
+      "evidence_file": "../outputs/complete_training_opportunity_proofs.json",
+      "evidence_sha256": "8fcfcac3a51508e93b3110216c0ce4fd2b01c071f9831a8556b90e08173a3d9c",
+      "learner_slot": "a1",
+      "opportunity_id": "common_right_single_d040",
+      "status": "passed_native_opportunity",
+      "window_s": 25.0
+    },
+    {
+      "evidence_file": "../outputs/complete_training_opportunity_proofs.json",
+      "evidence_sha256": "8fcfcac3a51508e93b3110216c0ce4fd2b01c071f9831a8556b90e08173a3d9c",
+      "learner_slot": "a2",
+      "opportunity_id": "common_right_single_d040",
+      "status": "passed_native_opportunity",
+      "window_s": 25.0
+    },
+    {
+      "evidence_file": "../outputs/complete_training_opportunity_proofs.json",
+      "evidence_sha256": "8fcfcac3a51508e93b3110216c0ce4fd2b01c071f9831a8556b90e08173a3d9c",
+      "learner_slot": "a1",
+      "opportunity_id": "common_left_right_continuous_d000",
+      "status": "passed_native_opportunity",
+      "window_s": 60.0
+    },
+    {
+      "evidence_file": "../outputs/complete_training_opportunity_proofs.json",
+      "evidence_sha256": "8fcfcac3a51508e93b3110216c0ce4fd2b01c071f9831a8556b90e08173a3d9c",
+      "learner_slot": "a2",
+      "opportunity_id": "common_left_right_continuous_d000",
+      "status": "passed_native_opportunity",
+      "window_s": 60.0
+    }
+  ],
+  "schema_version": 1
+}

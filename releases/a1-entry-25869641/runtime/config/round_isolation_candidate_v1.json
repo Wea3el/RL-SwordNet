@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "name": "source_bound_round_isolation_candidate_v1",
+  "native_timestep_s": 0.001,
+  "unchanged_illegal_contact_limit_m": 0.005,
+  "unchanged_guard_hard_limit_m": 0.006,
+  "unchanged_joint_range_slack_rad": 0.005,
+  "unchanged_actuator_slack_nm": 0.000001,
+  "unchanged_graph_actual_limit_tolerance_rad": 0.000001,
+  "contact_scope": "all_complete_known_native_physical_components",
+  "finite_physical_stop": "previous_control_observation_prefix",
+  "localized_numerical_or_contact_evidence_failure": "discard_whole_round_rebuild",
+  "unknown_or_contradictory_or_cap_failure": "hard_stop",
+  "max_consecutive_empty_batches": 3,
+  "max_consecutive_rebuilds": 3,
+  "automatic_retry_same_round": false,
+  "changes_physics_or_scoring": false,
+  "enabled_by_default": false
+}

@@ -1,0 +1,60 @@
+{
+  "scope": "Frozen release packaging and portability checks, not a capability certificate",
+  "release_id": "a1-entry-25869641",
+  "checkpoint_sha256": "ce12b877c0f1a1b90563bc30e6c6f8bc4bc4cca847327d83379346931ae576a9",
+  "weights_sha256": "b03eb40e6e56c2672576fe03c7160eedb068d42524152967d81880258b1aceff",
+  "source_identity_sha256": "f89134fb4153ec56e54314a572e106727816597f31fb245973ab580f163b5afd",
+  "scene_mjb_sha256": "0d15d650850306d089d1aac5c16acb3a453d38546dc4a949d9d45c4fe786b51d",
+  "unit_tests": {"passed": 24, "failed": 0},
+  "release_integrity": {"checked_payload_files": 796, "source_files": 328, "passed": true, "scope": "release.json files_sha256 payload; excludes helper code, documentation and this verification report"},
+  "cold_copy": {
+    "created_from": "staged Git tree archive, without the reconstructed MJB",
+    "original_scene_restored_from_seven_parts": true,
+    "whole_source_and_checkpoint_match": true,
+    "allowed_environment_changes": "four verified source-owned path relocations only",
+    "training": false
+  },
+  "native_checks": [
+    {
+      "kind": "short interface check",
+      "both_players": "A1 entry-25869641",
+      "seed": 25869641,
+      "sampling": true,
+      "native_decisions": 2,
+      "observed_match_seconds": 0.04,
+      "status": "smoke_completed",
+      "full_match_claimed": false,
+      "frozen_inputs_unchanged": true
+    },
+    {
+      "kind": "cold-copy sampled self-play",
+      "both_players": "A1 entry-25869641",
+      "seed": 20261207,
+      "sampling": true,
+      "native_decisions": 203,
+      "observed_match_seconds": 4.049,
+      "status": "sword_arm_safety_cutoff",
+      "completed_30s": false,
+      "diagnostic_score_at_stop": {"a1": 0, "a2": 0},
+      "match_winner": null,
+      "frozen_inputs_unchanged": true,
+      "interpretation": "Known safety handling remained active; this is not a draw or a successful full match. No rule was relaxed and no retry replaced this observation."
+    },
+    {
+      "kind": "cold-copy deterministic clock and interface check",
+      "both_players": "A1 entry-25869641",
+      "seed": 20261207,
+      "sampling": false,
+      "native_decisions": 1500,
+      "observed_match_seconds": 30.0,
+      "status": "timed_complete",
+      "completed_30s": true,
+      "score": {"a1": 0, "a2": 0},
+      "action_counts": {"a1": {"0": 1500}, "a2": {"0": 1500}},
+      "frozen_inputs_unchanged": true,
+      "interpretation": "Greedy selection waited for the entire round. This checks the clock and interface only, not active combat or tactical competence; it does not replace the sampled safety-aborted test."
+    }
+  ],
+  "a1_versus_continuous_a2_tested": false,
+  "broad_safety_or_tactical_performance_certified": false
+}

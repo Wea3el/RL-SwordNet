@@ -1,0 +1,7 @@
+# Inference/evaluation only. Prefer the PyTorch CPU wheel when no GPU is needed.
+# The frozen original cluster versions are recorded in release.json.
+torch==2.7.0
+numpy>=2.0,<3
+mujoco==3.4.0
+scipy>=1.14,<2
+Pillow>=11,<13

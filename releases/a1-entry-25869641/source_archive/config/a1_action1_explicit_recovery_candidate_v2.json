@@ -1,0 +1,19 @@
+{
+  "schema_version": 2,
+  "name": "a1_explicit_reverse_recovery_action1_candidate_v2",
+  "status": "candidate_not_final_adopted",
+  "baseline_manifest_sha256": "1dc6b4f2d68d998523d668bf999877a0e9a1798505e8a4f2667439b975b57e9a",
+  "action_id": 35,
+  "action_name": "recover_reverse_original_C2_v1",
+  "eligible_original_action_ids": [1, 11],
+  "eligible_original_action_names": ["cut_down_left_to_right", "upright_side_ready_to_right_high_inward_v1"],
+  "trigger": "policy_choice_only_after_reference_finished_and_actual_not_stable",
+  "reference": "reverse_same_original_C2_curve_same_duration",
+  "maximum_reference_speed_rad_s": 2.0,
+  "completion": "actual_original_start_position_speed_and_0.1s_dwell",
+  "physical_limits_torques_referee_rewards": "unchanged",
+  "observation_version": "own_graph_explicit_recovery_v2",
+  "scope": "isolated_bounded_diagnostic_whitelist_1_11_not_training_admission",
+  "admitted_to_training": false,
+  "admitted_to_final_comparison": false
+}

@@ -1,0 +1,7 @@
+{
+  "schema_version": 1,
+  "name": "action1_coordinated_exit_candidate_v1",
+  "offset_rad": [-0.029, 0.013, -0.064, 0.067, -0.046, 0.122, 0.022],
+  "departure_duration_s": 1.2,
+  "return_duration_s": 1.2
+}

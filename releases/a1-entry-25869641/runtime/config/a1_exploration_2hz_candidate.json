@@ -1,0 +1,6 @@
+{
+  "schema_version": 1,
+  "profile_id": "a1_global_departure_2hz_candidate_v1",
+  "status": "candidate",
+  "departure_hazard_per_second": 2.0
+}

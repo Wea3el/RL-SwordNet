@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "name": "mechanical_stop_candidate_v1",
+  "status": "candidate_not_final_adopted",
+  "safety_cost_per_agent": 0.25,
+  "attribution": "none_common_cost",
+  "simultaneous_scoring_event": "defer_to_existing_invalid"
+}

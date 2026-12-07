@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "legal_weapon_transient_validity_candidate_v1",
+  "status": "offline_candidate_not_admitted",
+  "scope": "cross_blade_blade_and_cross_blade_guard_only",
+  "physics_timestep_s": 0.001,
+  "legacy_penetration_limit_m": 0.005,
+  "hard_penetration_limit_m": 0.006,
+  "maximum_over_legacy_per_encounter_s": 0.01,
+  "encounter_separation_dwell_s": 0.01,
+  "budget_scope": "both_weapons_all_segments_one_encounter",
+  "require_positive_legal_normal_force": true,
+  "future_recovery_required": false,
+  "reward_or_physics_change": false,
+  "hardware_or_no_crossing_certification": false
+}
