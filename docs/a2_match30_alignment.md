@@ -8,7 +8,7 @@ The first version of this page was written from the wording of the list alone. T
 
 - The A2 environment can now play the match: cumulative score for 30 s, play continues after a hit, the 2 mm / 20 ms re-arm rule, one settlement per sustained foul. It is opt-in (`A2Config(match=True)` or `reset(match=True)`); the first-touch game that all earlier results used is unchanged.
 - The trainer has a `match` stage with the reward of the list (own new points minus the opponent's new points) and its stop handling (a stopped bout is cut and bootstrapped, never scored).
-- **No A2 policy has been trained in this format yet, and today's policies cannot play it.** Every policy up to v6c learned "the first touch ends the bout" and has never played on after a hit. In the check below, none of 72 bouts of the v6b finals reached 30 s: each ended in a safety stop, on average after 0.4 to 4.3 s. `tools/a2_launch_m1.sh` starts the training for the new format; it has not been launched because the contact setting has to be agreed first.
+- **No A2 policy has been trained in this format yet, and today's policies cannot play it.** Every policy up to v6c learned "the first touch ends the bout" and has never played on after a hit. In the check below, none of 72 bouts of the v6b finals reached 30 s: each ended in a safety stop, on average after 0.4 to 4.3 s. `tools/a2_launch_m1.sh` starts the training for the new format. It was launched on 2026-12-07 at 22:21 with A1's contact value (0.01, 1), which is the physics of A1's release bit for bit (runs `main_m1_s0`, `_s1`, `_s2`; progress in [a2_updates.md](a2_updates.md)).
 - **A1's environment is more than the list.** Its release adds layers that A2's environment does not have: a different rule for how deep and how long blades may overlap, a safety cut-off for a blade pressed into an arm, a shared reference filter near joint limits, and its own classification of stops. The scoring of ordinary hits and fouls now matches between the two; these layers do not. The reliable way to remove the difference is to train and test A2 inside A1's released environment, which already has a mode for two continuous players and one for A1 against A2 (see [Compared with A1's published code](#compared-with-a1s-published-code)).
 - **A2's policies now run inside A1's released environment, and the physics there is the same.** [`tools/a2_in_a1_env.py`](../tools/a2_in_a1_env.py) hosts an exported A2 policy in the release without editing it. The physics was checked, not assumed: both environments use MuJoCo 3.4.0, RK4 at 1 ms and the same compiled scene file, and A2's environment with `--contact a1c` has a live model identical bit for bit to the one A1's environment builds for A1 against A1, A1 against A2 and A2 against A2. In 48 diagnostic bouts of the v6b finals, 2 reached 30 s, both A1 against A2 seed 0 and both won by A1 (7 : 3 and 3 : 0). The other 46 stopped, 37 of them because the A2 policy pressed a joint of its own robot against its limit. See [A2 policies inside A1's released environment](#a2-policies-inside-a1s-released-environment).
 - **Two findings need a team decision before training means much:** the stop handling (the list's and A1's code agree) gives a policy no reason to avoid safety stops (see [Check results](#check-results), finding 2), and in A2's environment A1's contact value (0.01, 1) stops A2 against A2 at the first blade clash (finding 3). Inside A1's environment, with A1's own overlap rule, the hardest clashes still stop the bout and lighter ones are accepted.
@@ -51,8 +51,11 @@ A1's release builds its environment on a copy of A2's environment from 29 Novemb
 
 ```bash
 # train in the match format (3 seeds, 10 CPUs each, from the v6c end states); CONTACT = c2 | a1c | timeconst,dampratio
-# NOT launched yet: needs the contact setting and the stop-handling decision (Check results, finding 2)
+# launched 2026-12-07 22:21 with CONTACT=a1c and the list's stop handling (no cost on a stop; Check results, finding 2)
 bash tools/a2_launch_m1.sh CONTACT
+
+# progress of the match training, per kind of opponent, over the last 50 updates
+python tools/a2_match_progress.py 50 outputs/a2_runs/main_m1_s{0,1,2}/match
 
 # frozen side-swapped match with a labelled video of the first bout
 sbatch --account=torch_pr_1066_general tools/a2_match.sbatch results/a2_match/NAME CONTACT \
