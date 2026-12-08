@@ -1,0 +1,163 @@
+{
+ "left_robot_a1": "main_v6c_s2/defend/u00390",
+ "right_robot_a2": "main_v2_s0/strike/latest",
+ "public_goal": "right",
+ "episode_s": 8.0,
+ "status": "ambiguous_foul",
+ "outcome_for_a1": "ambiguous_foul",
+ "game_end_s": 1.213,
+ "entries": [],
+ "fault": null,
+ "fouls": [
+  [
+   "illegal_cross_robot_nonblade_contact",
+   "ambiguous_foul",
+   "a1,a2"
+  ]
+ ],
+ "foul_contacts": [
+  [
+   "a2_arm_proxy_4",
+   "a1_shinai_blade_collision_95"
+  ],
+  [
+   "a2_arm_proxy_4",
+   "a1_shinai_blade_collision_96"
+  ],
+  [
+   "a2_arm_proxy_4",
+   "a1_shinai_blade_collision_97"
+  ],
+  [
+   "a2_arm_proxy_4",
+   "a1_shinai_blade_collision_98"
+  ]
+ ],
+ "region_centers": {
+  "a1": [
+   [
+    1.43,
+    -0.2,
+    0.93
+   ],
+   [
+    1.43,
+    0.2,
+    0.93
+   ],
+   [
+    1.43,
+    -0.0,
+    1.22
+   ]
+  ],
+  "a2": [
+   [
+    0.32,
+    0.2,
+    0.93
+   ],
+   [
+    0.32,
+    -0.2,
+    0.93
+   ],
+   [
+    0.32,
+    0.0,
+    1.22
+   ]
+  ]
+ },
+ "region_radius": 0.1,
+ "regions": [
+  "left",
+  "right",
+  "upper"
+ ],
+ "base_distance_m": 1.75,
+ "game": "defend",
+ "contact": "c2",
+ "physics": "contact_candidate_bladeguard_solref_0.003_1",
+ "policy_slot": "a1",
+ "roles": {
+  "a1": "defender",
+  "a2": "attacker"
+ },
+ "actions": {
+  "a1": "mean",
+  "a2": "sampled"
+ },
+ "seed": 777,
+ "outcome": "ambiguous_foul",
+ "kind": "ambig",
+ "winner": null,
+ "weapon_contact_ticks": 50,
+ "first_weapon_contact_s": 0.881,
+ "checkpoints": {
+  "main_v6c_s2/defend/u00390": {
+   "path": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "sha256": "ed5497bdd77de469c3549553ea3d130bbd5aa4c0244bb3a29505f2965779d516"
+  },
+  "main_v2_s0/strike/latest": {
+   "path": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "sha256": "3069244fe1900dc6b4ca947dc9368d2b75823bf673d0d1b04973d85841ffbb1e"
+  }
+ },
+ "evaluator": "sim.a2_defence.game",
+ "evaluator_row": {
+  "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+  "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+  "slot": "a1",
+  "goal": "right",
+  "seed": 777,
+  "physics": "contact_candidate_bladeguard_solref_0.003_1",
+  "attacker_mode": "blind",
+  "outcome": "ambiguous_foul",
+  "time_s": 1.213,
+  "defended": false,
+  "weapon_contact_ticks": 50,
+  "first_weapon_contact_s": 0.881,
+  "min_threat_clearance_m": 0.3129910442081264,
+  "fault": null,
+  "fouls": [
+   [
+    "illegal_cross_robot_nonblade_contact",
+    "ambiguous_foul",
+    "a1,a2"
+   ]
+  ],
+  "entries": []
+ },
+ "evaluation": {
+  "file": "outputs/a2_eval/v6c_final/gate_c2_v2attackers.json",
+  "evaluated_checkpoint": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+  "cell": "same policy, public goal and physics; both slots, all attackers",
+  "games": 42,
+  "outcomes": {
+   "ambig": 19,
+   "foulB": 12,
+   "block": 9,
+   "hit": 2
+  },
+  "most_common": "ambig",
+  "games_vs_this_opponent": 14,
+  "outcomes_vs_this_opponent": {
+   "ambig": 14
+  },
+  "row": {
+   "opponent": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a1",
+   "seed": 777,
+   "kind": "ambig",
+   "outcome": "ambiguous_foul",
+   "time_s": 1.213
+  },
+  "clip_outcome": "ambig",
+  "rate": "19/42",
+  "rate_vs_this_opponent": "14/14",
+  "typical": true,
+  "reproduces_evaluation_game": true
+ },
+ "spec": "v6cf_s2_defend_right,game=defend,goal=right,contact=c2,policy=outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt,eval=outputs/a2_eval/v6c_final/gate_c2_v2attackers.json"
+}

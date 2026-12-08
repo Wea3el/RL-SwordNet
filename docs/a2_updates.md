@@ -7,6 +7,49 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-07, 20:30: videos and showcase reel of the final A2 policies
+
+This closes the round: training is stopped, the final policies are evaluated (20:10 entry below), and these are their videos, in `media/a2_v6c_final/`.
+
+**30-second reel** ([showcase_30s.mp4](../media/a2_v6c_final/showcase_30s.mp4), rebuilt from the final policies; it replaces `media/a2_v6b/showcase_30s.mp4`, which showed snapshots from mid-training):
+
+![A2 final showcase reel](../media/a2_v6c_final/showcase_30s.gif)
+
+| Time | Segment | Outcome | Evaluation cell |
+|---|---|---|---|
+| 0-2 s | Title | | |
+| 2-5 s | Before: v5 seed 0 asked to strike the right target | no hit | no hit in 40/40 |
+| 5-8.6 s | After: v6c seed 0, right target | hit at 2.43 s | hit in 40/40 |
+| 8.6-11 s | v6c seed 0, left target | hit at 1.03 s | hit in 40/40 |
+| 11-13.6 s | v6c seed 0, upper target | hit at 1.47 s | hit in 40/40 |
+| 13.6-19 s | v6c seed 0 defends an upper attack (C2) | blade block | defended 31/42 |
+| 19-24.4 s | v6c seed 2 defends an upper attack (C2) | blade block | defended 36/42 |
+| 24.4-30 s | Closing card: strike hits per target for all three seeds, the two cells shown, and all nine defence cells (142/378 defended) | | |
+
+The two defence segments are the two best defence cells; the closing card gives the rate over all nine. Both exist only under the C2 contact candidate.
+
+**One clip per evaluation cell** (also `summary.mp4`, all thirteen in one file, 136 s). Each is the typical game of its cell, replayed with the same seed, and all thirteen reproduce their evaluation row. Clips play at half speed; the reel plays in real time.
+
+| Clip | Game | Outcome in the clip | Evaluation cell |
+|---|---|---|---|
+| [v6cf_s0_strike_left.mp4](../media/a2_v6c_final/v6cf_s0_strike_left.mp4) | Seed 0 strikes left (shared rules) | hit at 1.03 s | hit in 40/40 |
+| [v6cf_s0_strike_right.mp4](../media/a2_v6c_final/v6cf_s0_strike_right.mp4) | Seed 0 strikes right (shared rules) | hit at 2.43 s | hit in 40/40 |
+| [v6cf_s0_strike_upper.mp4](../media/a2_v6c_final/v6cf_s0_strike_upper.mp4) | Seed 0 strikes upper (shared rules) | hit at 1.47 s | hit in 40/40 |
+| [v6cf_s2_strike_left.mp4](../media/a2_v6c_final/v6cf_s2_strike_left.mp4) | Seed 2 strikes left (shared rules) | hit at 0.80 s | hit in 40/40 |
+| [v6cf_s2_strike_right.mp4](../media/a2_v6c_final/v6cf_s2_strike_right.mp4) | Seed 2 strikes right (shared rules) | hit at 0.91 s | hit in 40/40 |
+| [v6cf_s2_strike_upper.mp4](../media/a2_v6c_final/v6cf_s2_strike_upper.mp4) | Seed 2 strikes upper (shared rules) | hit at 0.82 s | hit in 40/40 with the mean action (24/40 sampled) |
+| [v6cf_s1_strike_right.mp4](../media/a2_v6c_final/v6cf_s1_strike_right.mp4) | Seed 1 strikes right (shared rules) | hit at 0.94 s | hit in 40/40 |
+| [v6cf_s0_defend_upper.mp4](../media/a2_v6c_final/v6cf_s0_defend_upper.mp4) | Seed 0 defends an upper attack (C2) | no hit in 8 s, blades in contact from 0.64 s | blade block in 31/42 |
+| [v6cf_s0_defend_right.mp4](../media/a2_v6c_final/v6cf_s0_defend_right.mp4) | Seed 0 defends a right attack (C2) | attacker foul at 1.21 s on the defender's handle, blades never touched | this kind of foul in 24/42 (defended 31/42) |
+| [v6cf_s0_defend_left.mp4](../media/a2_v6c_final/v6cf_s0_defend_left.mp4) | Seed 0 defends a left attack (C2) | attacker hits at 0.87 s after blade contact | hit in 28/42 |
+| [v6cf_s2_defend_upper.mp4](../media/a2_v6c_final/v6cf_s2_defend_upper.mp4) | Seed 2 defends an upper attack (C2) | no hit in 8 s, blades in contact from 0.42 s | blade block in 36/42 |
+| [v6cf_s2_defend_right.mp4](../media/a2_v6c_final/v6cf_s2_defend_right.mp4) | Seed 2 defends a right attack (C2) | ambiguous foul at 1.21 s (arm contact), nobody scores | ambiguous foul in 19/42 (defended 21/42) |
+| [v6cf_s2_defend_left.mp4](../media/a2_v6c_final/v6cf_s2_defend_left.mp4) | Seed 2 defends a left attack (C2) | attacker hits at 1.70 s after blade contact | hit in 29/42 |
+
+Not on video: seed 1's upper strike, which fouls in 40/40.
+
+Rebuild: `sbatch --account=torch_pr_1066_general tools/a2_record.sbatch media/a2_v6c_final @media/a2_v6c_final/clips.txt` and `... tools/a2_record.sbatch reel media/a2_v6c_final/showcase_30s.json`, from a checkout whose `sim/` matches commit `b7a78af`.
+
 ## 2026-12-07, 20:10: v6c stopped, final evaluation of the A2 policies
 
 Training was ended at Wesley's request at 19:55, 3 h 43 min into the 6 h v6c link. Final policies: the last pool snapshot of each v6c run, seed 0 `u00410`, seed 1 `u00440`, seed 2 `u00390` (in [`checkpoints/a2_v6c`](../checkpoints/a2_v6c), evaluation files in `results/a2_v6c/final/`). The evaluation ran from a clean checkout of commit `b7a78af`, whose `sim/` is the code v6c trained with (the match-mode changes committed after it are not involved). Same protocol as the earlier evaluations. No A2 training is running now.
@@ -70,7 +113,7 @@ Written for the team, to sit beside the A1 table: same four columns, in Chinese.
 - **与 A1 表的差别：** A2 没有离散动作，"进攻落点""防守方式"两组对应 A1 的动作选择统计，含义并不相同。A2 的"作废"是数值故障（穿透或关节限位），是否等同于 A1 的"安全截断"也需确认。
 - **与 v5 表相比：** 右靶 0/120 → 119/120，上靶 29/120 → 64/120，左靶 76/120 → 119/120；高位来剑有效防守 83/123 → 67/120，右侧 82/123 → 61/124，左侧 0/126 → 14/116。
 
-Videos of these final policies are being recorded into `media/a2_v6c_final/` and follow in the next entry.
+Videos of these final policies: see the 20:30 entry above (`media/a2_v6c_final/`).
 
 ## 2026-12-07, 19:45: A1's 30 s code is published; A2 match rules checked against it
 
