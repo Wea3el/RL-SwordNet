@@ -7,6 +7,54 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-08, 17:35: m2 started: A2 now trains inside A1's released environment
+
+Wesley asked for the next match training to run in A1's environment. It started at 17:10 (two seeds; jobs 26042931 to 26042934 and 26042936 to 26042939). This entry says how it works, how fast it is and what the first minutes show.
+
+**How it works.** `python -m sim.a2_train --stage match --env a1release` plays every training step inside the A1 release `a1-entry-25869641`, with both robots as continuous players (the release's `kind="a2"`). The release runs in its own process ([`tools/a2_a1env_server.py`](../tools/a2_a1env_server.py)) because both code bases use the package name `sim`; A2's trainer talks to it through [`sim/a2_a1env.py`](../sim/a2_a1env.py). Nothing in the release is edited: its own `verify_release` checks the bytes before each environment is built, and the live model has the same digest as in every earlier run (`541c6daa4c97565c`).
+
+| | In m2 |
+|---|---|
+| Command path, referee, overlap rule, stop rules | The release's. A2's governor is not used |
+| Observation | The release's 89 public values, as `[0:83, 1, 1, 83:89]` for the 91-input policy (the mapping checked on 7 December) |
+| Action | 7 increments, clipped to [-1, 1], sent as they are |
+| Reward | Own new points minus the opponent's, from the release's score; compared with the release's own reward at every step, and the bout is discarded if they ever differ (none so far) |
+| A stopped bout | The release decides: `keep_prefix` keeps the steps up to the previous observation and bootstraps the cut, with no cost; anything else discards the bout |
+| Start, games, exploration | As m1: v6c end states of seeds 0 and 2, self-play 50%, own snapshots 20%, league 15%, static guard 15%, `--min-log-std -1.9` |
+| League | Only the other m2 seed's snapshots. The frozen A2 policies m1 used there stop within a second inside the release |
+
+**What the release says about itself.** Every step of this environment carries the labels `research_training_authorized: false`, `deployment: explicit_opt_in_diagnostic_only`, and in its scoring profile `admitted_to_training: false` and `admitted_to_formal_comparison: false`. The A1 README does not forbid A2 training in it, and no check of the release was switched off or bypassed. m2 is an A2-side experiment in a candidate environment and has to be reported that way until the A1 side confirms the environment.
+
+**Checks before the launch.** Trainer smoke run with 3 workers: 5 updates and a resume (job 26042358). The 19 unit tests pass and a 2-update run in A2's own environment works as before (job 26042943). Records in [`results/a2_a1env/smoke/`](../results/a2_a1env/smoke/).
+
+**Speed** (job 26042619, one process):
+
+| | A1's environment | A2's own (m1) |
+|---|---|---|
+| One decision while a bout runs | 0.05 s (about 19 per second) | about 0.02 s |
+| Reset before a bout | 4.0 s | negligible |
+| The step on which a bout stops | 3.1 s | negligible |
+| Memory per environment | 1.8 GB | about 0.8 GB |
+
+The 7 s per stopped bout is the release's own checking: at every reset it re-validates A1's action catalogue and motion curves and re-reads release files, and at every stop it hashes the full model. It does this with two continuous players as well, where no A1 action is used. While bouts last under a second this is 80 to 90% of the wall time. A training factory without the per-bout validation would be a useful thing to ask the A1 side for.
+
+**The run.** Seeds 0 and 2, 15 CPUs each on `cpu_short` (30 of the 32 CPUs one user may hold there; larger jobs on `cs` would not start before 9 December, about 11:00). Four 6 h links per seed, so it runs until about 17:10 on 9 December unless stopped.
+
+**First minutes** (updates 1 to 3 of seed 0, update 1 of seed 2):
+
+| Seed | Self-play: mean time played | Static guard: mean time played | Bouts that reached 30 s | Points scored | Samples per second | Time per update |
+|---|---|---|---|---|---|---|
+| 0 | 0.80 s | 2.6 s | 0 of 280 | 1 hit and 41 fouls in 228 self-play bouts; 3 hits and 30 own fouls in 52 static bouts | 44 | 190 s |
+| 2 | 0.33 s | 0.70 s | 0 of 295 | none in 250 self-play bouts; 2 hits and 4 own fouls in 45 static bouts | 31 | 320 s |
+
+Every bout so far is a safety stop, almost all with joint J5 of one robot at its limit. This is the starting point seen in the frozen tests; the question is whether training moves it.
+
+**Time.** At this speed a seed collects 2.7 to 3.8 million samples a day and makes about 11 to 19 updates an hour. m1 collected 12 million per seed in 11.2 h. So an m1-sized run takes 3 to 4.5 days per seed at today's speed. It gets faster if bouts get longer (up to about 6 times when bouts run the full 30 s) and with more CPUs.
+
+**The risk to watch.** Almost every bout ends before a point is scored. With the reward of the list (point difference only) and no cost on a stop, such a bout carries no learning signal at all, and m1's seed 0 showed where that can go. m2 follows the list as it stands. A training-only cost on a stop (`--void-reward`) is ready but departs from the list and from A1's stated reward, so it is off until Wesley decides.
+
+Progress: `python tools/a2_match_progress.py 50 outputs/a2_runs/main_m2_s{0,2}/match`. Launcher: [`tools/a2_launch_m2.sh`](../tools/a2_launch_m2.sh).
+
 ## 2026-12-08, 10:30: m1 finished: seed 2 trades 240 hits per side with itself, and none of it runs inside A1's environment
 
 Training m1 ended at 09:35 after both 6 h links (11.2 h per seed; jobs 25963675 to 25963681, all completed). No setting was changed during the run. The end states were then tested frozen (jobs 26001163, 26001164, 26001165, 26001167). No further training has been started.
