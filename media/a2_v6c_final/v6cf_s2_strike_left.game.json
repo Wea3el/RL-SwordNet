@@ -1,0 +1,131 @@
+{
+ "left_robot_a1": "main_v6c_s2/defend/u00390",
+ "right_robot_a2": "static common guard",
+ "public_goal": "left",
+ "episode_s": 10.0,
+ "status": "target_win",
+ "outcome_for_a1": "hit_win",
+ "game_end_s": 0.798,
+ "entries": [
+  [
+   798,
+   "a1",
+   "left"
+  ]
+ ],
+ "fault": null,
+ "fouls": [],
+ "foul_contacts": [],
+ "region_centers": {
+  "a1": [
+   [
+    1.43,
+    -0.2,
+    0.93
+   ],
+   [
+    1.43,
+    0.2,
+    0.93
+   ],
+   [
+    1.43,
+    -0.0,
+    1.22
+   ]
+  ],
+  "a2": [
+   [
+    0.32,
+    0.2,
+    0.93
+   ],
+   [
+    0.32,
+    -0.2,
+    0.93
+   ],
+   [
+    0.32,
+    0.0,
+    1.22
+   ]
+  ]
+ },
+ "region_radius": 0.1,
+ "regions": [
+  "left",
+  "right",
+  "upper"
+ ],
+ "base_distance_m": 1.75,
+ "game": "strike",
+ "contact": "shared",
+ "physics": "shared",
+ "policy_slot": "a1",
+ "roles": {
+  "a1": "policy",
+  "a2": "static"
+ },
+ "actions": {
+  "a1": "mean",
+  "a2": "static"
+ },
+ "seed": 12345,
+ "outcome": "hit_win",
+ "kind": "hit_win",
+ "winner": "a1",
+ "weapon_contact_ticks": 0,
+ "first_weapon_contact_s": null,
+ "checkpoints": {
+  "main_v6c_s2/defend/u00390": {
+   "path": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "sha256": "ed5497bdd77de469c3549553ea3d130bbd5aa4c0244bb3a29505f2965779d516"
+  }
+ },
+ "evaluator": "sim.a2_eval._episode",
+ "evaluator_row": {
+  "slot": "a1",
+  "goal": "left",
+  "opponent": null,
+  "outcome": "hit_win",
+  "time_s": 0.798,
+  "fault": null,
+  "fouls": [],
+  "entries": [
+   [
+    798,
+    "a1",
+    "left"
+   ]
+  ]
+ },
+ "evaluation": {
+  "file": "outputs/a2_eval/v6c_final/strike_det_s2.json",
+  "evaluated_checkpoint": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+  "cell": "same policy, public goal and physics; both slots",
+  "games": 40,
+  "outcomes": {
+   "hit_win": 40
+  },
+  "most_common": "hit_win",
+  "games_vs_this_opponent": 40,
+  "outcomes_vs_this_opponent": {
+   "hit_win": 40
+  },
+  "row": {
+   "opponent": null,
+   "slot": "a1",
+   "seed": 12345,
+   "kind": "hit_win",
+   "outcome": "hit_win",
+   "time_s": 0.798
+  },
+  "clip_outcome": "hit_win",
+  "rate": "40/40",
+  "rate_vs_this_opponent": "40/40",
+  "typical": true,
+  "reproduces_evaluation_game": true
+ },
+ "spec": "v6cf_s2_strike_left,game=strike,goal=left,policy=outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt,eval=outputs/a2_eval/v6c_final/strike_det_s2.json"
+}
