@@ -7,6 +7,34 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-07, 20:35: A2 policies run inside A1's released environment; physics checked
+
+A2's exported policies now play inside the A1 side's release (`origin/A1` 9d8db0b, `releases/a1-entry-25869641/`), against each other and against the frozen A1 policy, with A1's own referee and stop rules. The release is not edited. Full write-up: [a2_match30_alignment.md, "A2 policies inside A1's released environment"](a2_match30_alignment.md#a2-policies-inside-a1s-released-environment). This is an integration check, not a comparison of A1 with A2: no A2 policy has been trained for the 30 s game.
+
+**Physics.** Every environment writes a record of what it integrates. All of them run MuJoCo 3.4.0, RK4 at 1 ms, on the same compiled scene file (SHA-256 `0d15d650...`). A1's release builds one live model for A1 against A1, A1 against A2 and A2 against A2 (digest `541c6daa...`): the scene file with solref (0.01, 1) on the 105 blade segments and the guard of each robot. A2's environment with `--contact a1c` has the same digest, so it is the same physics bit for bit. `c2` and `shared` differ only in that stiffness. The differences between the two environments are above the engine: the command path, the stop rules and the blade overlap rule.
+
+**Adapter.** The 89 public values A1's environment gives a continuous player at the first decision equal those of A2's environment within 3e-15. A v6b policy reads the first 83 plus its two task flags. Two command paths were run: the action sent as it is (A1's governor: rate limit only), and the action first reduced by A2's own governor (leash and joint margins).
+
+**Results** (48 bouts of the v6b finals, sampled actions, 8 per row, sides swapped; points are first-named : second-named over all 8):
+
+| Pairing | A2's command path | Reached 30 s | Mean time played | Points | Why the others stopped |
+|---|---|---|---|---|---|
+| A2 seed 0 vs A2 seed 2 | A1's governor | 0 of 8 | 0.35 s | 0 : 0 | 5 joint limit, 3 blade-on-blade overlap at the first clash (8.5 to 8.8 mm) |
+| A2 seed 0 vs A2 seed 2 | A2's governor | 0 of 8 | 4.0 s | 11 : 8 | 5 joint limit, 3 sword pressed into the floor |
+| A1 vs A2 seed 0 | A1's governor | 1 of 8 | 12.2 s | 15 : 7 | 6 joint limit, 1 sword handle pressed into the floor |
+| A1 vs A2 seed 0 | A2's governor | 1 of 8 | 12.3 s | 28 : 17 | 5 joint limit, 2 contact deeper than 5 mm |
+| A1 vs A2 seed 2 | A1's governor | 0 of 8 | 0.61 s | 2 : 2 | 8 joint limit |
+| A1 vs A2 seed 2 | A2's governor | 0 of 8 | 0.92 s | 8 : 8 | 8 joint limit |
+
+- The two bouts that reached 30 s were both A1 against A2 seed 0, and A1 won both (7 : 3 and 3 : 0).
+- All 37 joint-limit stops name the A2 policy's own robot, 35 of them at joint J5. The other 6 non-clash stops are also an A2 robot pressing too deep (sword into the floor, arm against A1's sword handle). This is the failure already measured in A2's own environment: after a hit the policy keeps pushing, because its training game ended there.
+- A1's overlap rule accepts blade clashes of up to 8.2 mm that A2's 5 mm check would stop, but the three hardest clashes between two A2 policies (8.5 to 8.8 mm) still ended the bout at (0.01, 1).
+- A1's environment ran 7 to 9 decisions per second per process, several times slower per CPU than A2's.
+
+**What it means.** The plumbing for a formal test exists and the physics is confirmed equal. A2 still needs training in the 30 s format before such a test means anything. `tools/a2_launch_m1.sh` has not been launched; the contact value and the continuous player's governor are still to be agreed with the A1 side.
+
+Files: [`tools/a2_in_a1_env.py`](../tools/a2_in_a1_env.py), [`tools/a2_in_a1_env.sbatch`](../tools/a2_in_a1_env.sbatch), [`tools/a2_physics_fingerprint.py`](../tools/a2_physics_fingerprint.py), [`results/a2_in_a1/`](../results/a2_in_a1/) (per-bout records, traces, physics records, [stops.tsv](../results/a2_in_a1/run1/stops.tsv), adapter check). Slurm jobs 25953593 and 25953765. No job of this work is running.
+
 ## 2026-12-07, 20:30: videos and showcase reel of the final A2 policies
 
 This closes the round: training is stopped, the final policies are evaluated (20:10 entry below), and these are their videos, in `media/a2_v6c_final/`.

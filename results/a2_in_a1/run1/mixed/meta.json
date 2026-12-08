@@ -1,0 +1,55 @@
+{
+ "purpose": "integration diagnostic: A2 policies inside the A1 release environment; not a formal comparison",
+ "release": "/scratch/wz2445/RL-SwordNet-a2/outputs/a1_check/tree/releases/a1-entry-25869641",
+ "release_receipt": {
+  "status": "verified",
+  "release_id": "a1-entry-25869641",
+  "model_label": "A1 entry-25869641",
+  "version": "a1_peer_inference_v1",
+  "release_manifest_sha256": "81c72cc0f11096672d61244b4904ece7773f8a4e22dccf3d5f1737442b6f0b7d",
+  "source_identity_sha256": "f89134fb4153ec56e54314a572e106727816597f31fb245973ab580f163b5afd",
+  "checkpoint_sha256": "ce12b877c0f1a1b90563bc30e6c6f8bc4bc4cca847327d83379346931ae576a9",
+  "weights_sha256": "b03eb40e6e56c2672576fe03c7160eedb068d42524152967d81880258b1aceff",
+  "scene_mjb_sha256": "0d15d650850306d089d1aac5c16acb3a453d38546dc4a949d9d45c4fe786b51d",
+  "compiled_scene_available": true,
+  "source_file_count": 328,
+  "release_file_count": 796,
+  "training_performed": false,
+  "mixed_A2_support_certified": false,
+  "capability_certified": false
+ },
+ "a1_policy": "A1 entry-25869641",
+ "a1_policy_proof": {
+  "completed_updates": 48,
+  "completed_episodes": 138,
+  "loader_version": "a1_peer_inference_v1"
+ },
+ "a2_policies": {
+  "A2 v6b seed 0": {
+   "bundle": "checkpoints/a2_v6b/bundle_s0_u01800",
+   "policy_inputs": 85,
+   "policy_npz_sha256": "7b3bb84b666c970dda4777bc5475854b37f67a106e2a09191fa2e5236f349d31",
+   "source_checkpoint": {
+    "path": "checkpoints/a2_v6b/a2_v6b_s0_u01800.pt",
+    "sha256": "133c021d82020bcfbabf7d24a3634dde58f0a6c506414b6997a914197e91c51f",
+    "update": 1800
+   },
+   "code": "0927b1e54e1e09a95c6620e6bd134711ad2a400f"
+  },
+  "A2 v6b seed 2": {
+   "bundle": "checkpoints/a2_v6b/bundle_s2_u01770",
+   "policy_inputs": 85,
+   "policy_npz_sha256": "dfba8ddfe8df157e1a055043ed75a017740c676f5c0f3b8d3f928dbe824d1677",
+   "source_checkpoint": {
+    "path": "checkpoints/a2_v6b/a2_v6b_s2_u01770.pt",
+    "sha256": "268e8bcbaaaa90d6ce7751c922cb7dc31434b82a90a30da7434b24c79256f89b",
+    "update": 1770
+   },
+   "code": "0927b1e54e1e09a95c6620e6bd134711ad2a400f"
+  }
+ },
+ "first_seed": 20261207,
+ "bouts_per_side_assignment": 4,
+ "adapter": "tools/a2_in_a1_env.py",
+ "adapter_sha256": "034066340866cfc0995df8ccc6046fc7e61557bcf608fe99e8d0f348f2f09c77"
+}

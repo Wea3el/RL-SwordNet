@@ -1,0 +1,70 @@
+a1c 3.4.0 mjINT_RK4 0.001 541c6daa4c97565c {'geom_solref': [([0.01, 1.0], 212)]} {}
+environment kind=a2 graph_slot=a1 built (16 s)
+physics a2: MuJoCo 3.4.0, mjINT_RK4, 0.001 s, scene 0d15d6508503, live model 541c6daa4c97565c, edits to the scene file {'geom_solref': [([0.01, 1.0], 212)]} {}
+A2 v6b seed 0 | A2 v6b seed 2 | a2 gov=a2 seed=20261207: sword_arm_safety_cutoff played 1.163 s score {'left': 0, 'right': 0} hits {'left': 0, 'right': 0} fouls {'left': 0, 'right': 0} ['unidentified_joint_limit_assistance:a2_J5', 'actual_confirmed_joint_limit_exceeded:a2']
+A2 v6b seed 2 | A2 v6b seed 0 | a2 gov=a2 seed=20261207: sword_arm_safety_cutoff played 17.325 s score {'left': 3, 'right': 3} hits {'left': 0, 'right': 0} fouls {'left': 3, 'right': 3} ['unrecognized_or_hard_native_fault']
+physics a2: MuJoCo 3.4.0, mjINT_RK4, 0.001 s, scene 0d15d6508503, live model 541c6daa4c97565c, edits to the scene file {'geom_solref': [([0.01, 1.0], 212)]} {}
+done (113 s)
+== outputs/a2_in_a1/adapter_check/a2a2/traces/a2_A2-v6b-seed-0_vs_A2-v6b-seed-2_gov-a2_seed20261207.npz
+{
+ "a1": {
+  "max_abs_difference": 2.9361166801214434e-15,
+  "by_group": {
+   "own joints": 2.9361166801214434e-15,
+   "opponent joints": 2.893381538591859e-15,
+   "own control state": 0.0,
+   "grip and tip": 1.5572602267690193e-15,
+   "target flags": 0.0,
+   "remaining time": 0.0,
+   "blade clearances": 0.0,
+   "match values": 0.0
+  },
+  "entries_over_1e-3": []
+ },
+ "a2": {
+  "max_abs_difference": 2.9361166801214434e-15,
+  "by_group": {
+   "own joints": 2.893381538591859e-15,
+   "opponent joints": 2.9361166801214434e-15,
+   "own control state": 0.0,
+   "grip and tip": 1.5572602267690193e-15,
+   "target flags": 0.0,
+   "remaining time": 0.0,
+   "blade clearances": 0.0,
+   "match values": 0.0
+  },
+  "entries_over_1e-3": []
+ }
+}
+== outputs/a2_in_a1/adapter_check/a2a2/traces/a2_A2-v6b-seed-2_vs_A2-v6b-seed-0_gov-a2_seed20261207.npz
+{
+ "a1": {
+  "max_abs_difference": 2.9361166801214434e-15,
+  "by_group": {
+   "own joints": 2.9361166801214434e-15,
+   "opponent joints": 2.893381538591859e-15,
+   "own control state": 0.0,
+   "grip and tip": 1.5572602267690193e-15,
+   "target flags": 0.0,
+   "remaining time": 0.0,
+   "blade clearances": 0.0,
+   "match values": 0.0
+  },
+  "entries_over_1e-3": []
+ },
+ "a2": {
+  "max_abs_difference": 2.9361166801214434e-15,
+  "by_group": {
+   "own joints": 2.893381538591859e-15,
+   "opponent joints": 2.9361166801214434e-15,
+   "own control state": 0.0,
+   "grip and tip": 1.5572602267690193e-15,
+   "target flags": 0.0,
+   "remaining time": 0.0,
+   "blade clearances": 0.0,
+   "match values": 0.0
+  },
+  "entries_over_1e-3": []
+ }
+}
+done 20:23:21
