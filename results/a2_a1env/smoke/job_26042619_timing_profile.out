@@ -1,0 +1,95 @@
+== small actions (long bouts)
+{
+ "decisions": 600,
+ "bouts_ended": 0,
+ "decisions_per_s_overall": 19.93652289034388,
+ "reset_mean_s": 3.9462037086486816,
+ "step_mean_s": 0.05015861670176188,
+ "last_step_mean_s": null,
+ "reset_max_s": 3.9462037086486816,
+ "step_max_s": 0.08881473541259766,
+ "last_step_max_s": null,
+ "max_rss_gb": 1.791596
+}
+== large actions (short bouts)
+{
+ "decisions": 400,
+ "bouts_ended": 3,
+ "decisions_per_s_overall": 9.159786050855688,
+ "reset_mean_s": 3.968635082244873,
+ "step_mean_s": 0.056192461729650235,
+ "last_step_mean_s": 3.142082929611206,
+ "reset_max_s": 4.012739181518555,
+ "step_max_s": 0.09620308876037598,
+ "last_step_max_s": 3.202298164367676,
+ "max_rss_gb": 1.792476
+}
+== profile of short bouts
+{
+ "decisions": 250,
+ "bouts_ended": 3,
+ "decisions_per_s_overall": 5.820866100972411,
+ "reset_mean_s": 5.648722529411316,
+ "step_mean_s": 0.06648755170073103,
+ "last_step_mean_s": 3.209583044052124,
+ "reset_max_s": 5.827724456787109,
+ "step_max_s": 0.09459733963012695,
+ "last_step_max_s": 3.231001853942871,
+ "max_rss_gb": 1.801736
+}
+Tue Dec  8 17:10:08 2026    outputs/a2_a1env_smoke/profile.out
+
+         48587232 function calls (46897807 primitive calls) in 91.020 seconds
+
+   Ordered by: cumulative time
+   List reduced from 6161 to 45 due to restriction <45>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+       20    0.000    0.000   27.158    1.358 /scratch/wz2445/venvs/swordnet/lib64/python3.12/site-packages/torch/_jit_internal.py:1047(_overload)
+   245/55    0.001    0.000   23.330    0.424 /scratch/wz2445/venvs/swordnet/lib64/python3.12/site-packages/torch/_ops.py:379(fallthrough)
+      260    0.004    0.000   19.508    0.075 /scratch/wz2445/RL-SwordNet-a2/outputs/a1_check/tree/releases/a1-entry-25869641/runtime/sim/a1_recovery_exit_candidate.py:173(_validate)
+       10    0.001    0.000   18.649    1.865 /scratch/wz2445/RL-SwordNet-a2/outputs/a1_check/tree/releases/a1-entry-25869641/runtime/sim/a1_action_subset.py:94(validate)
+       42    0.035    0.001   17.601    0.419 /scratch/wz2445/RL-SwordNet-a2/outputs/a1_check/tree/releases/a1-entry-25869641/runtime/sim/a1_release.py:95(_catalog)
+     1428    0.738    0.001   16.934    0.012 /scratch/wz2445/RL-SwordNet-a2/outputs/a1_check/tree/releases/a1-entry-25869641/runtime/sim/motion_spline.py:154(analytic_extrema)
+       32    0.006    0.000   14.706    0.460 /scratch/wz2445/RL-SwordNet-a2/outputs/a1_check/tree/releases/a1-entry-25869641/runtime/sim/a1_release.py:212(load_release)
+     4150    0.006    0.000   14.362    0.003 /usr/lib64/python3.12/pathlib.py:1015(read_bytes)
+       29    0.266    0.009   13.673    0.471 /scratch/wz2445/RL-SwordNet-a2/outputs/a1_check/tree/releases/a1-entry-25869641/runtime/sim/round_isolation.py:135(_full_model_hash)
+     6775   11.133    0.002   11.133    0.002 {method '__exit__' of '_io._IOBase' objects}
+     5722    9.599    0.002    9.648    0.002 {built-in method _io.open}
+     5694    0.003    0.000    9.611    0.002 /usr/lib64/python3.12/pathlib.py:1005(open)
+       10    0.002    0.000    9.456    0.946 /scratch/wz2445/RL-SwordNet-a2/outputs/a1_check/tree/releases/a1-entry-25869641/runtime/sim/a1_action_subset.py:35(_parse)
+       20    0.004    0.000    9.121    0.456 /scratch/wz2445/RL-SwordNet-a2/outputs/a1_check/tree/releases/a1-entry-25869641/runtime/sim/a1_release.py:192(_assert_current)
+   505451    8.860    0.000    8.860    0.000 {method 'update' of '_hashlib.HASH' objects}
+       10    0.000    0.000    8.841    0.884 /scratch/wz2445/RL-SwordNet-a2/outputs/a1_check/tree/releases/a1-entry-25869641/runtime/sim/a1_release.py:197(new_executor)
+   156408    0.850    0.000    8.648    0.000 /scratch/wz2445/RL-SwordNet-a2/outputs/a1_check/tree/releases/a1-entry-25869641/runtime/sim/motion_spline.py:56(_critical_points)
+        1    0.005    0.005    6.327    6.327 /scratch/wz2445/RL-SwordNet-a2/outputs/a1_check/tree/releases/a1-entry-25869641/peer.py:121(verify_release)
+   312816    1.507    0.000    5.703    0.000 /scratch/wz2445/venvs/swordnet/lib64/python3.12/site-packages/numpy/polynomial/polynomial.py:466(polyder)
+     1455    0.005    0.000    5.469    0.004 /scratch/wz2445/RL-SwordNet-a2/outputs/a1_check/tree/releases/a1-entry-25869641/peer.py:57(_sha)
+   246954    5.378    0.000    5.378    0.000 {method 'tobytes' of 'numpy.ndarray' objects}
+     5380    4.852    0.001    4.852    0.001 {built-in method mujoco._functions.mj_step}
+       10    0.002    0.000    4.608    0.461 /scratch/wz2445/RL-SwordNet-a2/outputs/a1_check/tree/releases/a1-entry-25869641/runtime/sim/a1_action_subset.py:91(_release)
+   638/63    0.001    0.000    4.503    0.071 {built-in method builtins.__import__}
+   880/77    0.001    0.000    4.448    0.058 <frozen importlib._bootstrap>:1390(_handle_fromlist)
+   545580    4.007    0.000    4.404    0.000 /scratch/wz2445/RL-SwordNet-a2/outputs/a1_check/tree/releases/a1-entry-25869641/runtime/sim/motion_spline.py:34(_bezier)
+     1078    0.006    0.000    4.000    0.004 <frozen importlib._bootstrap_external>:1066(get_code)
+   210/59    0.000    0.000    3.826    0.065 /scratch/wz2445/RL-SwordNet-a2/outputs/a1_check/tree/releases/a1-entry-25869641/runtime/sim/a1_isolation_candidate.py:69(step)
+   210/59    0.001    0.000    3.825    0.065 /scratch/wz2445/RL-SwordNet-a2/outputs/a1_check/tree/releases/a1-entry-25869641/runtime/sim/a1_action21_recovery_candidate.py:229(step)
+   210/59    0.002    0.000    3.825    0.065 /scratch/wz2445/RL-SwordNet-a2/outputs/a1_check/tree/releases/a1-entry-25869641/runtime/sim/a1_recovery_exit_candidate.py:221(step)
+     1146    0.002    0.000    3.757    0.003 <frozen importlib._bootstrap_external>:1187(get_data)
+       31    0.002    0.000    3.735    0.120 /scratch/wz2445/RL-SwordNet-a2/outputs/a1_check/tree/releases/a1-entry-25869641/runtime/sim/interaction_training.py:188(validate_source)
+   547428    0.990    0.000    3.681    0.000 /scratch/wz2445/venvs/swordnet/lib64/python3.12/site-packages/numpy/_core/numeric.py:1489(moveaxis)
+   121842    0.280    0.000    3.608    0.000 /scratch/wz2445/venvs/swordnet/lib64/python3.12/site-packages/numpy/polynomial/polynomial.py:1545(polyroots)
+   230/64    0.002    0.000    3.427    0.054 /scratch/wz2445/RL-SwordNet-a2/outputs/a1_check/tree/releases/a1-entry-25869641/runtime/sim/timed_training.py:262(step)
+   230/64    0.005    0.000    3.375    0.053 /scratch/wz2445/RL-SwordNet-a2/outputs/a1_check/tree/releases/a1-entry-25869641/runtime/sim/interaction_candidate_env.py:115(step)
+   230/64    0.001    0.000    3.372    0.053 /scratch/wz2445/RL-SwordNet-a2/outputs/a1_check/tree/releases/a1-entry-25869641/runtime/sim/round_isolation.py:621(step)
+   231/64    0.001    0.000    3.372    0.053 /scratch/wz2445/RL-SwordNet-a2/outputs/a1_check/tree/releases/a1-entry-25869641/runtime/sim/a2_env.py:530(step)
+   231/64    0.128    0.001    3.372    0.053 /scratch/wz2445/RL-SwordNet-a2/outputs/a1_check/tree/releases/a1-entry-25869641/runtime/sim/a2_env.py:601(_step_timed)
+        1    0.000    0.000    3.281    3.281 /scratch/wz2445/RL-SwordNet-a2/outputs/a1_check/tree/releases/a1-entry-25869641/runtime/sim/a1_recovery_exit_candidate.py:92(__init__)
+   210/59    0.002    0.000    3.172    0.054 /scratch/wz2445/RL-SwordNet-a2/outputs/a1_check/tree/releases/a1-entry-25869641/runtime/sim/coordinated_idle_recovery_candidate.py:357(step)
+   210/59    0.001    0.000    3.171    0.054 /scratch/wz2445/RL-SwordNet-a2/outputs/a1_check/tree/releases/a1-entry-25869641/runtime/sim/coordinated_feasible_mask_candidate.py:255(step)
+   210/59    0.001    0.000    3.171    0.054 /scratch/wz2445/RL-SwordNet-a2/outputs/a1_check/tree/releases/a1-entry-25869641/runtime/sim/coordinated_pass_through_candidate.py:196(step)
+   210/59    0.001    0.000    3.170    0.054 /scratch/wz2445/RL-SwordNet-a2/outputs/a1_check/tree/releases/a1-entry-25869641/runtime/sim/coordinated_relative_route_candidate.py:359(step)
+   210/59    0.001    0.000    3.170    0.054 /scratch/wz2445/RL-SwordNet-a2/outputs/a1_check/tree/releases/a1-entry-25869641/runtime/sim/handoff_recovery_candidate.py:203(step)
+
+
+done 17:10:08
