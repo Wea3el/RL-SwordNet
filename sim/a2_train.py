@@ -267,9 +267,10 @@ class Worker:
     """
     def __init__(self, rank, cfg):
         torch.set_num_threads(1)
-        if cfg.get('env') == 'a1release':       # the A1 release's own environment, in its own process
+        self.release_env = cfg.get('env') == 'a1release'
+        if self.release_env:                    # the A1 release's own environment, in its own process
             from .a2_a1env import A1ReleaseDuel
-            self.env = A1ReleaseDuel(cfg['release'])
+            self.env = A1ReleaseDuel(cfg['release'], governor=cfg.get('governor'))
         else:
             self.env = A2Duel(cfg['scene'], A2Config(episode_s=cfg['episode_s'], blade_contact_solref=cfg.get('contact')))
         self.rngs = {s: np.random.default_rng([cfg['seed'], rank, i]) for i, s in enumerate(SLOTS)}
@@ -387,7 +388,8 @@ class Worker:
                               'attacker': ep['attacker'], 'att_speed': ep['att_speed'],
                               'weapon_contact': self.env.weapon_contact_ticks > 0,
                               **({'match': self.env.tally(slot)} if msg.get('match') else {})})
-                if msg.get('match') and msg.get('void_reward') is None:
+                if msg.get('match') and (msg.get('void_reward') is None or
+                                         (self.release_env and info['status'] == 'invalid')):
                     # Match: a stop is no result. A safety stop keeps the steps up to the last
                     # completed decision and bootstraps the cut with the critic; the interrupted
                     # decision (<= 20 ms) is dropped. A numerical or evidence fault discards the
@@ -401,11 +403,18 @@ class Worker:
                     r = float(msg['void_reward'])
                     # --void-blame: a joint-limit fault names its robot; only that side gets
                     # the void score, the other side's data is dropped (a void is no result).
-                    blamed = {s for s in SLOTS if any(f'{s}_J' in f for f in info['fault'])}
+                    # Inside the A1 release (--env a1release) the cost is for a safety stop only (a discarded
+                    # bout stays discarded, above); the release names the robot whose joint is on its limit
+                    # ('...:a2', '...:a2_J5'), and a recorded side that is not named is cut and bootstrapped
+                    # as without the cost.
+                    blamed = {s for s in SLOTS if any(f'{s}_J' in f or (self.release_env and f.endswith(f':{s}'))
+                                                      for f in info['fault'])}
                     if not (msg.get('void_blame') and blamed):
                         blamed = set(SLOTS)
                     for s, f in ep['frag'].items():
                         if s not in blamed:
+                            if self.release_env and f.b:
+                                out.append(f.close(False, ep['obs'][s]))
                             continue
                         f.add(ep['obs'][s], actions[s], logps[s], r, r, float(ep['practice']))
                         out.append(f.close(True, ep['obs'][s]))
@@ -711,6 +720,11 @@ def main():
                         '(25%% of drills at 1); lo goes linearly from lo0 to lo1 over updates u0..u1')
     p.add_argument('--void-blame', action='store_true',
                    help='with --void-reward: a joint-limit fault scores only the robot it names')
+    p.add_argument('--a2-governor', action='store_true',
+                   help="--env a1release: the A2 player is the policy plus A2's own reference limiter (sim/a2_a1env.py)")
+    p.add_argument('--a2-margins-deg', nargs='*', default=[], metavar='J=DEG',
+                   help="with --a2-governor: joint J's reference stays DEG degrees inside its limit instead of A2's "
+                        "own margin (1 deg on J1 and J5, 5 deg elsewhere), e.g. 5=5")
     p.add_argument('--contact', default='shared',
                    help="blade/guard contact: shared (scene default), c2 = solref (0.003, 1), a1c = (0.01, 1), or "
                         "'timeconst,dampratio'. Everything but shared is a candidate, NOT the shared rules")
@@ -743,11 +757,16 @@ def main():
     (run/'pool').mkdir(parents=True, exist_ok=True)
     torch.manual_seed(args.seed)
     torch.set_num_threads(min(8, len(os.sched_getaffinity(0))))
-    if stage.get('match') and args.void_blame:
+    if stage.get('match') and args.void_blame and args.env != 'a1release':
         raise SystemExit("stage 'match': --void-blame would blame the robot whose joint limit is named in a stop")
+    if (args.a2_governor or args.a2_margins_deg) and (args.env != 'a1release' or not args.a2_governor):
+        raise SystemExit('--a2-governor belongs to --env a1release, --a2-margins-deg to --a2-governor')
+    governor = {'margins_deg': {int(j): float(deg) for j, deg in (x.split('=') for x in args.a2_margins_deg)}} \
+        if args.a2_governor else None
     if stage.get('match') and args.void_reward is not None:
-        print("NOTE: --void-reward in stage 'match' is a training-only cost on both sides for a stopped bout. The "
-              'A1 list of 2026-12-07 cuts and bootstraps a stop instead; this run departs from it.', flush=True)
+        print("NOTE: --void-reward in stage 'match' is a training-only cost for a stopped bout"
+              + (' on the robot the stop names (both if it names none).' if args.void_blame else ' on both sides.')
+              + ' The A1 list of 2026-12-07 cuts and bootstraps a stop instead; this run departs from it.', flush=True)
     environment = None
     if args.env == 'a1release':
         if not stage.get('match') or stage['shaping'] or args.contact != 'shared' or \
@@ -785,12 +804,18 @@ def main():
             environment['release_labels'].get('timed_scoring_version'),
             'reward': 'own new points - opponent new points per 20 ms step',
             'stopped_bout': 'safety stop: cut at the last completed decision and bootstrapped with the critic; numerical or evidence fault: bout discarded' if args.void_reward is None
-            else f'TRAINING-ONLY score {args.void_reward} for both sides (departs from the A1 list)'}
+            else f'TRAINING-ONLY score {args.void_reward} for both sides (departs from the A1 list)' if not args.void_blame
+            else f'TRAINING-ONLY score {args.void_reward} at a safety stop for the robot the stop names (both if it names '
+                 'none); a recorded robot that is not named is cut and bootstrapped; a discarded bout stays discarded '
+                 '(departs from the A1 list)',
+            **({'a2_player': 'policy + A2 reference limiter (sim.a2_env.govern: tracking leash, interior joint margins '
+                             f"of A2Config with {governor['margins_deg']} deg replaced), applied before the action is sent"
+                             if governor else 'policy, actions sent as they are'} if environment else {})}
            if stage.get('match') else {})}, indent=1))
     ctx = mp.get_context('spawn')   # no fork after torch/OpenMP init
     pipes, procs = [], []
     wcfg = {'scene': args.scene, 'episode_s': stage['episode_s'], 'seed': args.seed+1000*learner.update_index,
-            'contact': contact, 'env': args.env, 'release': args.a1_release}
+            'contact': contact, 'env': args.env, 'release': args.a1_release, 'governor': governor}
     for rank in range(args.workers):
         parent, child = ctx.Pipe()
         proc = ctx.Process(target=worker_main, args=(rank, wcfg, child), daemon=True)

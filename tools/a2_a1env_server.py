@@ -9,9 +9,12 @@ the bytes are verified with the release's own ``verify_release`` before the envi
 
 Protocol: length-prefixed pickles of plain Python and numpy values, requests on stdin and
 answers on the original stdout (anything the release prints goes to stderr).
-  ('reset',)            -> {'obs': 2 x 89 public values}
+  ('reset',)            -> {'obs': 2 x 89 public values, 'q', 'q_ref'}
   ('step', 2 x 7 array) -> {'obs', 'done', 'status', 'invalid', 'disposition', 'time_s', 'score',
-                            'reward', 'events', 'unresolved', 'faults'}
+                            'reward', 'events', 'unresolved', 'faults', 'q', 'q_ref'}
+  'q' and 'q_ref' are each robot's own measured joint positions and own accepted reference (2 x 7, rad),
+  read from the environment as tools/a2_in_a1_env.py does; A2's own reference limiter needs them
+  (sim/a2_a1env.py, governor). The first answer ('ready') carries the joint limits of the scene.
   ('close',)            -> process exits
 An exception inside the environment is answered with {'error': ...} and the environment is rebuilt.
 
@@ -61,6 +64,13 @@ def public(obs):
     if out.shape != (2, 89) or not np.isfinite(out).all():
         raise ValueError(f'expected 89 finite public values per robot, got {out.shape}')
     return out
+
+
+def own_state(env):
+    """Each robot's own measured joint positions and own accepted reference (2 x 7, rad)."""
+    physics = env.physics
+    return {'q': np.stack([np.asarray(physics.scene.data.qpos[physics.scene.agents[s]['qpos_ids']], np.float64) for s in SLOTS]),
+            'q_ref': np.stack([np.asarray(physics.q_ref[s], np.float64) for s in SLOTS])}
 
 
 def answer(obs, done, info):
@@ -145,18 +155,20 @@ def main():
             return None
         return pickle.loads(sys.stdin.buffer.read(struct.unpack('<I', head)[0]))
 
-    send({'ready': True, 'release_id': plain(receipt).get('release_id') if isinstance(receipt, dict) else str(receipt)})
+    send({'ready': True, 'release_id': plain(receipt).get('release_id') if isinstance(receipt, dict) else str(receipt),
+          'joint_low': np.asarray(env.physics.lo, np.float64).copy(), 'joint_high': np.asarray(env.physics.hi, np.float64).copy()})
     while True:
         msg = recv()
         if msg is None or msg[0] == 'close':
             break
         try:
             if msg[0] == 'reset':
-                send({'obs': public(env.reset())})
+                obs = env.reset()
+                send({'obs': public(obs), **own_state(env)})
             elif msg[0] == 'step':
                 a = np.clip(np.asarray(msg[1], np.float64), -1., 1.)
                 obs, _, done, info = env.step({s: a[i].copy() for i, s in enumerate(SLOTS)})
-                out = answer(obs, done, info)
+                out = {**answer(obs, done, info), **own_state(env)}
                 if out['rebuild']:
                     env.close()
                     env = build()

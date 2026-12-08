@@ -17,6 +17,8 @@ Adapter (the A2 side of a bout)
   action       the 7 increments the policy returns, clipped to [-1, 1].
   --governor env   the action goes to the environment as it is. The release integrates it
                    with a rate limit only (0.02 rad per 10 ms, hard joint limits).
+  --a2-margins-deg J=DEG   with --governor a2: joint J's reference is kept DEG degrees inside its limit
+                   instead of the bundle's own margin (J1 and J5: 1 degree, the others 5).
   --governor a2    A2's own reference shaping runs in the adapter first: the action is
                    reduced so that the reference stays within the bundle's tracking leash of
                    the measured joint and inside its interior joint margins, evaluated once
@@ -83,13 +85,18 @@ def plain(value, depth=0):
 
 class A2Side:
     """One exported A2 policy on one robot of the release's environment."""
-    def __init__(self, name, bundle, standalone):
+    def __init__(self, name, bundle, standalone, margins_deg=None):
         self.name, self.bundle = name, Path(bundle)
         self.policy = standalone.A2Policy(bundle)
         self.manifest = json.loads((self.bundle/'manifest.json').read_text())
         c = self.manifest['action']
         self.lo, self.hi = np.array(c['reference_interval_rad']['low']), np.array(c['reference_interval_rad']['high'])
         self.step, self.leash = c['max_reference_step_rad_per_control_period'], c['tracking_leash_rad']
+        # --a2-margins-deg: with --governor a2, keep the reference of joint J this far inside its limit
+        # instead of the bundle's own margin (the release stops a bout when a measured joint reaches its limit)
+        for j, deg in (margins_deg or {}).items():
+            change = np.radians(deg)-c['joint_margin_rad'][j]
+            self.lo[j], self.hi[j] = self.lo[j]+change, self.hi[j]-change
         if self.policy.inputs not in (83, 85, 91):
             raise SystemExit(f'{name}: {self.policy.inputs} policy inputs, no mapping from the 89 public values')
 
@@ -334,6 +341,9 @@ def main():
     p.add_argument('--bouts', type=int, default=2, help='per side assignment of a pairing')
     p.add_argument('--seed', type=int, default=20261207)
     p.add_argument('--governor', nargs='+', default=['env'], choices=['env', 'a2'])
+    p.add_argument('--a2-margins-deg', nargs='*', default=[], metavar='J=DEG',
+                   help="with --governor a2: keep joint J's reference DEG degrees inside its limit instead of the "
+                        "bundle's margin, e.g. 5=5 (J5: 5 degrees instead of 1)")
     p.add_argument('--mean', action='store_true', help='mean actions on both sides instead of sampled')
     p.add_argument('--self-play', action='store_true', help='a2a2: also each A2 policy against itself')
     p.add_argument('--out', required=True)
@@ -356,7 +366,9 @@ def main():
         edits = {k: [(g['live_value'], g['count']) for g in v.get('geoms', [])] for k, v in f['arrays_changed_from_scene_file'].items()}
         print(f"physics {label}: MuJoCo {f['mujoco_version']}, {f['integrator']}, {f['timestep_s']} s, scene {f['scene_mjb_sha256'][:12]}, "
               f"live model {f['live_model_digest'][:16]}, edits to the scene file {edits} {f['options_changed_from_scene_file']}", flush=True)
-    a2 = [A2Side(n, b, standalone) for n, b in (x.split('=', 1) for x in a.a2)]
+    margins = {int(j): float(deg) for j, deg in (x.split('=') for x in a.a2_margins_deg)}
+    margin_tag = ''.join(f'-J{j}m{deg:g}' for j, deg in sorted(margins.items()))
+    a2 = [A2Side(n, b, standalone, margins) for n, b in (x.split('=', 1) for x in a.a2)]
     peer = load_module(root/'peer.py', 'a1_release_peer')
     receipt = peer.verify_release(root)
     started = time.time()
@@ -388,7 +400,7 @@ def main():
             'release': str(root), 'release_receipt': plain(receipt), 'a1_policy': A1_NAME,
             'a1_policy_proof': plain({k: a1_proof[k] for k in ('completed_updates', 'completed_episodes', 'loader_version')
                                       if a1_proof and k in a1_proof}),
-            'a2_policies': {s.name: s.identity() for s in a2}, 'first_seed': a.seed, 'bouts_per_side_assignment': a.bouts,
+            'a2_policies': {s.name: s.identity() for s in a2}, 'a2_margins_deg_with_governor_a2': margins, 'first_seed': a.seed, 'bouts_per_side_assignment': a.bouts,
             'adapter': 'tools/a2_in_a1_env.py', 'adapter_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
     (out/'meta.json').write_text(json.dumps(meta, indent=1))
     log = (out/'bouts.jsonl').open('a')
@@ -399,7 +411,8 @@ def main():
             for k in range(a.bouts):
                 seed = a.seed+k
                 names = [A1_NAME if sides[s] == 'a1' else sides[s].name for s in SLOTS]
-                tag = f"{kind}_{'_vs_'.join(n.replace(' ', '-') for n in names)}_gov-{governor}_seed{seed}"
+                tag = (f"{kind}_{'_vs_'.join(n.replace(' ', '-') for n in names)}_gov-{governor}"
+                       f"{margin_tag if governor == 'a2' else ''}_seed{seed}")
                 t0 = time.time()
                 try:
                     if key not in envs:
@@ -408,6 +421,8 @@ def main():
                         envs[key].reset()
                         record_physics(envs[key], f'{kind}_graph-{graph_slot}' if kind == 'mixed' else kind)
                     record, info, trace = play(envs[key], sides, a1_policy, seed, not a.mean, governor, torch)
+                    if governor == 'a2' and margins:
+                        record['a2_margins_deg'] = {f'J{j}': deg for j, deg in sorted(margins.items())}
                     (out/'terminal'/f'{tag}.json').write_text(json.dumps(info, indent=1))
                     np.savez_compressed(out/'traces'/f'{tag}.npz', decision_s=.02, slots=np.array(SLOTS), **trace)
                 except Exception as exc:              # keep the failure, rebuild the environment for the next bout
