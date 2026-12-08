@@ -7,6 +7,71 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-07, 20:10: v6c stopped, final evaluation of the A2 policies
+
+Training was ended at Wesley's request at 19:55, 3 h 43 min into the 6 h v6c link. Final policies: the last pool snapshot of each v6c run, seed 0 `u00410`, seed 1 `u00440`, seed 2 `u00390` (in [`checkpoints/a2_v6c`](../checkpoints/a2_v6c), evaluation files in `results/a2_v6c/final/`). The evaluation ran from a clean checkout of commit `b7a78af`, whose `sim/` is the code v6c trained with (the match-mode changes committed after it are not involved). Same protocol as the earlier evaluations. No A2 training is running now.
+
+**Strike against the static guard** (hits out of 40 per target, left / right / upper / free):
+
+| Seed | Mean action, shared rules | Sampled action, shared rules | Mean action, C2 |
+|---|---|---|---|
+| 0 | 40 / 40 / 40 / 40 | 40 / 40 / 40 / 40 | 40 / 40 / 40 / 40 |
+| 1 | 40 / 40 / **0** / 40 | 39 / 40 / **0** / 30 | 40 / 40 / **0** / 40 |
+| 2 | 40 / 40 / 40 / 40 | 40 / 39 / **24** / 38 | 40 / 40 / 40 / 40 |
+
+Seeds 0 and 2 hit every named target in 40/40 games with the mean action under both physics settings (v5: right target 0/40 for every seed). Seed 2's upper strike is fragile: with sampled actions it fouls in 15/40 (it was 40/40 at the end of v6b). Seed 1 hits the right target again but now fouls on every upper strike.
+
+**Defence** (C2 candidate physics, v2 strike attackers at full speed, 42 games per cell; v5 final -> v6b final -> v6c final):
+
+| Seed | Left | Right | Upper |
+|---|---|---|---|
+| 0 | 0 -> 14 -> 14 (attacker fouls after blade contact; 28 hit) | 31 -> 35 -> 31 (7 blade blocks, 24 arm/body blocks) | 41 -> 28 -> 31 (all blade blocks) |
+| 1 | 0 -> 0 -> 0 | 25 -> 0 -> 9 (arm/body blocks) | 0 -> 0 -> 0 |
+| 2 | 0 -> 0 -> 0 (29 hit, 10 voids) | 26 -> 25 -> 21 (9 blade blocks, 12 attacker fouls after contact, 19 ambiguous fouls) | 42 -> 30 -> 36 (all blade blocks) |
+
+The defence-heavy link won back part of the upper defence that strike practice had cost (seed 0 28 -> 31, seed 2 30 -> 36, which is a gate cell again: worse slot 86 %), not all of it (v5: 41 and 42). Right-side defence fell by 4 for both seeds. Left is unchanged.
+
+- Held-out attackers (v1 strikes, six A1 library replays, C2): no blade blocks except seed 2 right 10/50. On the right the trained defenders end with fewer defended games than the static guard (8, 0 and 10 against 30 of 50): the A1 right attacks foul on a motionless guard by themselves, and a defender that moves turns those into ambiguous fouls or its own fouls.
+- Shared rules: upper drills void 18/18 for seeds 0 and 2, left 18/18 for seed 2. Defence still exists only under the C2 candidate.
+
+**Where A2 ends.** The goal of this round, the targeted strike on every target without giving up the trained defence, is met for the strike (seeds 0 and 2) and half met for the defence: upper is blocked with the blade in 31 and 36 of 42 games, the right side mostly by the attacker fouling, the left side not at all, and nothing transfers to attackers outside training. Seed 0 `u00410` is the most complete single policy. Seed 1 failed on both tasks. The v6b finals ([`checkpoints/a2_v6b`](../checkpoints/a2_v6b)) stay available: seed 2 of v6b has the sturdier upper strike (40/40 sampled) with less upper defence (30/42).
+
+### A2 statistics in the A1 table's format
+
+Written for the team, to sit beside the A1 table: same four columns, in Chinese. Three seeds pooled; brackets give seed 0／1／2.
+
+| 统计项目 | 方向／目标 | 累计数量 | 占比或结果 |
+|---|---|---|---|
+| 总体 | 进攻（现行物理）＋防守（C2 候选物理） | 858 局 | 840 局完整结束，18 局作废 |
+| 总体 | 防守，现行共同物理 | 162 局 | 88 局完整结束，74 局作废（**45.7%**） |
+| 进攻落点（自由目标） | 左靶 | 108 次 | 占命中 **100%** |
+| 进攻落点（自由目标） | 右靶 | 0 次 | 占命中 **0%** |
+| 进攻落点（自由目标） | 上靶 | 0 次 | 占命中 **0%** |
+| 单靶进攻效果 | 左靶 | 120 局，119 局命中 | 整局命中率 **99.2%**（40／39／40）；均值动作 120/120 |
+| 单靶进攻效果 | 右靶 | 120 局，119 局命中 | 整局命中率 **99.2%**（40／40／39）；均值动作 120/120 |
+| 单靶进攻效果 | 上靶 | 120 局，64 局命中 | 整局命中率 **53.3%**（40／0／24）；均值动作 80/120（40／0／40） |
+| 防守方式 | 剑身格挡至超时 | 83 局 | 占有效防守 **58.5%** |
+| 防守方式 | 剑身接触后攻方犯规 | 26 局 | 占有效防守 **18.3%** |
+| 防守方式 | 攻方剑碰守方手臂（无剑身接触，判攻方犯规） | 33 局 | 占有效防守 **23.2%** |
+| 来剑任务结果（C2） | 左侧单次来剑 | 126 局：116 完整、10 作废 | 未被命中 17/116＝**14.7%**；有效防守 14/116＝**12.1%**（14／0／0） |
+| 来剑任务结果（C2） | 右侧单次来剑 | 126 局：124 完整、2 作废 | 未被命中 105/124＝**84.7%**；有效防守 61/124＝**49.2%**（31／9／21） |
+| 来剑任务结果（C2） | 高位单次来剑 | 126 局：120 完整、6 作废 | 未被命中 72/120＝**60.0%**；有效防守 67/120＝**55.8%**（31／0／36） |
+| 来剑任务结果（现行物理） | 左侧单次来剑 | 54 局：29 完整、25 作废 | 未被命中 0/29＝**0%**；有效防守 0/29 |
+| 来剑任务结果（现行物理） | 右侧单次来剑 | 54 局：41 完整、13 作废 | 未被命中 32/41＝**78.0%**；有效防守 16/41＝**39.0%**（9／5／2） |
+| 来剑任务结果（现行物理） | 高位单次来剑 | 54 局：18 完整、36 作废 | 未被命中 0/18＝**0%**；有效防守 0/18 |
+| 来剑任务结果 | 连续左→右来剑 | 未测试 | — |
+
+注：
+
+- **数据范围：** A2 v6c 最终策略（`checkpoints/a2_v6c`），3 个种子合并；括号内依次为种子 0／1／2，每格每种子 40 局（进攻）或 42 局（防守，C2）、18 局（防守，现行物理）。种子 1 在进攻和防守上都失败，表中未剔除。
+- **进攻：** 对手为静止共同守势，现行共同物理，每局 10 s，按训练方式采样动作；"均值动作"为确定性动作的结果。自由目标时三个种子都只打左靶。
+- **防守：** 攻方为 A2 第一阶段的 3 个进攻策略，每局 8 s。C2 是刃／护手接触刚度候选方案，不是共同规则。对未参与训练的攻方（含 A1 动作库回放），A2 基本没有格挡。
+- **两种口径：** "未被命中"包含判定不明、双方犯规和守方自身犯规的对局；"有效防守"只计攻方被挡到超时或攻方犯规。A1 表的"未被命中"按哪种口径统计，需要向 A1 侧确认。
+- **与 A1 表的差别：** A2 没有离散动作，"进攻落点""防守方式"两组对应 A1 的动作选择统计，含义并不相同。A2 的"作废"是数值故障（穿透或关节限位），是否等同于 A1 的"安全截断"也需确认。
+- **与 v5 表相比：** 右靶 0/120 → 119/120，上靶 29/120 → 64/120，左靶 76/120 → 119/120；高位来剑有效防守 83/123 → 67/120，右侧 82/123 → 61/124，左侧 0/126 → 14/116。
+
+Videos of these final policies are being recorded into `media/a2_v6c_final/` and follow in the next entry.
+
 ## 2026-12-07, 19:45: A1's 30 s code is published; A2 match rules checked against it
 
 The A1 side pushed its release at 18:42 (`origin/A1` 9d8db0b, `releases/a1-entry-25869641/`): the frozen A1 policy, its runtime source and the 30 s cumulative-score environment. The 19:10 entry below was written from A1's list alone; this entry is the check against the code. Details in [a2_match30_alignment.md](a2_match30_alignment.md), section "Compared with A1's published code".

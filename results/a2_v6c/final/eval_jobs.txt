@@ -1,0 +1,2 @@
+25953446 2026-12-07T19:56:20-05:00 episodes=7 outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt
+25953447 2026-12-07T19:56:21-05:00 s0=outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt s1=outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt s2=outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt

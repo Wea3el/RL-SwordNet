@@ -1,0 +1,7 @@
+Snapshots evaluated in this directory (frozen; last pool snapshot of each v6c run when training was stopped at the user's request, 2026-12-07 19:55, after 3 h 43 min of the 6 h link):
+seed 0: outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt
+seed 1: outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt
+seed 2: outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt
+Evaluated from a clean checkout of commit b7a78af (sim/ identical to the code v6c trained with).
+strike_det_*   mean action, shared physics      strike_st_*  sampled action, shared physics
+strike_detc2_* mean action, contact candidate C2 (not the shared rules)
