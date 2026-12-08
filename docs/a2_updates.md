@@ -7,6 +7,40 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-07, 23:55: m1 after 1.5 hours; first test of its snapshots inside A1's environment
+
+Training is running (jobs 25963675, 25963677, 25963680; second links queued). Nothing was changed.
+
+**In training** (A2's environment at (0.01, 1); "start" is updates 1 to 25, "now" the latest 25 updates):
+
+| Seed | Updates | Self-play: mean time played, start → now | Self-play bouts that reached 30 s, start → now | Hits per 30 s of self-play, each side, start → now | Against the static guard |
+|---|---|---|---|---|---|
+| 0 | 191 | 0.75 s → 5.9 s | 0% → 10% (23% in updates 126 to 150) | 4 → 43 | unchanged: hit, own foul, stop at 1.3 s |
+| 2 | 213 | 4.6 s → 3.0 s | 10% → 8% | 12 → 48 | unchanged: hit, own foul, stop at 1.1 s |
+| 1 | 125 | 29 s → 30 s | 95% → 100%, all 0 : 0 | 0 → 0 | holds still for 30 s |
+
+- **Seeds 0 and 2 learned to keep scoring after a hit, and what they found is trading hits.** In self-play both robots hit each other about every 0.65 s, at equal rates, so the score stays level. This is the repeated re-entry that the 2 mm / 20 ms re-arm rule allows (finding 5 in [a2_match30_alignment.md](a2_match30_alignment.md)). No defence has appeared.
+- **Against the static guard nothing has changed** in either seed: one hit, one foul, then a safety stop.
+- **Seed 1 is not learning.** It never attacks, so its self-play is a 0 : 0 draw with no reward to learn from. Its only signal is the 15% of bouts against other policies, which it loses.
+- **Stops, seed 0:** in the first 25 updates 2,048 of 2,858 bouts ended at the first blade clash (contact deeper than 5 mm) and 753 at joint J5; in the latest 50 updates 572 and 600 of 1,366 bouts, which now last several seconds.
+
+**Snapshots inside A1's released environment** (job 25969341; seed 0 update 150, seed 2 update 170; 4 bouts per row; files in [`results/a2_in_a1/m1_early/`](../results/a2_in_a1/m1_early/)). The purpose was to check the path for a 91-input policy: export, adapter, A1's referee. It works: the exported policy matches the torch policy within 1e-6 and the physics digest is again `541c6daa...`.
+
+| Pairing | A2's command path | Reached 30 s | Mean time played | Points | Why the others stopped |
+|---|---|---|---|---|---|
+| m1 seed 0 vs m1 seed 2 | A1's governor | 0 of 4 | 1.1 s | 6 : 3 | 2 joint limit J5 (seed 0), 2 contact deeper than 5 mm |
+| m1 seed 0 vs m1 seed 2 | A2's governor | 0 of 4 | 4.2 s | 11 : 5 | 4 contact deeper than 5 mm (blade pressed into the opponent's arm, sword on the floor) |
+| A1 vs m1 seed 0 | A1's governor | 0 of 4 | 0.54 s | 0 : 0 | 4 joint limit J5 (A2's robot) |
+| A1 vs m1 seed 0 | A2's governor | 0 of 4 | 2.2 s | 5 : 5 | 4 joint limit J5 (A2's robot) |
+| A1 vs m1 seed 2 | A1's governor | 0 of 4 | 7.4 s | 9 : 0 | 4 joint limit (A2's robot) |
+| A1 vs m1 seed 2 | A2's governor | 1 of 4 | 13.8 s | 17 : 0 | 3 joint limit (A2's robot) |
+
+After 1.2 hours of training the snapshots do not yet do better against A1 than the v6b finals did: A2's robot still ends most bouts at its own joint limit, and all of A1's 17 points against seed 2 except one hit are fouls by A2 (its sword handle on the floor). The one bout that reached 30 s ended 10 : 0 for A1, all ten points from A2's fouls. Four bouts per row is too few for more than that. The pairing of two different seeds here is also not the self-play the training numbers describe; the next test adds each policy against itself.
+
+`tools/a2_in_a1_env.sbatch` now takes any A2 checkpoint or bundle through `A2_SIDES='NAME=PATH;NAME=PATH'`.
+
+Next: the same test on the snapshots at the end of the first link (about 04:00) and at the end of training (about 10:20), with the frozen match in A2's environment at the end.
+
 ## 2026-12-07, 22:35: training for the 30 s match started (m1)
 
 Wesley asked for it at 22:20. This is the first A2 training in the cumulative-score 30 s game of the A1 side's list; every earlier policy learned a game that ended at the first touch.
