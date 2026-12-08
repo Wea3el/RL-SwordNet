@@ -19,31 +19,42 @@
 # plus about 7 s for every bout that stops (4 s reset, 3 s stop handling). 1.8 GB per worker.
 # Release condition: frozen side-swapped bouts inside the release (tools/a2_in_a1_env.sbatch)
 # against itself, across seeds and against the A1 policy, stops reported with the results.
-# Usage: bash tools/a2_launch_m2.sh [SEEDS="0 2"] [CPUS=15] [LINKS=4] [SOURCE=main_v6c]
+# Usage: bash tools/a2_launch_m2.sh [SEEDS="0 2"] [CPUS=15] [LINKS=4] [SOURCE=main_v6c] [NAME=m2] [EXTRA_ARGS] [LEAGUE_GLOBS]
+#   NAME          runs are outputs/a2_runs/main_NAME_sSEED; an existing run is resumed from its latest.pt
+#   EXTRA_ARGS    more a2_train flags, e.g. "--opponents static=1" for attack practice only (same reward and rules)
+#   LEAGUE_GLOBS  snapshot globs of other runs trained inside the release, added to the league
+#   A2_ACCOUNT    Slurm account for all seeds (default: the three 1066 accounts in turn)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 SEEDS=(${1:-0 2})
 CPUS=${2:-15}
 LINKS=${3:-4}
 SRC=${4:-main_v6c}
+NAME=${5:-m2}
+EXTRA=${6:-}
+LEAGUE=${7:-}
 ACCOUNTS=(torch_pr_1066_tandon_advanced torch_pr_1066_tandon_priority torch_pr_1066_general)
 R=outputs/a2_runs
 export A2_PYTHON=/scratch/wz2445/venvs/swordnet/bin/python A2_DUEL_STAGE=match
+# the release is read from a job-local copy (tools/a2_chain.sbatch); same bytes, verified in every worker
+export A2_A1_RELEASE_LOCAL=$PWD/outputs/a1_check/tree/releases/a1-entry-25869641
 n=0
 for S in "${SEEDS[@]}"; do
-  mkdir -p $R/main_m2_s$S
-  { git rev-parse HEAD; git status --short; } > $R/main_m2_s$S/code_status.txt
-  git diff HEAD > $R/main_m2_s$S/code_at_launch.diff
-  cp sim/a2_a1env.py sim/a2_train.py tools/a2_a1env_server.py tools/a2_launch_m2.sh $R/main_m2_s$S/
-  others=$(for o in "${SEEDS[@]}"; do [ $o = $S ] || printf '%s ' "$R/main_m2_s$o/match/pool/*.pt"; done)
+  RUN=$R/main_${NAME}_s$S
+  mkdir -p $RUN
+  { date -Is; git rev-parse HEAD; git status --short; } >> $RUN/code_status.txt
+  git diff HEAD > $RUN/code_at_launch.diff
+  cp sim/a2_a1env.py sim/a2_train.py tools/a2_a1env_server.py tools/a2_launch_m2.sh tools/a2_chain.sbatch $RUN/
+  others=$(for o in "${SEEDS[@]}"; do [ $o = $S ] || printf '%s ' "$R/main_${NAME}_s$o/match/pool/*.pt"; done)
+  league="$others$LEAGUE"
   export A2_DUEL_INIT=$R/${SRC}_s$S/defend/latest.pt      # read when the first link starts
   # the later --workers / --min-steps override the chain script's own
-  export A2_DUEL_ARGS="--env a1release --min-log-std -1.9 --workers $CPUS --min-steps 400 ${others:+--league $others}"
+  export A2_DUEL_ARGS="--env a1release --min-log-std -1.9 --workers $CPUS --min-steps 400 $EXTRA ${league:+--league $league}"
   dep=""
   for ((i = 0; i < LINKS; i++)); do
-    id=$(sbatch --parsable --account=${ACCOUNTS[$((n % 3))]} --cpus-per-task=$CPUS --mem=$((CPUS*3+6))G --job-name=a2m2_s$S \
-         $dep tools/a2_chain.sbatch main_m2_s$S $S)
-    echo "seed $S link $i: $id"
+    id=$(sbatch --parsable --account=${A2_ACCOUNT:-${ACCOUNTS[$((n % 3))]}} --cpus-per-task=$CPUS --mem=$((CPUS*3+6))G \
+         --job-name=a2${NAME}_s$S $dep tools/a2_chain.sbatch main_${NAME}_s$S $S)
+    echo "$NAME seed $S link $i: $id"
     dep="--dependency=afterany:$id"
   done
   n=$((n+1))
