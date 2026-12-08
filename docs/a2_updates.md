@@ -7,6 +7,31 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-08, 18:15: defence part started; the current A2 snapshots are playing A1 inside its environment; a video tool for those bouts
+
+Wesley asked whether training the parts separately is a proper way to train, then said to start both attack and defence, because a video is needed for a presentation on Thursday 10 December, ideally by 9 December. He also asked what happens if the current A2 results are simply put against A1 in a 30 s bout.
+
+**Is staged training proper?** Yes, under two conditions: one policy goes through the parts in order under the same rules and scoring, and the practice parts are reported as practice, not as match results (fixed-opponent training is not self-play). Two separate networks with a hand-written switch would change what A2 is and would need a team decision. It does not remove the reason bouts end early (below), and combining is the step that failed before (v6c had both parts and match play became hit trading).
+
+**Defence part started at 18:02** (`main_m2def_s0`, jobs 26046195 to 26046198, 15 CPUs, 24 h): a new run from the v6c seed 0 end state in which every bout is against a frozen snapshot of the attack run (`--opponents league=1`, league = `main_m2atk_s2/match/pool/*.pt`, read again at every update). Reward, rules and stop handling are the same as in the other m2 runs. The release has no defence-only game, so these are full-rule bouts and the learner is free to hit as well.
+
+**The full-match run on seed 0 was stopped** to free its 15 CPUs (the limit is 32). It is kept as it stopped (`main_m2_s0`, 18 updates, jobs 26044956 to 26044959 cancelled). In 1,920 self-play bouts it scored 0.8 points per 30 s of play and no bout lasted beyond a few seconds.
+
+**State of the two parts at 18:10.** Every bout in both runs still ends in a safety stop.
+
+| Run | Updates | Bouts | Mean time played | Hits per 30 s of play, learner : opponent | Fouls per 30 s of play, learner : opponent | Bouts that reached 30 s |
+|---|---|---|---|---|---|---|
+| Attack part, seed 2 (against the static guard) | 16 | 3,062 | 0.61 s | 21.5 : 0 | 22.9 : 0 | 0 |
+| Defence part, seed 0 (against the attack snapshot of update 10) | 3 | 327 | 1.01 s | 3.3 : 0.5 | 7.7 : 17.7 | 0 |
+
+The attack snapshot hits a static guard, but it hits the moving defence learner only 0.5 times per 30 s of play and fouls 17.7 times, so the defence run is not yet practising against a working attack.
+
+**The current A2 snapshots against A1 (job 26046374, running).** This was done on 7 and 8 December with the m1 policies: 3 of 40 bouts reached 30 s (A1 4:2, A2 m1 seed 0 4:3, A1 7:3), and A2's own robot caused every stop. The new job plays the attack snapshot of update 10 and the v6c finals of seed 0 and seed 2 against the frozen A1 policy, 6 bouts per side, with the action sent as it is and with A2's own reference shaping. The first four bouts (attack snapshot, action sent as it is) stopped after 0.58 to 0.71 s on A2's J5 limit. Results go to `results/a2_in_a1/vs_a1_dec8/`.
+
+**Video tool.** [`tools/a2_in_a1_video.py`](../tools/a2_in_a1_video.py) (job script `tools/a2_in_a1_video.sbatch`) draws a bout from the adapter's recorded joint positions. It refuses to run unless the release's `scene.mjb` and target regions are the ones in A2's scene (same SHA-256, same scoring block). Each frame names both players, the release, how the A2 action was sent, the score and the clock; a stopped bout ends with "no result" and the stop reason. A test render of one stopped bout passed (job 26046691). The three full 30 s bouts of 8 December are being rendered to `media/a2_in_a1/m1_final/` (job 26046888).
+
+**Open.** A stop still costs nothing in training. The training-only stop cost (`--void-reward`) has been proposed to Wesley and is not switched on.
+
 ## 2026-12-08, 17:50: m2 made a little faster, and split into a full-match run and an attack-practice run
 
 Wesley asked whether the training inside A1's environment can be made faster, said to let it run for a day, and suggested training the parts separately (attack, defence, then combining). Three changes, all at about 17:40. Reward, rules and stop handling are unchanged in both runs: point difference only, no shaping, no cost on a stop.
