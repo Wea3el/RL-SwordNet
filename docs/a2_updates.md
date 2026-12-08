@@ -7,6 +7,36 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-07, 22:35: training for the 30 s match started (m1)
+
+Wesley asked for it at 22:20. This is the first A2 training in the cumulative-score 30 s game of the A1 side's list; every earlier policy learned a game that ended at the first touch.
+
+| Setting | Value |
+|---|---|
+| Runs | `outputs/a2_runs/main_m1_s0`, `_s1`, `_s2` (stage `match`), three seeds, 10 CPUs each |
+| Start | each seed's v6c end state (`main_v6c_sN/defend/latest.pt`); the policy is widened from 85 to 91 inputs and starts as the same function |
+| Physics | A2's environment with `--contact a1c`: blade and guard solref (0.01, 1), the live model of A1's release bit for bit (20:35 entry) |
+| Rules | `a2_match30_v2_candidate`: 30 s, play continues after a hit, 2 mm / 20 ms re-arm, attributed foul = 1 point to the other robot |
+| Reward | own new points minus the opponent's new points per 20 ms decision; no shaping, no end bonus |
+| Stopped bout | safety stop: cut at the last completed decision and bootstrapped, no cost (the list's handling); numerical fault: bout discarded |
+| Opponents | self-play 50%, own earlier snapshots 20%, league 15% (v2 strike policies, v6b finals, the other two m1 seeds), static guard 15% |
+| Code | commit `cd08a01`, clean tree; launcher [`tools/a2_launch_m1.sh`](../tools/a2_launch_m1.sh) `a1c` |
+| Jobs | two 6 h links per seed: 25963675/76 (seed 0), 25963677/78 (seed 1), 25963680/81 (seed 2); ends about 10:20 on 8 December |
+
+**Where it starts** (first 4 updates, before any learning shows). The policies behave as in the frozen checks: almost every bout ends in a safety stop.
+
+| Seed | Self-play: mean time played | Self-play: bouts that reached 30 s | Against the static guard |
+|---|---|---|---|
+| 0 | 0.74 s | 0 of 327 | hit, then own foul, then stop at 1.3 s on average |
+| 1 | 27 s | 7 of 8, all 0 : 0 (this seed does not attack) | 2 bouts, both stopped |
+| 2 | 1.5 s | 4 of 217 | hit, then own foul, then stop at 0.8 s on average |
+
+**What to watch.** Progress means: bouts last longer, more reach 30 s, and points per 30 s against the static guard rise above one hit and one foul. Two known risks, both written up in [a2_match30_alignment.md](a2_match30_alignment.md) (findings 2 and 3): a stopped bout costs nothing, so the reward alone may not teach the policy to stay clear of its joint limit; and in A2's environment a blade clash deeper than 5 mm stops the bout, where A1's rule would accept most of them, so many self-play bouts are cut at the first clash. If the numbers do not move, the options are a training-only cost per stop or A1's overlap rule in A2's match mode; neither is switched on.
+
+**Test after training.** The frozen side-swapped match in A2's environment ([`sim/a2_match.py`](../sim/a2_match.py)) and the same policies inside A1's released environment against the frozen A1 policy ([`tools/a2_in_a1_env.py`](../tools/a2_in_a1_env.py)).
+
+Progress: `python tools/a2_match_progress.py 50 outputs/a2_runs/main_m1_s{0,1,2}/match` (new, [`tools/a2_match_progress.py`](../tools/a2_match_progress.py)).
+
 ## 2026-12-07, 20:35: A2 policies run inside A1's released environment; physics checked
 
 A2's exported policies now play inside the A1 side's release (`origin/A1` 9d8db0b, `releases/a1-entry-25869641/`), against each other and against the frozen A1 policy, with A1's own referee and stop rules. The release is not edited. Full write-up: [a2_match30_alignment.md, "A2 policies inside A1's released environment"](a2_match30_alignment.md#a2-policies-inside-a1s-released-environment). This is an integration check, not a comparison of A1 with A2: no A2 policy has been trained for the 30 s game.
