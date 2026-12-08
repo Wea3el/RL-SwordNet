@@ -267,12 +267,17 @@ class Worker:
     """
     def __init__(self, rank, cfg):
         torch.set_num_threads(1)
-        self.env = A2Duel(cfg['scene'], A2Config(episode_s=cfg['episode_s'], blade_contact_solref=cfg.get('contact')))
+        if cfg.get('env') == 'a1release':       # the A1 release's own environment, in its own process
+            from .a2_a1env import A1ReleaseDuel
+            self.env = A1ReleaseDuel(cfg['release'])
+        else:
+            self.env = A2Duel(cfg['scene'], A2Config(episode_s=cfg['episode_s'], blade_contact_solref=cfg.get('contact')))
         self.rngs = {s: np.random.default_rng([cfg['seed'], rank, i]) for i, s in enumerate(SLOTS)}
         self.choice = np.random.default_rng([cfg['seed'], rank, 99])
         self.goals, self.cache, self.index, self.ep = [], OrderedDict(), rank, None
         self.practice_goals = []
-        self.env.reset()                    # sets env.guard_opponent_obs (constant) for Blind attackers
+        if cfg.get('env') != 'a1release':
+            self.env.reset()                # sets env.guard_opponent_obs (constant) for Blind attackers
 
     def start(self, msg, learner):
         slot = SLOTS[self.index % 2]
@@ -709,6 +714,12 @@ def main():
     p.add_argument('--contact', default='shared',
                    help="blade/guard contact: shared (scene default), c2 = solref (0.003, 1), a1c = (0.01, 1), or "
                         "'timeconst,dampratio'. Everything but shared is a candidate, NOT the shared rules")
+    p.add_argument('--env', choices=['a2', 'a1release'], default='a2',
+                   help="a2 = A2's own environment. a1release = every step is played inside the A1 side's released "
+                        "environment with two continuous players (sim/a2_a1env.py): its command path, referee and "
+                        "stop rules; stage 'match' only; --contact and --scene are not used")
+    p.add_argument('--a1-release', default=str(Path(__file__).resolve().parents[1]/'outputs/a1_check/tree/releases/a1-entry-25869641'),
+                   help='the A1 release folder for --env a1release (scene restored with its prepare-scene)')
     args = p.parse_args()
     contact = contact_solref(args.contact)
     d0, d1 = (int(x) for x in args.defend_shaping_anneal.split(','))
@@ -737,6 +748,17 @@ def main():
     if stage.get('match') and args.void_reward is not None:
         print("NOTE: --void-reward in stage 'match' is a training-only cost on both sides for a stopped bout. The "
               'A1 list of 2026-12-07 cuts and bootstraps a stop instead; this run departs from it.', flush=True)
+    environment = None
+    if args.env == 'a1release':
+        if not stage.get('match') or stage['shaping'] or args.contact != 'shared' or \
+                set(stage['opponents'])-{'latest', 'pool', 'league', 'static'}:
+            raise SystemExit("--env a1release: stage 'match' with latest/pool/league/static opponents, no shaping, and "
+                             "no --contact (the release has its own contact setting)")
+        from .a2_a1env import identify
+        environment = identify(args.a1_release)     # verifies the release's bytes and builds one environment
+        print(f"A1 release environment: {environment['release_receipt'].get('release_id')}, MuJoCo "
+              f"{environment['mujoco_version']}, live model {environment['live_model_digest'][:16]}, labels "
+              f"{environment['release_labels']}", flush=True)
     learner = Learner(args, stage.get('obs_dim', FLAG_OBS_DIM))
     if (run/'latest.pt').exists():
         learner.load(run/'latest.pt')
@@ -750,17 +772,24 @@ def main():
     if args.practice_teacher:
         snap = torch.load(args.practice_teacher, weights_only=False)
         learner.teacher = Policy(snap['actor'], snap['norm'])
-    physics = contact_label(contact)
+    physics = contact_label(contact) if environment is None else 'A1 release environment (its own contact setting)'
     (run/'config.json').write_text(json.dumps({
         'args': vars(args), 'stage': stage, 'gamma_per_decision': GAMMA, 'obs_dim': learner.dim, 'physics': physics,
-        **({'match_rule_version': MATCH_RULE_VERSION, 'reward': 'own new points - opponent new points per 20 ms step',
+        **({'environment': environment,
+            'environment_note': "every step is played inside the A1 release's kind=\"a2\" environment (two continuous "
+                                "players, the release's command path, referee and stop rules). The release labels this "
+                                "environment a candidate that is not admitted to training or to formal comparison; "
+                                "this run is an A2-side experiment."} if environment else {}),
+        **({'match_rule_version': MATCH_RULE_VERSION if environment is None else
+            environment['release_labels'].get('timed_scoring_version'),
+            'reward': 'own new points - opponent new points per 20 ms step',
             'stopped_bout': 'safety stop: cut at the last completed decision and bootstrapped with the critic; numerical or evidence fault: bout discarded' if args.void_reward is None
             else f'TRAINING-ONLY score {args.void_reward} for both sides (departs from the A1 list)'}
            if stage.get('match') else {})}, indent=1))
     ctx = mp.get_context('spawn')   # no fork after torch/OpenMP init
     pipes, procs = [], []
     wcfg = {'scene': args.scene, 'episode_s': stage['episode_s'], 'seed': args.seed+1000*learner.update_index,
-            'contact': contact}
+            'contact': contact, 'env': args.env, 'release': args.a1_release}
     for rank in range(args.workers):
         parent, child = ctx.Pipe()
         proc = ctx.Process(target=worker_main, args=(rank, wcfg, child), daemon=True)
