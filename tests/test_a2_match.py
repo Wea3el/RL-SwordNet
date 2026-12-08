@@ -79,16 +79,18 @@ class MatchRuleTest(unittest.TestCase):
         for _ in range(3*REARM_TICKS):
             self.tick(clearance=near)
         self.assertFalse(env.can_score('a1'))
-        # 2.5 mm outside: armed after exactly REARM_TICKS consecutive ticks
+        # 2.5 mm outside: armed 20 ms after the first clear sample (A1's timed_scoring: the 21st sample)
         out = {'a1': np.array([.0025, .2, .3]), 'a2': np.full(3, .5)}
-        for k in range(REARM_TICKS-1):
+        for k in range(REARM_TICKS):
             self.tick(clearance=out)
             self.assertFalse(env.can_score('a1'))
-            self.assertAlmostEqual(env.rearm_progress('a1'), (k+1)/REARM_TICKS)
+            self.assertAlmostEqual(env.rearm_progress('a1'), k/REARM_TICKS)
         self.tick(clearance=near)                       # one tick back within 2 mm restarts the count
         self.assertEqual(env.rearm_progress('a1'), 0.)
         for _ in range(REARM_TICKS):
             self.tick(clearance=out)
+        self.assertFalse(env.can_score('a1'))
+        self.tick(clearance=out)
         self.assertTrue(env.can_score('a1'))
         self.assertEqual(self.tick([('a1', 'upper')], clearance=inside), {'a1': 1, 'a2': 0})
         self.assertEqual(env.score, {'a1': 2, 'a2': 0})
@@ -130,15 +132,37 @@ class MatchRuleTest(unittest.TestCase):
         # two robots each fouling on their own in the same tick: one point each way
         self.assertEqual(self.tick(verdicts=[self_foul(), verdict(0, 'illegal_floor_contact', None, 'a2', cid='g')]),
                          {'a1': 1, 'a2': 1})
+        for _ in range(2*REARM_TICKS):
+            self.tick()
+        # one robot with two new fouls in the same tick gives one point, not two (as A1's referee)
+        self.assertEqual(self.tick(verdicts=[self_foul(), verdict(0, 'illegal_floor_contact', 'a1', None, cid='h')]),
+                         {'a1': 0, 'a2': 1})
+        self.assertEqual(env.events[-1]['parties'], [('a1',), ('a1', 'fl')])
 
-    def test_unattributed_foul_gives_no_point_and_a_new_foul_voids_a_same_tick_hit(self):
+    def test_unattributed_foul_gives_no_point_and_does_not_void_a_same_tick_hit(self):
         env = self.env
         cross = verdict(0, 'illegal_cross_robot_nonblade_contact', 'a1', 'a2', influence=True)
         self.assertEqual(cross['status'], 'ambiguous_foul')
-        self.assertEqual(self.tick([('a1', 'left')], verdicts=[cross]), {'a1': 0, 'a2': 0})
-        self.assertEqual(env.events[-1]['status'], 'ambiguous_foul')
-        self.assertTrue(env.can_score('a1'))            # the entry did not score, so nothing to re-arm
+        self.assertEqual(self.tick([('a1', 'left')], verdicts=[cross]), {'a1': 1, 'a2': 0})
+        self.assertEqual([e.get('status', e['kind']) for e in env.events], ['ambiguous_foul', 'hit'])
         self.assertEqual(env.tally('a1')['unattributed_fouls'], 1)
+
+    def test_attributed_new_foul_voids_a_same_tick_hit_and_uses_up_the_entry(self):
+        env = self.env
+        foul = verdict(0, 'illegal_self_contact', 'a1', 'a1')
+        self.assertEqual(self.tick([('a1', 'left'), ('a2', 'upper')], verdicts=[foul]), {'a1': 0, 'a2': 1})
+        self.assertEqual([e['kind'] for e in env.events], ['foul'])
+        self.assertFalse(env.can_score('a1') or env.can_score('a2'))
+
+    def test_double_foul_gives_one_point_each_way(self):
+        env = self.env
+        both = verdict(0, 'illegal_cross_robot_nonblade_contact', 'a1', 'a2')
+        if both['status'] != 'double_foul':             # build the status the shared rule calls a double foul
+            both.update(status='double_foul', responsible_owners=['a1', 'a2'])
+        self.assertEqual(self.tick(verdicts=[both]), {'a1': 1, 'a2': 1})
+        self.assertEqual(env.score, {'a1': 1, 'a2': 1})
+        self.assertEqual([(e['by'], e['point_to'], e['status']) for e in env.events],
+                         [(['a1'], 'a2', 'double_foul'), (['a2'], 'a1', 'double_foul')])
 
     def test_fault_raises_and_scores_nothing(self):
         with self.assertRaises(TrainingEnvironmentError):
@@ -157,9 +181,11 @@ class MatchSceneTest(unittest.TestCase):
         obs = env.reset('upper', defender='a2')         # drill: the defender cannot score
         np.testing.assert_array_equal(obs['a2'][83:], [0, 1, 0, 0, 0, 1, 1, 1])
         obs = env.reset(match=True)
-        env.score, env.armed['a2'], env.clear_ticks['a2'] = {'a1': 3, 'a2': 1}, False, 5
-        np.testing.assert_allclose(env.observe('a1')[FLAG_OBS_DIM:], [3*SCORE_OBS_SCALE, SCORE_OBS_SCALE, 1, 0, 1, 5/REARM_TICKS])
-        np.testing.assert_allclose(env.observe('a2')[FLAG_OBS_DIM:], [SCORE_OBS_SCALE, 3*SCORE_OBS_SCALE, 0, 1, 5/REARM_TICKS, 1])
+        env.score, env.armed['a2'], env.clear_since['a2'] = {'a1': 3, 'a2': 1}, False, env.tick-5
+        self.assertEqual(SCORE_OBS_SCALE, 1.)           # raw points, as A1's timed_scoring.public_fields
+        np.testing.assert_allclose(env.observe('a1')[FLAG_OBS_DIM:], [3, 1, 1, 0, 1, 5/REARM_TICKS])
+        np.testing.assert_allclose(env.observe('a2')[FLAG_OBS_DIM:], [1, 3, 0, 1, 5/REARM_TICKS, 1])
+        self.assertEqual(env.observe('a1')[PUBLIC_OBS].shape, (89,))
 
     @unittest.skipUnless(CKPT.exists(), 'v6b checkpoint not present')
     def test_bout_continues_after_a_hit_and_scores_again_only_after_withdrawing(self):
@@ -222,11 +248,11 @@ class MatchSceneTest(unittest.TestCase):
                 safety = all(f.split(':')[0] in SAFETY_FAULTS for f in info['fault'])
                 self.assertEqual(info['status'], 'safety_stop' if safety else 'invalid')
             # a sustained foul between the same parties is settled once per 20 ms-separated contact
-            last = {}
-            for e in env.events:
-                if e['kind'] == 'foul':
-                    self.assertGreater(e['tick']-last.get(e['parties'], -10**9), REARM_TICKS, e)
-                    last[e['parties']] = e['tick']
+            last, fouls = {}, [e for e in env.events if e['kind'] == 'foul']
+            for tick in sorted({e['tick'] for e in fouls}):
+                for party in {tuple(p) for e in fouls if e['tick'] == tick for p in e['parties']}:
+                    self.assertGreater(tick-last.get(party, -10**9), REARM_TICKS, (tick, party))
+                    last[party] = tick
             seen.append((info['status'], (info.get('fault') or [''])[0], dict(env.score), len(env.events)))
         print('random match bouts', seen)
 

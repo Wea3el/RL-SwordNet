@@ -1,0 +1,142 @@
+{
+  "A2_test": false,
+  "action_counts": {
+    "a1": {
+      "0": 2
+    },
+    "a2": {
+      "0": 2
+    }
+  },
+  "automatic_retry": false,
+  "capability_certified": false,
+  "checkpoint_sha256": "ce12b877c0f1a1b90563bc30e6c6f8bc4bc4cca847327d83379346931ae576a9",
+  "choice_counts": {
+    "a1": 2,
+    "a2": 2
+  },
+  "compiled_scene_available": true,
+  "completed_30s": false,
+  "completed_training_episodes": 138,
+  "completed_training_updates": 48,
+  "deterministic": false,
+  "diagnostic_score_at_stop": {
+    "a1": 0,
+    "a2": 0
+  },
+  "elapsed_wall_seconds": 102.60639235889539,
+  "environment_sha256": "6b0f239d9cd79cb3f1dd1f4f547ac307ddda6de87f1c4f44f195f31c5930a90a",
+  "episode_s": 30.0,
+  "fault": null,
+  "immutable_inputs_verified_after_run": true,
+  "labels": {
+    "a1": "A1 entry-25869641",
+    "a2": "A1 entry-25869641"
+  },
+  "learning_mode": null,
+  "match_time_s": 0.04,
+  "mixed_A2_support_certified": false,
+  "mode": "smoke",
+  "model_label": "A1 entry-25869641",
+  "native_decisions": 2,
+  "no_abort_win_or_draw": true,
+  "no_training": true,
+  "policy_metadata": {
+    "busy_or_unavailable": "forced wait except an explicit masked recovery decision; no automatic recovery",
+    "decision_dt": 0.02,
+    "encoder": {
+      "absolute_time_or_opponent_skill_read": false,
+      "action_count": 36,
+      "feature_size": 181,
+      "idle_recovery_node_idx": 1,
+      "idle_recovery_semantics": "no active original action; idle action_idx0, not ready, displaced from bound node; explicit35 only",
+      "node_count": 13,
+      "observation_version": "own_graph_explicit_idle_recovery_v3",
+      "order": [
+        "public",
+        "own_node_onehot_including_unknown",
+        "own_action_onehot_including_unknown",
+        "own_progress",
+        "own_ready",
+        "own_legal_mask",
+        "own_reference_finished",
+        "own_recovery_available",
+        "own_recovering"
+      ],
+      "public_extra_fields": [
+        "own_score",
+        "opponent_score",
+        "own_hit_armed",
+        "opponent_hit_armed",
+        "own_rearm_fraction",
+        "opponent_rearm_fraction"
+      ],
+      "public_observation_version": "shared_timed_score_public_v1",
+      "public_size": 89,
+      "recovery_action_id": 35,
+      "version": "public_plus_own_graph_state_idle_recovery_v3"
+    },
+    "hidden_size": 64,
+    "initial_departure_hazard": 0.5,
+    "prior": "wait=exp(-hazard*dt); legal departures share remaining mass before learned logits",
+    "version": "a1_dynamic_graph_timed_score_policy_v1"
+  },
+  "portability_proof": {
+    "checkpoint_environment_sha256": "5028c1322022935989e54df7bfd0239f90c9114f4e0898aedde0f14460e92f20",
+    "exact_all_other_environment_fields": true,
+    "historical_topology_digest": {
+      "checkpoint": "3c80c0278066fd03a7fe658b683164bf43d25b14340a1f97c0612538d651265d",
+      "local": "3c80c0278066fd03a7fe658b683164bf43d25b14340a1f97c0612538d651265d",
+      "reconstructed_checkpoint": "3c80c0278066fd03a7fe658b683164bf43d25b14340a1f97c0612538d651265d",
+      "source_path_relocations": []
+    },
+    "local_environment_sha256": "6b0f239d9cd79cb3f1dd1f4f547ac307ddda6de87f1c4f44f195f31c5930a90a",
+    "source_path_relocations": [
+      {
+        "current": "/scratch/wz2445/RL-SwordNet-a2/outputs/a1_check/tree/releases/a1-entry-25869641/runtime/config/shared_tick_mechanical_candidate_v1.json",
+        "field": "active_physical_policy_binding.files.events_path.path",
+        "previous": "/scratch/lj2634/RL-SwordNet-A1/repo-entry-07b1379444ab5d9e/config/shared_tick_mechanical_candidate_v1.json",
+        "relative_source": "config/shared_tick_mechanical_candidate_v1.json",
+        "sha256": "9954e0c4eb64e12d7af581d5173f0aade2a13bf4ea3764dc1cbd99d8d26a0279"
+      },
+      {
+        "current": "/scratch/wz2445/RL-SwordNet-a2/outputs/a1_check/tree/releases/a1-entry-25869641/runtime/config/contact_manifold_candidate_v1.json",
+        "field": "active_physical_policy_binding.files.manifold_path.path",
+        "previous": "/scratch/lj2634/RL-SwordNet-A1/repo-entry-07b1379444ab5d9e/config/contact_manifold_candidate_v1.json",
+        "relative_source": "config/contact_manifold_candidate_v1.json",
+        "sha256": "af182179d19fa3ab8b58422108aa2aadd6c10f7300b93c5658966ed9015180da"
+      },
+      {
+        "current": "/scratch/wz2445/RL-SwordNet-a2/outputs/a1_check/tree/releases/a1-entry-25869641/runtime/config/sampled_weapon_validity_candidate_v2.json",
+        "field": "active_physical_policy_binding.files.validity_path.path",
+        "previous": "/scratch/lj2634/RL-SwordNet-A1/repo-entry-07b1379444ab5d9e/config/sampled_weapon_validity_candidate_v2.json",
+        "relative_source": "config/sampled_weapon_validity_candidate_v2.json",
+        "sha256": "20debd0314201efdf132bd4062e2268251b49d5e3144dba08bc738d7fd933e8d"
+      },
+      {
+        "current": "/scratch/wz2445/RL-SwordNet-a2/outputs/a1_check/tree/releases/a1-entry-25869641/runtime/config/shared_limit_handoff_candidate_v3.json",
+        "field": "training_environment_parameters.shared_handoff_profile",
+        "previous": "/scratch/lj2634/RL-SwordNet-A1/repo-entry-07b1379444ab5d9e/config/shared_limit_handoff_candidate_v3.json",
+        "relative_source": "config/shared_limit_handoff_candidate_v3.json",
+        "sha256": "ced60ea909c6989c8a0c9288d5d32083d43c127188dd5b1e29470e6367ecbcb5"
+      }
+    ]
+  },
+  "purpose": "A1 versus A1 frozen-policy smoke",
+  "release_file_count": 796,
+  "release_id": "a1-entry-25869641",
+  "release_manifest_sha256": "81c72cc0f11096672d61244b4904ece7773f8a4e22dccf3d5f1737442b6f0b7d",
+  "scene_mjb_sha256": "0d15d650850306d089d1aac5c16acb3a453d38546dc4a949d9d45c4fe786b51d",
+  "score": null,
+  "seed": 25869641,
+  "source_file_count": 328,
+  "source_identity_sha256": "f89134fb4153ec56e54314a572e106727816597f31fb245973ab580f163b5afd",
+  "status": "smoke_completed",
+  "terminal_status": "ongoing",
+  "training_performed": false,
+  "version": "a1_peer_inference_v1",
+  "wall_limit_checked_between_native_steps": true,
+  "wall_limit_reached": false,
+  "weights_sha256": "b03eb40e6e56c2672576fe03c7160eedb068d42524152967d81880258b1aceff",
+  "winner": null
+}

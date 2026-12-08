@@ -59,7 +59,7 @@ OBS_DIM = 91
 FLAG_OBS_DIM = 85
 LEGACY_OBS_DIM = 83
 PUBLIC_OBS = np.r_[0:83, 85:91]
-SCORE_OBS_SCALE = .1          # score entries are points * 0.1 (to be matched to A1's encoding)
+SCORE_OBS_SCALE = 1.          # score entries are raw points, as in A1's timed_scoring.public_fields
 # Observation entries that describe the opponent: its q, qd, grip/tip states and its
 # blade clearance to the observer's regions (see ``observe``).
 OPPONENT_OBS = np.r_[14:28, 61:73, 80:83]
@@ -71,9 +71,11 @@ CONTACT_C2 = (.003, 1.)
 CONTACT_A1C = (.01, 1.)
 CONTACTS = {'shared': None, 'c2': CONTACT_C2, 'a1c': CONTACT_A1C}
 # 30 s match (cumulative score), as specified by the A1 side on 2026-12-07.
-MATCH_RULE_VERSION = 'a2_match30_v1_candidate'
+# v2: ordinary scoring follows A1's published sim/timed_scoring.py (origin/A1 9d8db0b, profile
+# shared_timed_score_30s_contact_review_candidate_v3); v1 was written from the list alone.
+MATCH_RULE_VERSION = 'a2_match30_v2_candidate'
 REARM_CLEAR_M = .002          # whole blade this far outside every active region ...
-REARM_TICKS = 20              # ... for this many 1 ms ticks before it can score again
+REARM_TICKS = 20              # ... for 20 ms from its first clear 1 ms sample before it can score again
 # Faults that stop a bout as a mechanical safety stop; every other fault is a
 # numerical/evidence fault ('invalid'). Neither is a foul, a point or a draw.
 SAFETY_FAULTS = ('excessive_proxy_penetration', 'unidentified_joint_limit_assistance',
@@ -502,8 +504,9 @@ class A2Duel:
         return self.scoring[slot] and self.armed[slot]
 
     def rearm_progress(self, slot):
-        """1 when armed; after a scored hit, the fraction of the 20 ms clear time done."""
-        return 1. if self.armed[slot] else self.clear_ticks[slot]/REARM_TICKS
+        """1 when armed; else the fraction of the 20 ms clear time done (0 while not clear)."""
+        since = self.clear_since[slot]
+        return 1. if self.armed[slot] else 0. if since is None else min(1., (self.tick-since)/REARM_TICKS)
 
     def attack_clearance(self, slot):
         """Own blade clearance to the active opponent region(s), metres >= 0."""
@@ -545,10 +548,11 @@ class A2Duel:
             the higher score wins;
           * after a scored hit the same blade scores again only once the whole blade has
             been more than REARM_CLEAR_M outside every active region for REARM_TICKS;
-          * a foul attributed to one robot gives the other 1 point; a double or
-            ambiguous foul gives none; a sustained forbidden contact between the same
+          * a new foul gives the other robot 1 point for each robot reliably responsible
+            (a double foul: one point each way); a contact that cannot be attributed is
+            recorded without a point; a sustained forbidden contact between the same
             parties is settled once (they must not touch for REARM_TICKS before the next);
-            in a tick with a newly settled foul no hit scores (shared same-tick order);
+            in a tick with a new attributed foul no hit scores, and that entry is used up;
           * step reward = own new points - opponent's new points, nothing else;
           * a fault stops the bout: status 'safety_stop' (SAFETY_FAULTS) or 'invalid'
             (numerical/evidence). Neither gives points; ``info['score']`` is the score
@@ -561,7 +565,7 @@ class A2Duel:
         self.match = self.cfg.match if match is None else bool(match)
         self.score = {s: 0 for s in SLOTS}
         self.armed = {s: True for s in SLOTS}
-        self.clear_ticks = {s: REARM_TICKS for s in SLOTS}
+        self.clear_since = {s: None for s in SLOTS}
         self.foul_latch, self.events = {}, []
         self.episode_ticks = int(round((episode_s or self.cfg.episode_s)/.001))
         m, d = self.scene.model, self.scene.data
@@ -713,31 +717,45 @@ class A2Duel:
         if self.foul_latch or any(isinstance(e, _SettledEpisode) for m in monitors for e in m._episodes.values()):
             for m in monitors:
                 _hold_settled(m, self.foul_latch, lambda key: self._party(self.geom_owner[g] for g in key))
-        hits = sorted({s for s, r in entries if r in active and self.can_score(s)})
-        if faults:                                   # raises: no points from a faulty tick
-            settle_training_tick(tick, contacts=[v for vs in fresh.values() for v in vs], hit_agents=hits,
-                                 numerical_faults=faults)
-        # each sustained contact is its own foul, settled by the shared tick rule (raises on unusable evidence)
-        for party, settled in [(p, settle_training_tick(tick, contacts=vs)) for p, vs in sorted(fresh.items())]:
-            if settled['status'] == 'foul_win':
-                gained[settled['match_winner']] += 1
-            self.events.append({'tick': tick, 'kind': 'foul', 'status': settled['status'], 'parties': party,
-                                'by': settled['responsible_owners'], 'point_to': settled['match_winner'],
-                                'contacts': sorted({(v['category'], v['status']) for v in fresh[party]})})
-        if hits and not fresh:                       # shared same-tick order: a new foul precedes a hit
-            for s in hits:
-                gained[s] += 1
-                self.armed[s], self.clear_ticks[s] = False, 0
-                self.events.append({'tick': tick, 'kind': 'hit', 'by': s, 'point_to': s,
-                                    'regions': sorted({r for a, r in entries if a == s and r in active})})
-        for s in SLOTS:
-            self.score[s] += gained[s]
+        # re-arm gates first (A1's order): 20 ms since the blade's first sample 2 mm clear of every active region
         idx = [REGIONS.index(r) for r in active]
         for s in SLOTS:
-            if not self.armed[s]:
-                clear = self.scorer.clearance[s][idx].min() > REARM_CLEAR_M
-                self.clear_ticks[s] = self.clear_ticks[s]+1 if clear else 0
-                self.armed[s] = self.clear_ticks[s] >= REARM_TICKS
+            if self.scorer.clearance[s][idx].min() > REARM_CLEAR_M:
+                if self.clear_since[s] is None:
+                    self.clear_since[s] = tick
+                if tick-self.clear_since[s] >= REARM_TICKS:
+                    self.armed[s] = True
+            else:
+                self.clear_since[s] = None
+        entered = sorted({s for s, r in entries if r in active})
+        hits = [s for s in entered if self.can_score(s)]
+        new = [v for vs in fresh.values() for v in vs]
+        # the shared tick rule validates the evidence; raises on a fault or unusable evidence (no points)
+        settle_training_tick(tick, contacts=new, hit_agents=hits, numerical_faults=faults)
+        # every robot reliably responsible for a new foul gives the other one point (a double foul: one
+        # each way); a contact that cannot be attributed is recorded without a point
+        guilty = sorted({o for v in new if v['status'] in ('single_foul', 'double_foul') for o in v['responsible_owners']})
+        for g in guilty:
+            gained[OTHER[g]] += 1
+            mine = {p: vs for p, vs in fresh.items() if any(g in v['responsible_owners'] and v['status'] != 'ambiguous_foul' for v in vs)}
+            self.events.append({'tick': tick, 'kind': 'foul', 'status': 'double_foul' if len(guilty) == 2 and any(
+                                    v['status'] == 'double_foul' for vs in mine.values() for v in vs) else 'foul_win',
+                                'parties': sorted(mine), 'by': [g], 'point_to': OTHER[g],
+                                'contacts': sorted({(v['category'], v['status']) for vs in mine.values() for v in vs})})
+        for party, vs in sorted(fresh.items()):
+            if all(v['status'] == 'ambiguous_foul' for v in vs):
+                self.events.append({'tick': tick, 'kind': 'foul', 'status': 'ambiguous_foul', 'parties': [party],
+                                    'by': sorted({o for v in vs for o in v['responsible_owners']}), 'point_to': None,
+                                    'contacts': sorted({(v['category'], v['status']) for v in vs})})
+        if not guilty:                               # an attributed new foul precedes a same-tick hit
+            for s in hits:
+                gained[s] += 1
+                self.events.append({'tick': tick, 'kind': 'hit', 'by': s, 'point_to': s,
+                                    'regions': sorted({r for a, r in entries if a == s and r in active})})
+        for s in entered:                            # an entry uses up the blade's arming even if it did not score
+            self.armed[s], self.clear_since[s] = False, None
+        for s in SLOTS:
+            self.score[s] += gained[s]
         return gained
 
     def tally(self, slot):
@@ -808,9 +826,9 @@ def observation_layout():
             (77, 80, 'own_blade_clearance', 'min(distance of own whole blade to each opponent region, 1) m; <= 0 inside'),
             (80, 83, 'opponent_blade_clearance', 'same for the opponent blade and own regions'),
             (83, 85, 'task_flags', '[own hits count, opponent hits count]; 1,1 except in A2 defence drills'),
-            (85, 87, 'score', '[own, opponent] points * %g' % SCORE_OBS_SCALE),
+            (85, 87, 'score', '[own, opponent] points so far'),
             (87, 89, 'can_score', '[own, opponent] 1 if an entry would score now, 0 while re-arming'),
-            (89, 91, 'rearm_progress', '[own, opponent] 1 when armed, else fraction of the %d ms clear time done' % REARM_TICKS)]
+            (89, 91, 'rearm_progress', '[own, opponent] 1 when armed, else fraction of the %d ms clear time done (0 while not clear)' % REARM_TICKS)]
     public = {int(i): k for k, i in enumerate(PUBLIC_OBS)}
     return [{'start': a, 'stop': b, 'name': n, 'definition': d, 'public_start': public.get(a)} for a, b, n, d in rows]
 

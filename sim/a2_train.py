@@ -383,11 +383,14 @@ class Worker:
                               'weapon_contact': self.env.weapon_contact_ticks > 0,
                               **({'match': self.env.tally(slot)} if msg.get('match') else {})})
                 if msg.get('match') and msg.get('void_reward') is None:
-                    # Match: a stop is no result. Keep the steps up to the last completed
-                    # decision and bootstrap the cut with the critic; the interrupted
-                    # decision (<= 20 ms) is dropped. It still counts toward the segment
-                    # length so a run of early stops cannot stall the worker.
-                    out += [f.close(False, ep['obs'][s]) for s, f in ep['frag'].items() if f.b]
+                    # Match: a stop is no result. A safety stop keeps the steps up to the last
+                    # completed decision and bootstraps the cut with the critic; the interrupted
+                    # decision (<= 20 ms) is dropped. A numerical or evidence fault discards the
+                    # whole bout. Both follow A1's release (previous-observation prefix; round
+                    # discard). Either counts toward the segment length so a run of early stops
+                    # cannot stall the worker.
+                    if info['status'] == 'safety_stop':
+                        out += [f.close(False, ep['obs'][s]) for s, f in ep['frag'].items() if f.b]
                     steps += 1
                 elif msg.get('void_reward') is not None:
                     r = float(msg['void_reward'])
@@ -751,7 +754,7 @@ def main():
     (run/'config.json').write_text(json.dumps({
         'args': vars(args), 'stage': stage, 'gamma_per_decision': GAMMA, 'obs_dim': learner.dim, 'physics': physics,
         **({'match_rule_version': MATCH_RULE_VERSION, 'reward': 'own new points - opponent new points per 20 ms step',
-            'stopped_bout': 'cut at the last completed decision and bootstrapped with the critic' if args.void_reward is None
+            'stopped_bout': 'safety stop: cut at the last completed decision and bootstrapped with the critic; numerical or evidence fault: bout discarded' if args.void_reward is None
             else f'TRAINING-ONLY score {args.void_reward} for both sides (departs from the A1 list)'}
            if stage.get('match') else {})}, indent=1))
     ctx = mp.get_context('spawn')   # no fork after torch/OpenMP init

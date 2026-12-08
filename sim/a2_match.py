@@ -14,7 +14,8 @@ Usage: python -m sim.a2_match --policies s0=CKPT s2=CKPT [static] [--self-play]
            [--bouts 4] [--contact shared|c2|a1c|TC,DR] [--stochastic] [--seconds 30]
            [--seed 12345] [--workers 2] [--states DIR] [--out match.json]
 Bout k of a pairing uses seed ``--seed + k`` on both side assignments. ``--states DIR``
-also saves each bout's joint positions and score after every 20 ms decision (for video).
+also saves each bout's trace after every 20 ms decision: joint positions and velocities,
+both actions, both governed joint references and the score (for video and for stop diagnosis).
 """
 from __future__ import annotations
 
@@ -47,14 +48,17 @@ def load_policy(path):
 
 def play_bout(env, agents, rngs, deterministic=True, tape=None):
     """One bout. ``agents[slot]`` None = static guard. Returns the bout record.
-    ``tape``: a list that receives (qpos, score a1, score a2) after every decision."""
+    ``tape``: a list that receives, after every decision, the joint positions and velocities,
+    both actions (as given, before clipping), both governed joint references and the score."""
     obs, done = env.reset(None, match=True), False
     while not done:
         actions = {s: np.zeros(ACT_DIM, np.float32) if agents[s] is None
                    else agents[s].act(obs[s], rngs[s], deterministic)[0] for s in SLOTS}
         obs, _, done, info = env.step(actions)
         if tape is not None:
-            tape.append((env.scene.data.qpos.copy(), env.score['a1'], env.score['a2']))
+            tape.append((env.scene.data.qpos.copy(), env.scene.data.qvel.copy(),
+                         np.stack([actions[s] for s in SLOTS]), np.stack([env.q_ref[s] for s in SLOTS]),
+                         (env.score['a1'], env.score['a2'])))
     stopped = info['status'] != 'timeout'
     return {'status': 'completed' if not stopped else info['status'], 'fault': info.get('fault'),
             'played_s': info['tick']/1000, 'bout_s': env.episode_ticks/1000,
@@ -84,8 +88,11 @@ def _bout(task):
     if tape:
         name = f"{left[0]}_vs_{right[0]}_seed{seed}"
         Path(cfg['states']).mkdir(parents=True, exist_ok=True)
+        # the full trace of the bout, so a stopped bout keeps what led to the stop (rows: decisions;
+        # action and q_ref: [left robot, right robot] x 7 joints)
         np.savez_compressed(Path(cfg['states'])/f'{name}.states.npz', qpos=np.array([t[0] for t in tape]),
-                            score=np.array([t[1:] for t in tape]), decision_s=.02)
+                            qvel=np.array([t[1] for t in tape]), action=np.array([t[2] for t in tape]),
+                            q_ref=np.array([t[3] for t in tape]), score=np.array([t[4] for t in tape]), decision_s=.02)
         row['states'] = f'{name}.states.npz'
     return row
 
