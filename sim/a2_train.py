@@ -756,6 +756,7 @@ def main():
                              "no --contact (the release has its own contact setting)")
         from .a2_a1env import identify
         environment = identify(args.a1_release)     # verifies the release's bytes and builds one environment
+        environment['release_copied_from'] = os.environ.get('A2_A1_RELEASE_LOCAL')    # set by tools/a2_chain.sbatch
         print(f"A1 release environment: {environment['release_receipt'].get('release_id')}, MuJoCo "
               f"{environment['mujoco_version']}, live model {environment['live_model_digest'][:16]}, labels "
               f"{environment['release_labels']}", flush=True)

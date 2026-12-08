@@ -1,0 +1,33 @@
+TMPDIR=/state/partition1/job-26044399 SLURM_TMPDIR=/state/partition1/job-26044399
+Filesystem                                         Size  Used Avail Use% Mounted on
+/dev/nvme0n1p2                                      78G   18G   60G  23% /
+tmpfs                                              252G  292K  252G   1% /dev/shm
+vast-ib.torch.hpc.nyu.edu:/vast/hpc/torch/scratch  4.0P  3.5P  602T  86% /scratch
+copied in 6 s: 760M
+== release on /scratch
+{
+ "decisions": 300,
+ "bouts_ended": 3,
+ "decisions_per_s_overall": 6.867624003301329,
+ "reset_mean_s": 4.960607826709747,
+ "step_mean_s": 0.05910068409210102,
+ "last_step_mean_s": 3.7454209327697754,
+ "reset_max_s": 4.99144172668457,
+ "step_max_s": 0.08539271354675293,
+ "last_step_max_s": 3.840031147003174,
+ "max_rss_gb": 1.792132
+}
+== the same bytes on /dev/shm
+{
+ "decisions": 300,
+ "bouts_ended": 3,
+ "decisions_per_s_overall": 7.98467849857119,
+ "reset_mean_s": 4.296077489852905,
+ "step_mean_s": 0.04873759417421489,
+ "last_step_mean_s": 3.3932960828145347,
+ "reset_max_s": 4.337737798690796,
+ "step_max_s": 0.06568646430969238,
+ "last_step_max_s": 3.4150960445404053,
+ "max_rss_gb": 1.792752
+}
+done 17:32:47

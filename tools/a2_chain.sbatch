@@ -5,6 +5,9 @@
 # Usage: sbatch --account=<acct> [--dependency=afterany:<prev>] tools/a2_chain.sbatch <run_name> [seed]
 # Env: A2_PYTHON, A2_STRIKE_UPDATES (default 1200), A2_STRIKE_INIT, A2_DUEL_INIT,
 #      A2_STRIKE_ARGS, A2_DUEL_ARGS, A2_LINK_H (default 5.6), A2_DUEL_STAGE (default duel; or defend)
+# A2_A1_RELEASE_LOCAL=<A1 release folder> (with --env a1release in A2_DUEL_ARGS): the folder is copied to the
+#      node's job-local disk and the copy is used. Same bytes (every worker runs the release's own verify_release
+#      on it); the release re-reads its files at every reset, which is slower from /scratch (measured: +16% speed).
 # Globs in A2_*_ARGS are passed to Python unexpanded (set -f): a2_train re-globs them
 # every update and treats each --league/--attackers pattern as one opponent group.
 #SBATCH --job-name=a2_chain
@@ -26,6 +29,12 @@ mkdir -p "$RUN"
 echo "$SLURM_JOB_ID $(git rev-parse HEAD) $(date -Is)" >> "$RUN/links.txt"
 env | grep '^A2_' > "$RUN/job_env.txt" || true
 left() { python3 -c "print(max(0., $LINK_H - $SECONDS/3600))"; }
+if [ -n "${A2_A1_RELEASE_LOCAL:-}" ]; then
+  LOCAL=${SLURM_TMPDIR:-/dev/shm/$USER.$SLURM_JOB_ID}/a1release
+  mkdir -p "$LOCAL" && cp -a "$A2_A1_RELEASE_LOCAL" "$LOCAL/"
+  A2_DUEL_ARGS="${A2_DUEL_ARGS:-} --a1-release $LOCAL/$(basename "$A2_A1_RELEASE_LOCAL")"
+  echo "A1 release copied from $A2_A1_RELEASE_LOCAL to $LOCAL"
+fi
 if [ -z "${A2_DUEL_INIT:-}" ] && [ ! -f "$RUN/strike/done" ]; then
   SINIT=""
   [ -n "${A2_STRIKE_INIT:-}" ] && [ ! -f "$RUN/strike/latest.pt" ] && SINIT="--init $A2_STRIKE_INIT"
