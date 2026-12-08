@@ -1,0 +1,217 @@
+environment kind=a2 graph_slot=a1 built (16 s)
+physics a2: MuJoCo 3.4.0, mjINT_RK4, 0.001 s, scene 0d15d6508503, live model 541c6daa4c97565c, edits to the scene file {'geom_solref': [([0.01, 1.0], 212)]} {}
+A2 m1 seed 2 u750 | A2 m1 seed 2 u750 | a2 gov=a2 seed=12345: sword_arm_safety_cutoff played 0.422 s score {'left': 0, 'right': 0} hits {'left': 0, 'right': 0} fouls {'left': 0, 'right': 0} ['unidentified_joint_limit_assistance:a1_J5', 'actual_confirmed_joint_limit_exceeded:a1']
+A2 m1 seed 2 u750 | A2 m1 seed 2 u750 | a2 gov=a2 seed=12346: sword_arm_safety_cutoff played 0.362 s score {'left': 0, 'right': 0} hits {'left': 0, 'right': 0} fouls {'left': 0, 'right': 0} ['unidentified_joint_limit_assistance:a2_J5', 'actual_confirmed_joint_limit_exceeded:a2']
+A2 m1 seed 2 u750 | A2 m1 seed 2 u750 | a2 gov=env seed=12345: sword_arm_safety_cutoff played 0.317 s score {'left': 0, 'right': 0} hits {'left': 0, 'right': 0} fouls {'left': 0, 'right': 0} ['unidentified_joint_limit_assistance:a1_J5', 'actual_confirmed_joint_limit_exceeded:a1']
+A2 m1 seed 2 u750 | A2 m1 seed 2 u750 | a2 gov=env seed=12346: sword_arm_safety_cutoff played 0.322 s score {'left': 0, 'right': 0} hits {'left': 0, 'right': 0} fouls {'left': 0, 'right': 0} ['unidentified_joint_limit_assistance:a2_J5', 'actual_confirmed_joint_limit_exceeded:a2']
+physics a2: MuJoCo 3.4.0, mjINT_RK4, 0.001 s, scene 0d15d6508503, live model 541c6daa4c97565c, edits to the scene file {'geom_solref': [([0.01, 1.0], 212)]} {}
+done (74 s)
+== governor a2 seed 12345
+{
+ "decisions_in_a1_environment": 22,
+ "decisions_in_a2_environment": 18,
+ "score_at_end_a1_environment": [
+  0,
+  0
+ ],
+ "score_at_end_a2_environment": [
+  0,
+  0
+ ],
+ "policy action (before any governor)": {
+  "tolerance": 0.0001,
+  "first_decision_that_differs": 0,
+  "time_s": 0.0,
+  "max_difference_before_it": 0.0,
+  "max_difference_overall": 3.484076976776123,
+  "largest_at_that_decision": {
+   "robot": "right",
+   "joint": "J6",
+   "a1_environment": 1.0,
+   "a2_environment": 2.4290943145751953
+  }
+ },
+ "joint reference [rad]": {
+  "tolerance": 1e-06,
+  "first_decision_that_differs": 0,
+  "time_s": 0.0,
+  "max_difference_before_it": 0.0,
+  "max_difference_overall": 0.2501646967232228,
+  "largest_at_that_decision": {
+   "robot": "right",
+   "joint": "J1",
+   "a1_environment": 0.05819376945495655,
+   "a2_environment": 0.017453292519943295
+  }
+ },
+ "joint position [rad]": {
+  "tolerance": 1e-06,
+  "first_decision_that_differs": 0,
+  "time_s": 0.0,
+  "max_difference_before_it": 0.0,
+  "max_difference_overall": 0.20630388994927845,
+  "largest_at_that_decision": {
+   "robot": "right",
+   "joint": "J2",
+   "a1_environment": 3.932425679921501,
+   "a2_environment": 3.927750131435965
+  }
+ }
+}
+== governor a2 seed 12346
+{
+ "decisions_in_a1_environment": 19,
+ "decisions_in_a2_environment": 1500,
+ "score_at_end_a1_environment": [
+  0,
+  0
+ ],
+ "score_at_end_a2_environment": [
+  114,
+  99
+ ],
+ "policy action (before any governor)": {
+  "tolerance": 0.0001,
+  "first_decision_that_differs": 0,
+  "time_s": 0.0,
+  "max_difference_before_it": 0.0,
+  "max_difference_overall": 2.6733219027519226,
+  "largest_at_that_decision": {
+   "robot": "right",
+   "joint": "J6",
+   "a1_environment": 1.0,
+   "a2_environment": 2.391141653060913
+  }
+ },
+ "joint reference [rad]": {
+  "tolerance": 1e-06,
+  "first_decision_that_differs": 0,
+  "time_s": 0.0,
+  "max_difference_before_it": 0.0,
+  "max_difference_overall": 0.2400008166237699,
+  "largest_at_that_decision": {
+   "robot": "right",
+   "joint": "J1",
+   "a1_environment": 0.051687364578247574,
+   "a2_environment": 0.017453292519943295
+  }
+ },
+ "joint position [rad]": {
+  "tolerance": 1e-06,
+  "first_decision_that_differs": 0,
+  "time_s": 0.0,
+  "max_difference_before_it": 0.0,
+  "max_difference_overall": 0.18135254600989278,
+  "largest_at_that_decision": {
+   "robot": "right",
+   "joint": "J2",
+   "a1_environment": 3.9339312299699114,
+   "a2_environment": 3.929923339249452
+  }
+ }
+}
+== governor env seed 12345
+{
+ "decisions_in_a1_environment": 16,
+ "decisions_in_a2_environment": 18,
+ "score_at_end_a1_environment": [
+  0,
+  0
+ ],
+ "score_at_end_a2_environment": [
+  0,
+  0
+ ],
+ "policy action (before any governor)": {
+  "tolerance": 0.0001,
+  "first_decision_that_differs": 0,
+  "time_s": 0.0,
+  "max_difference_before_it": 0.0,
+  "max_difference_overall": 1.7007684707641602,
+  "largest_at_that_decision": {
+   "robot": "right",
+   "joint": "J6",
+   "a1_environment": 1.0,
+   "a2_environment": 2.4290943145751953
+  }
+ },
+ "joint reference [rad]": {
+  "tolerance": 1e-06,
+  "first_decision_that_differs": 0,
+  "time_s": 0.0,
+  "max_difference_before_it": 0.0,
+  "max_difference_overall": 0.1518625134344571,
+  "largest_at_that_decision": {
+   "robot": "left",
+   "joint": "J1",
+   "a1_environment": 0.007839484214783213,
+   "a2_environment": 0.017453292519943295
+  }
+ },
+ "joint position [rad]": {
+  "tolerance": 1e-06,
+  "first_decision_that_differs": 1,
+  "time_s": 0.02,
+  "max_difference_before_it": 1.1664562649116306e-09,
+  "max_difference_overall": 0.11254519187354606,
+  "largest_at_that_decision": {
+   "robot": "left",
+   "joint": "J5",
+   "a1_environment": 0.5404420783406547,
+   "a2_environment": 0.5440162814792305
+  }
+ }
+}
+== governor env seed 12346
+{
+ "decisions_in_a1_environment": 17,
+ "decisions_in_a2_environment": 1500,
+ "score_at_end_a1_environment": [
+  0,
+  0
+ ],
+ "score_at_end_a2_environment": [
+  114,
+  99
+ ],
+ "policy action (before any governor)": {
+  "tolerance": 0.0001,
+  "first_decision_that_differs": 0,
+  "time_s": 0.0,
+  "max_difference_before_it": 0.0,
+  "max_difference_overall": 2.121563196182251,
+  "largest_at_that_decision": {
+   "robot": "right",
+   "joint": "J6",
+   "a1_environment": 1.0,
+   "a2_environment": 2.391141653060913
+  }
+ },
+ "joint reference [rad]": {
+  "tolerance": 1e-06,
+  "first_decision_that_differs": 0,
+  "time_s": 0.0,
+  "max_difference_before_it": 0.0,
+  "max_difference_overall": 0.15790611506670255,
+  "largest_at_that_decision": {
+   "robot": "right",
+   "joint": "J1",
+   "a1_environment": 0.0001759004592900501,
+   "a2_environment": 0.017453292519943295
+  }
+ },
+ "joint position [rad]": {
+  "tolerance": 1e-06,
+  "first_decision_that_differs": 1,
+  "time_s": 0.02,
+  "max_difference_before_it": 1.166668539553939e-09,
+  "max_difference_overall": 0.1219744847319002,
+  "largest_at_that_decision": {
+   "robot": "left",
+   "joint": "J5",
+   "a1_environment": 0.5385117747388558,
+   "a2_environment": 0.541186548117222
+  }
+ }
+}
+done 04:19:58

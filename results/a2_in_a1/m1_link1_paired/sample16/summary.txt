@@ -1,0 +1,111 @@
+A2 m1 seed 2 u750 vs A2 m1 seed 2 u750 | A2 governor: a2: bouts 16, 30 s completed 0, stopped 16, errors 0, played 0.48 s (0.4-1.05), points [1, 0], hits [0, 0], fouls by [0, 1], unattributed 0, {'sword_arm_safety_cutoff: actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance': 15, 'sword_arm_safety_cutoff: unrecognized_or_hard_native_fault': 1}
+A2 m1 seed 2 u750 vs A2 m1 seed 2 u750 | A2 governor: env: bouts 16, 30 s completed 0, stopped 16, errors 0, played 0.33 s (0.31-0.35), points [0, 0], hits [0, 0], fouls by [0, 0], unattributed 0, {'sword_arm_safety_cutoff: actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance': 16}
+{
+ "A2 m1 seed 2 u750 vs A2 m1 seed 2 u750 | A2 governor: a2": {
+  "order": [
+   "A2 m1 seed 2 u750",
+   "A2 m1 seed 2 u750"
+  ],
+  "a2_governor": "a2",
+  "bouts": 16,
+  "completed_30s": 0,
+  "stopped": 16,
+  "errors": 0,
+  "stop_reasons": {
+   "sword_arm_safety_cutoff: actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance": 15,
+   "sword_arm_safety_cutoff: unrecognized_or_hard_native_fault": 1
+  },
+  "points": [
+   1,
+   0
+  ],
+  "hits": [
+   0,
+   0
+  ],
+  "fouls_by": [
+   0,
+   1
+  ],
+  "unattributed_contacts": 0,
+  "wins": [
+   0,
+   0
+  ],
+  "draws": 0,
+  "seeds": [
+   12345,
+   12346,
+   12347,
+   12348,
+   12349,
+   12350,
+   12351,
+   12352,
+   12353,
+   12354,
+   12355,
+   12356,
+   12357,
+   12358,
+   12359,
+   12360
+  ],
+  "played_s_mean": 0.48,
+  "played_s_min": 0.4,
+  "played_s_max": 1.05
+ },
+ "A2 m1 seed 2 u750 vs A2 m1 seed 2 u750 | A2 governor: env": {
+  "order": [
+   "A2 m1 seed 2 u750",
+   "A2 m1 seed 2 u750"
+  ],
+  "a2_governor": "env",
+  "bouts": 16,
+  "completed_30s": 0,
+  "stopped": 16,
+  "errors": 0,
+  "stop_reasons": {
+   "sword_arm_safety_cutoff: actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance": 16
+  },
+  "points": [
+   0,
+   0
+  ],
+  "hits": [
+   0,
+   0
+  ],
+  "fouls_by": [
+   0,
+   0
+  ],
+  "unattributed_contacts": 0,
+  "wins": [
+   0,
+   0
+  ],
+  "draws": 0,
+  "seeds": [
+   12345,
+   12346,
+   12347,
+   12348,
+   12349,
+   12350,
+   12351,
+   12352,
+   12353,
+   12354,
+   12355,
+   12356,
+   12357,
+   12358,
+   12359,
+   12360
+  ],
+  "played_s_mean": 0.33,
+  "played_s_min": 0.31,
+  "played_s_max": 0.35
+ }
+}

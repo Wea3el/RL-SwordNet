@@ -7,6 +7,65 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-08, 04:55: m1 after the first link: the policies trade hits, and that does not carry over to A1's environment
+
+The first 6 h links ended at 04:00 (6.3 million decisions for seeds 0 and 2). The second links are running the same configuration; nothing was changed or stopped. Three results, in order of weight.
+
+**1. What the training produces is hit trading, not fencing.** Latest 50 updates of the first link, in A2's environment:
+
+| Seed | Updates | Self-play: hits per side per 30 s | Self-play: fouls per side per 30 s | Self-play bouts that reached 30 s | Hits on the static guard per 30 s, start → now |
+|---|---|---|---|---|---|
+| 0 | 705 | 26 | 35 | 0% (24% around update 400, then it collapsed into mutual fouls) | 23 → 0 |
+| 2 | 754 | 95 | 0 | 26% | 38 → 3 |
+| 1 | 395 | 0 | 0 | 100%, all 0 : 0 | 0 |
+
+A frozen check of the seed 2 snapshot (update 750) against itself, 16 seeds, sampled actions: 6 bouts ran the full 30 s, with 95 to 114 hits per side (106 on average), no foul and no blade contact at all; the other 10 stopped at 0.35 to 0.37 s with joint J5 at its limit. Both robots hold their blades in the other's target area and re-enter it about every 0.3 s each. This is the repeated re-entry that the 2 mm / 20 ms re-arm rule allows (finding 5 in [a2_match30_alignment.md](a2_match30_alignment.md)); a learner found it within two hours.
+
+![m1 seed 2 against itself, 30 s, 114 : 99](../media/a2_matchmode/m1_s2_u750_selfplay_30s.gif)
+
+Video: [m1_s2_u750_selfplay_30s.mp4](../media/a2_matchmode/m1_s2_u750_selfplay_30s.mp4) (seed 12346, final score 114 : 99).
+
+Both active seeds also lost their strike against a static guard, and seed 1 still never attacks and has learned nothing. Joint J5 at its limit is still the most common end of a bout in seeds 0 and 2: a stop costs nothing, as the list specifies.
+
+**2. Inside A1's environment the trading does not happen.** The same seed 2 snapshot against itself, the same 16 random seeds:
+
+| Environment | Command path | Bouts that reached 30 s | Time played by the others | Hits |
+|---|---|---|---|---|
+| A2's own | A2's governor | 6 of 16 | 0.35 to 0.37 s | 1,274 in total |
+| A1's release | A1's governor | 0 of 16 | 0.31 to 0.35 s | 0 |
+| A1's release | A2's governor, applied by the adapter | 0 of 16 | 0.40 to 1.05 s | 0 |
+
+All but one of the 32 stops inside A1's environment are joint J5 at its limit. The physics is the same in all three rows and the start state is the same, so the cause is the path from a command to a joint reference. A bout-by-bout comparison with the same seed shows where it starts:
+
+- With A1's governor the first action is identical in both environments, and after the first decision every joint reference is identical except J1: A2's environment holds the reference 1 degree inside the limit, A1's lets it go to the limit. The common guard sits 1.7 degrees from that limit, so the two environments differ from the first 20 ms.
+- With A2's governor in the adapter the references after the first decision agree, but joint positions already differ by 0.0002 rad, because the adapter can act once per 20 ms decision while A2's own governor acts every 10 ms. From the second decision the bouts drift apart.
+
+The policy runs its J5 so close to the limit that these differences decide the bout: the bout that ends 114 : 99 in A2's environment stops at 0.44 s in A1's.
+
+**3. The end-of-link snapshots against A1** (job 25985651, 4 bouts per row, sides swapped; files in [`results/a2_in_a1/m1_link1/`](../results/a2_in_a1/m1_link1/)):
+
+| Pairing | A2's command path | Reached 30 s | Mean time played | Points | Hits |
+|---|---|---|---|---|---|
+| A1 vs m1 seed 0 | A1's governor | 0 of 4 | 3.1 s | 0 : 1 | 0 : 1 |
+| A1 vs m1 seed 0 | A2's governor | 0 of 4 | 8.8 s | 6 : 6 | 2 : 3 |
+| A1 vs m1 seed 2 | A1's governor | 0 of 4 | 1.4 s | 1 : 0 | 0 : 0 |
+| A1 vs m1 seed 2 | A2's governor | 1 of 4 (10 : 3 to A1) | 13.8 s | 20 : 5 | 4 : 4 |
+
+No better than the v6b finals or the 1.2 h snapshots. A2's robot still ends most bouts at its own joint limit, and 16 of A1's 20 points against seed 2 are fouls by A2.
+
+**A correction to the adapter.** In `tools/a2_in_a1_env.py`, when one policy played both robots with A2's governor, the two robots shared one copy of the policy's private control memory (its last action and held axes). This affected self-play bouts with A2's governor only: 4 bouts of job 25985651 and the first paired run (job 25986456). No earlier result used that combination. It is fixed, the affected bouts were replayed (jobs 25987248 and 25987301), and the superseded records are kept beside the corrected ones.
+
+**What this means.**
+
+- Training in A2's environment and testing in A1's, which I recommended on 7 December, is not enough. The physics is identical, but the two environments turn a command into a joint reference differently near the joint limits, and a learned policy ends up depending on exactly that. For a formal test inside A1's environment A2 has to train with A1's command path: either inside A1's environment, or in A2's environment with the same reference rule (rate limit only, no margins, no leash), checked bout by bout against A1's with the new `--compare-trace`.
+- The reward and re-arm rule of the list, as written, are farmed by a learner within hours (about 3.5 hits per second per side). Whether repeated shallow re-entries should score is a rule for the team to decide (item 6 under "Still to settle").
+- With no cost on a safety stop the policy keeps running J5 into its limit: 10 of 16 frozen self-play bouts end that way at 0.35 s in A2's own environment (finding 2).
+- Seed 1 shows that a policy that does not attack gets no learning signal from self-play in this format.
+
+Files: [`results/a2_in_a1/m1_link1/`](../results/a2_in_a1/m1_link1/), [`results/a2_in_a1/m1_link1_paired/`](../results/a2_in_a1/m1_link1_paired/) (paired bouts, 16-seed sample, job scripts), [`results/a2_matchmode/m1_link1_s2_self/`](../results/a2_matchmode/m1_link1_s2_self/) (the same snapshot in A2's environment). Jobs 25985651, 25985703, 25986456, 25986458, 25987248, 25987301.
+
+Still running: m1 second links 25963676, 25963678, 25963681, until about 10:00.
+
 ## 2026-12-07, 23:55: m1 after 1.5 hours; first test of its snapshots inside A1's environment
 
 Training is running (jobs 25963675, 25963677, 25963680; second links queued). Nothing was changed.

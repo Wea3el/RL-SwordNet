@@ -1,0 +1,5392 @@
+{
+ "match_rule_version": "a2_match30_v2_candidate",
+ "physics": "contact_candidate_bladeguard_solref_0.01_1",
+ "contact": "a1c",
+ "geometry": {
+  "regions": [
+   "left",
+   "right",
+   "upper"
+  ],
+  "region_radius": 0.1,
+  "base_distance_m": 1.75,
+  "region_centers": {
+   "a1": [
+    [
+     1.43,
+     -0.2,
+     0.93
+    ],
+    [
+     1.43,
+     0.2,
+     0.93
+    ],
+    [
+     1.43,
+     -0.0,
+     1.22
+    ]
+   ],
+   "a2": [
+    [
+     0.32,
+     0.2,
+     0.93
+    ],
+    [
+     0.32,
+     -0.2,
+     0.93
+    ],
+    [
+     0.32,
+     0.0,
+     1.22
+    ]
+   ]
+  }
+ },
+ "bout_s": 30.0,
+ "actions": "sampled",
+ "first_seed": 12345,
+ "weights": "frozen: loaded once, no optimiser and no normalisation update",
+ "policies": {
+  "A2 m1 seed 2 u750": {
+   "checkpoint": "outputs/a2_in_a1/m1_link1/snapshots/s2/m1_s2_u00750.pt",
+   "sha256": "3d5031372afe1aa909397f93554d575aa78cb7f3e5e8d5564d798ef23e4c64bb",
+   "policy_inputs": 91,
+   "reads_match_state": true,
+   "update": 750
+  },
+  "A2 m1 seed 2 u750 (same policy)": {
+   "checkpoint": "outputs/a2_in_a1/m1_link1/snapshots/s2/m1_s2_u00750.pt",
+   "sha256": "3d5031372afe1aa909397f93554d575aa78cb7f3e5e8d5564d798ef23e4c64bb",
+   "policy_inputs": 91,
+   "reads_match_state": true,
+   "update": 750
+  }
+ },
+ "summary": {
+  "A2 m1 seed 2 u750 vs A2 m1 seed 2 u750 (same policy)": {
+   "order": [
+    "A2 m1 seed 2 u750",
+    "A2 m1 seed 2 u750 (same policy)"
+   ],
+   "both_sides": {
+    "bouts": 4,
+    "completed": 2,
+    "A2 m1 seed 2 u750_wins": 1,
+    "draws": 0,
+    "A2 m1 seed 2 u750 (same policy)_wins": 1,
+    "safety_stops": 2,
+    "numerical_or_evidence_faults": 0,
+    "stop_reasons": {
+     "unidentified_joint_limit_assistance": 2
+    },
+    "played_s_mean": 15.175,
+    "points": [
+     213,
+     213
+    ],
+    "points_per_30s": [
+     105.27182866556836,
+     105.27182866556836
+    ],
+    "hits": [
+     213,
+     213
+    ],
+    "attributed_fouls": [
+     0,
+     0
+    ],
+    "unattributed_fouls": 0
+   },
+   "A2 m1 seed 2 u750_left": {
+    "bouts": 2,
+    "completed": 1,
+    "A2 m1 seed 2 u750_wins": 1,
+    "draws": 0,
+    "A2 m1 seed 2 u750 (same policy)_wins": 0,
+    "safety_stops": 1,
+    "numerical_or_evidence_faults": 0,
+    "stop_reasons": {
+     "unidentified_joint_limit_assistance": 1
+    },
+    "played_s_mean": 15.175,
+    "points": [
+     114,
+     99
+    ],
+    "points_per_30s": [
+     112.68533772652388,
+     97.85831960461284
+    ],
+    "hits": [
+     114,
+     99
+    ],
+    "attributed_fouls": [
+     0,
+     0
+    ],
+    "unattributed_fouls": 0
+   },
+   "A2 m1 seed 2 u750_right": {
+    "bouts": 2,
+    "completed": 1,
+    "A2 m1 seed 2 u750_wins": 0,
+    "draws": 0,
+    "A2 m1 seed 2 u750 (same policy)_wins": 1,
+    "safety_stops": 1,
+    "numerical_or_evidence_faults": 0,
+    "stop_reasons": {
+     "unidentified_joint_limit_assistance": 1
+    },
+    "played_s_mean": 15.175,
+    "points": [
+     99,
+     114
+    ],
+    "points_per_30s": [
+     97.85831960461284,
+     112.68533772652388
+    ],
+    "hits": [
+     99,
+     114
+    ],
+    "attributed_fouls": [
+     0,
+     0
+    ],
+    "unattributed_fouls": 0
+   }
+  }
+ },
+ "bouts": [
+  {
+   "left": "A2 m1 seed 2 u750",
+   "right": "A2 m1 seed 2 u750 (same policy)",
+   "seed": 12345,
+   "status": "safety_stop",
+   "fault": [
+    "unidentified_joint_limit_assistance:a1_J5"
+   ],
+   "played_s": 0.35,
+   "bout_s": 30.0,
+   "score": {
+    "left": 0,
+    "right": 0
+   },
+   "winner": null,
+   "hits": {
+    "left": 0,
+    "right": 0
+   },
+   "attributed_fouls": {
+    "left": 0,
+    "right": 0
+   },
+   "unattributed_fouls": 0,
+   "blade_contact_ms": 0,
+   "events": [],
+   "states": "A2 m1 seed 2 u750_vs_A2 m1 seed 2 u750 (same policy)_seed12345.states.npz"
+  },
+  {
+   "left": "A2 m1 seed 2 u750",
+   "right": "A2 m1 seed 2 u750 (same policy)",
+   "seed": 12346,
+   "status": "completed",
+   "fault": null,
+   "played_s": 30.0,
+   "bout_s": 30.0,
+   "score": {
+    "left": 114,
+    "right": 99
+   },
+   "winner": "left",
+   "hits": {
+    "left": 114,
+    "right": 99
+   },
+   "attributed_fouls": {
+    "left": 0,
+    "right": 0
+   },
+   "unattributed_fouls": 0,
+   "blade_contact_ms": 0,
+   "events": [
+    {
+     "tick": 1419,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 1.419
+    },
+    {
+     "tick": 1603,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 1.603
+    },
+    {
+     "tick": 2171,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 2.171
+    },
+    {
+     "tick": 2394,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 2.394
+    },
+    {
+     "tick": 2523,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 2.523
+    },
+    {
+     "tick": 3102,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 3.102
+    },
+    {
+     "tick": 3229,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 3.229
+    },
+    {
+     "tick": 3418,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 3.418
+    },
+    {
+     "tick": 3945,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 3.945
+    },
+    {
+     "tick": 4075,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 4.075
+    },
+    {
+     "tick": 4213,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 4.213
+    },
+    {
+     "tick": 4585,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 4.585
+    },
+    {
+     "tick": 4695,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 4.695
+    },
+    {
+     "tick": 4841,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 4.841
+    },
+    {
+     "tick": 4936,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 4.936
+    },
+    {
+     "tick": 5085,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 5.085
+    },
+    {
+     "tick": 5235,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 5.235
+    },
+    {
+     "tick": 5329,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 5.329
+    },
+    {
+     "tick": 5333,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 5.333
+    },
+    {
+     "tick": 5605,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 5.605
+    },
+    {
+     "tick": 5694,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 5.694
+    },
+    {
+     "tick": 5833,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 5.833
+    },
+    {
+     "tick": 5989,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 5.989
+    },
+    {
+     "tick": 5999,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 5.999
+    },
+    {
+     "tick": 6122,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 6.122
+    },
+    {
+     "tick": 6279,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 6.279
+    },
+    {
+     "tick": 6280,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 6.28
+    },
+    {
+     "tick": 6418,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 6.418
+    },
+    {
+     "tick": 6780,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 6.78
+    },
+    {
+     "tick": 6812,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 6.812
+    },
+    {
+     "tick": 6982,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 6.982
+    },
+    {
+     "tick": 7097,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 7.097
+    },
+    {
+     "tick": 7188,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 7.188
+    },
+    {
+     "tick": 7497,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 7.497
+    },
+    {
+     "tick": 7497,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 7.497
+    },
+    {
+     "tick": 7657,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 7.657
+    },
+    {
+     "tick": 7662,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 7.662
+    },
+    {
+     "tick": 7770,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 7.77
+    },
+    {
+     "tick": 7804,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 7.804
+    },
+    {
+     "tick": 8076,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 8.076
+    },
+    {
+     "tick": 8349,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 8.349
+    },
+    {
+     "tick": 8605,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 8.605
+    },
+    {
+     "tick": 8648,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 8.648
+    },
+    {
+     "tick": 8825,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 8.825
+    },
+    {
+     "tick": 8825,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 8.825
+    },
+    {
+     "tick": 8945,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 8.945
+    },
+    {
+     "tick": 9130,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 9.13
+    },
+    {
+     "tick": 9132,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 9.132
+    },
+    {
+     "tick": 9292,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 9.292
+    },
+    {
+     "tick": 9403,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 9.403
+    },
+    {
+     "tick": 9519,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 9.519
+    },
+    {
+     "tick": 9755,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 9.755
+    },
+    {
+     "tick": 9766,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 9.766
+    },
+    {
+     "tick": 10086,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 10.086
+    },
+    {
+     "tick": 10332,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 10.332
+    },
+    {
+     "tick": 10524,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 10.524
+    },
+    {
+     "tick": 10594,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 10.594
+    },
+    {
+     "tick": 10859,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 10.859
+    },
+    {
+     "tick": 10916,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 10.916
+    },
+    {
+     "tick": 11031,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 11.031
+    },
+    {
+     "tick": 11059,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 11.059
+    },
+    {
+     "tick": 11179,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 11.179
+    },
+    {
+     "tick": 11306,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 11.306
+    },
+    {
+     "tick": 11417,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 11.417
+    },
+    {
+     "tick": 11561,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 11.561
+    },
+    {
+     "tick": 11565,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 11.565
+    },
+    {
+     "tick": 11712,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 11.712
+    },
+    {
+     "tick": 11776,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 11.776
+    },
+    {
+     "tick": 11890,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 11.89
+    },
+    {
+     "tick": 11916,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 11.916
+    },
+    {
+     "tick": 12042,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 12.042
+    },
+    {
+     "tick": 12070,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 12.07
+    },
+    {
+     "tick": 12421,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 12.421
+    },
+    {
+     "tick": 12614,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 12.614
+    },
+    {
+     "tick": 12863,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 12.863
+    },
+    {
+     "tick": 12875,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 12.875
+    },
+    {
+     "tick": 13037,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 13.037
+    },
+    {
+     "tick": 13053,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 13.053
+    },
+    {
+     "tick": 13194,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 13.194
+    },
+    {
+     "tick": 13496,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 13.496
+    },
+    {
+     "tick": 13563,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 13.563
+    },
+    {
+     "tick": 13686,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 13.686
+    },
+    {
+     "tick": 13722,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 13.722
+    },
+    {
+     "tick": 13852,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 13.852
+    },
+    {
+     "tick": 13869,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 13.869
+    },
+    {
+     "tick": 13963,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 13.963
+    },
+    {
+     "tick": 14010,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 14.01
+    },
+    {
+     "tick": 14181,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 14.181
+    },
+    {
+     "tick": 14479,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 14.479
+    },
+    {
+     "tick": 14482,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 14.482
+    },
+    {
+     "tick": 14698,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 14.698
+    },
+    {
+     "tick": 14721,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 14.721
+    },
+    {
+     "tick": 14807,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 14.807
+    },
+    {
+     "tick": 14968,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 14.968
+    },
+    {
+     "tick": 14970,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 14.97
+    },
+    {
+     "tick": 15328,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 15.328
+    },
+    {
+     "tick": 15374,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 15.374
+    },
+    {
+     "tick": 15465,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 15.465
+    },
+    {
+     "tick": 15596,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 15.596
+    },
+    {
+     "tick": 15647,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 15.647
+    },
+    {
+     "tick": 16033,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 16.033
+    },
+    {
+     "tick": 16048,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 16.048
+    },
+    {
+     "tick": 16156,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 16.156
+    },
+    {
+     "tick": 16331,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 16.331
+    },
+    {
+     "tick": 16515,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 16.515
+    },
+    {
+     "tick": 16575,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 16.575
+    },
+    {
+     "tick": 16653,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 16.653
+    },
+    {
+     "tick": 16663,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 16.663
+    },
+    {
+     "tick": 16924,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 16.924
+    },
+    {
+     "tick": 16944,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 16.944
+    },
+    {
+     "tick": 17070,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 17.07
+    },
+    {
+     "tick": 17080,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 17.08
+    },
+    {
+     "tick": 17266,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 17.266
+    },
+    {
+     "tick": 17343,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 17.343
+    },
+    {
+     "tick": 17371,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 17.371
+    },
+    {
+     "tick": 17522,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 17.522
+    },
+    {
+     "tick": 17625,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 17.625
+    },
+    {
+     "tick": 17777,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 17.777
+    },
+    {
+     "tick": 17840,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 17.84
+    },
+    {
+     "tick": 17982,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 17.982
+    },
+    {
+     "tick": 18054,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 18.054
+    },
+    {
+     "tick": 18088,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 18.088
+    },
+    {
+     "tick": 18468,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 18.468
+    },
+    {
+     "tick": 18481,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 18.481
+    },
+    {
+     "tick": 18730,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 18.73
+    },
+    {
+     "tick": 18929,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 18.929
+    },
+    {
+     "tick": 18937,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 18.937
+    },
+    {
+     "tick": 19037,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 19.037
+    },
+    {
+     "tick": 19063,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 19.063
+    },
+    {
+     "tick": 19238,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 19.238
+    },
+    {
+     "tick": 19294,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 19.294
+    },
+    {
+     "tick": 19374,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 19.374
+    },
+    {
+     "tick": 19668,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 19.668
+    },
+    {
+     "tick": 19793,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 19.793
+    },
+    {
+     "tick": 19982,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 19.982
+    },
+    {
+     "tick": 19984,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 19.984
+    },
+    {
+     "tick": 20273,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 20.273
+    },
+    {
+     "tick": 20427,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 20.427
+    },
+    {
+     "tick": 20472,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 20.472
+    },
+    {
+     "tick": 20560,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 20.56
+    },
+    {
+     "tick": 20576,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 20.576
+    },
+    {
+     "tick": 20776,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 20.776
+    },
+    {
+     "tick": 20844,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 20.844
+    },
+    {
+     "tick": 20878,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 20.878
+    },
+    {
+     "tick": 21054,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 21.054
+    },
+    {
+     "tick": 21057,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 21.057
+    },
+    {
+     "tick": 21179,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 21.179
+    },
+    {
+     "tick": 21336,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 21.336
+    },
+    {
+     "tick": 21465,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 21.465
+    },
+    {
+     "tick": 21477,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 21.477
+    },
+    {
+     "tick": 21787,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 21.787
+    },
+    {
+     "tick": 21956,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 21.956
+    },
+    {
+     "tick": 22019,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 22.019
+    },
+    {
+     "tick": 22102,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 22.102
+    },
+    {
+     "tick": 22209,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 22.209
+    },
+    {
+     "tick": 22220,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 22.22
+    },
+    {
+     "tick": 22357,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 22.357
+    },
+    {
+     "tick": 22492,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 22.492
+    },
+    {
+     "tick": 22652,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 22.652
+    },
+    {
+     "tick": 22831,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 22.831
+    },
+    {
+     "tick": 22905,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 22.905
+    },
+    {
+     "tick": 22935,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 22.935
+    },
+    {
+     "tick": 23051,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 23.051
+    },
+    {
+     "tick": 23244,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 23.244
+    },
+    {
+     "tick": 23312,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 23.312
+    },
+    {
+     "tick": 23496,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 23.496
+    },
+    {
+     "tick": 23652,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 23.652
+    },
+    {
+     "tick": 23691,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 23.691
+    },
+    {
+     "tick": 23768,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 23.768
+    },
+    {
+     "tick": 24047,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 24.047
+    },
+    {
+     "tick": 24141,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 24.141
+    },
+    {
+     "tick": 24362,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 24.362
+    },
+    {
+     "tick": 24442,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 24.442
+    },
+    {
+     "tick": 24576,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 24.576
+    },
+    {
+     "tick": 24676,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 24.676
+    },
+    {
+     "tick": 24779,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 24.779
+    },
+    {
+     "tick": 25055,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 25.055
+    },
+    {
+     "tick": 25057,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 25.057
+    },
+    {
+     "tick": 25377,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 25.377
+    },
+    {
+     "tick": 25411,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 25.411
+    },
+    {
+     "tick": 25808,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 25.808
+    },
+    {
+     "tick": 25918,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 25.918
+    },
+    {
+     "tick": 26347,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 26.347
+    },
+    {
+     "tick": 26390,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 26.39
+    },
+    {
+     "tick": 26531,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 26.531
+    },
+    {
+     "tick": 26542,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 26.542
+    },
+    {
+     "tick": 26800,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 26.8
+    },
+    {
+     "tick": 27029,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 27.029
+    },
+    {
+     "tick": 27120,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 27.12
+    },
+    {
+     "tick": 27135,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 27.135
+    },
+    {
+     "tick": 27290,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 27.29
+    },
+    {
+     "tick": 27298,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 27.298
+    },
+    {
+     "tick": 27644,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 27.644
+    },
+    {
+     "tick": 27675,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 27.675
+    },
+    {
+     "tick": 27770,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 27.77
+    },
+    {
+     "tick": 27906,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 27.906
+    },
+    {
+     "tick": 27938,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 27.938
+    },
+    {
+     "tick": 28047,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 28.047
+    },
+    {
+     "tick": 28124,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 28.124
+    },
+    {
+     "tick": 28260,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 28.26
+    },
+    {
+     "tick": 28445,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 28.445
+    },
+    {
+     "tick": 28460,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 28.46
+    },
+    {
+     "tick": 28591,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 28.591
+    },
+    {
+     "tick": 28593,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 28.593
+    },
+    {
+     "tick": 28730,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 28.73
+    },
+    {
+     "tick": 28747,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 28.747
+    },
+    {
+     "tick": 28916,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 28.916
+    },
+    {
+     "tick": 29191,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 29.191
+    },
+    {
+     "tick": 29374,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 29.374
+    },
+    {
+     "tick": 29432,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 29.432
+    },
+    {
+     "tick": 29582,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 29.582
+    },
+    {
+     "tick": 29730,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 29.73
+    },
+    {
+     "tick": 29911,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 29.911
+    }
+   ],
+   "states": "A2 m1 seed 2 u750_vs_A2 m1 seed 2 u750 (same policy)_seed12346.states.npz"
+  },
+  {
+   "left": "A2 m1 seed 2 u750 (same policy)",
+   "right": "A2 m1 seed 2 u750",
+   "seed": 12345,
+   "status": "safety_stop",
+   "fault": [
+    "unidentified_joint_limit_assistance:a1_J5"
+   ],
+   "played_s": 0.35,
+   "bout_s": 30.0,
+   "score": {
+    "left": 0,
+    "right": 0
+   },
+   "winner": null,
+   "hits": {
+    "left": 0,
+    "right": 0
+   },
+   "attributed_fouls": {
+    "left": 0,
+    "right": 0
+   },
+   "unattributed_fouls": 0,
+   "blade_contact_ms": 0,
+   "events": [],
+   "states": "A2 m1 seed 2 u750 (same policy)_vs_A2 m1 seed 2 u750_seed12345.states.npz"
+  },
+  {
+   "left": "A2 m1 seed 2 u750 (same policy)",
+   "right": "A2 m1 seed 2 u750",
+   "seed": 12346,
+   "status": "completed",
+   "fault": null,
+   "played_s": 30.0,
+   "bout_s": 30.0,
+   "score": {
+    "left": 114,
+    "right": 99
+   },
+   "winner": "left",
+   "hits": {
+    "left": 114,
+    "right": 99
+   },
+   "attributed_fouls": {
+    "left": 0,
+    "right": 0
+   },
+   "unattributed_fouls": 0,
+   "blade_contact_ms": 0,
+   "events": [
+    {
+     "tick": 1419,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 1.419
+    },
+    {
+     "tick": 1603,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 1.603
+    },
+    {
+     "tick": 2171,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 2.171
+    },
+    {
+     "tick": 2394,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 2.394
+    },
+    {
+     "tick": 2523,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 2.523
+    },
+    {
+     "tick": 3102,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 3.102
+    },
+    {
+     "tick": 3229,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 3.229
+    },
+    {
+     "tick": 3418,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 3.418
+    },
+    {
+     "tick": 3945,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 3.945
+    },
+    {
+     "tick": 4075,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 4.075
+    },
+    {
+     "tick": 4213,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 4.213
+    },
+    {
+     "tick": 4585,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 4.585
+    },
+    {
+     "tick": 4695,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 4.695
+    },
+    {
+     "tick": 4841,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 4.841
+    },
+    {
+     "tick": 4936,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 4.936
+    },
+    {
+     "tick": 5085,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 5.085
+    },
+    {
+     "tick": 5235,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 5.235
+    },
+    {
+     "tick": 5329,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 5.329
+    },
+    {
+     "tick": 5333,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 5.333
+    },
+    {
+     "tick": 5605,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 5.605
+    },
+    {
+     "tick": 5694,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 5.694
+    },
+    {
+     "tick": 5833,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 5.833
+    },
+    {
+     "tick": 5989,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 5.989
+    },
+    {
+     "tick": 5999,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 5.999
+    },
+    {
+     "tick": 6122,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 6.122
+    },
+    {
+     "tick": 6279,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 6.279
+    },
+    {
+     "tick": 6280,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 6.28
+    },
+    {
+     "tick": 6418,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 6.418
+    },
+    {
+     "tick": 6780,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 6.78
+    },
+    {
+     "tick": 6812,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 6.812
+    },
+    {
+     "tick": 6982,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 6.982
+    },
+    {
+     "tick": 7097,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 7.097
+    },
+    {
+     "tick": 7188,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 7.188
+    },
+    {
+     "tick": 7497,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 7.497
+    },
+    {
+     "tick": 7497,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 7.497
+    },
+    {
+     "tick": 7657,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 7.657
+    },
+    {
+     "tick": 7662,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 7.662
+    },
+    {
+     "tick": 7770,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 7.77
+    },
+    {
+     "tick": 7804,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 7.804
+    },
+    {
+     "tick": 8076,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 8.076
+    },
+    {
+     "tick": 8349,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 8.349
+    },
+    {
+     "tick": 8605,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 8.605
+    },
+    {
+     "tick": 8648,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 8.648
+    },
+    {
+     "tick": 8825,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 8.825
+    },
+    {
+     "tick": 8825,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 8.825
+    },
+    {
+     "tick": 8945,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 8.945
+    },
+    {
+     "tick": 9130,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 9.13
+    },
+    {
+     "tick": 9132,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 9.132
+    },
+    {
+     "tick": 9292,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 9.292
+    },
+    {
+     "tick": 9403,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 9.403
+    },
+    {
+     "tick": 9519,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 9.519
+    },
+    {
+     "tick": 9755,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 9.755
+    },
+    {
+     "tick": 9766,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 9.766
+    },
+    {
+     "tick": 10086,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 10.086
+    },
+    {
+     "tick": 10332,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 10.332
+    },
+    {
+     "tick": 10524,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 10.524
+    },
+    {
+     "tick": 10594,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 10.594
+    },
+    {
+     "tick": 10859,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 10.859
+    },
+    {
+     "tick": 10916,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 10.916
+    },
+    {
+     "tick": 11031,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 11.031
+    },
+    {
+     "tick": 11059,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 11.059
+    },
+    {
+     "tick": 11179,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 11.179
+    },
+    {
+     "tick": 11306,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 11.306
+    },
+    {
+     "tick": 11417,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 11.417
+    },
+    {
+     "tick": 11561,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 11.561
+    },
+    {
+     "tick": 11565,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 11.565
+    },
+    {
+     "tick": 11712,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 11.712
+    },
+    {
+     "tick": 11776,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 11.776
+    },
+    {
+     "tick": 11890,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 11.89
+    },
+    {
+     "tick": 11916,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 11.916
+    },
+    {
+     "tick": 12042,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 12.042
+    },
+    {
+     "tick": 12070,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 12.07
+    },
+    {
+     "tick": 12421,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 12.421
+    },
+    {
+     "tick": 12614,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 12.614
+    },
+    {
+     "tick": 12863,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 12.863
+    },
+    {
+     "tick": 12875,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 12.875
+    },
+    {
+     "tick": 13037,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 13.037
+    },
+    {
+     "tick": 13053,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 13.053
+    },
+    {
+     "tick": 13194,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 13.194
+    },
+    {
+     "tick": 13496,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 13.496
+    },
+    {
+     "tick": 13563,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 13.563
+    },
+    {
+     "tick": 13686,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 13.686
+    },
+    {
+     "tick": 13722,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 13.722
+    },
+    {
+     "tick": 13852,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 13.852
+    },
+    {
+     "tick": 13869,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 13.869
+    },
+    {
+     "tick": 13963,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 13.963
+    },
+    {
+     "tick": 14010,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 14.01
+    },
+    {
+     "tick": 14181,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 14.181
+    },
+    {
+     "tick": 14479,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 14.479
+    },
+    {
+     "tick": 14482,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 14.482
+    },
+    {
+     "tick": 14698,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 14.698
+    },
+    {
+     "tick": 14721,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 14.721
+    },
+    {
+     "tick": 14807,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 14.807
+    },
+    {
+     "tick": 14968,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 14.968
+    },
+    {
+     "tick": 14970,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 14.97
+    },
+    {
+     "tick": 15328,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 15.328
+    },
+    {
+     "tick": 15374,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 15.374
+    },
+    {
+     "tick": 15465,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 15.465
+    },
+    {
+     "tick": 15596,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 15.596
+    },
+    {
+     "tick": 15647,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 15.647
+    },
+    {
+     "tick": 16033,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 16.033
+    },
+    {
+     "tick": 16048,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 16.048
+    },
+    {
+     "tick": 16156,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 16.156
+    },
+    {
+     "tick": 16331,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 16.331
+    },
+    {
+     "tick": 16515,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 16.515
+    },
+    {
+     "tick": 16575,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 16.575
+    },
+    {
+     "tick": 16653,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 16.653
+    },
+    {
+     "tick": 16663,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 16.663
+    },
+    {
+     "tick": 16924,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 16.924
+    },
+    {
+     "tick": 16944,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 16.944
+    },
+    {
+     "tick": 17070,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 17.07
+    },
+    {
+     "tick": 17080,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 17.08
+    },
+    {
+     "tick": 17266,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 17.266
+    },
+    {
+     "tick": 17343,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 17.343
+    },
+    {
+     "tick": 17371,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 17.371
+    },
+    {
+     "tick": 17522,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 17.522
+    },
+    {
+     "tick": 17625,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 17.625
+    },
+    {
+     "tick": 17777,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 17.777
+    },
+    {
+     "tick": 17840,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 17.84
+    },
+    {
+     "tick": 17982,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 17.982
+    },
+    {
+     "tick": 18054,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 18.054
+    },
+    {
+     "tick": 18088,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 18.088
+    },
+    {
+     "tick": 18468,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 18.468
+    },
+    {
+     "tick": 18481,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 18.481
+    },
+    {
+     "tick": 18730,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 18.73
+    },
+    {
+     "tick": 18929,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 18.929
+    },
+    {
+     "tick": 18937,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 18.937
+    },
+    {
+     "tick": 19037,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 19.037
+    },
+    {
+     "tick": 19063,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 19.063
+    },
+    {
+     "tick": 19238,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 19.238
+    },
+    {
+     "tick": 19294,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 19.294
+    },
+    {
+     "tick": 19374,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 19.374
+    },
+    {
+     "tick": 19668,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 19.668
+    },
+    {
+     "tick": 19793,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 19.793
+    },
+    {
+     "tick": 19982,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 19.982
+    },
+    {
+     "tick": 19984,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 19.984
+    },
+    {
+     "tick": 20273,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 20.273
+    },
+    {
+     "tick": 20427,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 20.427
+    },
+    {
+     "tick": 20472,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 20.472
+    },
+    {
+     "tick": 20560,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 20.56
+    },
+    {
+     "tick": 20576,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 20.576
+    },
+    {
+     "tick": 20776,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 20.776
+    },
+    {
+     "tick": 20844,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 20.844
+    },
+    {
+     "tick": 20878,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 20.878
+    },
+    {
+     "tick": 21054,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 21.054
+    },
+    {
+     "tick": 21057,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 21.057
+    },
+    {
+     "tick": 21179,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 21.179
+    },
+    {
+     "tick": 21336,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 21.336
+    },
+    {
+     "tick": 21465,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 21.465
+    },
+    {
+     "tick": 21477,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 21.477
+    },
+    {
+     "tick": 21787,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 21.787
+    },
+    {
+     "tick": 21956,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 21.956
+    },
+    {
+     "tick": 22019,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 22.019
+    },
+    {
+     "tick": 22102,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 22.102
+    },
+    {
+     "tick": 22209,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 22.209
+    },
+    {
+     "tick": 22220,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 22.22
+    },
+    {
+     "tick": 22357,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 22.357
+    },
+    {
+     "tick": 22492,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 22.492
+    },
+    {
+     "tick": 22652,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 22.652
+    },
+    {
+     "tick": 22831,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 22.831
+    },
+    {
+     "tick": 22905,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 22.905
+    },
+    {
+     "tick": 22935,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 22.935
+    },
+    {
+     "tick": 23051,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 23.051
+    },
+    {
+     "tick": 23244,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 23.244
+    },
+    {
+     "tick": 23312,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 23.312
+    },
+    {
+     "tick": 23496,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 23.496
+    },
+    {
+     "tick": 23652,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 23.652
+    },
+    {
+     "tick": 23691,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 23.691
+    },
+    {
+     "tick": 23768,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 23.768
+    },
+    {
+     "tick": 24047,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 24.047
+    },
+    {
+     "tick": 24141,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 24.141
+    },
+    {
+     "tick": 24362,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 24.362
+    },
+    {
+     "tick": 24442,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 24.442
+    },
+    {
+     "tick": 24576,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 24.576
+    },
+    {
+     "tick": 24676,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 24.676
+    },
+    {
+     "tick": 24779,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 24.779
+    },
+    {
+     "tick": 25055,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 25.055
+    },
+    {
+     "tick": 25057,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 25.057
+    },
+    {
+     "tick": 25377,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 25.377
+    },
+    {
+     "tick": 25411,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 25.411
+    },
+    {
+     "tick": 25808,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 25.808
+    },
+    {
+     "tick": 25918,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 25.918
+    },
+    {
+     "tick": 26347,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 26.347
+    },
+    {
+     "tick": 26390,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 26.39
+    },
+    {
+     "tick": 26531,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 26.531
+    },
+    {
+     "tick": 26542,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 26.542
+    },
+    {
+     "tick": 26800,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 26.8
+    },
+    {
+     "tick": 27029,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 27.029
+    },
+    {
+     "tick": 27120,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 27.12
+    },
+    {
+     "tick": 27135,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 27.135
+    },
+    {
+     "tick": 27290,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 27.29
+    },
+    {
+     "tick": 27298,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 27.298
+    },
+    {
+     "tick": 27644,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 27.644
+    },
+    {
+     "tick": 27675,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 27.675
+    },
+    {
+     "tick": 27770,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 27.77
+    },
+    {
+     "tick": 27906,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 27.906
+    },
+    {
+     "tick": 27938,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 27.938
+    },
+    {
+     "tick": 28047,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 28.047
+    },
+    {
+     "tick": 28124,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 28.124
+    },
+    {
+     "tick": 28260,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 28.26
+    },
+    {
+     "tick": 28445,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 28.445
+    },
+    {
+     "tick": 28460,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 28.46
+    },
+    {
+     "tick": 28591,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 28.591
+    },
+    {
+     "tick": 28593,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 28.593
+    },
+    {
+     "tick": 28730,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 28.73
+    },
+    {
+     "tick": 28747,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 28.747
+    },
+    {
+     "tick": 28916,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 28.916
+    },
+    {
+     "tick": 29191,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 29.191
+    },
+    {
+     "tick": 29374,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 29.374
+    },
+    {
+     "tick": 29432,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 29.432
+    },
+    {
+     "tick": 29582,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 29.582
+    },
+    {
+     "tick": 29730,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 29.73
+    },
+    {
+     "tick": 29911,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 29.911
+    }
+   ],
+   "states": "A2 m1 seed 2 u750 (same policy)_vs_A2 m1 seed 2 u750_seed12346.states.npz"
+  }
+ ]
+}
