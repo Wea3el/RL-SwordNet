@@ -1,0 +1,484 @@
+{
+ "mujoco_version": "3.4.0",
+ "scene_mjb": "/scratch/wz2445/RL-SwordNet-a2/outputs/a1_check/tree/releases/a1-entry-25869641/scene/scene.mjb",
+ "scene_mjb_sha256": "0d15d650850306d089d1aac5c16acb3a453d38546dc4a949d9d45c4fe786b51d",
+ "timestep_s": 0.001,
+ "integrator": "mjINT_RK4",
+ "solver": "mjSOL_NEWTON",
+ "cone": "mjCONE_PYRAMIDAL",
+ "options": {
+  "ccd_iterations": 35,
+  "ccd_tolerance": 1e-06,
+  "cone": 0,
+  "density": 0.0,
+  "disableactuator": 0,
+  "disableflags": 66560,
+  "enableflags": 0,
+  "gravity": [
+   0.0,
+   0.0,
+   -9.81
+  ],
+  "impratio": 1.0,
+  "integrator": 1,
+  "iterations": 100,
+  "jacobian": 2,
+  "ls_iterations": 50,
+  "ls_tolerance": 0.01,
+  "magnetic": [
+   0.0,
+   -0.5,
+   0.0
+  ],
+  "noslip_iterations": 0,
+  "noslip_tolerance": 1e-06,
+  "o_friction": [
+   1.0,
+   1.0,
+   0.005,
+   0.0001,
+   0.0001
+  ],
+  "o_margin": 0.0,
+  "o_solimp": [
+   0.9,
+   0.95,
+   0.001,
+   0.5,
+   2.0
+  ],
+  "o_solref": [
+   0.02,
+   1.0
+  ],
+  "sdf_initpoints": 40,
+  "sdf_iterations": 10,
+  "sleep_tolerance": 0.0001,
+  "solver": 2,
+  "timestep": 0.001,
+  "tolerance": 1e-08,
+  "viscosity": 0.0,
+  "wind": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "options_changed_from_scene_file": {},
+ "arrays_changed_from_scene_file": {
+  "geom_solref": {
+   "shape": [
+    585,
+    2
+   ],
+   "geoms": [
+    {
+     "scene_file_value": [
+      0.02,
+      1.0
+     ],
+     "live_value": [
+      0.01,
+      1.0
+     ],
+     "count": 212,
+     "geoms": [
+      "a1_shinai_blade_collision_0",
+      "a1_shinai_blade_collision_1",
+      "a1_shinai_blade_collision_10",
+      "a1_shinai_blade_collision_100",
+      "a1_shinai_blade_collision_101",
+      "a1_shinai_blade_collision_102",
+      "a1_shinai_blade_collision_103",
+      "a1_shinai_blade_collision_104",
+      "a1_shinai_blade_collision_11",
+      "a1_shinai_blade_collision_12",
+      "a1_shinai_blade_collision_13",
+      "a1_shinai_blade_collision_14",
+      "a1_shinai_blade_collision_15",
+      "a1_shinai_blade_collision_16",
+      "a1_shinai_blade_collision_17",
+      "a1_shinai_blade_collision_18",
+      "a1_shinai_blade_collision_19",
+      "a1_shinai_blade_collision_2",
+      "a1_shinai_blade_collision_20",
+      "a1_shinai_blade_collision_21",
+      "a1_shinai_blade_collision_22",
+      "a1_shinai_blade_collision_23",
+      "a1_shinai_blade_collision_24",
+      "a1_shinai_blade_collision_25",
+      "a1_shinai_blade_collision_26",
+      "a1_shinai_blade_collision_27",
+      "a1_shinai_blade_collision_28",
+      "a1_shinai_blade_collision_29",
+      "a1_shinai_blade_collision_3",
+      "a1_shinai_blade_collision_30",
+      "a1_shinai_blade_collision_31",
+      "a1_shinai_blade_collision_32",
+      "a1_shinai_blade_collision_33",
+      "a1_shinai_blade_collision_34",
+      "a1_shinai_blade_collision_35",
+      "a1_shinai_blade_collision_36",
+      "a1_shinai_blade_collision_37",
+      "a1_shinai_blade_collision_38",
+      "a1_shinai_blade_collision_39",
+      "a1_shinai_blade_collision_4",
+      "a1_shinai_blade_collision_40",
+      "a1_shinai_blade_collision_41",
+      "a1_shinai_blade_collision_42",
+      "a1_shinai_blade_collision_43",
+      "a1_shinai_blade_collision_44",
+      "a1_shinai_blade_collision_45",
+      "a1_shinai_blade_collision_46",
+      "a1_shinai_blade_collision_47",
+      "a1_shinai_blade_collision_48",
+      "a1_shinai_blade_collision_49",
+      "a1_shinai_blade_collision_5",
+      "a1_shinai_blade_collision_50",
+      "a1_shinai_blade_collision_51",
+      "a1_shinai_blade_collision_52",
+      "a1_shinai_blade_collision_53",
+      "a1_shinai_blade_collision_54",
+      "a1_shinai_blade_collision_55",
+      "a1_shinai_blade_collision_56",
+      "a1_shinai_blade_collision_57",
+      "a1_shinai_blade_collision_58",
+      "a1_shinai_blade_collision_59",
+      "a1_shinai_blade_collision_6",
+      "a1_shinai_blade_collision_60",
+      "a1_shinai_blade_collision_61",
+      "a1_shinai_blade_collision_62",
+      "a1_shinai_blade_collision_63",
+      "a1_shinai_blade_collision_64",
+      "a1_shinai_blade_collision_65",
+      "a1_shinai_blade_collision_66",
+      "a1_shinai_blade_collision_67",
+      "a1_shinai_blade_collision_68",
+      "a1_shinai_blade_collision_69",
+      "a1_shinai_blade_collision_7",
+      "a1_shinai_blade_collision_70",
+      "a1_shinai_blade_collision_71",
+      "a1_shinai_blade_collision_72",
+      "a1_shinai_blade_collision_73",
+      "a1_shinai_blade_collision_74",
+      "a1_shinai_blade_collision_75",
+      "a1_shinai_blade_collision_76",
+      "a1_shinai_blade_collision_77",
+      "a1_shinai_blade_collision_78",
+      "a1_shinai_blade_collision_79",
+      "a1_shinai_blade_collision_8",
+      "a1_shinai_blade_collision_80",
+      "a1_shinai_blade_collision_81",
+      "a1_shinai_blade_collision_82",
+      "a1_shinai_blade_collision_83",
+      "a1_shinai_blade_collision_84",
+      "a1_shinai_blade_collision_85",
+      "a1_shinai_blade_collision_86",
+      "a1_shinai_blade_collision_87",
+      "a1_shinai_blade_collision_88",
+      "a1_shinai_blade_collision_89",
+      "a1_shinai_blade_collision_9",
+      "a1_shinai_blade_collision_90",
+      "a1_shinai_blade_collision_91",
+      "a1_shinai_blade_collision_92",
+      "a1_shinai_blade_collision_93",
+      "a1_shinai_blade_collision_94",
+      "a1_shinai_blade_collision_95",
+      "a1_shinai_blade_collision_96",
+      "a1_shinai_blade_collision_97",
+      "a1_shinai_blade_collision_98",
+      "a1_shinai_blade_collision_99",
+      "a1_shinai_guard_collision",
+      "a2_shinai_blade_collision_0",
+      "a2_shinai_blade_collision_1",
+      "a2_shinai_blade_collision_10",
+      "a2_shinai_blade_collision_100",
+      "a2_shinai_blade_collision_101",
+      "a2_shinai_blade_collision_102",
+      "a2_shinai_blade_collision_103",
+      "a2_shinai_blade_collision_104",
+      "a2_shinai_blade_collision_11",
+      "a2_shinai_blade_collision_12",
+      "a2_shinai_blade_collision_13",
+      "a2_shinai_blade_collision_14",
+      "a2_shinai_blade_collision_15",
+      "a2_shinai_blade_collision_16",
+      "a2_shinai_blade_collision_17",
+      "a2_shinai_blade_collision_18",
+      "a2_shinai_blade_collision_19",
+      "a2_shinai_blade_collision_2",
+      "a2_shinai_blade_collision_20",
+      "a2_shinai_blade_collision_21",
+      "a2_shinai_blade_collision_22",
+      "a2_shinai_blade_collision_23",
+      "a2_shinai_blade_collision_24",
+      "a2_shinai_blade_collision_25",
+      "a2_shinai_blade_collision_26",
+      "a2_shinai_blade_collision_27",
+      "a2_shinai_blade_collision_28",
+      "a2_shinai_blade_collision_29",
+      "a2_shinai_blade_collision_3",
+      "a2_shinai_blade_collision_30",
+      "a2_shinai_blade_collision_31",
+      "a2_shinai_blade_collision_32",
+      "a2_shinai_blade_collision_33",
+      "a2_shinai_blade_collision_34",
+      "a2_shinai_blade_collision_35",
+      "a2_shinai_blade_collision_36",
+      "a2_shinai_blade_collision_37",
+      "a2_shinai_blade_collision_38",
+      "a2_shinai_blade_collision_39",
+      "a2_shinai_blade_collision_4",
+      "a2_shinai_blade_collision_40",
+      "a2_shinai_blade_collision_41",
+      "a2_shinai_blade_collision_42",
+      "a2_shinai_blade_collision_43",
+      "a2_shinai_blade_collision_44",
+      "a2_shinai_blade_collision_45",
+      "a2_shinai_blade_collision_46",
+      "a2_shinai_blade_collision_47",
+      "a2_shinai_blade_collision_48",
+      "a2_shinai_blade_collision_49",
+      "a2_shinai_blade_collision_5",
+      "a2_shinai_blade_collision_50",
+      "a2_shinai_blade_collision_51",
+      "a2_shinai_blade_collision_52",
+      "a2_shinai_blade_collision_53",
+      "a2_shinai_blade_collision_54",
+      "a2_shinai_blade_collision_55",
+      "a2_shinai_blade_collision_56",
+      "a2_shinai_blade_collision_57",
+      "a2_shinai_blade_collision_58",
+      "a2_shinai_blade_collision_59",
+      "a2_shinai_blade_collision_6",
+      "a2_shinai_blade_collision_60",
+      "a2_shinai_blade_collision_61",
+      "a2_shinai_blade_collision_62",
+      "a2_shinai_blade_collision_63",
+      "a2_shinai_blade_collision_64",
+      "a2_shinai_blade_collision_65",
+      "a2_shinai_blade_collision_66",
+      "a2_shinai_blade_collision_67",
+      "a2_shinai_blade_collision_68",
+      "a2_shinai_blade_collision_69",
+      "a2_shinai_blade_collision_7",
+      "a2_shinai_blade_collision_70",
+      "a2_shinai_blade_collision_71",
+      "a2_shinai_blade_collision_72",
+      "a2_shinai_blade_collision_73",
+      "a2_shinai_blade_collision_74",
+      "a2_shinai_blade_collision_75",
+      "a2_shinai_blade_collision_76",
+      "a2_shinai_blade_collision_77",
+      "a2_shinai_blade_collision_78",
+      "a2_shinai_blade_collision_79",
+      "a2_shinai_blade_collision_8",
+      "a2_shinai_blade_collision_80",
+      "a2_shinai_blade_collision_81",
+      "a2_shinai_blade_collision_82",
+      "a2_shinai_blade_collision_83",
+      "a2_shinai_blade_collision_84",
+      "a2_shinai_blade_collision_85",
+      "a2_shinai_blade_collision_86",
+      "a2_shinai_blade_collision_87",
+      "a2_shinai_blade_collision_88",
+      "a2_shinai_blade_collision_89",
+      "a2_shinai_blade_collision_9",
+      "a2_shinai_blade_collision_90",
+      "a2_shinai_blade_collision_91",
+      "a2_shinai_blade_collision_92",
+      "a2_shinai_blade_collision_93",
+      "a2_shinai_blade_collision_94",
+      "a2_shinai_blade_collision_95",
+      "a2_shinai_blade_collision_96",
+      "a2_shinai_blade_collision_97",
+      "a2_shinai_blade_collision_98",
+      "a2_shinai_blade_collision_99",
+      "a2_shinai_guard_collision"
+     ]
+    }
+   ]
+  }
+ },
+ "sizes": {
+  "nq": 14,
+  "nv": 14,
+  "nu": 14,
+  "ngeom": 585,
+  "nbody": 23
+ },
+ "joint_range_rad": [
+  [
+   0.0,
+   6.283185307179586
+  ],
+  [
+   0.0,
+   3.141592653589793
+  ],
+  [
+   0.0,
+   6.283185307179586
+  ],
+  [
+   -0.5670914195931402,
+   1.8763695331989212
+  ],
+  [
+   0.0,
+   6.283185307179586
+  ],
+  [
+   0.2617993877991494,
+   2.530727415391778
+  ],
+  [
+   -1.5707963267948966,
+   1.5707963267948966
+  ],
+  [
+   0.0,
+   6.283185307179586
+  ],
+  [
+   0.0,
+   3.141592653589793
+  ],
+  [
+   0.0,
+   6.283185307179586
+  ],
+  [
+   -0.5670914195931402,
+   1.8763695331989212
+  ],
+  [
+   0.0,
+   6.283185307179586
+  ],
+  [
+   0.2617993877991494,
+   2.530727415391778
+  ],
+  [
+   -1.5707963267948966,
+   1.5707963267948966
+  ]
+ ],
+ "actuator_force_range": [
+  [
+   -5.0,
+   5.0
+  ],
+  [
+   -80.0,
+   80.0
+  ],
+  [
+   -15.0,
+   15.0
+  ],
+  [
+   -20.0,
+   20.0
+  ],
+  [
+   -3.0,
+   3.0
+  ],
+  [
+   -3.0,
+   3.0
+  ],
+  [
+   -2.0,
+   2.0
+  ],
+  [
+   -5.0,
+   5.0
+  ],
+  [
+   -80.0,
+   80.0
+  ],
+  [
+   -15.0,
+   15.0
+  ],
+  [
+   -20.0,
+   20.0
+  ],
+  [
+   -3.0,
+   3.0
+  ],
+  [
+   -3.0,
+   3.0
+  ],
+  [
+   -2.0,
+   2.0
+  ]
+ ],
+ "live_model_digest": "541c6daa4c97565ca8765d0044ba41e19cb4f3a1b97ecd3f9cb91b3862dbea0c",
+ "controller": {
+  "physics_ticks_per_control": 10,
+  "controls_per_decision": 2,
+  "episode_s": 30.0,
+  "max_reference_speed_rad_s": 2.0,
+  "tracking_leash_rad": 0.1,
+  "joint_margin_rad": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "reference_mode": "rate_limit_only",
+  "episode_ticks": 30100,
+  "actuator_caps_nm": [
+   5.0,
+   80.0,
+   15.0,
+   20.0,
+   3.0,
+   3.0,
+   2.0,
+   5.0,
+   80.0,
+   15.0,
+   20.0,
+   3.0,
+   3.0,
+   2.0
+  ],
+  "runtime_limits": {
+   "schema_version": 1,
+   "base_distance_m": 1.75,
+   "physics_timestep_s": 0.001,
+   "control_period_s": 0.01,
+   "decision_period_s": 0.02,
+   "scoring_tip_radius_m": 0.01,
+   "illegal_contact_force_threshold_n": 0.5,
+   "penetration_limit_m": 0.005,
+   "hypothetical_limit_force_ceiling_nm": 0.1,
+   "diagnostic_actual_speed_rad_s": 2.0,
+   "diagnostic_tracking_error_rad": 0.5,
+   "minimum_blade_force_n": 0.1,
+   "minimum_blade_impulse_ns": 0.02,
+   "initial_hold_s": 0.75,
+   "final_hold_s": 0.75,
+   "profile": "pose_and_game_feasibility_motor_speed_and_tracking_are_diagnostics_not_certification",
+   "scoring": "native finite blade cylinders enter the unchanged virtual target; no skill/phase gate; first-touch round with same-physics-step double touch; shadow entries continue for whole-skill validation",
+   "rules_version": "whole_blade_first_touch_v2",
+   "explicit_integrator": "RK4",
+   "numerical_profile": "shared_rk4_1ms_candidate",
+   "numerical_profile_sha256": "2632a42f1cedadd2688a01d903ca2f6e096089e17ba6419900c90097ba5b563d"
+  }
+ }
+}
