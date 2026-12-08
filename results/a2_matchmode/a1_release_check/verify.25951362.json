@@ -1,0 +1,17 @@
+{
+  "capability_certified": false,
+  "checkpoint_sha256": "ce12b877c0f1a1b90563bc30e6c6f8bc4bc4cca847327d83379346931ae576a9",
+  "compiled_scene_available": true,
+  "mixed_A2_support_certified": false,
+  "model_label": "A1 entry-25869641",
+  "release_file_count": 796,
+  "release_id": "a1-entry-25869641",
+  "release_manifest_sha256": "81c72cc0f11096672d61244b4904ece7773f8a4e22dccf3d5f1737442b6f0b7d",
+  "scene_mjb_sha256": "0d15d650850306d089d1aac5c16acb3a453d38546dc4a949d9d45c4fe786b51d",
+  "source_file_count": 328,
+  "source_identity_sha256": "f89134fb4153ec56e54314a572e106727816597f31fb245973ab580f163b5afd",
+  "status": "verified",
+  "training_performed": false,
+  "version": "a1_peer_inference_v1",
+  "weights_sha256": "b03eb40e6e56c2672576fe03c7160eedb068d42524152967d81880258b1aceff"
+}

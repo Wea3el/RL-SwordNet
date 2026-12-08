@@ -7,6 +7,21 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-07, 19:45: A1's 30 s code is published; A2 match rules checked against it
+
+The A1 side pushed its release at 18:42 (`origin/A1` 9d8db0b, `releases/a1-entry-25869641/`): the frozen A1 policy, its runtime source and the 30 s cumulative-score environment. The 19:10 entry below was written from A1's list alone; this entry is the check against the code. Details in [a2_match30_alignment.md](a2_match30_alignment.md), section "Compared with A1's published code".
+
+- **A1's environment is built on A2's environment of 29 November** plus a referee module for the 30 s match (`sim/timed_scoring.py`). The 83 shared observation values and A2's command governor are unchanged between the two code bases.
+- **A2's match rules now follow that referee for ordinary scoring** (rule version `a2_match30_v2_candidate`). Changed from the first version: the score in the observation is in raw points (was x 0.1), so A2's public 89 values equal A1's; a blade re-arms 20 ms after its first clear sample (was 1 ms earlier); any entry uses up the arming; a double foul gives one point each way (was none); a contact that cannot be attributed no longer cancels a hit in the same tick; a bout stopped by a numerical or evidence fault is discarded in training instead of cut and bootstrapped.
+- **Rerun under the new version**: 19 tests pass (job 25951697). The frozen match of the v6b finals gives the same table as in the 19:10 entry (0 of 72 bouts reach 30 s). The repeat-hit probe scores 58 points in 30 s (was 51).
+- **Not the same yet**: A1's environment has layers A2's does not: a different rule for blade and guard overlap (instead of "deeper than 5 mm stops the bout"), a safety cut-off for a blade pressed into an arm, its own contact-attribution policy, a shared reference filter near joint limits, and a different split between safety stops, discarded rounds and hard failures. A1 also books sustained fouls per robot and per pair of parts, A2 per pair of parties. These decide when a bout stops, so A2's stop statistics do not carry over to A1's environment. In particular "(0.01, 1) stops A2 at the first clash" was measured with the 5 mm rule.
+- **A1's release runs on this cluster** with A2's Python environment (job 25951362): scene restore, verify and smoke pass; frozen A1 against frozen A1 played a full 30 s bout, 3 : 0.
+- **The match runner now saves the whole trace of every bout** with `--states` (joint positions and velocities, both actions, both governed references, score, every 20 ms), which is what A1's README asks to be kept for stopped rounds.
+
+Suggested next step, not started: train and test A2 inside A1's released environment. It already builds two continuous players (`kind="a2"`) and A1 against a continuous player (`kind="mixed"`) on one physics, so both sides would get the same referee and stop rules. Two things need agreeing with the A1 side first: the reference governor of the continuous player (theirs has no tracking leash and no interior joint margins) and an adapter for A2's policies (their loader accepts only the 83-input v3 snapshots).
+
+Files: [`results/a2_matchmode/rules_v2/`](../results/a2_matchmode/rules_v2/) (rerun), [`rules_v1/`](../results/a2_matchmode/rules_v1/) (the 19:10 results, moved), [`a1_release_check/`](../results/a2_matchmode/a1_release_check/).
+
 ## 2026-12-07, 19:10: cumulative-score 30 s match mode for A2 (A1's eight-point list)
 
 The A1 side sent a list of eight points describing its current 30 s training setup and what A2 has to match: cumulative score with play continuing after a hit, a 2 mm / 20 ms re-arm rule, reward = own new points minus the opponent's, an 89-value observation, safety stops that are cut and bootstrapped instead of scored, and a frozen side-swapped test with a hand-over bundle. [a2_match30_alignment.md](a2_match30_alignment.md) goes through the list point by point. The A1 code for it is not on GitHub yet, so the A2 side follows the wording of the list; rule version `a2_match30_v1_candidate`.
@@ -37,7 +52,7 @@ What this shows:
 
 Not started: the m1 training (`bash tools/a2_launch_m1.sh CONTACT`, 3 seeds from the v6c end states). It waits for the contact setting and the stop-handling decision, and v6c holds the CPUs until about 22:00.
 
-Files: [`results/a2_matchmode/`](../results/a2_matchmode/) (the three match reports, the two repeat-hit probes, the smoke-training log), [`media/a2_matchmode/match_v6b_c2_bout0.mp4`](../media/a2_matchmode/match_v6b_c2_bout0.mp4) (a labelled bout: seed 0 against seed 2 under C2, stopped at 4.4 s with the score 1 : 0).
+Files: [`results/a2_matchmode/rules_v1/`](../results/a2_matchmode/rules_v1/) (the three match reports, the two repeat-hit probes, the smoke-training log), [`media/a2_matchmode/match_v6b_c2_bout0.mp4`](../media/a2_matchmode/match_v6b_c2_bout0.mp4) (a labelled bout: seed 0 against seed 2 under C2, stopped at 4.4 s with the score 1 : 0).
 
 ## 2026-12-07, 19:00: A2 against A2 in the 30 s match: bouts end with the first attack
 
