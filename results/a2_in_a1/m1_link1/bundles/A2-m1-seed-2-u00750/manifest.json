@@ -1,0 +1,502 @@
+{
+ "name": "A2 m1 seed 2 u00750",
+ "source_checkpoint": {
+  "path": "outputs/a2_in_a1/m1_link1/snapshots/s2/m1_s2_u00750.pt",
+  "sha256": "3d5031372afe1aa909397f93554d575aa78cb7f3e5e8d5564d798ef23e4c64bb",
+  "update": 750
+ },
+ "policy": {
+  "inputs": 91,
+  "reads": "observation entries [0, 91)",
+  "reads_match_state": true,
+  "network": "inputs -> 256 tanh -> 256 tanh -> 7 (w0,b0,w1,b1,w2,b2 in policy.npz, y = W x + b)",
+  "frozen_test_action": "the network output (mean); sampled = mean + exp(clip(log_std, -3, 0.5)) * N(0, 1)"
+ },
+ "observation": {
+  "entries": [
+   {
+    "start": 0,
+    "stop": 7,
+    "name": "own_q",
+    "definition": "(q - joint mid) / joint half-range, J0..J6",
+    "public_start": 0
+   },
+   {
+    "start": 7,
+    "stop": 14,
+    "name": "own_qd",
+    "definition": "joint velocity / 4 rad/s",
+    "public_start": 7
+   },
+   {
+    "start": 14,
+    "stop": 21,
+    "name": "opponent_q",
+    "definition": "as own_q",
+    "public_start": 14
+   },
+   {
+    "start": 21,
+    "stop": 28,
+    "name": "opponent_qd",
+    "definition": "as own_qd",
+    "public_start": 21
+   },
+   {
+    "start": 28,
+    "stop": 35,
+    "name": "own_reference_error",
+    "definition": "(accepted q_ref - q) / tracking leash; A2 control state",
+    "public_start": 28
+   },
+   {
+    "start": 35,
+    "stop": 42,
+    "name": "own_last_action",
+    "definition": "previous action after clipping to [-1,1]; A2 control state",
+    "public_start": 35
+   },
+   {
+    "start": 42,
+    "stop": 49,
+    "name": "own_governed_axes",
+    "definition": "1 where the governor clipped the last request; A2 control state",
+    "public_start": 42
+   },
+   {
+    "start": 49,
+    "stop": 52,
+    "name": "own_grip_pos",
+    "definition": "m",
+    "public_start": 49
+   },
+   {
+    "start": 52,
+    "stop": 55,
+    "name": "own_grip_vel",
+    "definition": "/ 5 m/s",
+    "public_start": 52
+   },
+   {
+    "start": 55,
+    "stop": 58,
+    "name": "own_tip_pos",
+    "definition": "m",
+    "public_start": 55
+   },
+   {
+    "start": 58,
+    "stop": 61,
+    "name": "own_tip_vel",
+    "definition": "/ 5 m/s",
+    "public_start": 58
+   },
+   {
+    "start": 61,
+    "stop": 64,
+    "name": "opponent_grip_pos",
+    "definition": "m",
+    "public_start": 61
+   },
+   {
+    "start": 64,
+    "stop": 67,
+    "name": "opponent_grip_vel",
+    "definition": "/ 5 m/s",
+    "public_start": 64
+   },
+   {
+    "start": 67,
+    "stop": 70,
+    "name": "opponent_tip_pos",
+    "definition": "m",
+    "public_start": 67
+   },
+   {
+    "start": 70,
+    "stop": 73,
+    "name": "opponent_tip_vel",
+    "definition": "/ 5 m/s",
+    "public_start": 70
+   },
+   {
+    "start": 73,
+    "stop": 76,
+    "name": "public_goal",
+    "definition": "one-hot over ('left', 'right', 'upper'); zeros = any region scores",
+    "public_start": 73
+   },
+   {
+    "start": 76,
+    "stop": 77,
+    "name": "remaining_time",
+    "definition": "1 - elapsed / bout length",
+    "public_start": 76
+   },
+   {
+    "start": 77,
+    "stop": 80,
+    "name": "own_blade_clearance",
+    "definition": "min(distance of own whole blade to each opponent region, 1) m; <= 0 inside",
+    "public_start": 77
+   },
+   {
+    "start": 80,
+    "stop": 83,
+    "name": "opponent_blade_clearance",
+    "definition": "same for the opponent blade and own regions",
+    "public_start": 80
+   },
+   {
+    "start": 83,
+    "stop": 85,
+    "name": "task_flags",
+    "definition": "[own hits count, opponent hits count]; 1,1 except in A2 defence drills",
+    "public_start": null
+   },
+   {
+    "start": 85,
+    "stop": 87,
+    "name": "score",
+    "definition": "[own, opponent] points so far",
+    "public_start": 83
+   },
+   {
+    "start": 87,
+    "stop": 89,
+    "name": "can_score",
+    "definition": "[own, opponent] 1 if an entry would score now, 0 while re-arming",
+    "public_start": 85
+   },
+   {
+    "start": 89,
+    "stop": 91,
+    "name": "rearm_progress",
+    "definition": "[own, opponent] 1 when armed, else fraction of the 20 ms clear time done (0 while not clear)",
+    "public_start": 87
+   }
+  ],
+  "total_entries": 91,
+  "public_89": {
+   "policy_input_index_of_each_public_entry": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27,
+    28,
+    29,
+    30,
+    31,
+    32,
+    33,
+    34,
+    35,
+    36,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49,
+    50,
+    51,
+    52,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    59,
+    60,
+    61,
+    62,
+    63,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    70,
+    71,
+    72,
+    73,
+    74,
+    75,
+    76,
+    77,
+    78,
+    79,
+    80,
+    81,
+    82,
+    85,
+    86,
+    87,
+    88,
+    89,
+    90
+   ],
+   "note": "public entry k is policy input PUBLIC_OBS[k]: the first 83 are identical, public 83..88 (score, can-score, re-arm progress) are policy inputs 85..90; policy inputs 83,84 (A2 task-mode flags) are not public and are 1,1 in every match"
+  },
+  "private_to_a2": "entries 28:49 are A2's own control state (reference error, last action, governed axes)",
+  "frame": "positions/velocities in the observer frame: (world - own base) * (1,1,1) for the robot at x = 0 and * (-1,-1,1) for the robot at x = base distance; both see themselves at the origin facing +x",
+  "joint_mid_rad": [
+   3.141592653589793,
+   1.5707963267948966,
+   3.141592653589793,
+   0.6546390568028905,
+   3.141592653589793,
+   1.3962634015954638,
+   0.0
+  ],
+  "joint_half_range_rad": [
+   3.141592653589793,
+   1.5707963267948966,
+   3.141592653589793,
+   1.2217304763960306,
+   3.141592653589793,
+   1.1344640137963142,
+   1.5707963267948966
+  ],
+  "bases_world_m": {
+   "a1": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "a2": [
+    1.75,
+    0.0,
+    0.0
+   ]
+  },
+  "region_centres_attacked_by_world_m": {
+   "a1": [
+    [
+     1.43,
+     -0.2,
+     0.93
+    ],
+    [
+     1.43,
+     0.2,
+     0.93
+    ],
+    [
+     1.43,
+     -0.0,
+     1.22
+    ]
+   ],
+   "a2": [
+    [
+     0.32,
+     0.2,
+     0.93
+    ],
+    [
+     0.32,
+     -0.2,
+     0.93
+    ],
+    [
+     0.32,
+     0.0,
+     1.22
+    ]
+   ]
+  },
+  "region_radius_m": 0.1,
+  "normalisation": "x = clip((obs - norm_mean) / norm_std, -10, 10); arrays in policy.npz"
+ },
+ "action": {
+  "meaning": "7 values, J0..J6, clipped to [-1, 1]: a joint-target increment request",
+  "decision_period_s": 0.02,
+  "control_period_s": 0.01,
+  "physics_timestep_s": 0.001,
+  "integrator": "RK4",
+  "scaling": "each 10 ms control period: desired = q_ref + action * max_reference_step; one action is used for the two control periods of its 20 ms decision",
+  "max_reference_speed_rad_s": 2.0,
+  "max_reference_step_rad_per_control_period": 0.02,
+  "tracking_leash_rad": 0.1,
+  "joint_margin_rad": [
+   0.08726646259971647,
+   0.017453292519943295,
+   0.08726646259971647,
+   0.08726646259971647,
+   0.08726646259971647,
+   0.017453292519943295,
+   0.08726646259971647
+  ],
+  "reference_interval_rad": {
+   "low": [
+    0.08726646259971647,
+    0.017453292519943295,
+    0.08726646259971647,
+    -0.47982495699342376,
+    0.08726646259971647,
+    0.2792526803190927,
+    -1.4835298641951802
+   ],
+   "high": [
+    6.19591884457987,
+    3.12413936106985,
+    6.19591884457987,
+    1.7891030705992048,
+    6.19591884457987,
+    2.513274122871835,
+    1.4835298641951802
+   ]
+  },
+  "governor": "q_ref = clip(desired, max(low, q_ref - step, min(q_ref, q - leash)), min(high, q_ref + step, max(q_ref, q + leash))); q = measured joint position",
+  "initial_reference_rad": [
+   4.117286121077266,
+   0.0300000000000005,
+   3.931674128503362,
+   1.316210258577243,
+   2.1617176655848804,
+   0.5442330935569359,
+   -0.3894359312546132
+  ],
+  "low_level": "q_ref goes to the shared position controller (sim.manual_duel.position_control)"
+ },
+ "trained_under": {
+  "physics": "contact_candidate_bladeguard_solref_0.01_1",
+  "rules": "a2_match30_v2_candidate",
+  "training_config": {
+   "args": {
+    "stage": "match",
+    "run": "outputs/a2_runs/main_m1_s2/match",
+    "init": null,
+    "scene": "/scratch/wz2445/RL-SwordNet-a2/outputs/a2_scene",
+    "workers": 7,
+    "updates": 100000,
+    "hours": 5.6,
+    "min_steps": 1000,
+    "lr": 0.0003,
+    "lam": 0.98,
+    "clip": 0.2,
+    "epochs": 5,
+    "minibatch": 4096,
+    "vf_coef": 0.5,
+    "ent_coef": 0.0,
+    "target_kl": 0.03,
+    "snapshot_every": 10,
+    "pool_size": 30,
+    "seed": 2,
+    "void_reward": null,
+    "init_log_std": null,
+    "free_goal_prob": null,
+    "opponents": null,
+    "league": [
+     "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+     "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+     "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+     "checkpoints/a2_v6b/*.pt",
+     "outputs/a2_runs/main_m1_s0/match/pool/*.pt",
+     "outputs/a2_runs/main_m1_s1/match/pool/*.pt"
+    ],
+    "min_log_std": -1.9,
+    "goal_bag": "left,right,upper",
+    "practice_bag": "left,right,upper",
+    "practice_s": 10.0,
+    "practice_shaping": 0.0,
+    "practice_shaping_anneal": "0,0",
+    "practice_teacher": null,
+    "practice_bc": 0.0,
+    "practice_bc_anneal": "0,0",
+    "attackers": [],
+    "drill_s": 8.0,
+    "reactive_attackers": false,
+    "defend_shaping": 0.0,
+    "defend_shaping_anneal": "0,0",
+    "intercept_shaping": 0.0,
+    "drill_speed": "1,1,0,0",
+    "void_blame": false,
+    "contact": "a1c"
+   },
+   "stage": {
+    "episode_s": 30.0,
+    "opponents": {
+     "latest": 0.5,
+     "pool": 0.2,
+     "league": 0.15,
+     "static": 0.15
+    },
+    "free_goal_prob": 1.0,
+    "shaping": 0.0,
+    "shaping_anneal": [
+     0,
+     0
+    ],
+    "match": true,
+    "obs_dim": 91
+   },
+   "gamma_per_decision": 0.9998333472214507,
+   "obs_dim": 91,
+   "physics": "contact_candidate_bladeguard_solref_0.01_1",
+   "match_rule_version": "a2_match30_v2_candidate",
+   "reward": "own new points - opponent new points per 20 ms step",
+   "stopped_bout": "safety stop: cut at the last completed decision and bootstrapped with the critic; numerical or evidence fault: bout discarded"
+  }
+ },
+ "match_rules_implemented_in_this_code": {
+  "version": "a2_match30_v2_candidate",
+  "rearm_clear_m": 0.002,
+  "rearm_hold_ms": 20,
+  "safety_stop_faults": [
+   "excessive_proxy_penetration",
+   "unidentified_joint_limit_assistance",
+   "joint_left_hypothetical_range",
+   "native_actuator_cap_exceeded",
+   "governor_q_outside_physical_bounds"
+  ]
+ },
+ "code": {
+  "git_commit": "79ea0ca48a4198e13149ccca6ecd5a8f46e66637",
+  "git_branch": "a2",
+  "uncommitted_changes": [],
+  "sha256": {
+   "sim/a2_env.py": "2da5b51b65679f29756707bba416f4a55f306bb0cb1cb08efe0fa464d7ec254d",
+   "sim/a2_train.py": "31148552f7bf0a4108b29c4f18d1db351ebbb79d2f1b04865ae19ae9f65be1ce",
+   "tools/a2_policy_standalone.py": "62ed0d923faa65b704d590adc0f0846956847328b4b4b9af85cad9edf829c123"
+  }
+ },
+ "files_sha256": {
+  "policy.npz": "93e8645f397f12bb2e25fb8f40e52f8b948434ae06cb9b05982d7112a6774e28",
+  "a2_policy_standalone.py": "62ed0d923faa65b704d590adc0f0846956847328b4b4b9af85cad9edf829c123"
+ }
+}

@@ -1,0 +1,412 @@
+A2 m1 seed 0 u00700 vs A2 m1 seed 0 u00700 | A2 governor: env: bouts 2, 30 s completed 0, stopped 2, errors 0, played 1.12 s (0.97-1.27), points [0, 0], hits [0, 0], fouls by [0, 0], unattributed 0, {'sword_arm_safety_cutoff: actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance': 2}
+A2 m1 seed 0 u00700 vs A2 m1 seed 2 u00750 | A2 governor: env: bouts 4, 30 s completed 0, stopped 4, errors 0, played 0.72 s (0.58-0.85), points [3, 4], hits [0, 1], fouls by [3, 3], unattributed 0, {'sword_arm_safety_cutoff: unrecognized_or_hard_native_fault': 2, 'sword_arm_safety_cutoff: actual_confirmed_joint_limit_exceeded': 1, 'sword_arm_safety_cutoff: actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance': 1}
+A2 m1 seed 0 u00700 vs A2 m1 seed 2 u00750 | A2 governor: a2: bouts 4, 30 s completed 0, stopped 4, errors 0, played 4.73 s (0.93-13.34), points [15, 9], hits [10, 3], fouls by [6, 5], unattributed 118, {'sword_arm_safety_cutoff: unrecognized_or_hard_native_fault': 2, 'sword_arm_safety_cutoff: actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance': 2}
+A2 m1 seed 2 u00750 vs A2 m1 seed 2 u00750 | A2 governor: env: bouts 2, 30 s completed 0, stopped 2, errors 0, played 0.35 s (0.33-0.37), points [0, 0], hits [0, 0], fouls by [0, 0], unattributed 0, {'sword_arm_safety_cutoff: actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance': 2}
+A2 m1 seed 0 u00700 vs A2 m1 seed 0 u00700 | A2 governor: a2: bouts 2, 30 s completed 0, stopped 2, errors 0, played 1.52 s (1.21-1.82), points [2, 1], hits [0, 0], fouls by [1, 2], unattributed 0, {'sword_arm_safety_cutoff: unrecognized_or_hard_native_fault': 1, 'sword_arm_safety_cutoff: actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance': 1}
+A2 m1 seed 2 u00750 vs A2 m1 seed 2 u00750 | A2 governor: a2: bouts 2, 30 s completed 0, stopped 2, errors 0, played 5.45 s (0.44-10.47), points [3, 0], hits [0, 0], fouls by [0, 3], unattributed 10, {'sword_arm_safety_cutoff: actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance': 1, 'sword_arm_safety_cutoff: unrecognized_or_hard_native_fault': 1}
+A1 entry-25869641 vs A2 m1 seed 0 u00700 | A2 governor: env: bouts 4, 30 s completed 0, stopped 4, errors 0, played 3.08 s (1.63-7.22), points [0, 1], hits [0, 1], fouls by [0, 0], unattributed 0, {'sword_arm_safety_cutoff: actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance': 3, 'sword_arm_safety_cutoff: actual_confirmed_joint_limit_exceeded': 1}
+A1 entry-25869641 vs A2 m1 seed 0 u00700 | A2 governor: a2: bouts 4, 30 s completed 0, stopped 4, errors 0, played 8.78 s (3.55-20.1), points [6, 6], hits [2, 3], fouls by [3, 4], unattributed 318, {'sword_arm_safety_cutoff: actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance': 3, 'sword_arm_safety_cutoff: unrecognized_or_hard_native_fault': 1}
+A1 entry-25869641 vs A2 m1 seed 2 u00750 | A2 governor: env: bouts 4, 30 s completed 0, stopped 4, errors 0, played 1.41 s (0.61-3.51), points [1, 0], hits [0, 0], fouls by [0, 1], unattributed 0, {'sword_arm_safety_cutoff: unrecognized_or_hard_native_fault': 1, 'sword_arm_safety_cutoff: actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance': 2, 'sword_arm_safety_cutoff: actual_confirmed_joint_limit_exceeded': 1}
+A1 entry-25869641 vs A2 m1 seed 2 u00750 | A2 governor: a2: bouts 4, 30 s completed 1, stopped 3, errors 0, played 13.78 s (2.38-30.0), points [20, 5], hits [4, 4], fouls by [1, 16], unattributed 109, {'sword_arm_safety_cutoff: unrecognized_or_hard_native_fault': 2, 'sword_arm_safety_cutoff: actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance': 1}
+{
+ "A2 m1 seed 0 u00700 vs A2 m1 seed 0 u00700 | A2 governor: env": {
+  "order": [
+   "A2 m1 seed 0 u00700",
+   "A2 m1 seed 0 u00700"
+  ],
+  "a2_governor": "env",
+  "bouts": 2,
+  "completed_30s": 0,
+  "stopped": 2,
+  "errors": 0,
+  "stop_reasons": {
+   "sword_arm_safety_cutoff: actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance": 2
+  },
+  "points": [
+   0,
+   0
+  ],
+  "hits": [
+   0,
+   0
+  ],
+  "fouls_by": [
+   0,
+   0
+  ],
+  "unattributed_contacts": 0,
+  "wins": [
+   0,
+   0
+  ],
+  "draws": 0,
+  "seeds": [
+   20261207,
+   20261208
+  ],
+  "played_s_mean": 1.12,
+  "played_s_min": 0.97,
+  "played_s_max": 1.27
+ },
+ "A2 m1 seed 0 u00700 vs A2 m1 seed 2 u00750 | A2 governor: env": {
+  "order": [
+   "A2 m1 seed 0 u00700",
+   "A2 m1 seed 2 u00750"
+  ],
+  "a2_governor": "env",
+  "bouts": 4,
+  "completed_30s": 0,
+  "stopped": 4,
+  "errors": 0,
+  "stop_reasons": {
+   "sword_arm_safety_cutoff: unrecognized_or_hard_native_fault": 2,
+   "sword_arm_safety_cutoff: actual_confirmed_joint_limit_exceeded": 1,
+   "sword_arm_safety_cutoff: actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance": 1
+  },
+  "points": [
+   3,
+   4
+  ],
+  "hits": [
+   0,
+   1
+  ],
+  "fouls_by": [
+   3,
+   3
+  ],
+  "unattributed_contacts": 0,
+  "wins": [
+   0,
+   0
+  ],
+  "draws": 0,
+  "seeds": [
+   20261207,
+   20261208
+  ],
+  "played_s_mean": 0.72,
+  "played_s_min": 0.58,
+  "played_s_max": 0.85
+ },
+ "A2 m1 seed 0 u00700 vs A2 m1 seed 2 u00750 | A2 governor: a2": {
+  "order": [
+   "A2 m1 seed 0 u00700",
+   "A2 m1 seed 2 u00750"
+  ],
+  "a2_governor": "a2",
+  "bouts": 4,
+  "completed_30s": 0,
+  "stopped": 4,
+  "errors": 0,
+  "stop_reasons": {
+   "sword_arm_safety_cutoff: unrecognized_or_hard_native_fault": 2,
+   "sword_arm_safety_cutoff: actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance": 2
+  },
+  "points": [
+   15,
+   9
+  ],
+  "hits": [
+   10,
+   3
+  ],
+  "fouls_by": [
+   6,
+   5
+  ],
+  "unattributed_contacts": 118,
+  "wins": [
+   0,
+   0
+  ],
+  "draws": 0,
+  "seeds": [
+   20261207,
+   20261208
+  ],
+  "played_s_mean": 4.73,
+  "played_s_min": 0.93,
+  "played_s_max": 13.34
+ },
+ "A2 m1 seed 2 u00750 vs A2 m1 seed 2 u00750 | A2 governor: env": {
+  "order": [
+   "A2 m1 seed 2 u00750",
+   "A2 m1 seed 2 u00750"
+  ],
+  "a2_governor": "env",
+  "bouts": 2,
+  "completed_30s": 0,
+  "stopped": 2,
+  "errors": 0,
+  "stop_reasons": {
+   "sword_arm_safety_cutoff: actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance": 2
+  },
+  "points": [
+   0,
+   0
+  ],
+  "hits": [
+   0,
+   0
+  ],
+  "fouls_by": [
+   0,
+   0
+  ],
+  "unattributed_contacts": 0,
+  "wins": [
+   0,
+   0
+  ],
+  "draws": 0,
+  "seeds": [
+   20261207,
+   20261208
+  ],
+  "played_s_mean": 0.35,
+  "played_s_min": 0.33,
+  "played_s_max": 0.37
+ },
+ "A2 m1 seed 0 u00700 vs A2 m1 seed 0 u00700 | A2 governor: a2": {
+  "order": [
+   "A2 m1 seed 0 u00700",
+   "A2 m1 seed 0 u00700"
+  ],
+  "a2_governor": "a2",
+  "bouts": 2,
+  "completed_30s": 0,
+  "stopped": 2,
+  "errors": 0,
+  "stop_reasons": {
+   "sword_arm_safety_cutoff: unrecognized_or_hard_native_fault": 1,
+   "sword_arm_safety_cutoff: actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance": 1
+  },
+  "points": [
+   2,
+   1
+  ],
+  "hits": [
+   0,
+   0
+  ],
+  "fouls_by": [
+   1,
+   2
+  ],
+  "unattributed_contacts": 0,
+  "wins": [
+   0,
+   0
+  ],
+  "draws": 0,
+  "seeds": [
+   20261207,
+   20261208
+  ],
+  "played_s_mean": 1.52,
+  "played_s_min": 1.21,
+  "played_s_max": 1.82
+ },
+ "A2 m1 seed 2 u00750 vs A2 m1 seed 2 u00750 | A2 governor: a2": {
+  "order": [
+   "A2 m1 seed 2 u00750",
+   "A2 m1 seed 2 u00750"
+  ],
+  "a2_governor": "a2",
+  "bouts": 2,
+  "completed_30s": 0,
+  "stopped": 2,
+  "errors": 0,
+  "stop_reasons": {
+   "sword_arm_safety_cutoff: actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance": 1,
+   "sword_arm_safety_cutoff: unrecognized_or_hard_native_fault": 1
+  },
+  "points": [
+   3,
+   0
+  ],
+  "hits": [
+   0,
+   0
+  ],
+  "fouls_by": [
+   0,
+   3
+  ],
+  "unattributed_contacts": 10,
+  "wins": [
+   0,
+   0
+  ],
+  "draws": 0,
+  "seeds": [
+   20261207,
+   20261208
+  ],
+  "played_s_mean": 5.45,
+  "played_s_min": 0.44,
+  "played_s_max": 10.47
+ },
+ "A1 entry-25869641 vs A2 m1 seed 0 u00700 | A2 governor: env": {
+  "order": [
+   "A1 entry-25869641",
+   "A2 m1 seed 0 u00700"
+  ],
+  "a2_governor": "env",
+  "bouts": 4,
+  "completed_30s": 0,
+  "stopped": 4,
+  "errors": 0,
+  "stop_reasons": {
+   "sword_arm_safety_cutoff: actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance": 3,
+   "sword_arm_safety_cutoff: actual_confirmed_joint_limit_exceeded": 1
+  },
+  "points": [
+   0,
+   1
+  ],
+  "hits": [
+   0,
+   1
+  ],
+  "fouls_by": [
+   0,
+   0
+  ],
+  "unattributed_contacts": 0,
+  "wins": [
+   0,
+   0
+  ],
+  "draws": 0,
+  "seeds": [
+   20261207,
+   20261208
+  ],
+  "played_s_mean": 3.08,
+  "played_s_min": 1.63,
+  "played_s_max": 7.22
+ },
+ "A1 entry-25869641 vs A2 m1 seed 0 u00700 | A2 governor: a2": {
+  "order": [
+   "A1 entry-25869641",
+   "A2 m1 seed 0 u00700"
+  ],
+  "a2_governor": "a2",
+  "bouts": 4,
+  "completed_30s": 0,
+  "stopped": 4,
+  "errors": 0,
+  "stop_reasons": {
+   "sword_arm_safety_cutoff: actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance": 3,
+   "sword_arm_safety_cutoff: unrecognized_or_hard_native_fault": 1
+  },
+  "points": [
+   6,
+   6
+  ],
+  "hits": [
+   2,
+   3
+  ],
+  "fouls_by": [
+   3,
+   4
+  ],
+  "unattributed_contacts": 318,
+  "wins": [
+   0,
+   0
+  ],
+  "draws": 0,
+  "seeds": [
+   20261207,
+   20261208
+  ],
+  "played_s_mean": 8.78,
+  "played_s_min": 3.55,
+  "played_s_max": 20.1
+ },
+ "A1 entry-25869641 vs A2 m1 seed 2 u00750 | A2 governor: env": {
+  "order": [
+   "A1 entry-25869641",
+   "A2 m1 seed 2 u00750"
+  ],
+  "a2_governor": "env",
+  "bouts": 4,
+  "completed_30s": 0,
+  "stopped": 4,
+  "errors": 0,
+  "stop_reasons": {
+   "sword_arm_safety_cutoff: unrecognized_or_hard_native_fault": 1,
+   "sword_arm_safety_cutoff: actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance": 2,
+   "sword_arm_safety_cutoff: actual_confirmed_joint_limit_exceeded": 1
+  },
+  "points": [
+   1,
+   0
+  ],
+  "hits": [
+   0,
+   0
+  ],
+  "fouls_by": [
+   0,
+   1
+  ],
+  "unattributed_contacts": 0,
+  "wins": [
+   0,
+   0
+  ],
+  "draws": 0,
+  "seeds": [
+   20261207,
+   20261208
+  ],
+  "played_s_mean": 1.41,
+  "played_s_min": 0.61,
+  "played_s_max": 3.51
+ },
+ "A1 entry-25869641 vs A2 m1 seed 2 u00750 | A2 governor: a2": {
+  "order": [
+   "A1 entry-25869641",
+   "A2 m1 seed 2 u00750"
+  ],
+  "a2_governor": "a2",
+  "bouts": 4,
+  "completed_30s": 1,
+  "stopped": 3,
+  "errors": 0,
+  "stop_reasons": {
+   "sword_arm_safety_cutoff: unrecognized_or_hard_native_fault": 2,
+   "sword_arm_safety_cutoff: actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance": 1
+  },
+  "points": [
+   20,
+   5
+  ],
+  "hits": [
+   4,
+   4
+  ],
+  "fouls_by": [
+   1,
+   16
+  ],
+  "unattributed_contacts": 109,
+  "wins": [
+   1,
+   0
+  ],
+  "draws": 0,
+  "seeds": [
+   20261207,
+   20261208
+  ],
+  "played_s_mean": 13.78,
+  "played_s_min": 2.38,
+  "played_s_max": 30.0
+ }
+}

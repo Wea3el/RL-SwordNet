@@ -37,6 +37,7 @@ Usage (compute node; run by path so that this repository's own sim package stays
   python -I -B tools/a2_in_a1_env.py --summarize DIR [DIR ...]      # table over bouts.jsonl of finished runs
   python -I -B tools/a2_in_a1_env.py --stops DIR [DIR ...]          # one row per stopped bout: robot, joint, contact
   python -I -B tools/a2_in_a1_env.py --compare-start TRACE.npz PHYSICS_A2_ENV.json   # adapter check at t = 0
+  python -I -B tools/a2_in_a1_env.py --compare-trace TRACE.npz A2_STATES.npz         # same bout, same seed, both environments
 """
 import argparse
 import hashlib
@@ -98,7 +99,8 @@ class A2Side:
                 'source_checkpoint': self.manifest.get('source_checkpoint'), 'code': self.manifest.get('code', {}).get('git_commit')}
 
     def start(self):
-        self.last, self.held = np.zeros(7), np.zeros(7)
+        # per robot: one policy may play both sides of a bout
+        self.memory = {s: (np.zeros(7), np.zeros(7)) for s in SLOTS}
 
     def act(self, public, physics, slot, rng, governor):
         public = np.asarray(public, np.float64)
@@ -106,7 +108,7 @@ class A2Side:
             raise ValueError(f'expected the 89 public values, got {public.shape}')
         x = public[:83].copy()
         if governor == 'a2':                         # A2's private control state, kept by the adapter
-            x[35:42], x[42:49] = self.last, self.held
+            x[35:42], x[42:49] = self.memory[slot]
         if self.policy.inputs >= 85:
             x = np.concatenate([x, [1., 1.]])        # both sides can score in a free match
         if self.policy.inputs == 91:
@@ -124,7 +126,7 @@ class A2Side:
                 held |= (desired < low) | (desired > high)
                 r = np.clip(desired, low, high)
             sent = np.clip((r-ref)/(2*self.step), -1., 1.)
-            self.last, self.held = decided, held.astype(float)
+            self.memory[slot] = (decided, held.astype(float))
         return decided, sent
 
 
@@ -279,7 +281,37 @@ def compare_start(trace_npz, a2_physics_json, contact='a1c'):
     return out
 
 
+def compare_trace(trace_npz, a2_states_npz):
+    """The same bout in both environments: same policies, same seed, so the same action noise. The physics
+    and the start state are the same, so the two traces agree for as long as a command becomes the same joint
+    reference in both. Reports, per quantity, the first decision at which they differ and by how much.
+    trace_npz: this runner's trace. a2_states_npz: sim.a2_match --states of A2's own environment."""
+    a, b = np.load(trace_npz), np.load(a2_states_npz)
+    n = min(len(a['qpos']), len(b['qpos']))
+    pairs = {'policy action (clipped, before any governor)': (a['decided'][:n], np.clip(b['action'][:n], -1., 1.), 1e-4),
+             'joint reference [rad]': (a['q_ref'][:n], b['q_ref'][:n], 1e-6),
+             'joint position [rad]': (a['qpos'][:n].reshape(n, 2, 7), b['qpos'][:n].reshape(n, 2, 7), 1e-6)}
+    out = {'decisions_in_a1_environment': int(len(a['qpos'])), 'decisions_in_a2_environment': int(len(b['qpos'])),
+           'score_at_end_a1_environment': a['score'][-1].tolist(), 'score_at_end_a2_environment': b['score'][-1].tolist()}
+    for name, (x, y, tol) in pairs.items():
+        d = np.abs(x-y).reshape(n, -1).max(1)
+        first = int(np.argmax(d > tol)) if (d > tol).any() else None
+        entry = {'tolerance': tol, 'first_decision_that_differs': first,
+                 'time_s': None if first is None else round(.02*first, 2),
+                 'max_difference_before_it': float(d[:first].max()) if first else (float(d.max()) if first is None else 0.),
+                 'max_difference_overall': float(d.max())}
+        if first is not None:
+            k = np.unravel_index(np.argmax(np.abs(x[first]-y[first])), x[first].shape)
+            entry['largest_at_that_decision'] = {'robot': ['left', 'right'][int(k[0])], 'joint': f'J{int(k[1])}',
+                                                 'a1_environment': float(x[first][k]), 'a2_environment': float(y[first][k])}
+        out[name] = entry
+    return out
+
+
 def main():
+    if len(sys.argv) == 4 and sys.argv[1] == '--compare-trace':
+        print(json.dumps(compare_trace(sys.argv[2], sys.argv[3]), indent=1))
+        return
     if len(sys.argv) == 4 and sys.argv[1] == '--compare-start':
         print(json.dumps(compare_start(sys.argv[2], sys.argv[3]), indent=1))
         return
