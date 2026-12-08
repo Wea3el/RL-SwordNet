@@ -64,7 +64,7 @@ python -m tools.a2_export_policy CHECKPOINT OUT_DIR --run TRAINING_RUN_DIR
 python -m unittest tests.test_a2_match tests.test_a2_env
 ```
 
-The bundle's `a2_policy_standalone.py` runs the policy and its command governor with numpy only, so the A1 environment can host an A2 policy from the bundle: build the observation described in `manifest.json` every 20 ms, call `policy.action`, and pass the governor's joint targets to the shared position controller every 10 ms.
+Bundles of the two v6b finals are in `checkpoints/a2_v6b/bundle_s0_u01800/` and `bundle_s2_u01770/`. The bundle's `a2_policy_standalone.py` runs the policy and its command governor with numpy only, so the A1 environment can host an A2 policy from the bundle: build the observation described in `manifest.json` every 20 ms, call `policy.action`, and pass the governor's joint targets to the shared position controller every 10 ms.
 
 ## Compared with A1's published code
 
