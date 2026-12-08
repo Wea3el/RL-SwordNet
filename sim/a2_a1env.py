@@ -5,7 +5,18 @@
 continuous players (the release's kind="a2"). The release runs in its own process
 (tools/a2_a1env_server.py), unmodified: its command path (rate limit and shared reference
 filter), referee, overlap rule and stop rules decide everything. Nothing of A2's own
-environment is used; A2's governor is not applied.
+environment is used. Without ``governor`` the actions are sent as they are.
+
+``governor`` (a2_train --a2-governor): the A2 player is the policy plus A2's own reference
+limiter (``sim.a2_env.govern``, the one A2's own environment applies): before an action is
+sent it is reduced so that the reference stays within the tracking leash of the measured
+joint and inside A2's interior joint margins, evaluated once per 20 ms decision from the
+robot's own joint positions and own reference, exactly as tools/a2_in_a1_env.py does with
+``--governor a2``. Why: the release lets a reference reach the joint limit itself and stops
+the bout when the measured joint is on it (tolerance 1e-6 rad), so a player that holds a
+joint against its bound ends every bout. ``margins_deg`` replaces A2's margin of single
+joints (A2's own: 1 deg on J1 and J5, 5 deg elsewhere). The policy's entries 35:49 (its last
+action and the axes the limiter held back) are then the limiter's, as in A2's own training.
 
 Observation: the release gives each robot its 89 public values. The policy input is
 [public 0:83, 1, 1, public 83:89] (the two A2 task flags of a free match are constant 1),
@@ -32,7 +43,7 @@ from pathlib import Path
 
 import numpy as np
 
-from .a2_env import OPPONENT_OBS, OTHER, SLOTS
+from .a2_env import OPPONENT_OBS, OTHER, SLOTS, A2Config, govern
 
 SERVER = Path(__file__).resolve().parents[1]/'tools'/'a2_a1env_server.py'
 MAX_DECISIONS = 1500
@@ -48,10 +59,18 @@ def identify(release, python=sys.executable):
 class A1ReleaseDuel:
     weapon_contact_ticks = 0            # not reported by the release per bout
 
-    def __init__(self, release, python=sys.executable):
+    def __init__(self, release, python=sys.executable, governor=None):
         self.release, self.python, self.proc = str(Path(release).resolve()), python, None
         self.guard_opponent_obs = None
+        self.governor = governor
         self._spawn()
+        if governor is not None:
+            cfg = A2Config()
+            margin = np.array(cfg.joint_margin_rad, float)
+            for j, deg in governor.get('margins_deg', {}).items():
+                margin[int(j)] = np.radians(float(deg))
+            self.interior = (self.joint_low+margin, self.joint_high-margin)
+            self.ref_step, self.leash = cfg.max_reference_speed_rad_s*.01, cfg.tracking_leash_rad
         self._clear()
 
     # ------------------------------------------------------------- process
@@ -62,6 +81,7 @@ class A1ReleaseDuel:
         ready = self._recv()
         if not ready.get('ready'):
             raise RuntimeError(f'A1 release environment did not start: {ready}')
+        self.joint_low, self.joint_high = np.asarray(ready['joint_low'], float), np.asarray(ready['joint_high'], float)
 
     def _send(self, obj):
         data = pickle.dumps(obj, 4)
@@ -95,10 +115,16 @@ class A1ReleaseDuel:
     def _clear(self):
         self.score, self.events, self.unresolved, self.tick, self.decisions = {s: 0 for s in SLOTS}, [], 0, 0, 0
         self.done = True
+        self.memory = {s: (np.zeros(7), np.zeros(7)) for s in SLOTS}     # the limiter's (last action, held axes)
 
-    @staticmethod
-    def _obs(public):
-        return {s: np.concatenate([public[i, :83], [1., 1.], public[i, 83:89]]) for i, s in enumerate(SLOTS)}
+    def _obs(self, public):
+        out = {}
+        for i, s in enumerate(SLOTS):
+            x = public[i, :83].copy()
+            if self.governor is not None:               # A2's private control state, kept by the limiter
+                x[35:42], x[42:49] = self.memory[s]
+            out[s] = np.concatenate([x, [1., 1.], public[i, 83:89]])
+        return out
 
     def reset(self, goal=None, defender=None, match=True, episode_s=None):
         if goal is not None or defender is not None or not match or episode_s is not None:
@@ -111,6 +137,7 @@ class A1ReleaseDuel:
             raise RuntimeError(f"A1 release environment cannot reset: {r['error']}")
         self._clear()
         self.done = False
+        self.q, self.q_ref = r['q'], r['q_ref']
         obs = self._obs(r['obs'])
         if self.guard_opponent_obs is None:
             self.guard_opponent_obs = obs['a1'][OPPONENT_OBS].copy()
@@ -120,6 +147,15 @@ class A1ReleaseDuel:
         if self.done:
             raise RuntimeError('step() after the end of a bout')
         a = np.stack([np.clip(np.asarray(actions[s], np.float64), -1., 1.) for s in SLOTS])
+        if self.governor is not None:
+            decided, a = a, np.empty_like(a)
+            for i, s in enumerate(SLOTS):
+                ref, held = self.q_ref[i].copy(), np.zeros(7, bool)
+                for _ in range(2):                      # the two 10 ms control periods of this decision
+                    ref, h = govern(self.q[i], ref, decided[i], self.interior, self.ref_step, self.leash)
+                    held |= h
+                a[i] = np.clip((ref-self.q_ref[i])/(2*self.ref_step), -1., 1.)
+                self.memory[s] = (decided[i].copy(), held.astype(float))
         r = self._call(('step', a))
         zero = {s: 0. for s in SLOTS}
         if 'error' in r:
@@ -127,6 +163,7 @@ class A1ReleaseDuel:
             return None, zero, True, {'status': 'invalid', 'fault': [f"environment_error:{r['error'][:120]}"],
                                       'tick': self.tick, 'match': True, 'winner': None}
         self.decisions += 1
+        self.q, self.q_ref = r['q'], r['q_ref']
         new = dict(zip(SLOTS, r['score']))
         rewards = {s: float((new[s]-self.score[s])-(new[OTHER[s]]-self.score[OTHER[s]])) for s in SLOTS}
         mismatch = any(np.isfinite(x) and abs(x-rewards[s]) > 1e-9 for s, x in zip(SLOTS, r['reward']))

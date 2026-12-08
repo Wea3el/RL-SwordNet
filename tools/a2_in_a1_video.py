@@ -66,7 +66,9 @@ def film(stage, g, b, trace, out, speed, release_id, a1_policy):
     score = np.maximum.accumulate(np.asarray(trace['score'], int), axis=0)    # -1 = no score in a stop's last record
     score = np.maximum(score, 0)
     head, note = f'INSIDE THE A1 RELEASE ENVIRONMENT ({release_id}) | 30 s bout | ', 'integration diagnostic, not a formal comparison'
-    sent = {'env': 'action sent as it is', 'a2': "A2's own reference shaping in the adapter"}[b['a2_governor']]
+    sent = {'env': 'action sent as it is', 'a2': "A2's own reference limiter"}[b['a2_governor']]
+    if b.get('a2_margins_deg'):
+        sent += ', ' + ', '.join(f'{j} kept {deg:g} deg inside its limit' for j, deg in b['a2_margins_deg'].items())
     who = lambda name: name if name == a1_policy else f'{name}  [continuous player, frozen, {b["actions"]} actions, {sent}]'
 
     def said(e):
