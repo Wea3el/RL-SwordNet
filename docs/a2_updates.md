@@ -7,6 +7,40 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-08, 17:50: m2 made a little faster, and split into a full-match run and an attack-practice run
+
+Wesley asked whether the training inside A1's environment can be made faster, said to let it run for a day, and suggested training the parts separately (attack, defence, then combining). Three changes, all at about 17:40. Reward, rules and stop handling are unchanged in both runs: point difference only, no shaping, no cost on a stop.
+
+**1. Speed.**
+
+- The release re-reads its own files at every reset. Each job now copies the release to the node's local disk and uses the copy. The bytes are the same, and the release's own `verify_release` checks them in every worker. A short-bout benchmark ran 16% faster (job 26044399: 6.9 to 8.0 decisions per second); seed 0 went from 53 to 60 samples per second.
+- More CPUs are not available today. `cpu_short` allows 32 CPUs per user and m2 holds 30. The other CPU partitions (`all`, `cl`, `cpu_prem`) refuse these accounts, and a 64-CPU job on `cs` would start on 9 December at about 16:30 by the scheduler's estimate.
+- The large factor is bout length, not hardware: a bout that stops after 0.6 s costs 1.5 s of play and 7 s of the release's checks. If training gets bouts to last, the same CPUs collect up to 6 times more.
+
+**2. Seed 0 continues as the full-match run** (`main_m2_s0`, resumed from its update 10; jobs 26044956 to 26044959). Its league now holds the snapshots of the attack-practice run below, which are the only frozen attackers trained inside the release.
+
+**3. Seed 2 is now the attack part** (`main_m2atk_s2`, new run from the v6c seed 2 end state; jobs 26044583 to 26044586): every bout is against the static guard (`--opponents static=1`). The first seed 2 run is kept as it stopped (`main_m2_s2`, 4 updates): in 529 self-play bouts it never scored a point, so it had nothing to learn from.
+
+First updates of the attack part (about 190 bouts per update, all against the static guard):
+
+| Update | Hits | Own fouls | Mean time played | Bouts that reached 30 s |
+|---|---|---|---|---|
+| 1 | 11 | 13 | 0.49 s | 0 |
+| 2 | 22 | 47 | 0.58 s | 0 |
+| 3 | 95 | 106 | 0.61 s | 0 |
+| 4 | 105 | 118 | 0.65 s | 0 |
+| 5 | 127 | 128 | 0.64 s | 0 |
+
+Within ten minutes it relearned the strike under A1's command path: the hit rate went from 1 bout in 20 to 2 in 3. Each hit is still followed by a foul on the guard's arm and a safety stop at 0.64 s, which is exactly what the v6b policies did in A2's own environment. Seed 0 on the full mix shows no such signal yet: its self-play bouts stop at 0.6 s with no points.
+
+**On training the parts separately.** It is how the v6 policies were built (strike, then defence drills, then free play), and the table shows the attack part works inside the release too. What it does not solve by itself:
+
+- The step after the hit. Hit, foul, stop is worth 0 points and costs nothing more, so the reward of the list does not push the policy to withdraw. This is the open decision on the cost of a stop.
+- Defence needs attackers that work inside the release. The attack part produces them; defence drills can start from its snapshots once it lands hits without an immediate stop. The drill games (targeted attack, shortened bouts) do not exist in the release's environment, so defence there would be practised as match bouts against frozen attackers.
+- Combining was the step that failed in A2's own environment: v6c had both parts, and match play turned them into hit trading because the re-arm rule pays for it. The parts do not remove that.
+
+Both runs have four 6 h links and end at about 17:45 on 9 December.
+
 ## 2026-12-08, 17:35: m2 started: A2 now trains inside A1's released environment
 
 Wesley asked for the next match training to run in A1's environment. It started at 17:10 (two seeds; jobs 26042931 to 26042934 and 26042936 to 26042939). This entry says how it works, how fast it is and what the first minutes show.

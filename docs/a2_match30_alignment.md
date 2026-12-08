@@ -56,9 +56,11 @@ A1's release builds its environment on a copy of A2's environment from 29 Novemb
 # ran 2026-12-07 22:21 to 2026-12-08 09:35 with CONTACT=a1c and the list's stop handling (no cost on a stop; Check results, finding 2)
 bash tools/a2_launch_m1.sh CONTACT
 
-# m2: the same training with every step played inside the A1 release (2 seeds, 15 CPUs each, 4 links of 6 h)
-# started 2026-12-08 17:10; SEEDS, CPUS per seed, LINKS, SOURCE run
-bash tools/a2_launch_m2.sh "0 2" 15 4 main_v6c
+# m2: the same training with every step played inside the A1 release (15 CPUs per run, 4 links of 6 h)
+# running since 2026-12-08 17:40 as: seed 0 on the full match mix, seed 2 on attack practice against the static guard
+# arguments: SEEDS, CPUS per seed, LINKS, SOURCE run, run NAME, extra trainer flags, extra league snapshots
+bash tools/a2_launch_m2.sh "2" 15 4 main_v6c m2atk "--opponents static=1"
+bash tools/a2_launch_m2.sh "0" 15 4 main_v6c m2 "" "outputs/a2_runs/main_m2atk_s2/match/pool/*.pt"
 
 # progress of the match training, per kind of opponent, over the last 50 updates
 python tools/a2_match_progress.py 50 outputs/a2_runs/main_m1_s{0,1,2}/match
