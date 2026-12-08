@@ -7,6 +7,96 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-08, 10:30: m1 finished: seed 2 trades 240 hits per side with itself, and none of it runs inside A1's environment
+
+Training m1 ended at 09:35 after both 6 h links (11.2 h per seed; jobs 25963675 to 25963681, all completed). No setting was changed during the run. The end states were then tested frozen (jobs 26001163, 26001164, 26001165, 26001167). No further training has been started.
+
+**1. End of training, in A2's environment at (0.01, 1).** Last 50 updates of each seed:
+
+| Seed | Updates | Decisions | Self-play bouts that reached 30 s | Self-play: hits per side per 30 s | Against the static guard |
+|---|---|---|---|---|---|
+| 0 | 1366 | 11.9 million | 0% (every bout a safety stop, after 0.85 s on average) | 8 | 2.7 hits per 30 s, stop after 2.9 s |
+| 1 | 1118 | 9.4 million | 100%, all 0 : 0 | 0 | 0 : 0, holds still |
+| 2 | 1436 | 12.1 million | 100% | 238 | no hit, 23 own fouls per 30 s |
+
+How the two active seeds got there (self-play only, per window of 120 updates; hits and fouls are per side per 30 s of play):
+
+| Updates | Seed 0: reached 30 s | Seed 0: mean time | Seed 0: hits | Seed 0: fouls | Seed 2: reached 30 s | Seed 2: mean time | Seed 2: hits | Seed 2: fouls |
+|---|---|---|---|---|---|---|---|---|
+| 1 to 120 | 2% | 1.6 s | 26 | 3 | 10% | 3.8 s | 27 | 7 |
+| 241 to 360 | 16% | 8.8 s | 45 | 12 | 10% | 4.1 s | 51 | 6 |
+| 481 to 600 | 1% | 5.0 s | 37 | 38 | 0% | 0.4 s | 0 | 0 |
+| 721 to 840 | 0% | 3.1 s | 21 | 29 | 45% | 13.7 s | 107 | 0 |
+| 961 to 1080 | 0% | 1.2 s | 14 | 3 | 15% | 4.8 s | 153 | 0 |
+| 1201 to 1320 | 0% | 0.9 s | 10 | 0 | 92% | 27.6 s | 207 | 0 |
+| 1321 to end | 0% | 0.9 s | 8 | 0 | 99% | 29.9 s | 234 | 0 |
+
+Seed 2 went through a stretch where every bout stopped at once (updates 481 to 600), then found the exchange and kept speeding it up. Seed 0 went the other way: its bouts got shorter until every one ended in a safety stop within a second. Seed 1 never attacked and learned nothing in 11 hours.
+
+**2. Frozen test in A2's environment** (sampled actions; job 26001165 with 4 bouts per side assignment, job 26001167 with 16 seeds for seed 2 against itself).
+
+Seed 2 against itself, 16 seeds: all 16 bouts ran 30 s, with 230 to 252 hits per side (243 on average), every hit on the same target area, no foul and no blade contact. The first hit comes between 1.0 and 1.8 s; after that each robot scores about every 0.11 s. Under the reward of the list the two totals cancel: the scores were 237 : 240, 239 : 237, 236 : 246 and so on. Neither side learned to stop the other's hits.
+
+![m1 seed 2 final against itself, 30 s, 237 : 240](../media/a2_matchmode/m1_s2_u1430_selfplay_30s.gif)
+
+Video: [m1_s2_u1430_selfplay_30s.mp4](../media/a2_matchmode/m1_s2_u1430_selfplay_30s.mp4) (seed 12345, final score 237 : 240).
+
+Other pairings (8 bouts each, 4 for a policy against itself; points, hits and fouls are "first-named : second-named", summed):
+
+| Pairing | Reached 30 s | Mean time played | Points | Hits | Attributed fouls |
+|---|---|---|---|---|---|
+| m1 seed 2 vs itself | 4 of 4 | 30 s | 950 : 965 | 950 : 965 | 0 : 0 |
+| m1 seed 2 vs v6b seed 0 | 1 of 8 (won by m1 seed 2) | 21.1 s | 865 : 42 | 824 : 7 | 35 : 41 |
+| m1 seed 2 vs v6b seed 2 | 5 of 8 (all won by m1 seed 2) | 18.9 s | 451 : 13 | 444 : 8 | 5 : 7 |
+| m1 seed 2 vs static guard | 2 of 8 (one 0 : 0, one lost) | 9.9 s | 0 : 14 | 0 : 0 | 14 : 0 |
+| m1 seed 0 vs m1 seed 2 | 0 of 8 | 9.4 s | 120 : 65 | 97 : 36 | 29 : 23 |
+| m1 seed 0 vs itself | 0 of 4 (blade clash deeper than 5 mm at 0.6 s) | 0.6 s | 0 : 0 | 0 : 0 | 0 : 0 |
+| m1 seed 0 vs static guard | 0 of 8 | 3.0 s | 3 : 0 | 3 : 0 | 0 : 0 |
+| m1 seed 1 vs itself, vs static guard | 12 of 12, all 0 : 0 | 30 s | 0 : 0 | 0 : 0 | 0 : 0 |
+| m1 seed 1 vs v6b seed 0 | 7 of 8 (all lost by m1 seed 1) | 26.4 s | 0 : 23 | 0 : 14 | 9 : 0 |
+
+Seed 2 scores freely on the v6b policies, which keep reaching forward and neither withdraw nor defend. Against the static guard, whose sword stays in the guard position, it does not score once and commits 14 fouls. At the start of m1 it hit the static guard 35 times per 30 s. So what it has is one exchange with a partner that reaches forward, not an attack.
+
+**3. Inside A1's released environment** (same physics, live model `541c6daa4c97565c` in every run; 108 bouts, 4 reached 30 s).
+
+Seed 2 against itself with the same 16 random seeds:
+
+| Environment | Command path | Bouts that reached 30 s | Time played | Hits |
+|---|---|---|---|---|
+| A2's own | A2's governor | 16 of 16 | 30 s | 7,773 in total |
+| A1's release | A1's governor | 0 of 16 | 0.30 to 0.57 s | 0 |
+| A1's release | A2's governor, applied by the adapter | 0 of 16 | 0.36 to 1.15 s | 0 |
+
+After the first link the same comparison read 6 of 16 against 0 of 32. Five more hours made the policy reliable in its own environment and did nothing for A1's. Two details from the traces say why:
+
+- In its own environment the policy keeps its J5 reference on the governor's inner bound (1 degree inside the joint limit) in 71% of all decisions of the 237 : 240 bout. It rests the joint on a bound that belongs to A2's command path, not to the physics.
+- Played with the same seed, a bout is identical in both environments for its first three decisions (checked on seeds 12345 and 12346 with both command paths: actions, references and joint positions agree to 1e-8). At the fourth the joint references differ by about 0.01 rad (joint J0 with A1's governor, J1 with A2's governor in the adapter), and the bout in A1's environment stops 0.25 to 1.1 s later. 34 of the 40 stops of seed 2 against itself in A1's environment name joint J5.
+
+Against A1's policy (4 bouts per side assignment; points, hits and fouls are "A1 : A2"):
+
+| Pairing | A2's command path | Reached 30 s | Mean time played | Points | Hits | Fouls by |
+|---|---|---|---|---|---|---|
+| A1 vs m1 seed 0 | A1's governor | 0 of 8 | 3.8 s | 7 : 1 | 0 : 1 | 0 : 7 |
+| A1 vs m1 seed 0 | A2's governor | 2 of 8 (one 4 : 2 to A1, one 4 : 3 to A2) | 13.1 s | 14 : 11 | 4 : 6 | 5 : 10 |
+| A1 vs m1 seed 2 | A1's governor | 0 of 8 | 5.6 s | 13 : 0 | 1 : 0 | 0 : 12 |
+| A1 vs m1 seed 2 | A2's governor | 1 of 8 (7 : 3 to A1) | 16.4 s | 68 : 11 | 4 : 2 | 9 : 64 |
+| A1 vs m1 seed 1 | A1's governor | 0 of 4 | 4.1 s | 4 : 0 | 1 : 0 | 0 : 3 |
+| A1 vs m1 seed 1 | A2's governor | 0 of 4 | 18.9 s | 22 : 0 | 3 : 0 | 0 : 19 |
+
+Three bouts in 40 is not a ranking. Most of A1's points are fouls by A2's robot, and A2 scored 9 hits in the 40 bouts. No stop in any of the 104 stopped bouts names A1's robot: 83 are a joint of the A2 policy's own robot at its limit (61 of them J5), and 21 are a part pressed more than 5 mm into something, 15 of those with the A2 robot's sword on the floor.
+
+**What the whole run says.**
+
+- More training made the result more extreme, not different. One hit every 0.11 s per robot is what the 2 mm / 20 ms re-arm rule allows, and the reward of the list pays for it. Whether repeated re-entry should score is a rule for the team (item 6 in [a2_match30_alignment.md](a2_match30_alignment.md)).
+- Nothing learned in A2's environment carried over to A1's, and the reason is now pinned down: the policy leans on A2's own reference bound. A2 has to train with the command path it will be tested with. The three ways to get there are unchanged from the entry below (train inside A1's runtime, port A1's reference filter, or agree a simpler rule) and all need the A1 side.
+- With no cost on a safety stop, seed 0 ended with every self-play bout stopping inside a second (item 5).
+- Both active seeds lost the strike on a still opponent that they started with. 15% of bouts against the static guard did not keep it.
+- A seed that does not attack gets nothing from this format (seed 1).
+
+**Not started.** I have not launched a second match training. The settings it needs are the three decisions above (command path, re-arm rule, cost of a stop), and the first two are not A2's alone to make.
+
+Files: checkpoints [`checkpoints/a2_m1/`](../checkpoints/a2_m1/) (three end states, SHA-256 in its README); A2's environment [`results/a2_matchmode/m1_final/`](../results/a2_matchmode/m1_final/) (`match_4bouts.json`, `match_s2_self_16seeds.json`, two bout traces); A1's environment [`results/a2_in_a1/m1_final/`](../results/a2_in_a1/m1_final/) (`summary.txt`, `stops.tsv` with one row per stopped bout, bout records and traces, exported bundles, job scripts and logs).
+
 ## 2026-12-08, 04:55: m1 after the first link: the policies trade hits, and that does not carry over to A1's environment
 
 The first 6 h links ended at 04:00 (6.3 million decisions for seeds 0 and 2). The second links are running the same configuration; nothing was changed or stopped. Three results, in order of weight.
