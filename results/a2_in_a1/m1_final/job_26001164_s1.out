@@ -1,0 +1,42 @@
+outputs/a2_in_a1/m1_final/s1/bundles/A2-m1-seed-1-u1110: A2 m1 seed 1 u1110, 91 inputs, reads match state: True; numpy forward within 9.5e-07 of the torch policy, governor identical
+start 09:38:04 8a911ea A1 9d8db0b
+== physics of the A2 environment
+shared 3.4.0 mjINT_RK4 0.001 25bea05ed18e2551 {} {}
+c2 3.4.0 mjINT_RK4 0.001 4484f38b03613e45 {'geom_solref': [([0.003, 1.0], 212)]} {}
+a1c 3.4.0 mjINT_RK4 0.001 541c6daa4c97565c {'geom_solref': [([0.01, 1.0], 212)]} {}
+== a2a2
+environment kind=a2 graph_slot=a1 built (21 s)
+physics a2: MuJoCo 3.4.0, mjINT_RK4, 0.001 s, scene 0d15d6508503, live model 541c6daa4c97565c, edits to the scene file {'geom_solref': [([0.01, 1.0], 212)]} {}
+A2 m1 seed 1 u1110 | A2 m1 seed 1 u1110 | a2 gov=env seed=20261207: sword_arm_safety_cutoff played 9.69 s score {'left': 0, 'right': 2} hits {'left': 0, 'right': 0} fouls {'left': 2, 'right': 0} ['unidentified_joint_limit_assistance:a2_J3', 'actual_confirmed_joint_limit_exceeded:a2']
+A2 m1 seed 1 u1110 | A2 m1 seed 1 u1110 | a2 gov=env seed=20261208: sword_arm_safety_cutoff played 1.234 s score {'left': 1, 'right': 0} hits {'left': 0, 'right': 0} fouls {'left': 0, 'right': 1} ['unidentified_joint_limit_assistance:a2_J5', 'actual_confirmed_joint_limit_exceeded:a2']
+A2 m1 seed 1 u1110 | A2 m1 seed 1 u1110 | a2 gov=a2 seed=20261207: completed_30s played 30.0 s score {'left': 4, 'right': 1} hits {'left': 0, 'right': 0} fouls {'left': 1, 'right': 4} 
+A2 m1 seed 1 u1110 | A2 m1 seed 1 u1110 | a2 gov=a2 seed=20261208: sword_arm_safety_cutoff played 1.564 s score {'left': 1, 'right': 0} hits {'left': 0, 'right': 0} fouls {'left': 0, 'right': 1} ['unrecognized_or_hard_native_fault']
+physics a2: MuJoCo 3.4.0, mjINT_RK4, 0.001 s, scene 0d15d6508503, live model 541c6daa4c97565c, edits to the scene file {'geom_solref': [([0.01, 1.0], 212)]} {}
+done (251 s)
+== mixed
+physics graph_a1_vs_a1: MuJoCo 3.4.0, mjINT_RK4, 0.001 s, scene 0d15d6508503, live model 541c6daa4c97565c, edits to the scene file {'geom_solref': [([0.01, 1.0], 212)]} {}
+A1 policy loaded and verified (91 s)
+environment kind=mixed graph_slot=a1 built (43 s)
+physics mixed_graph-a1: MuJoCo 3.4.0, mjINT_RK4, 0.001 s, scene 0d15d6508503, live model 541c6daa4c97565c, edits to the scene file {'geom_solref': [([0.01, 1.0], 212)]} {}
+A1 entry-25869641 | A2 m1 seed 1 u1110 | mixed gov=env seed=20261207: sword_arm_safety_cutoff played 0.467 s score {'left': 0, 'right': 0} hits {'left': 0, 'right': 0} fouls {'left': 0, 'right': 0} ['unidentified_joint_limit_assistance:a2_J3', 'actual_confirmed_joint_limit_exceeded:a2']
+A1 entry-25869641 | A2 m1 seed 1 u1110 | mixed gov=env seed=20261208: sword_arm_safety_cutoff played 4.34 s score {'left': 1, 'right': 0} hits {'left': 0, 'right': 0} fouls {'left': 0, 'right': 1} ['unidentified_joint_limit_assistance:a2_J3']
+A1 entry-25869641 | A2 m1 seed 1 u1110 | mixed gov=a2 seed=20261207: sword_arm_safety_cutoff played 0.467 s score {'left': 0, 'right': 0} hits {'left': 0, 'right': 0} fouls {'left': 0, 'right': 0} ['unidentified_joint_limit_assistance:a2_J3', 'actual_confirmed_joint_limit_exceeded:a2']
+A1 entry-25869641 | A2 m1 seed 1 u1110 | mixed gov=a2 seed=20261208: sword_arm_safety_cutoff played 21.123 s score {'left': 3, 'right': 0} hits {'left': 0, 'right': 0} fouls {'left': 0, 'right': 3} ['unidentified_joint_limit_assistance:a2_J3', 'actual_confirmed_joint_limit_exceeded:a2']
+environment kind=mixed graph_slot=a2 built (43 s)
+physics mixed_graph-a2: MuJoCo 3.4.0, mjINT_RK4, 0.001 s, scene 0d15d6508503, live model 541c6daa4c97565c, edits to the scene file {'geom_solref': [([0.01, 1.0], 212)]} {}
+A2 m1 seed 1 u1110 | A1 entry-25869641 | mixed gov=env seed=20261207: sword_arm_safety_cutoff played 0.422 s score {'left': 0, 'right': 0} hits {'left': 0, 'right': 0} fouls {'left': 0, 'right': 0} ['unidentified_joint_limit_assistance:a1_J3', 'actual_confirmed_joint_limit_exceeded:a1']
+A2 m1 seed 1 u1110 | A1 entry-25869641 | mixed gov=env seed=20261208: sword_arm_safety_cutoff played 11.173 s score {'left': 0, 'right': 3} hits {'left': 0, 'right': 1} fouls {'left': 2, 'right': 0} ['actual_confirmed_joint_limit_exceeded:a1']
+A2 m1 seed 1 u1110 | A1 entry-25869641 | mixed gov=a2 seed=20261207: sword_arm_safety_cutoff played 27.455000000000002 s score {'left': 0, 'right': 10} hits {'left': 0, 'right': 2} fouls {'left': 8, 'right': 0} ['unidentified_joint_limit_assistance:a1_J4', 'actual_confirmed_joint_limit_exceeded:a1']
+A2 m1 seed 1 u1110 | A1 entry-25869641 | mixed gov=a2 seed=20261208: sword_arm_safety_cutoff played 26.517 s score {'left': 0, 'right': 9} hits {'left': 0, 'right': 1} fouls {'left': 8, 'right': 0} ['unrecognized_or_hard_native_fault']
+physics mixed_graph-a1: MuJoCo 3.4.0, mjINT_RK4, 0.001 s, scene 0d15d6508503, live model 541c6daa4c97565c, edits to the scene file {'geom_solref': [([0.01, 1.0], 212)]} {}
+physics mixed_graph-a2: MuJoCo 3.4.0, mjINT_RK4, 0.001 s, scene 0d15d6508503, live model 541c6daa4c97565c, edits to the scene file {'geom_solref': [([0.01, 1.0], 212)]} {}
+done (749 s)
+== live model digests
+outputs/a2_in_a1/m1_final/s1/physics_a2_env.json:  "live_model_digest": "25bea05ed18e25510eb5ad3e30196d9c0d311ca66e11f10a419df8a7ea2ef191",
+outputs/a2_in_a1/m1_final/s1/physics_a2_env.json:  "live_model_digest": "4484f38b03613e453caef10c6bc3091bf073d45a1f57837c79606b9a996e8453",
+outputs/a2_in_a1/m1_final/s1/physics_a2_env.json:  "live_model_digest": "541c6daa4c97565ca8765d0044ba41e19cb4f3a1b97ecd3f9cb91b3862dbea0c",
+outputs/a2_in_a1/m1_final/s1/a2a2/physics_a2.json: "live_model_digest": "541c6daa4c97565ca8765d0044ba41e19cb4f3a1b97ecd3f9cb91b3862dbea0c",
+outputs/a2_in_a1/m1_final/s1/mixed/physics_graph_a1_vs_a1.json: "live_model_digest": "541c6daa4c97565ca8765d0044ba41e19cb4f3a1b97ecd3f9cb91b3862dbea0c",
+outputs/a2_in_a1/m1_final/s1/mixed/physics_mixed_graph-a1.json: "live_model_digest": "541c6daa4c97565ca8765d0044ba41e19cb4f3a1b97ecd3f9cb91b3862dbea0c",
+outputs/a2_in_a1/m1_final/s1/mixed/physics_mixed_graph-a2.json: "live_model_digest": "541c6daa4c97565ca8765d0044ba41e19cb4f3a1b97ecd3f9cb91b3862dbea0c",
+done 09:50:52
