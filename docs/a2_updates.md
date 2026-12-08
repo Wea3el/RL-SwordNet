@@ -7,6 +7,38 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-07, 19:10: cumulative-score 30 s match mode for A2 (A1's eight-point list)
+
+The A1 side sent a list of eight points describing its current 30 s training setup and what A2 has to match: cumulative score with play continuing after a hit, a 2 mm / 20 ms re-arm rule, reward = own new points minus the opponent's, an 89-value observation, safety stops that are cut and bootstrapped instead of scored, and a frozen side-swapped test with a hand-over bundle. [a2_match30_alignment.md](a2_match30_alignment.md) goes through the list point by point. The A1 code for it is not on GitHub yet, so the A2 side follows the wording of the list; rule version `a2_match30_v1_candidate`.
+
+What was added (all opt-in; the first-touch game and every earlier result are unchanged):
+
+- **Match mode in the environment** (`A2Config(match=True)` in [`sim/a2_env.py`](../sim/a2_env.py)): score accumulates for 30 s, a hit or an attributed foul is one point, a blade scores again only after 20 ms more than 2 mm outside every active region, a sustained foul is settled once. Stops are reported as `safety_stop` or `invalid` and give no point, foul or draw.
+- **Observation**: 91 policy inputs = the 83, A2's two task flags, and six match values (both scores, both can-score flags, both re-arm progress values). The public 89 are `obs[PUBLIC_OBS]`. Older 85- and 83-input policies run unchanged.
+- **Contact switch**: `--contact shared | c2 | a1c | timeconst,dampratio`; `a1c` is the (0.01, 1) the A1 side reported.
+- **Trainer stage `match`** in [`sim/a2_train.py`](../sim/a2_train.py): the list's reward, no shaping, no end bonus; a stopped bout is cut and bootstrapped. A run started from an 85-input policy is widened to 91 inputs and starts as the same function.
+- **Tools**: frozen side-swapped match [`sim/a2_match.py`](../sim/a2_match.py), labelled video [`tools/a2_match_video.py`](../tools/a2_match_video.py), hand-over bundle [`tools/a2_export_policy.py`](../tools/a2_export_policy.py) (weights, normalisation, observation definition, action scaling, code version, and a numpy-only runner), launch script [`tools/a2_launch_m1.sh`](../tools/a2_launch_m1.sh).
+- **Tests**: `tests/test_a2_match.py`; 17 tests pass together with `tests/test_a2_env.py` (job 25950325).
+
+Frozen match of the v6b finals in this format (seed 0, seed 2, static guard; 8 bouts per pairing, sampled actions):
+
+| Contact (solref) | seed 0 vs seed 2 | seed 0 vs static | seed 2 vs static |
+|---|---|---|---|
+| C2 (0.003, 1) | 0 of 8 reached 30 s; stopped after 4.3 s on average (joint-limit force on joint 5); hits 7 : 6 | 0 of 8; 1.3 s; hits 8 : 0 | 0 of 8; 0.9 s; hits 8 : 0 |
+| A1's (0.01, 1) | 0 of 8; all stopped at 0.42 s by blade penetration at the first clash; no hits | 0 of 8; 1.3 s; hits 8 : 0 | 0 of 8; 0.9 s; hits 8 : 0 |
+| Shared (0.02, 1) | 0 of 8; all stopped at 0.42 s by blade penetration; no hits | 0 of 8; 1.3 s; hits 8 : 0 | 0 of 8; 0.9 s; hits 8 : 0 |
+
+What this shows:
+
+- **No bout of today's policies reaches 30 s in this format** (0 of 72). After a hit they keep pushing, foul on the opponent's arm and press joint 5 into its limit, which is a safety stop. This agrees with the 19:00 entry below: these policies only know "the first touch ends the bout". A policy for the new format has to be trained; none exists yet.
+- **A 30 s bout is physically playable.** A scripted check that makes seed 0 pull its blade back along its own attack path and re-enter scored 51 points in a full 30 s bout against the static guard (one about every 0.5 s). The same number says the re-arm rule allows about two points per second against a defender that does not move.
+- **(0.01, 1) is not stiff enough for A2 against A2**: the first blade clash stops the bout, as under the shared value. C2 survives the clash.
+- **The list's stop handling puts no cost on a safety stop**: a policy that scores and then runs into a stop keeps its points. `--void-reward` can add a training-only cost; that departs from the list, so it is off by default and a team decision.
+
+Not started: the m1 training (`bash tools/a2_launch_m1.sh CONTACT`, 3 seeds from the v6c end states). It waits for the contact setting and the stop-handling decision, and v6c holds the CPUs until about 22:00.
+
+Files: [`results/a2_matchmode/`](../results/a2_matchmode/) (the three match reports, the two repeat-hit probes, the smoke-training log), [`media/a2_matchmode/match_v6b_c2_bout0.mp4`](../media/a2_matchmode/match_v6b_c2_bout0.mp4) (a labelled bout: seed 0 against seed 2 under C2, stopped at 4.4 s with the score 1 : 0).
+
 ## 2026-12-07, 19:00: A2 against A2 in the 30 s match: bouts end with the first attack
 
 Question from the A1 side: in the 30 s match, do two policies actually fence (attack, parry, attack again), or is the bout over after one attack? Measured here in the match A2 was trained on, the one from [scoring_spec_v3_proposal_zh.md](scoring_spec_v3_proposal_zh.md): free target (the whole three-sphere union), 30 s clock, first valid touch or foul ends the bout, timeout 0/0. A bout can therefore only last long if every attack before the end is stopped. The A1 side's 30 s match keeps scoring after a touch (cumulative score); aligning A2 with that format is a separate piece of work, and no A2 policy has been trained to play on after a hit yet.

@@ -1,0 +1,2968 @@
+{
+ "match_rule_version": "a2_match30_v1_candidate",
+ "physics": "contact_candidate_bladeguard_solref_0.003_1",
+ "contact": "c2",
+ "geometry": {
+  "regions": [
+   "left",
+   "right",
+   "upper"
+  ],
+  "region_radius": 0.1,
+  "base_distance_m": 1.75,
+  "region_centers": {
+   "a1": [
+    [
+     1.43,
+     -0.2,
+     0.93
+    ],
+    [
+     1.43,
+     0.2,
+     0.93
+    ],
+    [
+     1.43,
+     -0.0,
+     1.22
+    ]
+   ],
+   "a2": [
+    [
+     0.32,
+     0.2,
+     0.93
+    ],
+    [
+     0.32,
+     -0.2,
+     0.93
+    ],
+    [
+     0.32,
+     0.0,
+     1.22
+    ]
+   ]
+  }
+ },
+ "bout_s": 30.0,
+ "actions": "sampled",
+ "first_seed": 12345,
+ "weights": "frozen: loaded once, no optimiser and no normalisation update",
+ "policies": {
+  "A2 v6b seed 0": {
+   "checkpoint": "checkpoints/a2_v6b/a2_v6b_s0_u01800.pt",
+   "sha256": "133c021d82020bcfbabf7d24a3634dde58f0a6c506414b6997a914197e91c51f",
+   "policy_inputs": 85,
+   "reads_match_state": false,
+   "update": 1800
+  },
+  "A2 v6b seed 2": {
+   "checkpoint": "checkpoints/a2_v6b/a2_v6b_s2_u01770.pt",
+   "sha256": "268e8bcbaaaa90d6ce7751c922cb7dc31434b82a90a30da7434b24c79256f89b",
+   "policy_inputs": 85,
+   "reads_match_state": false,
+   "update": 1770
+  }
+ },
+ "summary": {
+  "A2 v6b seed 0 vs A2 v6b seed 2": {
+   "order": [
+    "A2 v6b seed 0",
+    "A2 v6b seed 2"
+   ],
+   "both_sides": {
+    "bouts": 8,
+    "completed": 0,
+    "A2 v6b seed 0_wins": 0,
+    "draws": 0,
+    "A2 v6b seed 2_wins": 0,
+    "safety_stops": 8,
+    "numerical_or_evidence_faults": 0,
+    "stop_reasons": {
+     "unidentified_joint_limit_assistance": 8
+    },
+    "played_s_mean": 4.3365,
+    "points": [
+     45,
+     6
+    ],
+    "points_per_30s": [
+     38.913870632998965,
+     5.188516084399861
+    ],
+    "hits": [
+     7,
+     6
+    ],
+    "attributed_fouls": [
+     0,
+     38
+    ],
+    "unattributed_fouls": 22
+   },
+   "A2 v6b seed 0_left": {
+    "bouts": 4,
+    "completed": 0,
+    "A2 v6b seed 0_wins": 0,
+    "draws": 0,
+    "A2 v6b seed 2_wins": 0,
+    "safety_stops": 4,
+    "numerical_or_evidence_faults": 0,
+    "stop_reasons": {
+     "unidentified_joint_limit_assistance": 4
+    },
+    "played_s_mean": 2.15075,
+    "points": [
+     3,
+     2
+    ],
+    "points_per_30s": [
+     10.461466930140649,
+     6.974311286760432
+    ],
+    "hits": [
+     3,
+     2
+    ],
+    "attributed_fouls": [
+     0,
+     0
+    ],
+    "unattributed_fouls": 7
+   },
+   "A2 v6b seed 0_right": {
+    "bouts": 4,
+    "completed": 0,
+    "A2 v6b seed 0_wins": 0,
+    "draws": 0,
+    "A2 v6b seed 2_wins": 0,
+    "safety_stops": 4,
+    "numerical_or_evidence_faults": 0,
+    "stop_reasons": {
+     "unidentified_joint_limit_assistance": 4
+    },
+    "played_s_mean": 6.52225,
+    "points": [
+     42,
+     4
+    ],
+    "points_per_30s": [
+     48.296216796350954,
+     4.599639694890567
+    ],
+    "hits": [
+     4,
+     4
+    ],
+    "attributed_fouls": [
+     0,
+     38
+    ],
+    "unattributed_fouls": 15
+   }
+  },
+  "A2 v6b seed 0 vs static": {
+   "order": [
+    "A2 v6b seed 0",
+    "static"
+   ],
+   "both_sides": {
+    "bouts": 8,
+    "completed": 0,
+    "A2 v6b seed 0_wins": 0,
+    "draws": 0,
+    "static_wins": 0,
+    "safety_stops": 8,
+    "numerical_or_evidence_faults": 0,
+    "stop_reasons": {
+     "unidentified_joint_limit_assistance": 8
+    },
+    "played_s_mean": 1.2905,
+    "points": [
+     8,
+     8
+    ],
+    "points_per_30s": [
+     23.24680356450988,
+     23.24680356450988
+    ],
+    "hits": [
+     8,
+     0
+    ],
+    "attributed_fouls": [
+     8,
+     0
+    ],
+    "unattributed_fouls": 0
+   },
+   "A2 v6b seed 0_left": {
+    "bouts": 4,
+    "completed": 0,
+    "A2 v6b seed 0_wins": 0,
+    "draws": 0,
+    "static_wins": 0,
+    "safety_stops": 4,
+    "numerical_or_evidence_faults": 0,
+    "stop_reasons": {
+     "unidentified_joint_limit_assistance": 4
+    },
+    "played_s_mean": 1.26725,
+    "points": [
+     4,
+     4
+    ],
+    "points_per_30s": [
+     23.673308344841193,
+     23.673308344841193
+    ],
+    "hits": [
+     4,
+     0
+    ],
+    "attributed_fouls": [
+     4,
+     0
+    ],
+    "unattributed_fouls": 0
+   },
+   "A2 v6b seed 0_right": {
+    "bouts": 4,
+    "completed": 0,
+    "A2 v6b seed 0_wins": 0,
+    "draws": 0,
+    "static_wins": 0,
+    "safety_stops": 4,
+    "numerical_or_evidence_faults": 0,
+    "stop_reasons": {
+     "unidentified_joint_limit_assistance": 4
+    },
+    "played_s_mean": 1.31375,
+    "points": [
+     4,
+     4
+    ],
+    "points_per_30s": [
+     22.835394862036157,
+     22.835394862036157
+    ],
+    "hits": [
+     4,
+     0
+    ],
+    "attributed_fouls": [
+     4,
+     0
+    ],
+    "unattributed_fouls": 0
+   }
+  },
+  "A2 v6b seed 2 vs static": {
+   "order": [
+    "A2 v6b seed 2",
+    "static"
+   ],
+   "both_sides": {
+    "bouts": 8,
+    "completed": 0,
+    "A2 v6b seed 2_wins": 0,
+    "draws": 0,
+    "static_wins": 0,
+    "safety_stops": 8,
+    "numerical_or_evidence_faults": 0,
+    "stop_reasons": {
+     "unidentified_joint_limit_assistance": 8
+    },
+    "played_s_mean": 0.893875,
+    "points": [
+     8,
+     9
+    ],
+    "points_per_30s": [
+     33.56173961683681,
+     37.75695706894141
+    ],
+    "hits": [
+     8,
+     0
+    ],
+    "attributed_fouls": [
+     9,
+     0
+    ],
+    "unattributed_fouls": 0
+   },
+   "A2 v6b seed 2_left": {
+    "bouts": 4,
+    "completed": 0,
+    "A2 v6b seed 2_wins": 0,
+    "draws": 0,
+    "static_wins": 0,
+    "safety_stops": 4,
+    "numerical_or_evidence_faults": 0,
+    "stop_reasons": {
+     "unidentified_joint_limit_assistance": 4
+    },
+    "played_s_mean": 0.9027499999999999,
+    "points": [
+     4,
+     4
+    ],
+    "points_per_30s": [
+     33.231791747438386,
+     33.231791747438386
+    ],
+    "hits": [
+     4,
+     0
+    ],
+    "attributed_fouls": [
+     4,
+     0
+    ],
+    "unattributed_fouls": 0
+   },
+   "A2 v6b seed 2_right": {
+    "bouts": 4,
+    "completed": 0,
+    "A2 v6b seed 2_wins": 0,
+    "draws": 0,
+    "static_wins": 0,
+    "safety_stops": 4,
+    "numerical_or_evidence_faults": 0,
+    "stop_reasons": {
+     "unidentified_joint_limit_assistance": 4
+    },
+    "played_s_mean": 0.885,
+    "points": [
+     4,
+     5
+    ],
+    "points_per_30s": [
+     33.898305084745765,
+     42.3728813559322
+    ],
+    "hits": [
+     4,
+     0
+    ],
+    "attributed_fouls": [
+     5,
+     0
+    ],
+    "unattributed_fouls": 0
+   }
+  }
+ },
+ "bouts": [
+  {
+   "left": "A2 v6b seed 0",
+   "right": "A2 v6b seed 2",
+   "seed": 12345,
+   "status": "safety_stop",
+   "fault": [
+    "unidentified_joint_limit_assistance:a1_J5"
+   ],
+   "played_s": 2.383,
+   "bout_s": 30.0,
+   "score": {
+    "left": 1,
+    "right": 0
+   },
+   "winner": null,
+   "hits": {
+    "left": 1,
+    "right": 0
+   },
+   "attributed_fouls": {
+    "left": 0,
+    "right": 0
+   },
+   "unattributed_fouls": 2,
+   "blade_contact_ms": 292,
+   "events": [
+    {
+     "tick": 1317,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 1.317
+    },
+    {
+     "tick": 1983,
+     "kind": "foul",
+     "status": "ambiguous_foul",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "left",
+      "right"
+     ],
+     "point_to": null,
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "ambiguous_foul"
+      ]
+     ],
+     "time_s": 1.983
+    },
+    {
+     "tick": 2347,
+     "kind": "foul",
+     "status": "ambiguous_foul",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "left",
+      "right"
+     ],
+     "point_to": null,
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "ambiguous_foul"
+      ]
+     ],
+     "time_s": 2.347
+    }
+   ],
+   "states": "A2 v6b seed 0_vs_A2 v6b seed 2_seed12345.states.npz"
+  },
+  {
+   "left": "A2 v6b seed 0",
+   "right": "A2 v6b seed 2",
+   "seed": 12346,
+   "status": "safety_stop",
+   "fault": [
+    "unidentified_joint_limit_assistance:a2_J5"
+   ],
+   "played_s": 1.943,
+   "bout_s": 30.0,
+   "score": {
+    "left": 1,
+    "right": 1
+   },
+   "winner": null,
+   "hits": {
+    "left": 1,
+    "right": 1
+   },
+   "attributed_fouls": {
+    "left": 0,
+    "right": 0
+   },
+   "unattributed_fouls": 1,
+   "blade_contact_ms": 398,
+   "events": [
+    {
+     "tick": 1369,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 1.369
+    },
+    {
+     "tick": 1563,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 1.563
+    },
+    {
+     "tick": 1897,
+     "kind": "foul",
+     "status": "ambiguous_foul",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "left",
+      "right"
+     ],
+     "point_to": null,
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "ambiguous_foul"
+      ]
+     ],
+     "time_s": 1.897
+    }
+   ],
+   "states": "A2 v6b seed 0_vs_A2 v6b seed 2_seed12346.states.npz"
+  },
+  {
+   "left": "A2 v6b seed 0",
+   "right": "A2 v6b seed 2",
+   "seed": 12347,
+   "status": "safety_stop",
+   "fault": [
+    "unidentified_joint_limit_assistance:a1_J5"
+   ],
+   "played_s": 2.284,
+   "bout_s": 30.0,
+   "score": {
+    "left": 1,
+    "right": 1
+   },
+   "winner": null,
+   "hits": {
+    "left": 1,
+    "right": 1
+   },
+   "attributed_fouls": {
+    "left": 0,
+    "right": 0
+   },
+   "unattributed_fouls": 2,
+   "blade_contact_ms": 400,
+   "events": [
+    {
+     "tick": 1406,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 1.406
+    },
+    {
+     "tick": 1457,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 1.457
+    },
+    {
+     "tick": 1744,
+     "kind": "foul",
+     "status": "ambiguous_foul",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "left",
+      "right"
+     ],
+     "point_to": null,
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "ambiguous_foul"
+      ]
+     ],
+     "time_s": 1.744
+    },
+    {
+     "tick": 2080,
+     "kind": "foul",
+     "status": "ambiguous_foul",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "left",
+      "right"
+     ],
+     "point_to": null,
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "ambiguous_foul"
+      ]
+     ],
+     "time_s": 2.08
+    }
+   ],
+   "states": "A2 v6b seed 0_vs_A2 v6b seed 2_seed12347.states.npz"
+  },
+  {
+   "left": "A2 v6b seed 0",
+   "right": "A2 v6b seed 2",
+   "seed": 12348,
+   "status": "safety_stop",
+   "fault": [
+    "unidentified_joint_limit_assistance:a2_J5"
+   ],
+   "played_s": 1.993,
+   "bout_s": 30.0,
+   "score": {
+    "left": 0,
+    "right": 0
+   },
+   "winner": null,
+   "hits": {
+    "left": 0,
+    "right": 0
+   },
+   "attributed_fouls": {
+    "left": 0,
+    "right": 0
+   },
+   "unattributed_fouls": 2,
+   "blade_contact_ms": 425,
+   "events": [
+    {
+     "tick": 1735,
+     "kind": "foul",
+     "status": "ambiguous_foul",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "left",
+      "right"
+     ],
+     "point_to": null,
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "ambiguous_foul"
+      ]
+     ],
+     "time_s": 1.735
+    },
+    {
+     "tick": 1932,
+     "kind": "foul",
+     "status": "ambiguous_foul",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "left",
+      "right"
+     ],
+     "point_to": null,
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "ambiguous_foul"
+      ]
+     ],
+     "time_s": 1.932
+    }
+   ],
+   "states": "A2 v6b seed 0_vs_A2 v6b seed 2_seed12348.states.npz"
+  },
+  {
+   "left": "A2 v6b seed 0",
+   "right": "static",
+   "seed": 12345,
+   "status": "safety_stop",
+   "fault": [
+    "unidentified_joint_limit_assistance:a1_J5"
+   ],
+   "played_s": 1.226,
+   "bout_s": 30.0,
+   "score": {
+    "left": 1,
+    "right": 1
+   },
+   "winner": null,
+   "hits": {
+    "left": 1,
+    "right": 0
+   },
+   "attributed_fouls": {
+    "left": 1,
+    "right": 0
+   },
+   "unattributed_fouls": 0,
+   "blade_contact_ms": 0,
+   "events": [
+    {
+     "tick": 906,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 0.906
+    },
+    {
+     "tick": 1187,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 1.187
+    }
+   ],
+   "states": "A2 v6b seed 0_vs_static_seed12345.states.npz"
+  },
+  {
+   "left": "A2 v6b seed 0",
+   "right": "static",
+   "seed": 12346,
+   "status": "safety_stop",
+   "fault": [
+    "unidentified_joint_limit_assistance:a1_J5"
+   ],
+   "played_s": 1.29,
+   "bout_s": 30.0,
+   "score": {
+    "left": 1,
+    "right": 1
+   },
+   "winner": null,
+   "hits": {
+    "left": 1,
+    "right": 0
+   },
+   "attributed_fouls": {
+    "left": 1,
+    "right": 0
+   },
+   "unattributed_fouls": 0,
+   "blade_contact_ms": 0,
+   "events": [
+    {
+     "tick": 1007,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 1.007
+    },
+    {
+     "tick": 1242,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 1.242
+    }
+   ],
+   "states": "A2 v6b seed 0_vs_static_seed12346.states.npz"
+  },
+  {
+   "left": "A2 v6b seed 0",
+   "right": "static",
+   "seed": 12347,
+   "status": "safety_stop",
+   "fault": [
+    "unidentified_joint_limit_assistance:a1_J5"
+   ],
+   "played_s": 1.288,
+   "bout_s": 30.0,
+   "score": {
+    "left": 1,
+    "right": 1
+   },
+   "winner": null,
+   "hits": {
+    "left": 1,
+    "right": 0
+   },
+   "attributed_fouls": {
+    "left": 1,
+    "right": 0
+   },
+   "unattributed_fouls": 0,
+   "blade_contact_ms": 0,
+   "events": [
+    {
+     "tick": 974,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 0.974
+    },
+    {
+     "tick": 1237,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 1.237
+    }
+   ],
+   "states": "A2 v6b seed 0_vs_static_seed12347.states.npz"
+  },
+  {
+   "left": "A2 v6b seed 0",
+   "right": "static",
+   "seed": 12348,
+   "status": "safety_stop",
+   "fault": [
+    "unidentified_joint_limit_assistance:a1_J5"
+   ],
+   "played_s": 1.265,
+   "bout_s": 30.0,
+   "score": {
+    "left": 1,
+    "right": 1
+   },
+   "winner": null,
+   "hits": {
+    "left": 1,
+    "right": 0
+   },
+   "attributed_fouls": {
+    "left": 1,
+    "right": 0
+   },
+   "unattributed_fouls": 0,
+   "blade_contact_ms": 0,
+   "events": [
+    {
+     "tick": 987,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 0.987
+    },
+    {
+     "tick": 1247,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 1.247
+    }
+   ],
+   "states": "A2 v6b seed 0_vs_static_seed12348.states.npz"
+  },
+  {
+   "left": "A2 v6b seed 2",
+   "right": "A2 v6b seed 0",
+   "seed": 12345,
+   "status": "safety_stop",
+   "fault": [
+    "unidentified_joint_limit_assistance:a1_J5"
+   ],
+   "played_s": 20.432,
+   "bout_s": 30.0,
+   "score": {
+    "left": 1,
+    "right": 41
+   },
+   "winner": null,
+   "hits": {
+    "left": 1,
+    "right": 3
+   },
+   "attributed_fouls": {
+    "left": 38,
+    "right": 0
+   },
+   "unattributed_fouls": 10,
+   "blade_contact_ms": 150,
+   "events": [
+    {
+     "tick": 1127,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 1.127
+    },
+    {
+     "tick": 1465,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 1.465
+    },
+    {
+     "tick": 1953,
+     "kind": "foul",
+     "status": "ambiguous_foul",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "left",
+      "right"
+     ],
+     "point_to": null,
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "ambiguous_foul"
+      ]
+     ],
+     "time_s": 1.953
+    },
+    {
+     "tick": 2250,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "right"
+     ],
+     "time_s": 2.25
+    },
+    {
+     "tick": 2571,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "right"
+     ],
+     "time_s": 2.571
+    },
+    {
+     "tick": 9035,
+     "kind": "foul",
+     "status": "ambiguous_foul",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "left",
+      "right"
+     ],
+     "point_to": null,
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "ambiguous_foul"
+      ]
+     ],
+     "time_s": 9.035
+    },
+    {
+     "tick": 9193,
+     "kind": "foul",
+     "status": "ambiguous_foul",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "left",
+      "right"
+     ],
+     "point_to": null,
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "ambiguous_foul"
+      ]
+     ],
+     "time_s": 9.193
+    },
+    {
+     "tick": 9315,
+     "kind": "foul",
+     "status": "ambiguous_foul",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "left",
+      "right"
+     ],
+     "point_to": null,
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "ambiguous_foul"
+      ]
+     ],
+     "time_s": 9.315
+    },
+    {
+     "tick": 9356,
+     "kind": "foul",
+     "status": "ambiguous_foul",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "left",
+      "right"
+     ],
+     "point_to": null,
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "ambiguous_foul"
+      ]
+     ],
+     "time_s": 9.356
+    },
+    {
+     "tick": 9457,
+     "kind": "foul",
+     "status": "ambiguous_foul",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "left",
+      "right"
+     ],
+     "point_to": null,
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "ambiguous_foul"
+      ]
+     ],
+     "time_s": 9.457
+    },
+    {
+     "tick": 9499,
+     "kind": "foul",
+     "status": "ambiguous_foul",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "left",
+      "right"
+     ],
+     "point_to": null,
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "ambiguous_foul"
+      ]
+     ],
+     "time_s": 9.499
+    },
+    {
+     "tick": 9549,
+     "kind": "foul",
+     "status": "ambiguous_foul",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "left",
+      "right"
+     ],
+     "point_to": null,
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "ambiguous_foul"
+      ]
+     ],
+     "time_s": 9.549
+    },
+    {
+     "tick": 9675,
+     "kind": "foul",
+     "status": "ambiguous_foul",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "left",
+      "right"
+     ],
+     "point_to": null,
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "ambiguous_foul"
+      ]
+     ],
+     "time_s": 9.675
+    },
+    {
+     "tick": 9813,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 9.813
+    },
+    {
+     "tick": 9861,
+     "kind": "foul",
+     "status": "ambiguous_foul",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "left",
+      "right"
+     ],
+     "point_to": null,
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "ambiguous_foul"
+      ]
+     ],
+     "time_s": 9.861
+    },
+    {
+     "tick": 10461,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 10.461
+    },
+    {
+     "tick": 10555,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 10.555
+    },
+    {
+     "tick": 11222,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 11.222
+    },
+    {
+     "tick": 13116,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 13.116
+    },
+    {
+     "tick": 13341,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 13.341
+    },
+    {
+     "tick": 13476,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 13.476
+    },
+    {
+     "tick": 13599,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 13.599
+    },
+    {
+     "tick": 13816,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 13.816
+    },
+    {
+     "tick": 14181,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 14.181
+    },
+    {
+     "tick": 14234,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 14.234
+    },
+    {
+     "tick": 14412,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 14.412
+    },
+    {
+     "tick": 14513,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 14.513
+    },
+    {
+     "tick": 14946,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 14.946
+    },
+    {
+     "tick": 15033,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 15.033
+    },
+    {
+     "tick": 15075,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 15.075
+    },
+    {
+     "tick": 15139,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 15.139
+    },
+    {
+     "tick": 15204,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 15.204
+    },
+    {
+     "tick": 15414,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 15.414
+    },
+    {
+     "tick": 15525,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 15.525
+    },
+    {
+     "tick": 15652,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 15.652
+    },
+    {
+     "tick": 16011,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 16.011
+    },
+    {
+     "tick": 16546,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 16.546
+    },
+    {
+     "tick": 16674,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 16.674
+    },
+    {
+     "tick": 16896,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 16.896
+    },
+    {
+     "tick": 16965,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 16.965
+    },
+    {
+     "tick": 17123,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 17.123
+    },
+    {
+     "tick": 17521,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 17.521
+    },
+    {
+     "tick": 18015,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 18.015
+    },
+    {
+     "tick": 18192,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 18.192
+    },
+    {
+     "tick": 18323,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 18.323
+    },
+    {
+     "tick": 18492,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 18.492
+    },
+    {
+     "tick": 18814,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 18.814
+    },
+    {
+     "tick": 18917,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 18.917
+    },
+    {
+     "tick": 19043,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 19.043
+    },
+    {
+     "tick": 19775,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 19.775
+    },
+    {
+     "tick": 20250,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 20.25
+    },
+    {
+     "tick": 20319,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "fl"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_floor_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 20.319
+    }
+   ],
+   "states": "A2 v6b seed 2_vs_A2 v6b seed 0_seed12345.states.npz"
+  },
+  {
+   "left": "A2 v6b seed 2",
+   "right": "A2 v6b seed 0",
+   "seed": 12346,
+   "status": "safety_stop",
+   "fault": [
+    "unidentified_joint_limit_assistance:a1_J5"
+   ],
+   "played_s": 1.78,
+   "bout_s": 30.0,
+   "score": {
+    "left": 1,
+    "right": 0
+   },
+   "winner": null,
+   "hits": {
+    "left": 1,
+    "right": 0
+   },
+   "attributed_fouls": {
+    "left": 0,
+    "right": 0
+   },
+   "unattributed_fouls": 1,
+   "blade_contact_ms": 233,
+   "events": [
+    {
+     "tick": 1407,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 1.407
+    },
+    {
+     "tick": 1727,
+     "kind": "foul",
+     "status": "ambiguous_foul",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "left",
+      "right"
+     ],
+     "point_to": null,
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "ambiguous_foul"
+      ]
+     ],
+     "time_s": 1.727
+    }
+   ],
+   "states": "A2 v6b seed 2_vs_A2 v6b seed 0_seed12346.states.npz"
+  },
+  {
+   "left": "A2 v6b seed 2",
+   "right": "A2 v6b seed 0",
+   "seed": 12347,
+   "status": "safety_stop",
+   "fault": [
+    "unidentified_joint_limit_assistance:a2_J5"
+   ],
+   "played_s": 2.08,
+   "bout_s": 30.0,
+   "score": {
+    "left": 1,
+    "right": 1
+   },
+   "winner": null,
+   "hits": {
+    "left": 1,
+    "right": 1
+   },
+   "attributed_fouls": {
+    "left": 0,
+    "right": 0
+   },
+   "unattributed_fouls": 3,
+   "blade_contact_ms": 268,
+   "events": [
+    {
+     "tick": 1165,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 1.165
+    },
+    {
+     "tick": 1226,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 1.226
+    },
+    {
+     "tick": 1556,
+     "kind": "foul",
+     "status": "ambiguous_foul",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "left",
+      "right"
+     ],
+     "point_to": null,
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "ambiguous_foul"
+      ]
+     ],
+     "time_s": 1.556
+    },
+    {
+     "tick": 1736,
+     "kind": "foul",
+     "status": "ambiguous_foul",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "left",
+      "right"
+     ],
+     "point_to": null,
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "ambiguous_foul"
+      ]
+     ],
+     "time_s": 1.736
+    },
+    {
+     "tick": 2053,
+     "kind": "foul",
+     "status": "ambiguous_foul",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "left",
+      "right"
+     ],
+     "point_to": null,
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "ambiguous_foul"
+      ]
+     ],
+     "time_s": 2.053
+    }
+   ],
+   "states": "A2 v6b seed 2_vs_A2 v6b seed 0_seed12347.states.npz"
+  },
+  {
+   "left": "A2 v6b seed 2",
+   "right": "A2 v6b seed 0",
+   "seed": 12348,
+   "status": "safety_stop",
+   "fault": [
+    "unidentified_joint_limit_assistance:a1_J5"
+   ],
+   "played_s": 1.797,
+   "bout_s": 30.0,
+   "score": {
+    "left": 1,
+    "right": 0
+   },
+   "winner": null,
+   "hits": {
+    "left": 1,
+    "right": 0
+   },
+   "attributed_fouls": {
+    "left": 0,
+    "right": 0
+   },
+   "unattributed_fouls": 1,
+   "blade_contact_ms": 215,
+   "events": [
+    {
+     "tick": 1345,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 1.345
+    },
+    {
+     "tick": 1753,
+     "kind": "foul",
+     "status": "ambiguous_foul",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "left",
+      "right"
+     ],
+     "point_to": null,
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "ambiguous_foul"
+      ]
+     ],
+     "time_s": 1.753
+    }
+   ],
+   "states": "A2 v6b seed 2_vs_A2 v6b seed 0_seed12348.states.npz"
+  },
+  {
+   "left": "A2 v6b seed 2",
+   "right": "static",
+   "seed": 12345,
+   "status": "safety_stop",
+   "fault": [
+    "unidentified_joint_limit_assistance:a1_J5"
+   ],
+   "played_s": 0.825,
+   "bout_s": 30.0,
+   "score": {
+    "left": 1,
+    "right": 1
+   },
+   "winner": null,
+   "hits": {
+    "left": 1,
+    "right": 0
+   },
+   "attributed_fouls": {
+    "left": 1,
+    "right": 0
+   },
+   "unattributed_fouls": 0,
+   "blade_contact_ms": 0,
+   "events": [
+    {
+     "tick": 703,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 0.703
+    },
+    {
+     "tick": 754,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 0.754
+    }
+   ],
+   "states": "A2 v6b seed 2_vs_static_seed12345.states.npz"
+  },
+  {
+   "left": "A2 v6b seed 2",
+   "right": "static",
+   "seed": 12346,
+   "status": "safety_stop",
+   "fault": [
+    "unidentified_joint_limit_assistance:a1_J5"
+   ],
+   "played_s": 0.971,
+   "bout_s": 30.0,
+   "score": {
+    "left": 1,
+    "right": 1
+   },
+   "winner": null,
+   "hits": {
+    "left": 1,
+    "right": 0
+   },
+   "attributed_fouls": {
+    "left": 1,
+    "right": 0
+   },
+   "unattributed_fouls": 0,
+   "blade_contact_ms": 0,
+   "events": [
+    {
+     "tick": 728,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 0.728
+    },
+    {
+     "tick": 910,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 0.91
+    }
+   ],
+   "states": "A2 v6b seed 2_vs_static_seed12346.states.npz"
+  },
+  {
+   "left": "A2 v6b seed 2",
+   "right": "static",
+   "seed": 12347,
+   "status": "safety_stop",
+   "fault": [
+    "unidentified_joint_limit_assistance:a1_J5"
+   ],
+   "played_s": 0.871,
+   "bout_s": 30.0,
+   "score": {
+    "left": 1,
+    "right": 1
+   },
+   "winner": null,
+   "hits": {
+    "left": 1,
+    "right": 0
+   },
+   "attributed_fouls": {
+    "left": 1,
+    "right": 0
+   },
+   "unattributed_fouls": 0,
+   "blade_contact_ms": 0,
+   "events": [
+    {
+     "tick": 732,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 0.732
+    },
+    {
+     "tick": 808,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 0.808
+    }
+   ],
+   "states": "A2 v6b seed 2_vs_static_seed12347.states.npz"
+  },
+  {
+   "left": "A2 v6b seed 2",
+   "right": "static",
+   "seed": 12348,
+   "status": "safety_stop",
+   "fault": [
+    "unidentified_joint_limit_assistance:a1_J5"
+   ],
+   "played_s": 0.944,
+   "bout_s": 30.0,
+   "score": {
+    "left": 1,
+    "right": 1
+   },
+   "winner": null,
+   "hits": {
+    "left": 1,
+    "right": 0
+   },
+   "attributed_fouls": {
+    "left": 1,
+    "right": 0
+   },
+   "unattributed_fouls": 0,
+   "blade_contact_ms": 0,
+   "events": [
+    {
+     "tick": 719,
+     "kind": "hit",
+     "by": [
+      "left"
+     ],
+     "point_to": "left",
+     "regions": [
+      "left"
+     ],
+     "time_s": 0.719
+    },
+    {
+     "tick": 761,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "left"
+     ],
+     "point_to": "right",
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 0.761
+    }
+   ],
+   "states": "A2 v6b seed 2_vs_static_seed12348.states.npz"
+  },
+  {
+   "left": "static",
+   "right": "A2 v6b seed 0",
+   "seed": 12345,
+   "status": "safety_stop",
+   "fault": [
+    "unidentified_joint_limit_assistance:a2_J5"
+   ],
+   "played_s": 1.324,
+   "bout_s": 30.0,
+   "score": {
+    "left": 1,
+    "right": 1
+   },
+   "winner": null,
+   "hits": {
+    "left": 0,
+    "right": 1
+   },
+   "attributed_fouls": {
+    "left": 0,
+    "right": 1
+   },
+   "unattributed_fouls": 0,
+   "blade_contact_ms": 0,
+   "events": [
+    {
+     "tick": 1004,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 1.004
+    },
+    {
+     "tick": 1285,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "right"
+     ],
+     "point_to": "left",
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 1.285
+    }
+   ],
+   "states": "static_vs_A2 v6b seed 0_seed12345.states.npz"
+  },
+  {
+   "left": "static",
+   "right": "A2 v6b seed 0",
+   "seed": 12346,
+   "status": "safety_stop",
+   "fault": [
+    "unidentified_joint_limit_assistance:a2_J5"
+   ],
+   "played_s": 1.293,
+   "bout_s": 30.0,
+   "score": {
+    "left": 1,
+    "right": 1
+   },
+   "winner": null,
+   "hits": {
+    "left": 0,
+    "right": 1
+   },
+   "attributed_fouls": {
+    "left": 0,
+    "right": 1
+   },
+   "unattributed_fouls": 0,
+   "blade_contact_ms": 0,
+   "events": [
+    {
+     "tick": 969,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 0.969
+    },
+    {
+     "tick": 1236,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "right"
+     ],
+     "point_to": "left",
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 1.236
+    }
+   ],
+   "states": "static_vs_A2 v6b seed 0_seed12346.states.npz"
+  },
+  {
+   "left": "static",
+   "right": "A2 v6b seed 0",
+   "seed": 12347,
+   "status": "safety_stop",
+   "fault": [
+    "unidentified_joint_limit_assistance:a2_J5"
+   ],
+   "played_s": 1.388,
+   "bout_s": 30.0,
+   "score": {
+    "left": 1,
+    "right": 1
+   },
+   "winner": null,
+   "hits": {
+    "left": 0,
+    "right": 1
+   },
+   "attributed_fouls": {
+    "left": 0,
+    "right": 1
+   },
+   "unattributed_fouls": 0,
+   "blade_contact_ms": 0,
+   "events": [
+    {
+     "tick": 1045,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 1.045
+    },
+    {
+     "tick": 1341,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "right"
+     ],
+     "point_to": "left",
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 1.341
+    }
+   ],
+   "states": "static_vs_A2 v6b seed 0_seed12347.states.npz"
+  },
+  {
+   "left": "static",
+   "right": "A2 v6b seed 0",
+   "seed": 12348,
+   "status": "safety_stop",
+   "fault": [
+    "unidentified_joint_limit_assistance:a2_J5"
+   ],
+   "played_s": 1.25,
+   "bout_s": 30.0,
+   "score": {
+    "left": 1,
+    "right": 1
+   },
+   "winner": null,
+   "hits": {
+    "left": 0,
+    "right": 1
+   },
+   "attributed_fouls": {
+    "left": 0,
+    "right": 1
+   },
+   "unattributed_fouls": 0,
+   "blade_contact_ms": 0,
+   "events": [
+    {
+     "tick": 927,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 0.927
+    },
+    {
+     "tick": 1191,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "right"
+     ],
+     "point_to": "left",
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 1.191
+    }
+   ],
+   "states": "static_vs_A2 v6b seed 0_seed12348.states.npz"
+  },
+  {
+   "left": "static",
+   "right": "A2 v6b seed 2",
+   "seed": 12345,
+   "status": "safety_stop",
+   "fault": [
+    "unidentified_joint_limit_assistance:a2_J5"
+   ],
+   "played_s": 0.878,
+   "bout_s": 30.0,
+   "score": {
+    "left": 2,
+    "right": 1
+   },
+   "winner": null,
+   "hits": {
+    "left": 0,
+    "right": 1
+   },
+   "attributed_fouls": {
+    "left": 0,
+    "right": 2
+   },
+   "unattributed_fouls": 0,
+   "blade_contact_ms": 0,
+   "events": [
+    {
+     "tick": 718,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 0.718
+    },
+    {
+     "tick": 785,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "right"
+     ],
+     "point_to": "left",
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 0.785
+    },
+    {
+     "tick": 835,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "right"
+     ],
+     "point_to": "left",
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 0.835
+    }
+   ],
+   "states": "static_vs_A2 v6b seed 2_seed12345.states.npz"
+  },
+  {
+   "left": "static",
+   "right": "A2 v6b seed 2",
+   "seed": 12346,
+   "status": "safety_stop",
+   "fault": [
+    "unidentified_joint_limit_assistance:a2_J5"
+   ],
+   "played_s": 0.925,
+   "bout_s": 30.0,
+   "score": {
+    "left": 1,
+    "right": 1
+   },
+   "winner": null,
+   "hits": {
+    "left": 0,
+    "right": 1
+   },
+   "attributed_fouls": {
+    "left": 0,
+    "right": 1
+   },
+   "unattributed_fouls": 0,
+   "blade_contact_ms": 0,
+   "events": [
+    {
+     "tick": 695,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 0.695
+    },
+    {
+     "tick": 748,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "right"
+     ],
+     "point_to": "left",
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 0.748
+    }
+   ],
+   "states": "static_vs_A2 v6b seed 2_seed12346.states.npz"
+  },
+  {
+   "left": "static",
+   "right": "A2 v6b seed 2",
+   "seed": 12347,
+   "status": "safety_stop",
+   "fault": [
+    "unidentified_joint_limit_assistance:a2_J5"
+   ],
+   "played_s": 0.817,
+   "bout_s": 30.0,
+   "score": {
+    "left": 1,
+    "right": 1
+   },
+   "winner": null,
+   "hits": {
+    "left": 0,
+    "right": 1
+   },
+   "attributed_fouls": {
+    "left": 0,
+    "right": 1
+   },
+   "unattributed_fouls": 0,
+   "blade_contact_ms": 0,
+   "events": [
+    {
+     "tick": 709,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 0.709
+    },
+    {
+     "tick": 780,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "right"
+     ],
+     "point_to": "left",
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 0.78
+    }
+   ],
+   "states": "static_vs_A2 v6b seed 2_seed12347.states.npz"
+  },
+  {
+   "left": "static",
+   "right": "A2 v6b seed 2",
+   "seed": 12348,
+   "status": "safety_stop",
+   "fault": [
+    "unidentified_joint_limit_assistance:a2_J5"
+   ],
+   "played_s": 0.92,
+   "bout_s": 30.0,
+   "score": {
+    "left": 1,
+    "right": 1
+   },
+   "winner": null,
+   "hits": {
+    "left": 0,
+    "right": 1
+   },
+   "attributed_fouls": {
+    "left": 0,
+    "right": 1
+   },
+   "unattributed_fouls": 0,
+   "blade_contact_ms": 0,
+   "events": [
+    {
+     "tick": 721,
+     "kind": "hit",
+     "by": [
+      "right"
+     ],
+     "point_to": "right",
+     "regions": [
+      "left"
+     ],
+     "time_s": 0.721
+    },
+    {
+     "tick": 884,
+     "kind": "foul",
+     "status": "foul_win",
+     "parties": [
+      "a1",
+      "a2"
+     ],
+     "by": [
+      "right"
+     ],
+     "point_to": "left",
+     "contacts": [
+      [
+       "illegal_cross_robot_nonblade_contact",
+       "single_foul"
+      ]
+     ],
+     "time_s": 0.884
+    }
+   ],
+   "states": "static_vs_A2 v6b seed 2_seed12348.states.npz"
+  }
+ ]
+}

@@ -48,16 +48,54 @@ OTHER = {'a1': 'a2', 'a2': 'a1'}
 # Observer frame: a2's base is a1's mirrored by the rigid 180-degree yaw.
 MIRROR = np.array([-1., -1., 1.])
 GAMMA_PER_S = 1/120.
-# 83 values (v1-v3) + 2 public task-mode flags: [own hits count, opponent hits count].
-# Old 83-input policies read obs[:83]; the flags are 1/1 in every ordinary game.
-OBS_DIM = 85
+# Policy-input layout (``observation_layout`` lists every entry):
+#   [0:83]  physical observation + own control state (v1-v3 policies read obs[:83])
+#   [83:85] task-mode flags [own hits count, opponent hits count]; 1/1 in every ordinary
+#           game and in a match (v4-v6 policies read obs[:85])
+#   [85:91] public match state: own score, opponent score, own can-score, opponent
+#           can-score, own re-arm progress, opponent re-arm progress
+# The team's 89-value public observation is obs[PUBLIC_OBS] = the 83 + the 6 match entries.
+OBS_DIM = 91
+FLAG_OBS_DIM = 85
 LEGACY_OBS_DIM = 83
+PUBLIC_OBS = np.r_[0:83, 85:91]
+SCORE_OBS_SCALE = .1          # score entries are points * 0.1 (to be matched to A1's encoding)
 # Observation entries that describe the opponent: its q, qd, grip/tip states and its
 # blade clearance to the observer's regions (see ``observe``).
 OPPONENT_OBS = np.r_[14:28, 61:73, 80:83]
-# Contact candidate C2 of docs/a2_blade_contact_proposal_zh.md (blade + sword-guard
-# collision geoms, solref (0.003, 1)). A CANDIDATE, not the shared rules: opt-in only.
+# Contact candidates: solref of both sides' blade + sword-guard collision geoms. CANDIDATES,
+# not the shared rules (the scene default is (0.02, 1)); opt-in only. C2 is A2's proposal
+# (docs/a2_blade_contact_proposal_zh.md); A1C is the value the A1 side reported using on
+# 2026-12-07. One value has to be agreed before any formal A1-vs-A2 test.
 CONTACT_C2 = (.003, 1.)
+CONTACT_A1C = (.01, 1.)
+CONTACTS = {'shared': None, 'c2': CONTACT_C2, 'a1c': CONTACT_A1C}
+# 30 s match (cumulative score), as specified by the A1 side on 2026-12-07.
+MATCH_RULE_VERSION = 'a2_match30_v1_candidate'
+REARM_CLEAR_M = .002          # whole blade this far outside every active region ...
+REARM_TICKS = 20              # ... for this many 1 ms ticks before it can score again
+# Faults that stop a bout as a mechanical safety stop; every other fault is a
+# numerical/evidence fault ('invalid'). Neither is a foul, a point or a draw.
+SAFETY_FAULTS = ('excessive_proxy_penetration', 'unidentified_joint_limit_assistance',
+                 'joint_left_hypothetical_range', 'native_actuator_cap_exceeded',
+                 'governor_q_outside_physical_bounds')
+
+
+def contact_solref(name):
+    """'shared' | 'c2' | 'a1c' | 'TIMECONST,DAMPRATIO' -> None or a solref pair."""
+    if name is None or isinstance(name, tuple):
+        return name
+    if name in CONTACTS:
+        return CONTACTS[name]
+    try:
+        tc, dr = (float(x) for x in name.split(','))
+    except ValueError:
+        raise ValueError(f"contact must be one of {sorted(CONTACTS)} or 'timeconst,dampratio'") from None
+    return (tc, dr)
+
+
+def contact_label(solref):
+    return 'shared' if solref is None else 'contact_candidate_bladeguard_solref_%g_%g' % tuple(solref)
 
 
 @dataclass
@@ -74,6 +112,8 @@ class A2Config:
     # None = the shared scene unchanged. A (timeconst, dampratio) pair sets the solref of
     # both sides' blade and sword-guard collision geoms (contact candidate, see CONTACT_C2).
     blade_contact_solref: tuple | None = None
+    # True: every game is a match (cumulative score, see ``A2Duel.reset``) unless reset says otherwise.
+    match: bool = False
 
 
 def _runtime_cfg():
@@ -285,6 +325,25 @@ class GatedContactMonitor(TrainingContactMonitor):
         return {'verdicts': [], 'numerical_faults': [], 'contacts': []}
 
 
+class _SettledEpisode(dict):
+    """Match mode: a contact episode between parties whose sustained foul was already
+    settled once. The shared monitor makes any later forbidden-force tick of a contact
+    whose material points moved an evidence error (right for the FIRST settlement, where
+    it protects the attribution). A settled contact instead keeps emitting its cached
+    verdicts, which the match referee ignores while the foul is latched."""
+    def __getitem__(self, key):
+        return False if key == 'manifold_identity_lost' else super().__getitem__(key)
+
+
+def _hold_settled(monitor, latched, party_of):
+    """Wrap every contact episode between latched parties; unwrap the others."""
+    for key, episode in monitor._episodes.items():
+        held = party_of(key) in latched
+        if held != isinstance(episode, _SettledEpisode):
+            # released: a contact that outlived its settled foul has no usable first-contact evidence
+            monitor._episodes[key] = _SettledEpisode(episode) if held else dict(episode, manifold_identity_lost=True)
+
+
 def _nearest_on_segments(p, starts, ends):
     """Point nearest to p on a set of segments (starts[i], ends[i])."""
     d = ends-starts
@@ -340,8 +399,14 @@ class A2Duel:
             if len(ids) != sum(len(self.blade_ids[s])+1 for s in SLOTS):
                 raise ValueError('blade/guard collision geoms not found')
             model.geom_solref[ids] = np.asarray(config.blade_contact_solref, float)
-        self.physics_version = ('shared' if config.blade_contact_solref is None else
-                                'contact_candidate_bladeguard_solref_%g_%g' % tuple(config.blade_contact_solref))
+        self.physics_version = contact_label(config.blade_contact_solref)
+        # 1 = blade, 2 = sword guard, 0 = anything else (for the legal weapon pairs of duel_scene.classify_contact)
+        self.weapon_kind = np.zeros(model.ngeom, int)
+        for s in SLOTS:
+            self.weapon_kind[self.blade_ids[s]] = 1
+            if guard_ids[s] >= 0:
+                self.weapon_kind[guard_ids[s]] = 2
+        self.geom_owner = [(mujoco.mj_id2name(model, mujoco.mjtObj.mjOBJ_GEOM, g) or '')[:2] for g in range(model.ngeom)]
         geometry = TriangleGeometry.from_mapping(self.meta['scoring'])
         # Attacker s scores on the OTHER slot's regions.
         self.region_centers = {s: np.array([geometry.world_center(r, OTHER[s]) for r in REGIONS]) for s in SLOTS}
@@ -427,8 +492,18 @@ class A2Duel:
         remaining = 1.-self.tick/self.episode_ticks
         # Own blade to the opponent's regions, and the opponent's blade to ours.
         parts += [goal, [remaining], np.minimum(self.scorer.clearance[slot], 1.),
-                  np.minimum(self.scorer.clearance[o], 1.), [float(self.scoring[slot]), float(self.scoring[o])]]
+                  np.minimum(self.scorer.clearance[o], 1.), [float(self.scoring[slot]), float(self.scoring[o])],
+                  [self.score[slot]*SCORE_OBS_SCALE, self.score[o]*SCORE_OBS_SCALE,
+                   float(self.can_score(slot)), float(self.can_score(o)), self.rearm_progress(slot), self.rearm_progress(o)]]
         return np.concatenate(parts).astype(np.float32)
+
+    def can_score(self, slot):
+        """Would an entry of this slot's blade into an active region score now?"""
+        return self.scoring[slot] and self.armed[slot]
+
+    def rearm_progress(self, slot):
+        """1 when armed; after a scored hit, the fraction of the 20 ms clear time done."""
+        return 1. if self.armed[slot] else self.clear_ticks[slot]/REARM_TICKS
 
     def attack_clearance(self, slot):
         """Own blade clearance to the active opponent region(s), metres >= 0."""
@@ -458,15 +533,36 @@ class A2Duel:
         return float(np.linalg.norm(_nearest_on_segments(P, *blades[slot])-P))
 
     # -------------------------------------------------------------- episode
-    def reset(self, goal=None, defender=None, episode_s=None):
+    def reset(self, goal=None, defender=None, episode_s=None, match=None):
         """``defender``: defence drill (public task mode in both observations).
         Only the other slot's entries into the public ``goal`` region count; the
-        defender cannot score. Fouls, faults and timeout are unchanged."""
+        defender cannot score. Fouls, faults and timeout are unchanged.
+
+        ``match`` (default: the config's): the 30 s match of MATCH_RULE_VERSION instead
+        of first touch. The clock starts here, both robots at rest in the common guard.
+          * a valid entry scores 1 point for the attacker (both sides in the same tick:
+            1 each) and play continues, no reset; the bout ends when the time is up and
+            the higher score wins;
+          * after a scored hit the same blade scores again only once the whole blade has
+            been more than REARM_CLEAR_M outside every active region for REARM_TICKS;
+          * a foul attributed to one robot gives the other 1 point; a double or
+            ambiguous foul gives none; a sustained forbidden contact between the same
+            parties is settled once (they must not touch for REARM_TICKS before the next);
+            in a tick with a newly settled foul no hit scores (shared same-tick order);
+          * step reward = own new points - opponent's new points, nothing else;
+          * a fault stops the bout: status 'safety_stop' (SAFETY_FAULTS) or 'invalid'
+            (numerical/evidence). Neither gives points; ``info['score']`` is the score
+            up to the stop."""
         if goal is not None and goal not in REGIONS:
             raise ValueError('Goal must be None (unrestricted) or a public region name')
         if defender is not None and (defender not in SLOTS or goal is None):
             raise ValueError('A defence drill needs a defender slot and a public goal')
         self.scoring = {s: defender != s for s in SLOTS}
+        self.match = self.cfg.match if match is None else bool(match)
+        self.score = {s: 0 for s in SLOTS}
+        self.armed = {s: True for s in SLOTS}
+        self.clear_ticks = {s: REARM_TICKS for s in SLOTS}
+        self.foul_latch, self.events = {}, []
         self.episode_ticks = int(round((episode_s or self.cfg.episode_s)/.001))
         m, d = self.scene.model, self.scene.data
         mujoco.mj_resetDataKeyframe(m, d, 0)
@@ -492,7 +588,7 @@ class A2Duel:
             faults.append('initial_contact')
         if faults:
             raise TrainingEnvironmentError({'status': 'reset_error', 'faults': faults})
-        self.done = False
+        self.done, self._events_seen = False, 0
         self.weapon_contact_ticks, self.first_weapon_contact_tick = 0, None
         obs = {s: self.observe(s) for s in SLOTS}
         # Opponent entries of an opponent holding the common guard (identical for both slots).
@@ -540,8 +636,16 @@ class A2Duel:
                 if self.cfg.exact_check:
                     self._exact_compare(entries, report)
                 active = REGIONS if self.goal is None else (self.goal,)
-                hits = sorted({s for s, r in entries if r in active and self.scoring[s]})
                 info['entries'] += [(self.tick, s, r) for s, r in entries]
+                if self.match:
+                    try:
+                        gained = self._match_tick(entries, active, report['verdicts'], faults)
+                    except TrainingEnvironmentError as exc:
+                        return self._invalid(faults or [exc.details.get('status', 'evidence_error')], info)
+                    for s in SLOTS:
+                        rewards[s] += gained[s]-gained[OTHER[s]]
+                    continue
+                hits = sorted({s for s, r in entries if r in active and self.scoring[s]})
                 if report['verdicts'] or hits or faults:
                     try:
                         settlement = settle_training_tick(self.tick, contacts=report['verdicts'],
@@ -563,13 +667,95 @@ class A2Duel:
                 info.update(status='timeout', winner=None, tick=self.tick)
                 break
         self.last_action = acts
-        info['time_s'] = self.tick*.001
+        info.update(tick=self.tick, time_s=self.tick*.001)
+        if self.match:
+            self._match_info(info)
         return {s: self.observe(s) for s in SLOTS}, rewards, self.done, info
 
     def _invalid(self, faults, info):
         self.done = True
-        info.update(status='invalid', fault=faults, tick=self.tick, time_s=self.tick*.001)
+        safety = self.match and all(f.split(':')[0] in SAFETY_FAULTS for f in faults)
+        info.update(status='safety_stop' if safety else 'invalid', fault=faults, tick=self.tick, time_s=self.tick*.001)
+        if self.match:
+            self._match_info(info)
         return None, {s: 0. for s in SLOTS}, True, info
+
+    # ---------------------------------------------------------------- match
+    def _legal_pair(self, key):
+        """Blade on blade or blade on sword guard of the two robots: the neutral weapon contacts."""
+        a, b = key
+        return (self.weapon_owner[a] != self.weapon_owner[b] and self.weapon_kind[a]*self.weapon_kind[b] in (1, 2))
+
+    def _party(self, owners):
+        """The parties of a contact: ('a1', 'a2'), ('a1',) self, ('a1', 'fl') floor, ..."""
+        return tuple(sorted({o or 'fl' for o in owners}))
+
+    def _match_tick(self, entries, active, verdicts, faults):
+        """Settle one physics tick of a match. Returns the points gained per slot;
+        raises TrainingEnvironmentError on a fault (the caller stops the bout)."""
+        tick, gained = self.tick, {s: 0 for s in SLOTS}
+        fresh = {}                                   # parties -> verdicts of a foul not settled yet
+        for v in verdicts:
+            party = self._party(v['owners'])
+            if party not in self.foul_latch or party in fresh:
+                fresh.setdefault(party, []).append(v)
+            self.foul_latch[party] = tick
+        if self.foul_latch:
+            # a settled foul stays latched while its parties still touch (whatever the force) ...
+            for key in self.monitor._episodes:
+                party = self._party(self.geom_owner[g] for g in key)
+                if party in self.foul_latch and not self._legal_pair(key):
+                    self.foul_latch[party] = tick
+        # ... and is released once they have been apart for REARM_TICKS
+        for party in [p for p, last in self.foul_latch.items() if tick-last >= REARM_TICKS]:
+            del self.foul_latch[party]
+        monitors = [self.monitor]+([self._exact_monitor] if self.cfg.exact_check else [])
+        if self.foul_latch or any(isinstance(e, _SettledEpisode) for m in monitors for e in m._episodes.values()):
+            for m in monitors:
+                _hold_settled(m, self.foul_latch, lambda key: self._party(self.geom_owner[g] for g in key))
+        hits = sorted({s for s, r in entries if r in active and self.can_score(s)})
+        if faults:                                   # raises: no points from a faulty tick
+            settle_training_tick(tick, contacts=[v for vs in fresh.values() for v in vs], hit_agents=hits,
+                                 numerical_faults=faults)
+        # each sustained contact is its own foul, settled by the shared tick rule (raises on unusable evidence)
+        for party, settled in [(p, settle_training_tick(tick, contacts=vs)) for p, vs in sorted(fresh.items())]:
+            if settled['status'] == 'foul_win':
+                gained[settled['match_winner']] += 1
+            self.events.append({'tick': tick, 'kind': 'foul', 'status': settled['status'], 'parties': party,
+                                'by': settled['responsible_owners'], 'point_to': settled['match_winner'],
+                                'contacts': sorted({(v['category'], v['status']) for v in fresh[party]})})
+        if hits and not fresh:                       # shared same-tick order: a new foul precedes a hit
+            for s in hits:
+                gained[s] += 1
+                self.armed[s], self.clear_ticks[s] = False, 0
+                self.events.append({'tick': tick, 'kind': 'hit', 'by': s, 'point_to': s,
+                                    'regions': sorted({r for a, r in entries if a == s and r in active})})
+        for s in SLOTS:
+            self.score[s] += gained[s]
+        idx = [REGIONS.index(r) for r in active]
+        for s in SLOTS:
+            if not self.armed[s]:
+                clear = self.scorer.clearance[s][idx].min() > REARM_CLEAR_M
+                self.clear_ticks[s] = self.clear_ticks[s]+1 if clear else 0
+                self.armed[s] = self.clear_ticks[s] >= REARM_TICKS
+        return gained
+
+    def tally(self, slot):
+        """This slot's match so far: points and what they came from."""
+        o, ev = OTHER[slot], self.events
+        return {'score_for': self.score[slot], 'score_against': self.score[o],
+                'hits_for': sum(e['kind'] == 'hit' and e['by'] == slot for e in ev),
+                'hits_against': sum(e['kind'] == 'hit' and e['by'] == o for e in ev),
+                'own_fouls': sum(e['kind'] == 'foul' and e['point_to'] == o for e in ev),
+                'opponent_fouls': sum(e['kind'] == 'foul' and e['point_to'] == slot for e in ev),
+                'unattributed_fouls': sum(e['kind'] == 'foul' and e['point_to'] is None for e in ev)}
+
+    def _match_info(self, info):
+        info.update(match=True, score=dict(self.score), events=[e for e in self.events if e['tick'] > self._events_seen])
+        self._events_seen = self.tick
+        if self.done:
+            a, b = (self.score[s] for s in SLOTS)
+            info['winner'] = None if a == b else SLOTS[int(b > a)]
 
     # ------------------------------------------- side-by-side original rules
     def _exact_start(self):
@@ -602,11 +788,38 @@ def config_dict(cfg):
     return asdict(cfg)
 
 
-def _bench(scene_dir, episodes, seed, episode_s, noise):
+def observation_layout():
+    """Every policy-input entry: start, stop, name, definition, and where it sits in the
+    89-value public observation (obs[PUBLIC_OBS]); None = not part of it. Positions and
+    velocities are in the observer's frame: (world - own base) * (1,1,1) for slot a1 and
+    * (-1,-1,1) for slot a2, so both slots see themselves at the origin facing +x."""
+    rows = [(0, 7, 'own_q', '(q - joint mid) / joint half-range, J0..J6'),
+            (7, 14, 'own_qd', 'joint velocity / 4 rad/s'),
+            (14, 21, 'opponent_q', 'as own_q'), (21, 28, 'opponent_qd', 'as own_qd'),
+            (28, 35, 'own_reference_error', '(accepted q_ref - q) / tracking leash; A2 control state'),
+            (35, 42, 'own_last_action', 'previous action after clipping to [-1,1]; A2 control state'),
+            (42, 49, 'own_governed_axes', '1 where the governor clipped the last request; A2 control state'),
+            (49, 52, 'own_grip_pos', 'm'), (52, 55, 'own_grip_vel', '/ 5 m/s'),
+            (55, 58, 'own_tip_pos', 'm'), (58, 61, 'own_tip_vel', '/ 5 m/s'),
+            (61, 64, 'opponent_grip_pos', 'm'), (64, 67, 'opponent_grip_vel', '/ 5 m/s'),
+            (67, 70, 'opponent_tip_pos', 'm'), (70, 73, 'opponent_tip_vel', '/ 5 m/s'),
+            (73, 76, 'public_goal', 'one-hot over %s; zeros = any region scores' % (REGIONS,)),
+            (76, 77, 'remaining_time', '1 - elapsed / bout length'),
+            (77, 80, 'own_blade_clearance', 'min(distance of own whole blade to each opponent region, 1) m; <= 0 inside'),
+            (80, 83, 'opponent_blade_clearance', 'same for the opponent blade and own regions'),
+            (83, 85, 'task_flags', '[own hits count, opponent hits count]; 1,1 except in A2 defence drills'),
+            (85, 87, 'score', '[own, opponent] points * %g' % SCORE_OBS_SCALE),
+            (87, 89, 'can_score', '[own, opponent] 1 if an entry would score now, 0 while re-arming'),
+            (89, 91, 'rearm_progress', '[own, opponent] 1 when armed, else fraction of the %d ms clear time done' % REARM_TICKS)]
+    public = {int(i): k for k, i in enumerate(PUBLIC_OBS)}
+    return [{'start': a, 'stop': b, 'name': n, 'definition': d, 'public_start': public.get(a)} for a, b, n, d in rows]
+
+
+def _bench(scene_dir, episodes, seed, episode_s, noise, match=False, contact=None):
     """Random smooth-velocity episodes: outcome/fault rates and speed."""
     import time
     from collections import Counter
-    env = A2Duel(scene_dir, A2Config(episode_s=episode_s))
+    env = A2Duel(scene_dir, A2Config(episode_s=episode_s, match=match, blade_contact_solref=contact_solref(contact)))
     rng, counts, ticks, start = np.random.default_rng(seed), Counter(), 0, time.time()
     for episode in range(episodes):
         env.reset()
@@ -614,7 +827,9 @@ def _bench(scene_dir, episodes, seed, episode_s, noise):
         while not done:
             a = np.clip(.9*a+.45*noise*rng.normal(size=(2, 7)), -1, 1)
             _, _, done, info = env.step({'a1': a[0], 'a2': a[1]})
-        counts[info['status'] if info['status'] != 'invalid' else 'invalid:'+info['fault'][0]] += 1
+        counts[info['status'] if 'fault' not in info else info['status']+':'+info['fault'][0]] += 1
+        for e in env.events:
+            counts['match:'+e['kind']+':'+e.get('status', 'scored')] += 1
         for category, status, owners in info.get('fouls', ()):
             counts[f'foul:{category}:{status}'] += 1
         ticks += info['tick']
@@ -632,8 +847,10 @@ if __name__ == '__main__':
     parser.add_argument('--episode-s', type=float, default=10.)
     parser.add_argument('--noise', type=float, default=1.)
     parser.add_argument('--seed', type=int, default=0)
+    parser.add_argument('--match', action='store_true', help='bench: 30 s match rules instead of first touch')
+    parser.add_argument('--contact', default='shared', help="bench: shared | c2 | a1c | 'timeconst,dampratio'")
     args = parser.parse_args()
     if args.command == 'compile':
         print(compile_scene(args.scene))
     else:
-        _bench(args.scene, args.episodes, args.seed, args.episode_s, args.noise)
+        _bench(args.scene, args.episodes, args.seed, args.episode_s, args.noise, args.match, args.contact)

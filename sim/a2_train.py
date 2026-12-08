@@ -40,7 +40,8 @@ import torch.nn as nn
 import glob
 from collections import OrderedDict
 
-from .a2_env import CONTACT_C2, OPPONENT_OBS, A2Config, A2Duel, OBS_DIM, OTHER, SLOTS
+from .a2_env import (FLAG_OBS_DIM, MATCH_RULE_VERSION, OBS_DIM, OPPONENT_OBS, OTHER, SLOTS, A2Config, A2Duel,
+                     contact_label, contact_solref)
 from .triangle_task import REGIONS
 
 DECISION_S = .02
@@ -60,6 +61,15 @@ STAGES = {
     'defend': dict(episode_s=30., opponents={'drill': .35, 'drill_latest': .15, 'latest': .15, 'pool': .1,
                                              'league': .15, 'static': .1},
                    free_goal_prob=.5, shaping=0., shaping_anneal=(0, 0)),
+    # The 30 s match (a2_env.MATCH_RULE_VERSION): every game keeps score until the time is
+    # up, and the reward of a step is own new points minus the opponent's new points, with
+    # no shaping and no end-of-bout bonus. 'static' is attack practice on the standing
+    # guard under the same scoring; frozen attackers go in through --league. A safety stop
+    # or a numerical/evidence fault is no result: the data up to the last completed decision
+    # is kept and the cut is bootstrapped with the critic (never scored as a foul or a draw).
+    # The policy reads all OBS_DIM entries (score, can-score and re-arm state included).
+    'match': dict(episode_s=30., opponents={'latest': .5, 'pool': .2, 'league': .15, 'static': .15},
+                  free_goal_prob=1., shaping=0., shaping_anneal=(0, 0), match=True, obs_dim=OBS_DIM),
 }
 # 'practice' (any stage, off unless in --opponents): a targeted strike game against the
 # static guard, i.e. the 'strike' stage task inside a later stage, so targeted striking is
@@ -82,21 +92,21 @@ def input_dim(state):
     return state['mu.0.weight'].shape[1] if 'mu.0.weight' in state else state['0.weight'].shape[1]
 
 
-def widen_state(state, prefix=''):
-    """Pad an 83-input layer with zero columns for the task-mode flags (same function)."""
+def widen_state(state, prefix='', dim=OBS_DIM):
+    """Pad a narrower input layer with zero columns for the later entries (same function)."""
     key = prefix+'0.weight'
     w = state[key]
-    if w.shape[1] < OBS_DIM:
+    if w.shape[1] < dim:
         state = dict(state)
-        state[key] = torch.cat([w, torch.zeros(w.shape[0], OBS_DIM-w.shape[1], dtype=w.dtype)], 1)
+        state[key] = torch.cat([w, torch.zeros(w.shape[0], dim-w.shape[1], dtype=w.dtype)], 1)
     return state
 
 
-def widen_norm(norm):
+def widen_norm(norm, dim=OBS_DIM):
     n = len(norm['mean'])
-    if n >= OBS_DIM:
+    if n >= dim:
         return norm
-    pad = OBS_DIM-n
+    pad = dim-n
     return {'mean': np.concatenate([norm['mean'], np.zeros(pad)]), 'var': np.concatenate([norm['var'], np.ones(pad)]),
             'std': np.concatenate([norm['std'], np.ones(pad)]), 'count': norm['count']}
 
@@ -115,8 +125,8 @@ class Actor(nn.Module):
 
 
 class ObsNorm:
-    def __init__(self):
-        self.mean, self.var, self.count = np.zeros(OBS_DIM), np.ones(OBS_DIM), 1e-4
+    def __init__(self, dim=OBS_DIM):
+        self.mean, self.var, self.count = np.zeros(dim), np.ones(dim), 1e-4
 
     def update(self, x):
         m, v, n = x.mean(0), x.var(0), len(x)
@@ -221,6 +231,8 @@ def run_episode(env, policies, record, rngs, goal, shaping, deterministic=False)
 
 def outcome(info, slot):
     status = info['status']
+    if info.get('match') and status == 'timeout':        # a match played to the end: decided by the score
+        return 'match_draw' if info['winner'] is None else 'match_win' if info['winner'] == slot else 'match_loss'
     if status == 'target_win':
         return 'hit_win' if info['winner'] == slot else 'hit_loss'
     if status == 'foul_win':
@@ -309,7 +321,7 @@ class Worker:
             if not self.goals:
                 self.goals = list(self.choice.permutation(msg['goal_bag']))
             goal = self.goals.pop()
-        obs = self.env.reset(goal, defender=slot if drill else None,
+        obs = self.env.reset(goal, defender=slot if drill else None, match=msg.get('match', False),
                              episode_s=msg.get('drill_s') if drill else msg.get('practice_s') if practice else None)
         record = [slot, OTHER[slot]] if kind in ('latest', 'drill_latest') else [slot]
         self.ep = {'slot': slot, 'opp': opponent, 'label': kind, 'goal': goal, 'obs': obs, 'record': record,
@@ -359,17 +371,25 @@ class Worker:
             else:
                 actions[opp], logps[opp] = ep['opp'].act(ep['obs'][opp], self.rngs[opp])
             nxt, rewards, done, info = self.env.step(actions)
-            if info['status'] == 'invalid':
+            if info['status'] in ('invalid', 'safety_stop'):
                 # Void episode: no game outcome (the referee result stays "invalid").
                 # Default: its current fragments are dropped. With ``void_reward``
                 # set, training scores the void like a double foul for every
                 # recorded side, so exploration learns to stay inside the
                 # simulator's valid envelope instead of never seeing these games.
-                stats.append({'status': 'invalid', 'fault': info['fault'], 'opponent': ep['label'],
+                stats.append({'status': info['status'], 'fault': info['fault'], 'opponent': ep['label'],
                               'goal': ep['goal'], 'tick': info['tick'], 'drill': ep['drill'],
                               'attacker': ep['attacker'], 'att_speed': ep['att_speed'],
-                              'weapon_contact': self.env.weapon_contact_ticks > 0})
-                if msg.get('void_reward') is not None:
+                              'weapon_contact': self.env.weapon_contact_ticks > 0,
+                              **({'match': self.env.tally(slot)} if msg.get('match') else {})})
+                if msg.get('match') and msg.get('void_reward') is None:
+                    # Match: a stop is no result. Keep the steps up to the last completed
+                    # decision and bootstrap the cut with the critic; the interrupted
+                    # decision (<= 20 ms) is dropped. It still counts toward the segment
+                    # length so a run of early stops cannot stall the worker.
+                    out += [f.close(False, ep['obs'][s]) for s, f in ep['frag'].items() if f.b]
+                    steps += 1
+                elif msg.get('void_reward') is not None:
                     r = float(msg['void_reward'])
                     # --void-blame: a joint-limit fault names its robot; only that side gets
                     # the void score, the other side's data is dropped (a void is no result).
@@ -407,7 +427,8 @@ class Worker:
                               'min_gap': ep['min_gap'],
                               'attacker': ep['attacker'], 'att_speed': ep['att_speed'],
                               'weapon_contact': self.env.weapon_contact_ticks > 0,
-                              'fouls': info.get('fouls')})
+                              'fouls': info.get('fouls'),
+                              **({'match': self.env.tally(slot)} if msg.get('match') else {})})
                 self.ep = None
         if self.ep is not None:
             ep = self.ep
@@ -443,12 +464,19 @@ def gae(rew, values, last_value, lam):
 
 
 class Learner:
-    def __init__(self, args):
+    """``dim``: how many observation entries the policy reads (obs[:dim]): 85 for the
+    first-touch stages (as v4-v6), all 91 for stage 'match'. A resumed run keeps its own."""
+    def __init__(self, args, dim=FLAG_OBS_DIM):
         self.args = args
-        self.actor, self.critic = Actor(), mlp(1)
-        self.opt = torch.optim.Adam([*self.actor.parameters(), *self.critic.parameters()], lr=args.lr, eps=1e-5)
-        self.norm, self.update_index, self.pool, self.env_steps = ObsNorm(), 0, [], 0
+        self._build(dim)
+        self.update_index, self.pool, self.env_steps = 0, [], 0
         self.teacher = None                 # frozen Policy for --practice-teacher
+
+    def _build(self, dim):
+        self.dim = dim
+        self.actor, self.critic = Actor(dim), mlp(1, inputs=dim)
+        self.opt = torch.optim.Adam([*self.actor.parameters(), *self.critic.parameters()], lr=self.args.lr, eps=1e-5)
+        self.norm = ObsNorm(dim)
 
     def finite(self):
         return all(torch.isfinite(q).all() for q in (*self.actor.parameters(), *self.critic.parameters()))
@@ -462,12 +490,14 @@ class Learner:
 
     def load(self, path, weights_only=False):
         ck = torch.load(path, weights_only=False)
-        widened = input_dim(ck['actor']) < OBS_DIM      # v1-v3 checkpoint: add zero flag columns
-        if widened and not weights_only:
-            raise ValueError(f'{path}: {input_dim(ck["actor"])}-input checkpoint can only initialise a new run')
-        self.actor.load_state_dict(widen_state(ck['actor'], 'mu.'))
-        self.critic.load_state_dict(widen_state(ck['critic']))
-        self.norm.load(widen_norm(ck['norm']))
+        if not weights_only:                            # resume: the run's own input width
+            self._build(input_dim(ck['actor']))
+        elif input_dim(ck['actor']) > self.dim:
+            raise ValueError(f'{path}: {input_dim(ck["actor"])}-input checkpoint cannot initialise a {self.dim}-input run')
+        # narrower checkpoint initialising a new run: zero columns for the entries it never read
+        self.actor.load_state_dict(widen_state(ck['actor'], 'mu.', self.dim))
+        self.critic.load_state_dict(widen_state(ck['critic'], dim=self.dim))
+        self.norm.load(widen_norm(ck['norm'], self.dim))
         if not weights_only:
             self.opt.load_state_dict(ck['opt'])
             self.update_index, self.pool, self.env_steps = ck['update'], ck['pool'], ck['env_steps']
@@ -475,7 +505,7 @@ class Learner:
     def update(self, trajs, bc_beta=0.):
         a = self.args
         norm = self.norm.state()
-        obs = np.concatenate([t['obs'] for t in trajs])
+        obs = np.concatenate([t['obs'] for t in trajs])[:, :self.dim]
         BC = TEACH = None
         if self.teacher is not None and bc_beta > 0.:
             flag = np.concatenate([t['bc'] for t in trajs]) > 0
@@ -486,7 +516,7 @@ class Learner:
                     TEACH[idx] = self.teacher.actor.mu(torch.from_numpy(
                         normalize(obs[idx][:, :self.teacher.dim], self.teacher.norm)))
                 BC = torch.from_numpy(flag.astype(np.float32))
-        last = np.stack([t['last_obs'] for t in trajs])
+        last = np.stack([t['last_obs'] for t in trajs])[:, :self.dim]
         with torch.no_grad():
             values = self.critic(torch.from_numpy(normalize(obs, norm))).squeeze(-1).numpy()
             last_v = self.critic(torch.from_numpy(normalize(last, norm))).squeeze(-1).numpy()
@@ -577,8 +607,18 @@ def summarize(stats):
     by_opp = defaultdict(Counter)
     for s in stats:
         by_opp[s['opponent']][s['status']] += 1
-    faults = Counter(f for s in stats if s['status'] == 'invalid' for f in s['fault'])
-    void_goal = Counter(str(s.get('goal')) for s in stats if s['status'] == 'invalid')
+    stopped = ('invalid', 'safety_stop')
+    faults = Counter(f for s in stats if s['status'] in stopped for f in s['fault'])
+    void_goal = Counter(str(s.get('goal')) for s in stats if s['status'] in stopped)
+    # match games by opponent kind: points per 30 s of play for / against the learner
+    extra['match'] = {kind: {'n': len(sub), **{k: sum(r['status'] == k for r in sub) for k in
+                                              ('match_win', 'match_draw', 'match_loss', 'safety_stop', 'invalid')},
+                             'play_s': secs, **{k: sum(r['match'][k] for r in sub) for k in sub[0]['match']},
+                             'points_for_per_30s': 30*sum(r['match']['score_for'] for r in sub)/max(secs, 1e-9),
+                             'points_against_per_30s': 30*sum(r['match']['score_against'] for r in sub)/max(secs, 1e-9)}
+                      for kind in sorted({s['opponent'] for s in stats if s.get('match')})
+                      for sub in [[s for s in stats if s.get('match') and s['opponent'] == kind]]
+                      for secs in [sum(r['tick'] for r in sub)/1000]}
     n_all = len(stats)
     practice = {g: {'n': len(sub), **{k: sum(r['status'] == k for r in sub)
                                       for k in ('hit_win', 'timeout', 'foul_loss', 'invalid')},
@@ -588,8 +628,9 @@ def summarize(stats):
     extra['practice'] = practice
     # attack statistics below: duel games only (no drills, no static-guard practice)
     stats = [s for s in stats if not s.get('drill') and s.get('opponent') != 'practice']
-    valid = [s for s in stats if s['status'] != 'invalid']
+    valid = [s for s in stats if s['status'] not in stopped]
     return {'defence': defence, **extra, 'episodes': n_all, 'invalid': sum(c['invalid'] for c in by_opp.values()),
+            'safety_stop': sum(c['safety_stop'] for c in by_opp.values()),
             'faults': dict(faults),
             'invalid_by_goal': dict(void_goal),
             'outcomes': {k: dict(v) for k, v in by_opp.items()},
@@ -662,10 +703,11 @@ def main():
                         '(25%% of drills at 1); lo goes linearly from lo0 to lo1 over updates u0..u1')
     p.add_argument('--void-blame', action='store_true',
                    help='with --void-reward: a joint-limit fault scores only the robot it names')
-    p.add_argument('--contact', choices=('shared', 'c2'), default='shared',
-                   help='c2 = blade/guard contact candidate solref (0.003, 1); NOT the shared rules')
+    p.add_argument('--contact', default='shared',
+                   help="blade/guard contact: shared (scene default), c2 = solref (0.003, 1), a1c = (0.01, 1), or "
+                        "'timeconst,dampratio'. Everything but shared is a candidate, NOT the shared rules")
     args = p.parse_args()
-    contact = CONTACT_C2 if args.contact == 'c2' else None
+    contact = contact_solref(args.contact)
     d0, d1 = (int(x) for x in args.defend_shaping_anneal.split(','))
     sp = [float(x) for x in args.drill_speed.split(',')]
     if len(sp) != 4 or not 0. < min(sp[:2]) <= max(sp[:2]) <= 1.:
@@ -687,7 +729,12 @@ def main():
     (run/'pool').mkdir(parents=True, exist_ok=True)
     torch.manual_seed(args.seed)
     torch.set_num_threads(min(8, len(os.sched_getaffinity(0))))
-    learner = Learner(args)
+    if stage.get('match') and args.void_blame:
+        raise SystemExit("stage 'match': --void-blame would blame the robot whose joint limit is named in a stop")
+    if stage.get('match') and args.void_reward is not None:
+        print("NOTE: --void-reward in stage 'match' is a training-only cost on both sides for a stopped bout. The "
+              'A1 list of 2026-12-07 cuts and bootstraps a stop instead; this run departs from it.', flush=True)
+    learner = Learner(args, stage.get('obs_dim', FLAG_OBS_DIM))
     if (run/'latest.pt').exists():
         learner.load(run/'latest.pt')
         print(f'resumed {run} at update {learner.update_index}', flush=True)
@@ -700,9 +747,13 @@ def main():
     if args.practice_teacher:
         snap = torch.load(args.practice_teacher, weights_only=False)
         learner.teacher = Policy(snap['actor'], snap['norm'])
-    physics = 'shared' if contact is None else 'contact_candidate_bladeguard_solref_%g_%g' % contact
-    (run/'config.json').write_text(json.dumps({'args': vars(args), 'stage': stage, 'gamma_per_decision': GAMMA,
-                                               'obs_dim': OBS_DIM, 'physics': physics}, indent=1))
+    physics = contact_label(contact)
+    (run/'config.json').write_text(json.dumps({
+        'args': vars(args), 'stage': stage, 'gamma_per_decision': GAMMA, 'obs_dim': learner.dim, 'physics': physics,
+        **({'match_rule_version': MATCH_RULE_VERSION, 'reward': 'own new points - opponent new points per 20 ms step',
+            'stopped_bout': 'cut at the last completed decision and bootstrapped with the critic' if args.void_reward is None
+            else f'TRAINING-ONLY score {args.void_reward} for both sides (departs from the A1 list)'}
+           if stage.get('match') else {})}, indent=1))
     ctx = mp.get_context('spawn')   # no fork after torch/OpenMP init
     pipes, procs = [], []
     wcfg = {'scene': args.scene, 'episode_s': stage['episode_s'], 'seed': args.seed+1000*learner.update_index,
@@ -724,6 +775,7 @@ def main():
                    'norm': learner.norm.state(), 'opponents': stage['opponents'],
                    'pool': learner.pool[-args.pool_size:],
                    'free_goal_prob': stage['free_goal_prob'], 'shaping': shaping, 'min_steps': args.min_steps,
+                   'match': stage.get('match', False),
                    'void_reward': args.void_reward, 'goal_bag': goal_bag,
                    'league': [sorted(glob.glob(g)) for g in args.league],
                    'attackers': [sorted(glob.glob(g)) for g in args.attackers], 'drill_s': args.drill_s,
@@ -764,8 +816,8 @@ def main():
             log.write(json.dumps(row)+'\n')
             log.flush()
             print(json.dumps({k: row[k] for k in ('update', 'env_steps', 'sps', 'std', 'kl', 'explained_var',
-                                                   'invalid', 'outcomes', 'mean_episode_s', 'hit_rate',
-                                                   'mean_min_clearance_m', 'defence', 'practice')}),
+                                                   'invalid', 'safety_stop', 'outcomes', 'mean_episode_s', 'hit_rate',
+                                                   'mean_min_clearance_m', 'defence', 'practice', 'match')}),
                   flush=True)
     finally:
         if learner.finite():          # never overwrite the last good state with NaN weights
