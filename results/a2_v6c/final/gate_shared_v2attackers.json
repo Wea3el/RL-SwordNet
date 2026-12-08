@@ -1,0 +1,3784 @@
+{
+ "summary": {
+  "attackers": [
+   "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "outputs/a2_runs/main_v2_s2/strike/latest.pt"
+  ],
+  "episodes_per_cell_per_attacker": 3,
+  "episode_s": 8.0,
+  "cells (physics|attacker_mode|defender|goal|defender_slot)": {
+   "shared|blind|u00390|left|a1": {
+    "n": 9,
+    "invalid": 9,
+    "defended": 0,
+    "contact": 9,
+    "defended_with_contact": 0,
+    "fault:excessive_proxy_penetration": 9
+   },
+   "shared|blind|u00390|left|a2": {
+    "n": 9,
+    "invalid": 9,
+    "defended": 0,
+    "contact": 9,
+    "defended_with_contact": 0,
+    "fault:excessive_proxy_penetration": 9
+   },
+   "shared|blind|u00390|right|a1": {
+    "n": 9,
+    "ambiguous_foul": 6,
+    "defended": 0,
+    "contact": 9,
+    "defended_with_contact": 0,
+    "invalid": 3,
+    "fault:excessive_proxy_penetration": 3
+   },
+   "shared|blind|u00390|right|a2": {
+    "n": 9,
+    "ambiguous_foul": 2,
+    "defended": 2,
+    "contact": 8,
+    "defended_with_contact": 2,
+    "invalid": 4,
+    "fault:excessive_proxy_penetration": 4,
+    "hit_loss": 1,
+    "foul_win": 2
+   },
+   "shared|blind|u00390|upper|a1": {
+    "n": 9,
+    "invalid": 9,
+    "defended": 0,
+    "contact": 9,
+    "defended_with_contact": 0,
+    "fault:excessive_proxy_penetration": 9
+   },
+   "shared|blind|u00390|upper|a2": {
+    "n": 9,
+    "invalid": 9,
+    "defended": 0,
+    "contact": 9,
+    "defended_with_contact": 0,
+    "fault:excessive_proxy_penetration": 9
+   },
+   "shared|blind|u00410|left|a1": {
+    "n": 9,
+    "hit_loss": 6,
+    "defended": 0,
+    "contact": 5,
+    "defended_with_contact": 0,
+    "invalid": 3,
+    "fault:excessive_proxy_penetration": 3
+   },
+   "shared|blind|u00410|left|a2": {
+    "n": 9,
+    "invalid": 4,
+    "defended": 0,
+    "contact": 6,
+    "defended_with_contact": 0,
+    "fault:excessive_proxy_penetration": 4,
+    "hit_loss": 5
+   },
+   "shared|blind|u00410|right|a1": {
+    "n": 9,
+    "foul_win": 5,
+    "defended": 5,
+    "contact": 3,
+    "defended_with_contact": 0,
+    "invalid": 3,
+    "fault:excessive_proxy_penetration": 3,
+    "hit_loss": 1
+   },
+   "shared|blind|u00410|right|a2": {
+    "n": 9,
+    "foul_win": 4,
+    "defended": 4,
+    "contact": 3,
+    "defended_with_contact": 0,
+    "double_foul": 1,
+    "invalid": 3,
+    "fault:excessive_proxy_penetration": 3,
+    "hit_loss": 1
+   },
+   "shared|blind|u00410|upper|a1": {
+    "n": 9,
+    "invalid": 9,
+    "defended": 0,
+    "contact": 9,
+    "defended_with_contact": 0,
+    "fault:excessive_proxy_penetration": 9
+   },
+   "shared|blind|u00410|upper|a2": {
+    "n": 9,
+    "invalid": 9,
+    "defended": 0,
+    "contact": 9,
+    "defended_with_contact": 0,
+    "fault:excessive_proxy_penetration": 9
+   },
+   "shared|blind|u00440|left|a1": {
+    "n": 9,
+    "hit_loss": 9,
+    "defended": 0,
+    "contact": 0,
+    "defended_with_contact": 0
+   },
+   "shared|blind|u00440|left|a2": {
+    "n": 9,
+    "hit_loss": 9,
+    "defended": 0,
+    "contact": 0,
+    "defended_with_contact": 0
+   },
+   "shared|blind|u00440|right|a1": {
+    "n": 9,
+    "double_foul": 3,
+    "defended": 3,
+    "contact": 0,
+    "defended_with_contact": 0,
+    "foul_win": 3,
+    "hit_loss": 3
+   },
+   "shared|blind|u00440|right|a2": {
+    "n": 9,
+    "double_foul": 3,
+    "defended": 2,
+    "contact": 0,
+    "defended_with_contact": 0,
+    "foul_loss": 1,
+    "foul_win": 2,
+    "hit_loss": 3
+   },
+   "shared|blind|u00440|upper|a1": {
+    "n": 9,
+    "hit_loss": 9,
+    "defended": 0,
+    "contact": 0,
+    "defended_with_contact": 0
+   },
+   "shared|blind|u00440|upper|a2": {
+    "n": 9,
+    "hit_loss": 9,
+    "defended": 0,
+    "contact": 0,
+    "defended_with_contact": 0
+   }
+  },
+  "gate_16_of_20": {
+   "shared|blind|u00390|left|a1": false,
+   "shared|blind|u00390|left|a2": false,
+   "shared|blind|u00390|right|a1": false,
+   "shared|blind|u00390|right|a2": false,
+   "shared|blind|u00390|upper|a1": false,
+   "shared|blind|u00390|upper|a2": false,
+   "shared|blind|u00410|left|a1": false,
+   "shared|blind|u00410|left|a2": false,
+   "shared|blind|u00410|right|a1": false,
+   "shared|blind|u00410|right|a2": false,
+   "shared|blind|u00410|upper|a1": false,
+   "shared|blind|u00410|upper|a2": false,
+   "shared|blind|u00440|left|a1": false,
+   "shared|blind|u00440|left|a2": false,
+   "shared|blind|u00440|right|a1": false,
+   "shared|blind|u00440|right|a2": false,
+   "shared|blind|u00440|upper|a1": false,
+   "shared|blind|u00440|upper|a2": false
+  },
+  "faults": {
+   "excessive_proxy_penetration": 74
+  }
+ },
+ "games": [
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a1",
+   "goal": "left",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.815,
+   "defended": false,
+   "weapon_contact_ticks": 13,
+   "first_weapon_contact_s": 0.508,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     815,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a1",
+   "goal": "left",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.823,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     823,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a1",
+   "goal": "left",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.823,
+   "defended": false,
+   "weapon_contact_ticks": 11,
+   "first_weapon_contact_s": 0.497,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     823,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a1",
+   "goal": "right",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "foul_win",
+   "time_s": 1.208,
+   "defended": true,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.3004202665369109,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "single_foul",
+     "a2"
+    ]
+   ],
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a1",
+   "goal": "right",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "foul_win",
+   "time_s": 1.118,
+   "defended": true,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.3256934483874946,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "single_foul",
+     "a2"
+    ]
+   ],
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a1",
+   "goal": "right",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "foul_win",
+   "time_s": 1.146,
+   "defended": true,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.3199506612406713,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "single_foul",
+     "a2"
+    ]
+   ],
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a1",
+   "goal": "upper",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.646,
+   "defended": false,
+   "weapon_contact_ticks": 5,
+   "first_weapon_contact_s": 0.642,
+   "min_threat_clearance_m": 0.16459264959932887,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a1",
+   "goal": "upper",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.634,
+   "defended": false,
+   "weapon_contact_ticks": 5,
+   "first_weapon_contact_s": 0.63,
+   "min_threat_clearance_m": 0.16982338941078476,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a1",
+   "goal": "upper",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.658,
+   "defended": false,
+   "weapon_contact_ticks": 6,
+   "first_weapon_contact_s": 0.653,
+   "min_threat_clearance_m": 0.17949265215400798,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a2",
+   "goal": "left",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.504,
+   "defended": false,
+   "weapon_contact_ticks": 4,
+   "first_weapon_contact_s": 0.501,
+   "min_threat_clearance_m": 0.4646220546567823,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a2",
+   "goal": "left",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.832,
+   "defended": false,
+   "weapon_contact_ticks": 14,
+   "first_weapon_contact_s": 0.498,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     832,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a2",
+   "goal": "left",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.819,
+   "defended": false,
+   "weapon_contact_ticks": 12,
+   "first_weapon_contact_s": 0.489,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     819,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a2",
+   "goal": "right",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "foul_win",
+   "time_s": 1.172,
+   "defended": true,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.32172776306804074,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "single_foul",
+     "a1"
+    ]
+   ],
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a2",
+   "goal": "right",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "double_foul",
+   "time_s": 1.089,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.3387303403696037,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "double_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a2",
+   "goal": "right",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "foul_win",
+   "time_s": 1.201,
+   "defended": true,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.28883593492121484,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "single_foul",
+     "a1"
+    ]
+   ],
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a2",
+   "goal": "upper",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.688,
+   "defended": false,
+   "weapon_contact_ticks": 8,
+   "first_weapon_contact_s": 0.681,
+   "min_threat_clearance_m": 0.1582042039838015,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a2",
+   "goal": "upper",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.643,
+   "defended": false,
+   "weapon_contact_ticks": 5,
+   "first_weapon_contact_s": 0.639,
+   "min_threat_clearance_m": 0.16341803603712743,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a2",
+   "goal": "upper",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.639,
+   "defended": false,
+   "weapon_contact_ticks": 7,
+   "first_weapon_contact_s": 0.633,
+   "min_threat_clearance_m": 0.17464084956451656,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a1",
+   "goal": "left",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.348,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.346,
+   "min_threat_clearance_m": 0.4544320235792213,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a1",
+   "goal": "left",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.346,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.344,
+   "min_threat_clearance_m": 0.4516346123284003,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a1",
+   "goal": "left",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.349,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.347,
+   "min_threat_clearance_m": 0.4583990662235048,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a1",
+   "goal": "right",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.536,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.534,
+   "min_threat_clearance_m": 0.4333252757885633,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a1",
+   "goal": "right",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.531,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.529,
+   "min_threat_clearance_m": 0.3850276046595469,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a1",
+   "goal": "right",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.538,
+   "defended": false,
+   "weapon_contact_ticks": 4,
+   "first_weapon_contact_s": 0.535,
+   "min_threat_clearance_m": 0.4338685153072076,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a1",
+   "goal": "upper",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.553,
+   "defended": false,
+   "weapon_contact_ticks": 4,
+   "first_weapon_contact_s": 0.55,
+   "min_threat_clearance_m": 0.16479950802281332,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a1",
+   "goal": "upper",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.544,
+   "defended": false,
+   "weapon_contact_ticks": 5,
+   "first_weapon_contact_s": 0.54,
+   "min_threat_clearance_m": 0.1483270639768089,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a1",
+   "goal": "upper",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.546,
+   "defended": false,
+   "weapon_contact_ticks": 5,
+   "first_weapon_contact_s": 0.542,
+   "min_threat_clearance_m": 0.14538079202333165,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a2",
+   "goal": "left",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.349,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.347,
+   "min_threat_clearance_m": 0.45783111485327477,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a2",
+   "goal": "left",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.349,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.347,
+   "min_threat_clearance_m": 0.4560089881853632,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a2",
+   "goal": "left",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.343,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.341,
+   "min_threat_clearance_m": 0.4471625827538026,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a2",
+   "goal": "right",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.536,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.534,
+   "min_threat_clearance_m": 0.4257160803526139,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a2",
+   "goal": "right",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.525,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.523,
+   "min_threat_clearance_m": 0.4144021163083027,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a2",
+   "goal": "right",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.553,
+   "defended": false,
+   "weapon_contact_ticks": 4,
+   "first_weapon_contact_s": 0.55,
+   "min_threat_clearance_m": 0.3743882118078834,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a2",
+   "goal": "upper",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.56,
+   "defended": false,
+   "weapon_contact_ticks": 6,
+   "first_weapon_contact_s": 0.555,
+   "min_threat_clearance_m": 0.14810011765985392,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a2",
+   "goal": "upper",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.532,
+   "defended": false,
+   "weapon_contact_ticks": 5,
+   "first_weapon_contact_s": 0.528,
+   "min_threat_clearance_m": 0.15675873005179533,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a2",
+   "goal": "upper",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.549,
+   "defended": false,
+   "weapon_contact_ticks": 5,
+   "first_weapon_contact_s": 0.545,
+   "min_threat_clearance_m": 0.1476442419556674,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a1",
+   "goal": "left",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.799,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     799,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a1",
+   "goal": "left",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.826,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     826,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a1",
+   "goal": "left",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.825,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     825,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a1",
+   "goal": "right",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "foul_win",
+   "time_s": 1.121,
+   "defended": true,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.08589762975133003,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "single_foul",
+     "a2"
+    ]
+   ],
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a1",
+   "goal": "right",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 1.244,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1244,
+     "a2",
+     "right"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a1",
+   "goal": "right",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "foul_win",
+   "time_s": 1.13,
+   "defended": true,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0895927617690506,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "single_foul",
+     "a2"
+    ]
+   ],
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a1",
+   "goal": "upper",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.7,
+   "defended": false,
+   "weapon_contact_ticks": 4,
+   "first_weapon_contact_s": 0.697,
+   "min_threat_clearance_m": 0.20509879391169553,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a1",
+   "goal": "upper",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.66,
+   "defended": false,
+   "weapon_contact_ticks": 4,
+   "first_weapon_contact_s": 0.657,
+   "min_threat_clearance_m": 0.2461818430092592,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a1",
+   "goal": "upper",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.687,
+   "defended": false,
+   "weapon_contact_ticks": 4,
+   "first_weapon_contact_s": 0.684,
+   "min_threat_clearance_m": 0.2257178186058653,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a2",
+   "goal": "left",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.796,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     796,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a2",
+   "goal": "left",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.824,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     824,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a2",
+   "goal": "left",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.846,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     846,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a2",
+   "goal": "right",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 1.247,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1247,
+     "a1",
+     "right"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a2",
+   "goal": "right",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "foul_win",
+   "time_s": 1.178,
+   "defended": true,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.06629221313821271,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "single_foul",
+     "a1"
+    ]
+   ],
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a2",
+   "goal": "right",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "foul_win",
+   "time_s": 1.09,
+   "defended": true,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.09646262964902297,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "single_foul",
+     "a1"
+    ]
+   ],
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a2",
+   "goal": "upper",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.685,
+   "defended": false,
+   "weapon_contact_ticks": 4,
+   "first_weapon_contact_s": 0.682,
+   "min_threat_clearance_m": 0.1896312010195905,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a2",
+   "goal": "upper",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.693,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.691,
+   "min_threat_clearance_m": 0.2451816958698467,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a2",
+   "goal": "upper",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.685,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.683,
+   "min_threat_clearance_m": 0.23227001913026166,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a1",
+   "goal": "left",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.797,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     797,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a1",
+   "goal": "left",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.823,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     823,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a1",
+   "goal": "left",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.824,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     824,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a1",
+   "goal": "right",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "double_foul",
+   "time_s": 0.58,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.8371136580153509,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "double_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a1",
+   "goal": "right",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "double_foul",
+   "time_s": 0.612,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.8312844873578029,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "double_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a1",
+   "goal": "right",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "double_foul",
+   "time_s": 0.58,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.8340819392771609,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "double_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a1",
+   "goal": "upper",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.954,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     954,
+     "a2",
+     "upper"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a1",
+   "goal": "upper",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.915,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     915,
+     "a2",
+     "upper"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a1",
+   "goal": "upper",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.908,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     908,
+     "a2",
+     "upper"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a2",
+   "goal": "left",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.803,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     803,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a2",
+   "goal": "left",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.824,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     824,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a2",
+   "goal": "left",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.814,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     814,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a2",
+   "goal": "right",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "double_foul",
+   "time_s": 0.575,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.8284345769097486,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "double_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a2",
+   "goal": "right",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "double_foul",
+   "time_s": 0.614,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.8204869712024804,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "double_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a2",
+   "goal": "right",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "foul_loss",
+   "time_s": 0.624,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.832973397429961,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "single_foul",
+     "a2"
+    ]
+   ],
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a2",
+   "goal": "upper",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.948,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     948,
+     "a1",
+     "upper"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a2",
+   "goal": "upper",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.917,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     917,
+     "a1",
+     "upper"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a2",
+   "goal": "upper",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.924,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     924,
+     "a1",
+     "upper"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a1",
+   "goal": "left",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.587,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     587,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a1",
+   "goal": "left",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.578,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     578,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a1",
+   "goal": "left",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.584,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     584,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a1",
+   "goal": "right",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "foul_win",
+   "time_s": 0.68,
+   "defended": true,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.07338795991224123,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "single_foul",
+     "a2"
+    ]
+   ],
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a1",
+   "goal": "right",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "foul_win",
+   "time_s": 0.648,
+   "defended": true,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.09010042119699921,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "single_foul",
+     "a2"
+    ]
+   ],
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a1",
+   "goal": "right",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "foul_win",
+   "time_s": 0.656,
+   "defended": true,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.10406070486017133,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "single_foul",
+     "a2"
+    ]
+   ],
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a1",
+   "goal": "upper",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.813,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     813,
+     "a2",
+     "upper"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a1",
+   "goal": "upper",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.801,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     801,
+     "a2",
+     "upper"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a1",
+   "goal": "upper",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.796,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     796,
+     "a2",
+     "upper"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a2",
+   "goal": "left",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.589,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     589,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a2",
+   "goal": "left",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.585,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     585,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a2",
+   "goal": "left",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.581,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     581,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a2",
+   "goal": "right",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "foul_win",
+   "time_s": 0.657,
+   "defended": true,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.10049594868373615,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "single_foul",
+     "a1"
+    ]
+   ],
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a2",
+   "goal": "right",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "foul_win",
+   "time_s": 0.648,
+   "defended": true,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.10593785407142942,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "single_foul",
+     "a1"
+    ]
+   ],
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a2",
+   "goal": "right",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "double_foul",
+   "time_s": 0.66,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.10503736215664006,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "double_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a2",
+   "goal": "upper",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.811,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     811,
+     "a1",
+     "upper"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a2",
+   "goal": "upper",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.792,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     792,
+     "a1",
+     "upper"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a2",
+   "goal": "upper",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.818,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     818,
+     "a1",
+     "upper"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a1",
+   "goal": "left",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.799,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     799,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a1",
+   "goal": "left",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.826,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     826,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a1",
+   "goal": "left",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.825,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     825,
+     "a2",
+     "left"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a1",
+   "goal": "right",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 1.227,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1227,
+     "a2",
+     "right"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a1",
+   "goal": "right",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 1.244,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1244,
+     "a2",
+     "right"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a1",
+   "goal": "right",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 1.241,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1241,
+     "a2",
+     "right"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a1",
+   "goal": "upper",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.901,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     901,
+     "a2",
+     "upper"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a1",
+   "goal": "upper",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.905,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     905,
+     "a2",
+     "upper"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a1",
+   "goal": "upper",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.893,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     893,
+     "a2",
+     "upper"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a2",
+   "goal": "left",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.796,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     796,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a2",
+   "goal": "left",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.824,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     824,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a2",
+   "goal": "left",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.846,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     846,
+     "a1",
+     "left"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a2",
+   "goal": "right",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 1.247,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1247,
+     "a1",
+     "right"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a2",
+   "goal": "right",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 1.258,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1258,
+     "a1",
+     "right"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a2",
+   "goal": "right",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 1.206,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1206,
+     "a1",
+     "right"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a2",
+   "goal": "upper",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.9,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     900,
+     "a1",
+     "upper"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a2",
+   "goal": "upper",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.898,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     898,
+     "a1",
+     "upper"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s1/defend/pool/u00440.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a2",
+   "goal": "upper",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 0.933,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     933,
+     "a1",
+     "upper"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a1",
+   "goal": "left",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.367,
+   "defended": false,
+   "weapon_contact_ticks": 2,
+   "first_weapon_contact_s": 0.366,
+   "min_threat_clearance_m": 0.6842033944763103,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a1",
+   "goal": "left",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.363,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.361,
+   "min_threat_clearance_m": 0.6738762595711745,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a1",
+   "goal": "left",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.362,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.36,
+   "min_threat_clearance_m": 0.6760376589158819,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a1",
+   "goal": "right",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "ambiguous_foul",
+   "time_s": 1.214,
+   "defended": false,
+   "weapon_contact_ticks": 162,
+   "first_weapon_contact_s": 0.881,
+   "min_threat_clearance_m": 0.3130891802635919,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a1",
+   "goal": "right",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "ambiguous_foul",
+   "time_s": 1.15,
+   "defended": false,
+   "weapon_contact_ticks": 103,
+   "first_weapon_contact_s": 1.016,
+   "min_threat_clearance_m": 0.3478578163866134,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a1",
+   "goal": "right",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "ambiguous_foul",
+   "time_s": 1.161,
+   "defended": false,
+   "weapon_contact_ticks": 61,
+   "first_weapon_contact_s": 1.033,
+   "min_threat_clearance_m": 0.3408231005394271,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a1",
+   "goal": "upper",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.423,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.421,
+   "min_threat_clearance_m": 0.5328689063027531,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a1",
+   "goal": "upper",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.416,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.414,
+   "min_threat_clearance_m": 0.5492112152053436,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a1",
+   "goal": "upper",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.423,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.421,
+   "min_threat_clearance_m": 0.5542331501721582,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a2",
+   "goal": "left",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.366,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.364,
+   "min_threat_clearance_m": 0.6815831995214845,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a2",
+   "goal": "left",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.362,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.36,
+   "min_threat_clearance_m": 0.6800068100105358,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a2",
+   "goal": "left",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.349,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.347,
+   "min_threat_clearance_m": 0.6839932953209823,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a2",
+   "goal": "right",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "ambiguous_foul",
+   "time_s": 1.224,
+   "defended": false,
+   "weapon_contact_ticks": 150,
+   "first_weapon_contact_s": 0.934,
+   "min_threat_clearance_m": 0.26632723943960657,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a2",
+   "goal": "right",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.825,
+   "defended": false,
+   "weapon_contact_ticks": 11,
+   "first_weapon_contact_s": 0.815,
+   "min_threat_clearance_m": 0.7359852925549408,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a2",
+   "goal": "right",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "ambiguous_foul",
+   "time_s": 1.2,
+   "defended": false,
+   "weapon_contact_ticks": 79,
+   "first_weapon_contact_s": 1.049,
+   "min_threat_clearance_m": 0.33275745181424,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a2",
+   "goal": "upper",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.445,
+   "defended": false,
+   "weapon_contact_ticks": 4,
+   "first_weapon_contact_s": 0.442,
+   "min_threat_clearance_m": 0.5487992927239755,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a2",
+   "goal": "upper",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.423,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.421,
+   "min_threat_clearance_m": 0.5354187965677406,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s0/strike/latest.pt",
+   "slot": "a2",
+   "goal": "upper",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.416,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.414,
+   "min_threat_clearance_m": 0.552382415813269,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a1",
+   "goal": "left",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.29,
+   "defended": false,
+   "weapon_contact_ticks": 2,
+   "first_weapon_contact_s": 0.289,
+   "min_threat_clearance_m": 0.5260507163630865,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a1",
+   "goal": "left",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.291,
+   "defended": false,
+   "weapon_contact_ticks": 2,
+   "first_weapon_contact_s": 0.29,
+   "min_threat_clearance_m": 0.5275834418783734,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a1",
+   "goal": "left",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.29,
+   "defended": false,
+   "weapon_contact_ticks": 2,
+   "first_weapon_contact_s": 0.289,
+   "min_threat_clearance_m": 0.5265681478573775,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a1",
+   "goal": "right",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.611,
+   "defended": false,
+   "weapon_contact_ticks": 4,
+   "first_weapon_contact_s": 0.608,
+   "min_threat_clearance_m": 0.2048123607165914,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a1",
+   "goal": "right",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.599,
+   "defended": false,
+   "weapon_contact_ticks": 4,
+   "first_weapon_contact_s": 0.596,
+   "min_threat_clearance_m": 0.21658311726586169,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a1",
+   "goal": "right",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.612,
+   "defended": false,
+   "weapon_contact_ticks": 4,
+   "first_weapon_contact_s": 0.609,
+   "min_threat_clearance_m": 0.20431551280645469,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a1",
+   "goal": "upper",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.387,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.385,
+   "min_threat_clearance_m": 0.505316617134961,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a1",
+   "goal": "upper",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.39,
+   "defended": false,
+   "weapon_contact_ticks": 2,
+   "first_weapon_contact_s": 0.389,
+   "min_threat_clearance_m": 0.4977053362589948,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a1",
+   "goal": "upper",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.382,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.38,
+   "min_threat_clearance_m": 0.4991349259790234,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a2",
+   "goal": "left",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.288,
+   "defended": false,
+   "weapon_contact_ticks": 2,
+   "first_weapon_contact_s": 0.287,
+   "min_threat_clearance_m": 0.5259437959103298,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a2",
+   "goal": "left",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.288,
+   "defended": false,
+   "weapon_contact_ticks": 2,
+   "first_weapon_contact_s": 0.287,
+   "min_threat_clearance_m": 0.5250791386033785,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a2",
+   "goal": "left",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.286,
+   "defended": false,
+   "weapon_contact_ticks": 2,
+   "first_weapon_contact_s": 0.285,
+   "min_threat_clearance_m": 0.5234809787819202,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a2",
+   "goal": "right",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.607,
+   "defended": false,
+   "weapon_contact_ticks": 4,
+   "first_weapon_contact_s": 0.604,
+   "min_threat_clearance_m": 0.1987412726794587,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a2",
+   "goal": "right",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.61,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.608,
+   "min_threat_clearance_m": 0.19266691161195795,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a2",
+   "goal": "right",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.613,
+   "defended": false,
+   "weapon_contact_ticks": 4,
+   "first_weapon_contact_s": 0.61,
+   "min_threat_clearance_m": 0.20777074320502267,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a2",
+   "goal": "upper",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.379,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.377,
+   "min_threat_clearance_m": 0.5429425826355326,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a2",
+   "goal": "upper",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.368,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.366,
+   "min_threat_clearance_m": 0.5192708106356254,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+   "slot": "a2",
+   "goal": "upper",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.377,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.375,
+   "min_threat_clearance_m": 0.5351139536394397,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a1",
+   "goal": "left",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.416,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.414,
+   "min_threat_clearance_m": 0.7110481341497222,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a1",
+   "goal": "left",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.44,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.438,
+   "min_threat_clearance_m": 0.703441870504902,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a1",
+   "goal": "left",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.439,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.437,
+   "min_threat_clearance_m": 0.7255733781857381,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a1",
+   "goal": "right",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "ambiguous_foul",
+   "time_s": 4.945,
+   "defended": false,
+   "weapon_contact_ticks": 2619,
+   "first_weapon_contact_s": 1.197,
+   "min_threat_clearance_m": 0.02011827103835681,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a1",
+   "goal": "right",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "ambiguous_foul",
+   "time_s": 5.39,
+   "defended": false,
+   "weapon_contact_ticks": 2864,
+   "first_weapon_contact_s": 1.171,
+   "min_threat_clearance_m": 0.04670437042011055,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a1",
+   "goal": "right",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "ambiguous_foul",
+   "time_s": 4.753,
+   "defended": false,
+   "weapon_contact_ticks": 2410,
+   "first_weapon_contact_s": 1.233,
+   "min_threat_clearance_m": 0.0024234879402241505,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_cross_robot_nonblade_contact",
+     "ambiguous_foul",
+     "a1,a2"
+    ]
+   ],
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a1",
+   "goal": "upper",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.441,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.439,
+   "min_threat_clearance_m": 0.6631476891019644,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a1",
+   "goal": "upper",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.447,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.445,
+   "min_threat_clearance_m": 0.6398611845561335,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a1",
+   "goal": "upper",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.466,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.464,
+   "min_threat_clearance_m": 0.6537831414619686,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a2",
+   "goal": "left",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.42,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.418,
+   "min_threat_clearance_m": 0.7146461059192831,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a2",
+   "goal": "left",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.424,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.422,
+   "min_threat_clearance_m": 0.7162168607536953,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a2",
+   "goal": "left",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.424,
+   "defended": false,
+   "weapon_contact_ticks": 2,
+   "first_weapon_contact_s": 0.423,
+   "min_threat_clearance_m": 0.7097772373179931,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a2",
+   "goal": "right",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "hit_loss",
+   "time_s": 1.247,
+   "defended": false,
+   "weapon_contact_ticks": 0,
+   "first_weapon_contact_s": null,
+   "min_threat_clearance_m": 0.0,
+   "fault": null,
+   "fouls": [],
+   "entries": [
+    [
+     1247,
+     "a1",
+     "right"
+    ]
+   ]
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a2",
+   "goal": "right",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "foul_win",
+   "time_s": 6.38,
+   "defended": true,
+   "weapon_contact_ticks": 3369,
+   "first_weapon_contact_s": 1.157,
+   "min_threat_clearance_m": 0.052788783328185096,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_floor_contact",
+     "single_foul",
+     "a1"
+    ]
+   ],
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a2",
+   "goal": "right",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "foul_win",
+   "time_s": 6.319,
+   "defended": true,
+   "weapon_contact_ticks": 2964,
+   "first_weapon_contact_s": 1.154,
+   "min_threat_clearance_m": 0.03872032649820317,
+   "fault": null,
+   "fouls": [
+    [
+     "illegal_self_contact",
+     "single_foul",
+     "a1"
+    ]
+   ],
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a2",
+   "goal": "upper",
+   "seed": 777,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.451,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.449,
+   "min_threat_clearance_m": 0.6594164239934548,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a2",
+   "goal": "upper",
+   "seed": 778,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.46,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.458,
+   "min_threat_clearance_m": 0.6931298085799357,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  },
+  {
+   "defender": "outputs/a2_runs/main_v6c_s2/defend/pool/u00390.pt",
+   "attacker": "outputs/a2_runs/main_v2_s2/strike/latest.pt",
+   "slot": "a2",
+   "goal": "upper",
+   "seed": 779,
+   "physics": "shared",
+   "attacker_mode": "blind",
+   "outcome": "invalid",
+   "time_s": 0.458,
+   "defended": false,
+   "weapon_contact_ticks": 3,
+   "first_weapon_contact_s": 0.456,
+   "min_threat_clearance_m": 0.6710798426811477,
+   "fault": [
+    "excessive_proxy_penetration"
+   ],
+   "fouls": null,
+   "entries": []
+  }
+ ]
+}
