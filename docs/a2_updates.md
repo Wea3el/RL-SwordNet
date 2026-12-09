@@ -7,6 +7,25 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-09, 02:48: the two "blocked" defence clips are near misses; a clean defence clip added
+
+Wesley watched the defence drill clips in `media/a2_v6c_final/` and said the attacker's blade still reaches the ball. He is right about what the picture shows. Checked on the recorded games (`results/a2_v6c/defence_clips_dec9/`: scripts and outputs). Nothing was retrained and no rule was changed.
+
+| Clip | Result | Closest the attacker's blade came to the ball | Time within 20 mm of the ball | Blades touching |
+|---|---|---|---|---|
+| `v6cf_s0_defend_upper` | no hit in 8 s | 4 mm outside | 6.8 s | 0.13 s |
+| `v6cf_s2_defend_upper` | no hit in 8 s | 6 mm outside | 5.6 s | 0.30 s |
+| new: [v6cf_s0_defend_right_bind.mp4](../media/a2_defence_dec9/v6cf_s0_defend_right_bind.mp4) | no hit in 8 s | 385 mm outside | 0 s | 4.7 s |
+
+- **The referee was right, the demo is weak.** In the two upper clips the blade never enters the ball (the referee recorded the same 3.9 and 5.9 mm), so no point is due. But the tip sits next to the ball for most of the clip with the defender's blade no longer in the way, and on screen that reads as a hit.
+- **The blades do not pass through each other.** In all seven clips the deepest overlap is 0.2 mm and the two blade lines never swap sides.
+- **The Dec 7 "blade block" counts overstate the upper defence.** They count every game with a blade contact and no hit. Of seed 0's 31 such upper games, the attacker's blade came within 10 mm of the ball in 11 and within 50 mm in 24 (median 15 mm). For seed 2 it is 13 and 27 of 36 (median 29 mm).
+- **Right attacks have real blocks, but few.** Seed 0 holds the attacker's blade 35 to 39 cm from the ball in 7 of 42 games, all against one of the three attackers (`main_v2_s1`, 7 of its 14 games); the most common result of that cell is still an attacker foul (24 of 42). The new clip is one of the 7 (seed 779, same game as the evaluation row). It is picked by hand and the clip says so.
+- **Not found out:** why the attacker stops a few millimetres short in the upper games. The attacker is an older strike policy that does not see the defender.
+- **Correction made during the check:** the first version treated the blade sections as round-ended and put the blade 3 mm inside the ball in one clip. The sections are flat-ended cylinders and the referee measures them that way; the script now uses the referee's formula and matches its numbers.
+
+All of this is still the C2 contact candidate in A2's own environment, not the shared rules and not A1's environment.
+
 ## 2026-12-09, 02:35: three things Wesley saw in the videos: pokes instead of swings, a sword through its own arm, shaking in the ball to score
 
 Checks on the 11 rendered bouts (`results/a2_in_a1/checks_dec9/`, scripts and outputs). Nothing in training or in any rule was changed.
