@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "videos": {
+    "v6cf_s0_defend_right_bind": {
+      "left_robot_a1": "main_v6c_s0/defend/u00410",
+      "right_robot_a2": "main_v2_s1/strike/latest",
+      "public_goal": "right",
+      "episode_s": 8.0,
+      "status": "timeout",
+      "outcome_for_a1": "timeout",
+      "game_end_s": 8.0,
+      "entries": [],
+      "fault": null,
+      "fouls": null,
+      "foul_contacts": [],
+      "region_radius": 0.1,
+      "regions": [
+        "left",
+        "right",
+        "upper"
+      ],
+      "base_distance_m": 1.75,
+      "game": "defend",
+      "contact": "c2",
+      "physics": "contact_candidate_bladeguard_solref_0.003_1",
+      "policy_slot": "a1",
+      "roles": {
+        "a1": "defender",
+        "a2": "attacker"
+      },
+      "actions": {
+        "a1": "mean",
+        "a2": "sampled"
+      },
+      "seed": 779,
+      "outcome": "timeout",
+      "kind": "block",
+      "winner": null,
+      "weapon_contact_ticks": 4694,
+      "first_weapon_contact_s": 0.535,
+      "evaluator": "sim.a2_defence.game",
+      "evaluator_row": {
+        "defender": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+        "attacker": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+        "slot": "a1",
+        "goal": "right",
+        "seed": 779,
+        "physics": "contact_candidate_bladeguard_solref_0.003_1",
+        "attacker_mode": "blind",
+        "outcome": "timeout",
+        "time_s": 8.0,
+        "defended": true,
+        "weapon_contact_ticks": 4694,
+        "first_weapon_contact_s": 0.535,
+        "min_threat_clearance_m": 0.3846984157696015,
+        "fault": null,
+        "fouls": null,
+        "entries": []
+      },
+      "evaluation": {
+        "file": "outputs/a2_eval/v6c_final/gate_c2_v2attackers.json",
+        "evaluated_checkpoint": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+        "cell": "same policy, public goal and physics; both slots, all attackers",
+        "games": 42,
+        "outcomes": {
+          "foulA": 24,
+          "block": 7,
+          "ambig": 6,
+          "hit": 3,
+          "void": 2
+        },
+        "most_common": "foulA",
+        "games_vs_this_opponent": 14,
+        "outcomes_vs_this_opponent": {
+          "block": 7,
+          "ambig": 5,
+          "void": 2
+        },
+        "row": {
+          "opponent": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+          "slot": "a1",
+          "seed": 779,
+          "kind": "block",
+          "outcome": "timeout",
+          "time_s": 8.0
+        },
+        "clip_outcome": "block",
+        "rate": "7/42",
+        "rate_vs_this_opponent": "7/14",
+        "typical": false,
+        "reproduces_evaluation_game": true
+      },
+      "spec": "v6cf_s0_defend_right_bind,game=defend,goal=right,contact=c2,policy=outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt,opponent=outputs/a2_runs/main_v2_s1/strike/latest.pt,slot=a1,seed=779,eval=outputs/a2_eval/v6c_final/gate_c2_v2attackers.json",
+      "file": "v6cf_s0_defend_right_bind.mp4",
+      "preview": "v6cf_s0_defend_right_bind.gif",
+      "video_sha256": "7c98157f6094654866d8b0c2b39d26f45487b3a694d5e336f6a7739b6869bb36",
+      "fps": 25,
+      "playback_speed": 0.5,
+      "frames": 338,
+      "video_duration_s": 13.52,
+      "shown_game_s": 6.0,
+      "caption": "DEFENDED: no hit in the 8 s drill, blades in contact from 0.54 s (first 6 s shown)",
+      "states_sha256": "7277dc0633dc9a11d2b4ab5f94afd38b290944a0eecf23250425402a5ed055e6"
+    }
+  },
+  "trained_policy": true,
+  "sampling": "nearest recorded actual qpos after each 20 ms decision; no interpolation; drawing uses kinematics only (mj_forward), the game itself ran with full physics",
+  "git_head": "18642aada9f367b105ee8b1dc6ea08c3dea3bec6",
+  "git_uncommitted_sim_and_recorder": [],
+  "scene_meta_sha256": "a64c12d81970b97f2c15e34b74d441a2687618bd620885b3a075bfb5a9c4d45d",
+  "rules_version": "whole_blade_first_touch_v2",
+  "checkpoints": {
+    "main_v6c_s0/defend/u00410": {
+      "path": "outputs/a2_runs/main_v6c_s0/defend/pool/u00410.pt",
+      "sha256": "619b39a68c9dbd0b440de69a1dad9520457db8a64345561a8bf604760570f5c2"
+    },
+    "main_v2_s1/strike/latest": {
+      "path": "outputs/a2_runs/main_v2_s1/strike/latest.pt",
+      "sha256": "42342c4290f0b60003a90d98ebcd0261b74d75dc666dd11e1affede9565eb99e"
+    }
+  },
+  "deterministic_mean_action": false,
+  "summary": {
+    "file": "summary.mp4",
+    "clips": [
+      "v6cf_s0_defend_right_bind"
+    ],
+    "title_card_s": 5.0,
+    "fps": 25,
+    "frames": 463,
+    "video_duration_s": 18.52,
+    "video_sha256": "aa1aba99dfa9870808ace76204a492c936b55d3f4ffa7a7eea00c8ee5f12a0f4"
+  }
+}
