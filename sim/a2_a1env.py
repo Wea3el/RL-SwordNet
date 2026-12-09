@@ -35,6 +35,7 @@ clearance functions return 0), blade-contact time.
 """
 from __future__ import annotations
 
+import os
 import pickle
 import struct
 import subprocess
@@ -159,9 +160,14 @@ class A1ReleaseDuel:
         r = self._call(('step', a))
         zero = {s: 0. for s in SLOTS}
         if 'error' in r:
+            # Either the release discarded the round itself (untrusted contact or numerical evidence: no
+            # observation, no result, environment rebuilt), or the environment process failed.
             self.done = True
-            return None, zero, True, {'status': 'invalid', 'fault': [f"environment_error:{r['error'][:120]}"],
-                                      'tick': self.tick, 'match': True, 'winner': None}
+            kind = 'release_gave_no_result' if r.get('discard') else 'environment_error'
+            self._diagnose({'status': 'invalid', 'kind': kind, 'error': r['error'], 'stop_contact': r.get('stop_contact'),
+                            'traceback': r.get('traceback')})
+            return None, zero, True, {'status': 'invalid', 'fault': [f"{kind}:{r['error'][:120]}"],
+                                      'tick': self.tick, 'match': True, 'winner': None, 'stop_contact': r.get('stop_contact')}
         self.decisions += 1
         self.q, self.q_ref = r['q'], r['q_ref']
         new = dict(zip(SLOTS, r['score']))
@@ -183,10 +189,19 @@ class A1ReleaseDuel:
             keep = r['disposition'] == 'keep_prefix' and not r['invalid']
             info['status'] = 'safety_stop' if keep else 'invalid'
             info['fault'] = r['faults'] or [r['status']]
+            info['stop_contact'] = r.get('stop_contact')    # the release's record of the deepest contact, if that stopped it
+            self._diagnose({'status': info['status'], 'fault': info['fault'], 'stop_contact': info['stop_contact']})
         elif self.decisions >= MAX_DECISIONS:
             done, info['status'], info['fault'] = True, 'invalid', ['no_termination_after_1500_decisions']
         self.done = done
         return self._obs(r['obs']), rewards, done, info
+
+    def _diagnose(self, row):
+        """Diagnosis only (A2_ENV_ERROR_LOG=file): one line per stopped or discarded bout."""
+        if os.environ.get('A2_ENV_ERROR_LOG'):
+            import json
+            with open(os.environ['A2_ENV_ERROR_LOG'], 'a') as f:
+                f.write(json.dumps({'decisions': self.decisions, 'tick': self.tick, 'score': self.score, **row})+'\n')
 
     def tally(self, slot):
         """This slot's match so far. 'unattributed_fouls' counts the release's unresolved-contact
