@@ -1,0 +1,186 @@
+{
+ "a2_A2-m1-seed-0-u1360_vs_A2-v6c-seed-0-u410_gov-a2-J5m5_seed20261302": {
+  "run": "outputs/a2_in_a1/exchange_dec9/cross/a2a2",
+  "speed": 1.0,
+  "purpose": "integration diagnostic: A2 policies inside the A1 release environment; not a formal comparison",
+  "release_receipt": {
+   "status": "verified",
+   "release_id": "a1-entry-25869641",
+   "model_label": "A1 entry-25869641",
+   "version": "a1_peer_inference_v1",
+   "release_manifest_sha256": "81c72cc0f11096672d61244b4904ece7773f8a4e22dccf3d5f1737442b6f0b7d",
+   "source_identity_sha256": "f89134fb4153ec56e54314a572e106727816597f31fb245973ab580f163b5afd",
+   "checkpoint_sha256": "ce12b877c0f1a1b90563bc30e6c6f8bc4bc4cca847327d83379346931ae576a9",
+   "weights_sha256": "b03eb40e6e56c2672576fe03c7160eedb068d42524152967d81880258b1aceff",
+   "scene_mjb_sha256": "0d15d650850306d089d1aac5c16acb3a453d38546dc4a949d9d45c4fe786b51d",
+   "compiled_scene_available": true,
+   "source_file_count": 328,
+   "release_file_count": 796,
+   "training_performed": false,
+   "mixed_A2_support_certified": false,
+   "capability_certified": false
+  },
+  "bout": {
+   "left": "A2 m1 seed 0 u1360",
+   "right": "A2 v6c seed 0 u410",
+   "seed": 20261302,
+   "actions": "sampled",
+   "a2_governor": "a2",
+   "status": "sword_arm_safety_cutoff",
+   "completed_30s": false,
+   "decisions": 1036,
+   "played_s": 20.71,
+   "score": {
+    "left": 8,
+    "right": 8
+   },
+   "winner": null,
+   "hits": {
+    "left": 2,
+    "right": 3
+   },
+   "fouls_by": {
+    "left": 5,
+    "right": 6
+   },
+   "unattributed_contacts": 638,
+   "ticks_with_suppressed_hits": 0,
+   "stop": {
+    "fault": null,
+    "interruption_reason": "finite_mechanical_event_unattributed",
+    "original_faults": [
+     "unidentified_joint_limit_assistance:a2_J5",
+     "actual_confirmed_joint_limit_exceeded:a2"
+    ],
+    "learning_mode": null,
+    "round_isolation": {
+     "classification": {
+      "disposition": "keep_prefix",
+      "reason": "finite_known_physical_safety_stop",
+      "original_faults": [
+       "unidentified_joint_limit_assistance:a2_J5",
+       "actual_confirmed_joint_limit_exceeded:a2"
+      ],
+      "contact_categories": [
+       "a2:blade/world:floor"
+      ],
+      "range_violation_joints": [],
+      "maximum_native_penetration_m": 7.409278917922413e-05,
+      "whole_round_discarded": false,
+      "requires_environment_rebuild": false
+     },
+     "disposition": "keep_prefix"
+    }
+   },
+   "a1_non_wait_decisions": {},
+   "events": [
+    {
+     "kind": "target_hit",
+     "match_time_s": null,
+     "tick": 2145,
+     "point_to": [
+      "left"
+     ]
+    },
+    {
+     "kind": "foul",
+     "match_time_s": null,
+     "tick": 2335,
+     "point_to": [
+      "right"
+     ]
+    },
+    {
+     "kind": "foul",
+     "match_time_s": null,
+     "tick": 2389,
+     "point_to": [
+      "left",
+      "right"
+     ]
+    },
+    {
+     "kind": "target_hit",
+     "match_time_s": null,
+     "tick": 2398,
+     "point_to": [
+      "left"
+     ]
+    },
+    {
+     "kind": "foul",
+     "match_time_s": null,
+     "tick": 3510,
+     "point_to": [
+      "left",
+      "right"
+     ]
+    },
+    {
+     "kind": "foul",
+     "match_time_s": null,
+     "tick": 5864,
+     "point_to": [
+      "left",
+      "right"
+     ]
+    },
+    {
+     "kind": "target_hit",
+     "match_time_s": null,
+     "tick": 10424,
+     "point_to": [
+      "right"
+     ]
+    },
+    {
+     "kind": "foul",
+     "match_time_s": null,
+     "tick": 11246,
+     "point_to": [
+      "left"
+     ]
+    },
+    {
+     "kind": "target_hit",
+     "match_time_s": null,
+     "tick": 11268,
+     "point_to": [
+      "right"
+     ]
+    },
+    {
+     "kind": "foul",
+     "match_time_s": null,
+     "tick": 13740,
+     "point_to": [
+      "left",
+      "right"
+     ]
+    },
+    {
+     "kind": "target_hit",
+     "match_time_s": null,
+     "tick": 16736,
+     "point_to": [
+      "right"
+     ]
+    },
+    {
+     "kind": "foul",
+     "match_time_s": null,
+     "tick": 20694,
+     "point_to": [
+      "left"
+     ]
+    }
+   ],
+   "a2_margins_deg": {
+    "J5": 5.0
+   },
+   "kind": "a2",
+   "tag": "a2_A2-m1-seed-0-u1360_vs_A2-v6c-seed-0-u410_gov-a2-J5m5_seed20261302",
+   "wall_s": 800.8
+  }
+ }
+}

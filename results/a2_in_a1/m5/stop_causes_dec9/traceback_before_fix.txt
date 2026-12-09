@@ -1,0 +1,12 @@
+Job 26092911 (2026-12-09 04:19), the code before commit c310a42, A2_ENV_ERROR_LOG on:
+--- decision 46, tick 920, score {'a1': 0, 'a2': 0}
+Traceback (most recent call last):
+  File "/scratch/wz2445/RL-SwordNet-a2/tools/a2_a1env_server.py", line 171, in main
+    out = {**answer(obs, done, info), **own_state(env)}
+  File "/scratch/wz2445/RL-SwordNet-a2/tools/a2_a1env_server.py", line 81, in answer
+    return {'obs': public(obs), 'done': bool(done), 'status': str(info.get('status')), 'invalid': bool(info.get('invalid')),
+  File "/scratch/wz2445/RL-SwordNet-a2/tools/a2_a1env_server.py", line 63, in public
+    out = np.stack([np.asarray(obs[s], np.float64) for s in SLOTS])
+TypeError: 'NoneType' object is not subscriptable
+The release returned (None, zero rewards, done, info) for this step: a round with status 'invalid'
+(sim/a2_env.py _invalid in the release; sim/round_isolation.py for status 'isolated_round_discard').

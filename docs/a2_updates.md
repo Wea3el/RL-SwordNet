@@ -7,6 +7,78 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-09, 04:45: m5 after 90 minutes: who stops the bouts, a corrected stop charge, and a first clip where both robots score
+
+Nobody asked for a change; this is the first check of the run started at 03:10. One thing in it was wrong and is corrected.
+
+**m5 was restarted at update 140 with the stop cost charged to the right robot** (jobs 26093978, 26093979, 26093980; 15 CPUs; three links of 5.6 h, ends about 21:35 today; the old jobs 26089030 to 26089032 were cancelled right after the save at update 140; the weights before the change are `outputs/a2_runs/main_m5_s0/match/before_contact_blame.pt`).
+
+**What was wrong.** A bout that A1's environment stops costs the learner 1 point plus 1 for every second not played, when the stop is its own. A stop for a joint limit names its robot. A stop for a contact that went more than 5 mm deep names nobody, so both robots were charged, also when the fixed opponent had pushed its own sword into the floor. A 2-CPU test run with the learner at update 130 against the striker and the defender (40 bouts, 12 minutes; `results/a2_in_a1/m5/stop_causes_dec9/`) recorded, for every stop, the deepest contact that A1's environment itself reports:
+
+| Why the bout stopped | Learner's own | Opponent's own | Between the two robots |
+|---|---|---|---|
+| Joint limit | 5 | 6 | |
+| Sword or arm more than 5 mm into the floor | 6 | 8 | |
+| A blade more than 5 mm into the other robot's arm or handle | | | 7 |
+| Blade on blade, too deep | | | 1 |
+| **33 stops** | 11 | 14 | 8 |
+
+- The learner was charged for 27 of these 33 stops. 8 of the 27 were the opponent's sword or arm in the floor, which the learner cannot prevent.
+- **The correction (`--void-blame-contact`, commit c310a42, off unless asked for):** a stop for a too-deep contact with the floor, or with the robot's own body, is charged to that robot alone. A contact between the two robots still charges both: the record does not say who moved into whom, and charging one of them would let the other end a losing bout for free.
+- The stop cost is a training-only term on the A2 side, as before. Nothing in A1's environment, referee or reward changed. The log now names the contact behind each stop (`deepest_contact:opponent_blade/world_floor` and so on), so the split above can be read from `log.jsonl` for the whole run.
+- 4 of the 40 bouts were played to 30 s. The sample is small, and it has no bouts against the presser.
+
+**The "environment error" bouts are blade-on-blade contacts that A1's environment refuses to judge.** In 75 of m5's first 1,278 bouts against the three fixed opponents the trainer logged `environment_error: TypeError`. The traceback shows A1's environment returning a finished round without an observation. Its own status for these rounds is `invalid`, with the reasons `blade_blade_sampled_encounter_history_unknown` or `blade_blade_core_intrusion_or_geometric_unknown`: the two blades met in a way its contact check does not accept, and the round has no result.
+
+| Opponent | Bouts | Ended with no result |
+|---|---|---|
+| defender (blocks with its blade) | 416 | 53 (13%) |
+| striker (changes target) | 424 | 21 (5%) |
+| presser | 438 | 1 (0.2%) |
+
+- These bouts were discarded before the fix and still are, which is what A1's code asks for (no points, no retry, environment rebuilt). Only the label was wrong; it is now `release_gave_no_result:` plus the release's own reason.
+- This matters for the defence story on Thursday: a parry is a blade-on-blade contact, and inside A1's environment about one bout in eight against a blocking opponent ends with no result because of it. It is a property of the shared contact rules, not something the A2 side can change.
+
+**m5's first 140 updates** (0.84 M decisions, 1.55 h; per opponent, learner : opponent):
+
+| Opponent | Updates | Bouts | Played to 30 s | Won / drawn / lost | Hits per 30 s | Points per 30 s |
+|---|---|---|---|---|---|---|
+| presser | 1 to 45 | 141 | 40 (28%) | 13 / 1 / 26 | 1.2 : 1.7 | 5.1 : 6.2 |
+| | 91 to 140 | 152 | 46 (30%) | 24 / 2 / 20 | 1.7 : 1.1 | 5.6 : 5.4 |
+| striker | 1 to 45 | 125 | 15 (12%) | 7 / 1 / 7 | 2.7 : 1.3 | 9.1 : 7.1 |
+| | 91 to 140 | 144 | 19 (13%) | 9 / 4 / 6 | 3.7 : 1.1 | 8.6 : 6.6 |
+| defender | 1 to 45 | 135 | 12 (9%) | 4 / 0 / 8 | 2.0 : 3.9 | 7.1 : 8.5 |
+| | 91 to 140 | 143 | 12 (8%) | 6 / 0 / 6 | 4.5 : 5.2 | 9.5 : 9.7 |
+
+- Against the presser the learner went from losing two bouts in three to winning slightly more than it loses. Against the striker it lands three hits for every one it takes.
+- Bouts against the striker and the defender last 6 to 8 s on average and about one in ten reaches 30 s, with no trend yet. The table of stop causes says why: in that sample the opponent alone ended 14 of 33 stopped bouts. Both files were trained without the stop cost, and the learner cannot make them last.
+- Expect short bouts in the frozen checks against these two opponents as well. The full-length material will come from the bouts against the presser, against the learner's own snapshots and against A1.
+
+**The m4 attack part's 3-hour check against A1 shows no gain** (job 26072223, frozen snapshot of update 430, 16 bouts; `results/a2_in_a1/m3_vs_a1/main_m4atk_s0_u430/`):
+
+| Snapshot | Bouts to 30 s | Hits, A2 : A1 | Points, A2 : A1 | Fouls by A2 | Bouts won by A2 |
+|---|---|---|---|---|---|
+| update 130 (01:26) | 8 of 16 | 7 : 20 | 18 : 66 | 46 | 1 |
+| update 430 (03:26) | 8 of 16 | 5 : 14 | 28 : 64 | 50 | 0 |
+
+- In training it has not hit the standing guard in any block of 50 updates since it started (0.0 to 0.2 hits per 30 s); what it has learned is to play to 30 s (64% of bouts at the start, about 90% now) with fewer fouls (4.4 to 2.1 per 30 s).
+- It runs unchanged on its 14 CPUs until about 00:20 on Thursday. My reading is that it will not become a better attacker by then, and that a second m5 seed would use those CPUs better. Stopping it is Wesley's decision; nothing was changed.
+
+**A first A2 against A2 bout in which both robots attack and score** (video: `media/a2_in_a1/exchange_dec9/`, 20.7 s at real speed; measurements: `results/a2_in_a1/exchange_dec9/exchange.txt`):
+
+| | Left: m1 seed 0 | Right: v6c seed 0 |
+|---|---|---|
+| Points | 8 | 8 |
+| Hits | 2 | 3 |
+| Approaches to a target | 1 (1.7 to 3.6 s, 4 points) | 2 (8.3 to 12.0 s, 2 points; 13.7 to 17.5 s, 1 point) |
+| Fouls | 5 | 6 |
+
+- The bout was stopped at 20.7 s by the right robot's J5 joint limit, so it has no result.
+- It shows attack from both sides, in turn. It does not show a parry: the sword centre lines are within 4 cm of each other for 0.2 s of the bout.
+- It comes from the search started at 02:55 (job 26086757, four frozen policies, 30 s bouts inside A1's environment). 6 of its 24 bouts were played before I stopped the job to free its CPU for the test run above; the other five are one-sided or stopped within 9 s (`results/a2_in_a1/exchange_dec9/bouts.jsonl`).
+
+**Next:** first frozen checks of m5 after about three hours of the corrected run (against the three opponents, itself and A1), then the final checks and videos after it ends at about 21:35.
+
 ## 2026-12-09, 03:10: m5 started: one policy against three fixed opponents in the two-way 30 s game; the defence part stopped
 
 Wesley: "start point 2 and 3 and try and see if it can finish by thursday", about 15 hours, started without further questions once the smoke test passed. He looks at the result around 03:00 on Thursday.
