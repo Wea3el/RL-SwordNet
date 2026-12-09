@@ -7,6 +7,42 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-09, 02:55: is there a full A2 against A2 clip with attack and defence; what is training now; the proposed "complete sequences" plan
+
+Three questions from Wesley, who needs something presentable on Thursday 10 December. Nothing in training was changed.
+
+**Full 30 s clips of A2 against A2 exist, but none shows an exchange.** Measured on the two bouts in `media/a2_in_a1/selfplay_dec9/` (m1 seed 0 on both sides, inside A1's environment; script and output: `results/a2_in_a1/checks_dec9/exchange.py`, `exchange.txt`, from the observations saved with each bout):
+
+| Bout | Robot | Points | Its blade within 2 cm of an opponent ball | Approaches (from more than 15 cm to within 5 cm) | Approaches that scored |
+|---|---|---|---|---|---|
+| 1:7 (seed 20261207) | left | 1 (a foul by the other robot) | 0 s | 0 | 0 |
+| | right | 7 | 6.7 s | 3 | 2 (5 hits) |
+| 6:0 (seed 20261208) | left | 6 | 3.3 s | 4 | 2 (5 hits) |
+| | right | 0 | 0 s | 2 (closest 26 and 41 mm) | 0 |
+
+- In the 1:7 bout one robot never goes for the target. In the 6:0 bout both go forward at some point, and the loser gets within 3 to 4 cm twice without entering; this is the closest thing to a two-sided bout so far.
+- A scoring approach is one entry followed by 1 to 2 s with the blade inside the ball, scoring again through the re-arm rule (entry of 02:35). No approach in either bout is stopped and then answered by a hit from the other robot.
+- The sword centre lines are within 4 cm of each other for 9.9 s and 3.8 s of the two bouts, so the swords do meet; the hits go in anyway. This distance is measured between centre lines, not contacts.
+- The other A2 against A2 clips are not exchanges either: `media/a2_matchmode/` (A2's own environment, both robots stay in the other's ball, 237 : 240) and `media/a2_match30/` (first-touch bouts of 0.4 to 2.5 s).
+- Started: job 26086757 (1 CPU, no training) plays four frozen policies against each other for 30 s inside A1's environment (m1 seed 0, v6c seed 0, m3 defence part update 330, m1 seed 2; 24 bouts, `outputs/a2_in_a1/exchange_dec9/`), to look for a bout in which both robots score. The best one gets rendered.
+
+**No self-play run is training.** Two runs are, both inside A1's environment:
+
+| Run | Plays against | Now (last 50 updates) | Ends |
+|---|---|---|---|
+| `main_m3def_s0` (defence part), update 896 | frozen snapshots of the stopped attack run `main_m3atk_s2` | 21% of bouts reach 30 s; hits per 30 s 1.1 : 0.3; fouls 4.3 : 12.7 (it wins on the opponent's fouls) | about 19:10 Dec 9 |
+| `main_m4atk_s0` (attack part), update 352 | the standing guard, no opponent policy | 87% of bouts reach 30 s; 0.0 hits per 30 s; 2.4 own fouls per 30 s | about 00:20 Dec 10 |
+
+Neither plays its own current weights or its own earlier snapshots. The last runs that did were m1 (ended Dec 8, 09:35) and `main_m2_s0` (stopped Dec 8, 18:02).
+
+**The plan Wesley sent (a picture, three points): can be done, is sound, and will not be finished for Thursday.**
+
+1. *A few demonstrations of complete sequences (attack, withdraw, attack again; blocked, withdraw, change line; parry, push the sword away, counter) and a short imitation phase, A2 still giving seven joint commands.* The mechanism has worked here once: the fading imitation loss of v6b brought the right strike back within 150 updates. That loss follows a frozen teacher policy; following recorded clips needs a small addition to the trainer. The clips do not exist: no recorded A2 bout contains any of the three sequences. A scripted pull-back-and-re-enter exists in A2's own environment (51 points in 30 s on the standing guard, Dec 7) and has not been run inside A1's environment. Nothing on the A2 side has ever parried and then hit (the scripted block failed on Dec 4; v6c seed 0 holds a right attack off in 7 of 42 games). Taking the sequences from A1's motion library would be faster and is a team decision, because A2 is meant to learn its own movement.
+2. *Three fixed opponents: one that keeps pressing, one that parries and counters, one that changes direction.* The trainer already accepts a fixed list of frozen opponents. The presser exists (m1 seed 0). The direction changer is a small wrapper around the v6c strike policies (40 of 40 on each target). The parry-and-counter opponent does not exist on the A2 side; A1's policy is the only player that does it, and training against the A1 entry is training on the test opponent (team decision).
+3. *Train and test in the shared two-way scoring environment, where a defence pays through the counter and pressing is risky.* Training has been inside A1's environment since Dec 8, with own points minus the opponent's as the only reward. The risk is what is missing: the attack part plays a guard that cannot answer, the defence part plays a failing attacker, and the re-arm rule (2 mm for 20 ms) pays a robot for staying in the ball. That rule is part of A1's release and cannot be changed from this side.
+
+Points 2 and 3 can start with the code as it is, as one policy against the fixed opponents that exist; that needs the CPUs of one of the two running runs, which is Wesley's decision. Not started.
+
 ## 2026-12-09, 02:48: the two "blocked" defence clips are near misses; a clean defence clip added
 
 Wesley watched the defence drill clips in `media/a2_v6c_final/` and said the attacker's blade still reaches the ball. He is right about what the picture shows. Checked on the recorded games (`results/a2_v6c/defence_clips_dec9/`: scripts and outputs). Nothing was retrained and no rule was changed.
