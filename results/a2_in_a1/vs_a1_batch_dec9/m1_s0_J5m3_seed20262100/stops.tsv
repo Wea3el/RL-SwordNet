@@ -1,0 +1,25 @@
+left	right	a2_governor	seed	played_s	score_at_stop	stop	robot_named	joint_named	contacts_at_stop	deepest_contact_mm	training_disposition
+A1 entry-25869641	A2 m1 seed 0 u1360	a2	20262101	4.29	2:2	excessive_proxy_penetration			left arm_link/right blade	5.13	keep_prefix
+A1 entry-25869641	A2 m1 seed 0 u1360	a2	20262102	23.01	5:2	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	right (A2 m1 seed 0 u1360)	J5	left arm_link/right blade	0.0	keep_prefix
+A1 entry-25869641	A2 m1 seed 0 u1360	a2	20262103	25.56	15:8	excessive_proxy_penetration			right arm_link/right blade; right handle/floor	5.01	keep_prefix
+A1 entry-25869641	A2 m1 seed 0 u1360	a2	20262104	4.31	3:4	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	right (A2 m1 seed 0 u1360)	J5			keep_prefix
+A1 entry-25869641	A2 m1 seed 0 u1360	a2	20262105	2.71	0:0	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	right (A2 m1 seed 0 u1360)	J5			keep_prefix
+A1 entry-25869641	A2 m1 seed 0 u1360	a2	20262106	12.37	2:1	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	right (A2 m1 seed 0 u1360)	J5	left arm_link/right blade	0.02	keep_prefix
+A1 entry-25869641	A2 m1 seed 0 u1360	a2	20262107	5.74	1:1	excessive_proxy_penetration			right handle/floor	5.17	keep_prefix
+A1 entry-25869641	A2 m1 seed 0 u1360	a2	20262110	6.04	2:0	excessive_proxy_penetration			right blade/floor	5.49	keep_prefix
+A1 entry-25869641	A2 m1 seed 0 u1360	a2	20262111	14.09	3:3	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	right (A2 m1 seed 0 u1360)	J5	left arm_link/right blade	0.01	keep_prefix
+A1 entry-25869641	A2 m1 seed 0 u1360	a2	20262113	3.61	0:0	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	right (A2 m1 seed 0 u1360)	J5	left blade/right blade	0.04	keep_prefix
+A1 entry-25869641	A2 m1 seed 0 u1360	a2	20262114	20.85	2:0	excessive_proxy_penetration			right blade/floor	5.18	keep_prefix
+A1 entry-25869641	A2 m1 seed 0 u1360	a2	20262115	22.33	8:2	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	right (A2 m1 seed 0 u1360)	J5	left blade/right blade	0.01	keep_prefix
+A2 m1 seed 0 u1360	A1 entry-25869641	a2	20262100	13.71	1:1	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	left (A2 m1 seed 0 u1360)	J5	left blade/right arm_link	0.0	keep_prefix
+A2 m1 seed 0 u1360	A1 entry-25869641	a2	20262101	3.22	0:0	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	left (A2 m1 seed 0 u1360)	J5	left blade/right blade	0.01	keep_prefix
+A2 m1 seed 0 u1360	A1 entry-25869641	a2	20262102	13.25	0:4	excessive_proxy_penetration			left blade/right handle	5.19	keep_prefix
+A2 m1 seed 0 u1360	A1 entry-25869641	a2	20262103	25.84	7:12	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	left (A2 m1 seed 0 u1360)	J5	left blade/floor	0.05	keep_prefix
+A2 m1 seed 0 u1360	A1 entry-25869641	a2	20262104	6.12	4:0	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	left (A2 m1 seed 0 u1360)	J5	left blade/right handle	0.03	keep_prefix
+A2 m1 seed 0 u1360	A1 entry-25869641	a2	20262106	16.44	1:3	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	left (A2 m1 seed 0 u1360)	J5	left blade/right arm_link	0.02	keep_prefix
+A2 m1 seed 0 u1360	A1 entry-25869641	a2	20262107	6.12	0:1	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	left (A2 m1 seed 0 u1360)	J5	left blade/floor	0.03	keep_prefix
+A2 m1 seed 0 u1360	A1 entry-25869641	a2	20262108	3.14	1:3	excessive_proxy_penetration			left arm_link/left blade; left arm_link/floor	5.16	keep_prefix
+A2 m1 seed 0 u1360	A1 entry-25869641	a2	20262110	4.63	1:0	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	left (A2 m1 seed 0 u1360)	J5	left arm_link/right blade	0.05	keep_prefix
+A2 m1 seed 0 u1360	A1 entry-25869641	a2	20262111	22.16	2:2	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	right (A1 entry-25869641)	J5	left arm_link/right blade	0.01	keep_prefix
+A2 m1 seed 0 u1360	A1 entry-25869641	a2	20262113	29.02	0:5	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	right (A1 entry-25869641)	J5	left adapter_plate/right blade; left arm_link/right blade; left blade/right arm_link	0.09	keep_prefix
+A2 m1 seed 0 u1360	A1 entry-25869641	a2	20262114	4.3	0:1	excessive_proxy_penetration			left arm_link/left blade; left arm_link/floor	5.03	keep_prefix

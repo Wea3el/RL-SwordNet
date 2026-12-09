@@ -83,10 +83,77 @@ def plain(value, depth=0):
     return str(value)
 
 
+class Clearance:
+    """--a2-clearance-cm, an optional part of A2's own reference shaping (off by default; an experiment of
+    2026-12-09, not part of any trained policy). The commanded posture of a robot is kept from bringing its
+    own sword nearer than the margin to its own arm or to the floor: a reference step that would do so is
+    cut back, joint by joint first (the joints whose own step causes it are held), then as a whole. A step
+    that does not reduce the clearance is always let through, so the robot can leave a tight posture.
+    Uses the robot's own joint references and the model's geometry only; nothing about the opponent."""
+    SWORD = ('shinai_blade_collision', 'shinai_guard_collision', 'adapter_plate_collision')
+    LOW = ('shinai_blade_collision', 'shinai_guard_collision', 'shinai_handle_collision')
+
+    def __init__(self, scene, margin_m):
+        import mujoco
+        self.mj, self.m, self.margin = mujoco, scene.model, float(margin_m)
+        self.d = mujoco.MjData(self.m)
+        names = {g: mujoco.mj_id2name(self.m, mujoco.mjtObj.mjOBJ_GEOM, g) or '' for g in range(self.m.ngeom)}
+        floor = [g for g, n in names.items() if n == 'floor']
+        self.names, self.pairs, self.cuts = names, {}, {s: 0 for s in SLOTS}
+        self.calls, self.closest = {s: 0 for s in SLOTS}, {s: 9. for s in SLOTS}   # per bout: decisions seen, smallest clearance of a commanded posture
+        q = np.array(scene.data.qpos)
+        for slot in SLOTS:
+            own = {n[3:]: g for g, n in names.items() if n.startswith(slot+'_')}
+            arm = [own[f'arm_proxy_{k}'] for k in range(1, 6) if f'arm_proxy_{k}' in own]
+            sword = [g for n, g in own.items() if n.startswith(self.SWORD)]
+            low = [g for n, g in own.items() if n.startswith(self.LOW)]
+            pairs = [(a, b) for a in sword for b in arm]+[(a, f) for a in low for f in floor]
+            # parts that are already near each other in the starting guard are neighbours by construction, not a posture to avoid
+            start = self._distances(q, pairs)
+            self.pairs[slot] = [pr for pr, x in zip(pairs, start) if x >= self.margin+.02]
+            print(f"clearance {slot}: margin {100*self.margin:g} cm, {len(self.pairs[slot])} of {len(pairs)} part pairs watched "
+                  f"(dropped as neighbours: {sorted({names[a][3:]+'/'+names[b].replace(slot+'_', '') for (a, b), x in zip(pairs, start) if x < self.margin+.02})}); "
+                  f"nearest watched pair at the start {100*min([x for x in start if x >= self.margin+.02], default=float('nan')):.1f} cm", flush=True)
+
+    def _distances(self, q, pairs):
+        self.d.qpos[:] = q
+        self.mj.mj_kinematics(self.m, self.d)
+        return [self.mj.mj_geomDistance(self.m, self.d, a, b, .15, None) for a, b in pairs]
+
+    def limit(self, scene, slot, ref, r):
+        """The reference this decision may move to: r, or r cut back. Counts the decisions it changed."""
+        q, ids, pairs = np.array(scene.data.qpos), scene.agents[slot]['qpos_ids'], self.pairs[slot]
+
+        def clear(candidate):
+            q[ids] = candidate
+            return min(self._distances(q, pairs), default=1.)
+        now = clear(ref)
+        need = min(self.margin, now)-1e-9               # never asked to be clearer than it already is
+        self.calls[slot] += 1
+        self.closest[slot] = min(self.closest[slot], now)
+        if clear(r) >= need:
+            return r
+        self.cuts[slot] += 1
+        step = r-ref
+        held = np.array([bool(step[j]) and clear(ref+np.where(np.arange(len(step)) == j, step, 0.)) < need for j in range(len(step))])
+        for scale in (1., .5, .25):
+            candidate = ref+scale*np.where(held, 0., step)
+            if clear(candidate) >= need:
+                return candidate
+        return ref.copy()
+
+
 class A2Side:
     """One exported A2 policy on one robot of the release's environment."""
-    def __init__(self, name, bundle, standalone, margins_deg=None, redirect_s=None):
+    def __init__(self, name, bundle, standalone, margins_deg=None, redirect_s=None, clearance_m=None, yield_release=False):
         self.name, self.bundle = name, Path(bundle)
+        self.clearance_m, self.clearance = clearance_m, None
+        # --a2-yield (experiment of 2026-12-09, off by default): while the public flags (values 42 to 48) say that the
+        # release's shared limit control is managing this robot's reference, the A2 player sends a zero action. The
+        # release hands the reference back only after the commanded rate has matched its own within 0.02 rad/s for
+        # 0.1 s (shared_limit_handoff_candidate_v3, rejoin), which a policy that samples a new action every 20 ms
+        # never does; without this the reference of an A2 player stays managed (2 rad/s2) for the rest of the bout.
+        self.yield_release, self.yielded = yield_release, {s: 0 for s in SLOTS}
         # --redirect: this side is the fixed 'attacker that changes direction' of m5 training (sim.a2_train.Redirect):
         # a strike policy told a new target region every redirect_s seconds; the bout stays the free match
         self.redirect = max(1, round(redirect_s/.02)) if redirect_s else None
@@ -112,6 +179,10 @@ class A2Side:
         # per robot: one policy may play both sides of a bout
         self.memory = {s: (np.zeros(7), np.zeros(7)) for s in SLOTS}
         self.told = {s: [0, None, np.random.default_rng([seed, 77, i])] for i, s in enumerate(SLOTS)}
+        self.yielded = {s: 0 for s in SLOTS}
+        if self.clearance is not None:
+            c = self.clearance
+            c.cuts, c.calls, c.closest = {s: 0 for s in SLOTS}, {s: 0 for s in SLOTS}, {s: 9. for s in SLOTS}
 
     def act(self, public, physics, slot, rng, governor):
         public = np.asarray(public, np.float64)
@@ -143,7 +214,14 @@ class A2Side:
                 high = np.minimum.reduce((self.hi, r+self.step, np.maximum(r, q+self.leash)))
                 held |= (desired < low) | (desired > high)
                 r = np.clip(desired, low, high)
+            if self.clearance_m:                     # --a2-clearance-cm: sword kept clear of the own arm and the floor
+                if self.clearance is None:
+                    self.clearance = Clearance(physics.scene, self.clearance_m)
+                r = self.clearance.limit(physics.scene, slot, ref, r)
             sent = np.clip((r-ref)/(2*self.step), -1., 1.)
+            if self.yield_release and public[42:49].any():      # the release is managing this reference: ask for no motion
+                sent, held = np.zeros(7), np.ones(7, bool)
+                self.yielded[slot] += 1
             self.memory[slot] = (decided, held.astype(float))
         return decided, sent
 
@@ -355,6 +433,12 @@ def main():
     p.add_argument('--a2-margins-deg', nargs='*', default=[], metavar='J=DEG',
                    help="with --governor a2: keep joint J's reference DEG degrees inside its limit instead of the "
                         "bundle's margin, e.g. 5=5 (J5: 5 degrees instead of 1)")
+    p.add_argument('--a2-clearance-cm', type=float, default=None,
+                   help="with --governor a2: also keep the commanded posture's sword this far from the robot's own arm "
+                        "and from the floor (class Clearance; off by default)")
+    p.add_argument('--a2-yield', action='store_true',
+                   help="with --governor a2: send a zero action while the release's shared limit control manages the "
+                        "robot's reference (public flags 42 to 48), so that it can hand the reference back")
     p.add_argument('--mean', action='store_true', help='mean actions on both sides instead of sampled')
     p.add_argument('--self-play', action='store_true', help='a2a2: also each A2 policy against itself')
     p.add_argument('--redirect', nargs=2, default=None, metavar=('NAME_PART', 'SECONDS'),
@@ -382,7 +466,12 @@ def main():
               f"live model {f['live_model_digest'][:16]}, edits to the scene file {edits} {f['options_changed_from_scene_file']}", flush=True)
     margins = {int(j): float(deg) for j, deg in (x.split('=') for x in a.a2_margins_deg)}
     margin_tag = ''.join(f'-J{j}m{deg:g}' for j, deg in sorted(margins.items()))
-    a2 = [A2Side(n, b, standalone, margins, float(a.redirect[1]) if a.redirect and a.redirect[0] in n else None)
+    if a.a2_clearance_cm:
+        margin_tag += f'-clear{a.a2_clearance_cm:g}cm'
+    if a.a2_yield:
+        margin_tag += '-yield'
+    a2 = [A2Side(n, b, standalone, margins, float(a.redirect[1]) if a.redirect and a.redirect[0] in n else None,
+                 a.a2_clearance_cm/100 if a.a2_clearance_cm else None, a.a2_yield)
           for n, b in (x.split('=', 1) for x in a.a2)]
     peer = load_module(root/'peer.py', 'a1_release_peer')
     receipt = peer.verify_release(root)
@@ -415,7 +504,7 @@ def main():
             'release': str(root), 'release_receipt': plain(receipt), 'a1_policy': A1_NAME,
             'a1_policy_proof': plain({k: a1_proof[k] for k in ('completed_updates', 'completed_episodes', 'loader_version')
                                       if a1_proof and k in a1_proof}),
-            'a2_policies': {s.name: s.identity() for s in a2}, 'a2_margins_deg_with_governor_a2': margins, 'first_seed': a.seed, 'redirect': a.redirect, 'bouts_per_side_assignment': a.bouts,
+            'a2_policies': {s.name: s.identity() for s in a2}, 'a2_margins_deg_with_governor_a2': margins, 'a2_clearance_cm_with_governor_a2': a.a2_clearance_cm, 'a2_yield_with_governor_a2': a.a2_yield, 'first_seed': a.seed, 'redirect': a.redirect, 'bouts_per_side_assignment': a.bouts,
             'adapter': 'tools/a2_in_a1_env.py', 'adapter_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
     (out/'meta.json').write_text(json.dumps(meta, indent=1))
     log = (out/'bouts.jsonl').open('a')
@@ -438,6 +527,18 @@ def main():
                     record, info, trace = play(envs[key], sides, a1_policy, seed, not a.mean, governor, torch)
                     if governor == 'a2' and margins:
                         record['a2_margins_deg'] = {f'J{j}': deg for j, deg in sorted(margins.items())}
+                    if governor == 'a2' and a.a2_yield:
+                        record['a2_yield_decisions'] = {SIDE[s]: sides[s].yielded[s] for s in SLOTS if sides[s] != 'a1'}
+                    limit = (info.get('shared_limit_control') or {}).get('slots') if isinstance(info, dict) else None
+                    if limit:                                # the release's own counters of its shared limit control
+                        record['release_limit_control'] = {SIDE[s]: {k: limit[s].get(k) for k in ('control_calls', 'active_calls', 'activations')}
+                                                           for s in SLOTS if s in limit}
+                    if governor == 'a2' and a.a2_clearance_cm:
+                        record['a2_clearance_cm'] = a.a2_clearance_cm
+                        mine = [s for s in SLOTS if sides[s] != 'a1' and sides[s].clearance is not None]
+                        record['a2_clearance_cut_decisions'] = {SIDE[s]: sides[s].clearance.cuts[s] for s in mine}
+                        record['a2_clearance_checked_decisions'] = {SIDE[s]: sides[s].clearance.calls[s] for s in mine}
+                        record['a2_clearance_closest_commanded_cm'] = {SIDE[s]: round(100*sides[s].clearance.closest[s], 2) for s in mine}
                     (out/'terminal'/f'{tag}.json').write_text(json.dumps(info, indent=1))
                     np.savez_compressed(out/'traces'/f'{tag}.npz', decision_s=.02, slots=np.array(SLOTS), **trace)
                 except Exception as exc:              # keep the failure, rebuild the environment for the next bout
