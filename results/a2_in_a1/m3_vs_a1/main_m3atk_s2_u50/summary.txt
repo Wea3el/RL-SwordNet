@@ -1,0 +1,49 @@
+A1 entry-25869641 vs A2 m3 attack seed 2 u50 | A2 governor: a2: bouts 16, 30 s completed 0, stopped 16, errors 0, played 0.97 s (0.9-1.38), points [17, 16], hits [0, 16], fouls by [0, 17], unattributed 0, {'sword_arm_safety_cutoff: actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance': 15, 'sword_arm_safety_cutoff: unrecognized_or_hard_native_fault': 1}
+{
+ "A1 entry-25869641 vs A2 m3 attack seed 2 u50 | A2 governor: a2": {
+  "order": [
+   "A1 entry-25869641",
+   "A2 m3 attack seed 2 u50"
+  ],
+  "a2_governor": "a2",
+  "bouts": 16,
+  "completed_30s": 0,
+  "stopped": 16,
+  "errors": 0,
+  "stop_reasons": {
+   "sword_arm_safety_cutoff: actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance": 15,
+   "sword_arm_safety_cutoff: unrecognized_or_hard_native_fault": 1
+  },
+  "points": [
+   17,
+   16
+  ],
+  "hits": [
+   0,
+   16
+  ],
+  "fouls_by": [
+   0,
+   17
+  ],
+  "unattributed_contacts": 0,
+  "wins": [
+   0,
+   0
+  ],
+  "draws": 0,
+  "seeds": [
+   20261207,
+   20261208,
+   20261209,
+   20261210,
+   20261211,
+   20261212,
+   20261213,
+   20261214
+  ],
+  "played_s_mean": 0.97,
+  "played_s_min": 0.9,
+  "played_s_max": 1.38
+ }
+}
