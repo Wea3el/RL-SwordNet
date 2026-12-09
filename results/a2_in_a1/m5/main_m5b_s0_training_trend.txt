@@ -1,4 +1,10 @@
 outputs/a2_runs/main_m5b_s0/match: updates, bouts, to 30 s, mean played, per 30 s of play: hits learner : opponent, fouls learner : opponent, points learner : opponent
     721-  750    227   28%   15.7 s   0.92 : 1.73    4.0 :  4.4    5.3 :  5.7   (stops 163, no result 0)
     751-  780    231   28%   15.7 s   0.69 : 2.09    3.7 :  5.0    5.6 :  5.8   (stops 167, no result 0)
-    781-  792     88   28%   16.1 s   1.08 : 1.69    3.6 :  5.1    6.1 :  5.3   (stops 63, no result 0)
+    781-  810    228   30%   15.8 s   1.25 : 1.69    3.7 :  5.1    6.3 :  5.4   (stops 159, no result 0)
+    811-  840    282   20%   13.5 s   1.04 : 1.98    3.8 :  5.2    6.3 :  5.8   (stops 225, no result 0)
+    841-  870    234   26%   15.6 s   0.89 : 2.05    3.4 :  5.1    6.0 :  5.4   (stops 174, no result 0)
+    871-  900    241   25%   14.9 s   0.97 : 2.08    3.8 :  4.6    5.6 :  5.8   (stops 180, no result 0)
+    901-  930    226   29%   16.0 s   0.76 : 1.92    4.0 :  4.2    5.0 :  5.9   (stops 160, no result 0)
+    931-  960    249   22%   14.2 s   0.87 : 1.80    4.3 :  4.7    5.5 :  6.1   (stops 195, no result 0)
+    961-  987    203   30%   15.9 s   1.06 : 2.13    3.6 :  4.7    5.7 :  5.7   (stops 143, no result 0)
