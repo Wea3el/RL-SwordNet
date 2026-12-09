@@ -1,0 +1,108 @@
+arm proxies: ['arm_proxy_0', 'arm_proxy_1', 'arm_proxy_2', 'arm_proxy_3', 'arm_proxy_4', 'arm_proxy_5', 'arm_proxy_6']
+
+outputs/a2_in_a1/vs_a1_batch_dec9/m1_s0_J5m5_seed20262000/mixed: fouls charged to A1: 21
+    11  double foul: cross
+     6  cross
+     3  A1 self
+     1  A1 floor + cross
+  contact pairs seen at those fouls:
+        6  A1 blade on A2 arm_proxy_3
+        5  A1 arm_proxy_3 on A2 blade
+        3  A1 arm_proxy_1 on A2 blade
+        2  A1 self: arm_proxy_1 / blade
+        2  A1 arm_proxy_2 on A2 blade
+        2  A1 sword handle on A2 blade
+        1  A1 blade on A2 arm_proxy_2
+        1  A1 floor: floor / sword handle
+
+outputs/a2_in_a1/vs_a1_batch_dec9/m1_s0_J5m5_seed20262100/mixed: fouls charged to A1: 27
+    18  double foul: cross
+     5  cross
+     2  A1 floor
+     1  nothing found in the replay
+     1  A2 floor + cross
+  contact pairs seen at those fouls:
+       11  A1 arm_proxy_3 on A2 blade
+        6  A1 blade on A2 arm_proxy_3
+        4  A1 arm_proxy_2 on A2 blade
+        3  A1 arm_proxy_4 on A2 blade
+        2  A1 arm_proxy_1 on A2 blade
+        2  A1 floor: floor / sword handle
+        2  A1 sword handle on A2 blade
+        2  A1 blade on A2 sword handle
+
+outputs/a2_in_a1/vs_a1_batch_dec9/m1_s0_J5m5_seed20262200/mixed: fouls charged to A1: 20
+    16  double foul: cross
+     4  cross
+  contact pairs seen at those fouls:
+        6  A1 arm_proxy_3 on A2 blade
+        5  A1 arm_proxy_2 on A2 blade
+        4  A1 blade on A2 sword handle
+        4  A1 blade on A2 arm_proxy_4
+        4  A1 arm_proxy_4 on A2 blade
+        2  A1 blade on A2 arm_proxy_3
+        1  A1 blade on A2 handle_collar
+        1  A1 arm_proxy_6 on A2 blade
+
+outputs/a2_in_a1/vs_a1_batch_dec9/m1_s0_J5m5_seed20262300/mixed: fouls charged to A1: 20
+    12  double foul: cross
+     4  cross
+     1  nothing found in the replay
+     1  A1 self
+     1  double foul: A2 floor + cross
+     1  A1 floor
+  contact pairs seen at those fouls:
+        4  A1 arm_proxy_3 on A2 blade
+        2  A1 arm_proxy_4 on A2 blade
+        2  A1 sword handle on A2 arm_proxy_6
+        2  A1 sword handle on A2 arm_proxy_5
+        2  A1 sword handle on A2 blade
+        2  A1 blade on A2 sword handle
+        1  A1 handle_collar on A2 blade
+        1  A1 blade on A2 arm_proxy_3
+
+outputs/a2_in_a1/vs_a1_batch_dec9/m1_s0_J5m5_seed20262400/mixed: fouls charged to A1: 36
+    23  double foul: cross
+    10  cross
+     3  nothing found in the replay
+  contact pairs seen at those fouls:
+       11  A1 arm_proxy_3 on A2 blade
+        8  A1 arm_proxy_2 on A2 blade
+        3  A1 blade on A2 arm_proxy_4
+        3  A1 blade on A2 sword handle
+        3  A1 arm_proxy_1 on A2 blade
+        2  A1 blade on A2 arm_proxy_5
+        2  A1 arm_proxy_4 on A2 blade
+        2  A1 sword handle on A2 arm_proxy_3
+
+outputs/a2_in_a1/vs_a1_batch_dec9/m1_s0_J5m5_seed20262500/mixed: fouls charged to A1: 31
+    19  double foul: cross
+     5  cross
+     3  A1 floor
+     1  double foul: nothing found in the replay
+     1  A2 self + cross
+     1  A1 floor + A2 floor
+     1  A1 floor + A2 self
+  contact pairs seen at those fouls:
+        7  A1 arm_proxy_3 on A2 blade
+        5  A1 blade on A2 arm_proxy_4
+        5  A1 blade on A2 arm_proxy_3
+        3  A1 blade on A2 sword handle
+        3  A1 arm_proxy_2 on A2 blade
+        2  A1 blade on A2 arm_proxy_5
+        2  A1 floor: blade / floor
+        1  A1 sword handle on A2 arm_proxy_3
+
+outputs/a2_in_a1/m5/ref_m1_s0_32/mixed: fouls charged to A1: 22
+    14  double foul: cross
+     7  cross
+     1  A1 floor
+  contact pairs seen at those fouls:
+        6  A1 arm_proxy_3 on A2 blade
+        5  A1 blade on A2 arm_proxy_4
+        4  A1 blade on A2 arm_proxy_3
+        4  A1 arm_proxy_2 on A2 blade
+        2  A1 blade on A2 arm_proxy_5
+        2  A1 arm_proxy_4 on A2 blade
+        1  A1 sword guard on A2 sword handle
+        1  A1 floor: blade / floor

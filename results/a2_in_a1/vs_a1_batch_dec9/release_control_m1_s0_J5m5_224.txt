@@ -1,0 +1,45 @@
+bouts 224, decisions 204128 (4083 s)
+release control moved the A2 player's reference in 180496 decisions (88.4% of the time), 221 spells (mean 16.33 s), in 221 of 224 bouts
+fouls charged to A2: 556; during such a spell 550 (99%), within 0.5 s after one 0 (0%)
+hits by A2: 160; during such a spell 114
+stopped bouts: 129; release control active at the stop in 126
+     31 stops,   31 with release control active: unidentified_joint_limit_assistance:a1_J5+actual_confirmed_joint_limit_exceeded:a1
+     25 stops,   25 with release control active: unidentified_joint_limit_assistance:a2_J5+actual_confirmed_joint_limit_exceeded:a2
+      7 stops,    7 with release control active: excessive_proxy_penetration: a1:arm_link/a2:blade
+      6 stops,    6 with release control active: excessive_proxy_penetration: a1:handle/world:floor
+      6 stops,    6 with release control active: excessive_proxy_penetration: a2:blade/world:floor
+      6 stops,    5 with release control active: excessive_proxy_penetration: a1:blade/a2:arm_link
+      5 stops,    5 with release control active: excessive_proxy_penetration: a2:handle/world:floor
+      3 stops,    3 with release control active: actual_confirmed_joint_limit_exceeded:a2
+      2 stops,    2 with release control active: excessive_proxy_penetration: a1:blade/world:floor
+      2 stops,    2 with release control active: unidentified_joint_limit_assistance:a1_J3+actual_confirmed_joint_limit_exceeded:a1
+      2 stops,    2 with release control active: excessive_proxy_penetration: a1:arm_link/a2:blade; a1:blade/a2:arm_link
+      2 stops,    2 with release control active: unidentified_joint_limit_assistance:a2_J3+actual_confirmed_joint_limit_exceeded:a2
+      2 stops,    2 with release control active: excessive_proxy_penetration: a1:blade/a2:handle
+      2 stops,    2 with release control active: excessive_proxy_penetration: a1:arm_link/a1:blade; a1:arm_link/world:floor
+      2 stops,    2 with release control active: unidentified_joint_limit_assistance:a1_J0+actual_confirmed_joint_limit_exceeded:a1
+      2 stops,    1 with release control active: excessive_proxy_penetration: a1:arm_link/a2:handle
+      1 stops,    1 with release control active: excessive_proxy_penetration: a2:arm_link/world:floor; a2:blade/world:floor
+      1 stops,    1 with release control active: excessive_proxy_penetration: a2:arm_link/world:floor; a2:guard/world:floor
+      1 stops,    1 with release control active: unrecognized_or_hard_native_fault
+      1 stops,    1 with release control active: excessive_proxy_penetration: a1:arm_link/world:floor; a1:blade/world:floor
+      1 stops,    1 with release control active: excessive_proxy_penetration: a1:arm_link/a2:blade; a1:guard/a2:blade
+      1 stops,    1 with release control active: excessive_proxy_penetration: a2:guard/world:floor; a2:handle/world:floor
+      1 stops,    1 with release control active: excessive_proxy_penetration: a1:arm_link/a2:blade; a2:adapter_plate/a2:arm_link
+      1 stops,    1 with release control active: excessive_proxy_penetration: a2:guard/world:floor
+      1 stops,    1 with release control active: excessive_proxy_penetration: a1:arm_link/a1:blade; a1:handle/world:floor
+      1 stops,    1 with release control active: unidentified_joint_limit_assistance:a2_J4+actual_confirmed_joint_limit_exceeded:a2
+      1 stops,    1 with release control active: excessive_proxy_penetration: a2:arm_link/world:floor; a2:handle/world:floor
+      1 stops,    1 with release control active: unidentified_joint_limit_assistance:a2_J5
+      1 stops,    1 with release control active: excessive_proxy_penetration: a1:arm_link/world:floor; a1:handle/world:floor
+      1 stops,    1 with release control active: excessive_proxy_penetration: a1:blade/world:floor; a1:guard/a2:arm_link
+      1 stops,    1 with release control active: actual_confirmed_joint_limit_exceeded:a1
+      1 stops,    1 with release control active: excessive_proxy_penetration: a1:blade/world:floor; a1:guard/world:floor
+      1 stops,    1 with release control active: excessive_proxy_penetration: a2:arm_link/world:floor
+      1 stops,    0 with release control active: excessive_proxy_penetration: a1:handle/a2:arm_link
+      1 stops,    1 with release control active: excessive_proxy_penetration: a1:arm_link/world:floor; a1:blade/a2:handle; a2:arm_link/worl
+      1 stops,    1 with release control active: excessive_proxy_penetration: a1:arm_link/a2:blade; a1:blade/a2:guard
+      1 stops,    1 with release control active: excessive_proxy_penetration: a1:arm_link/world:floor; a1:guard/world:floor
+      1 stops,    1 with release control active: excessive_proxy_penetration: a1:arm_link/world:floor
+      1 stops,    1 with release control active: excessive_proxy_penetration: a1:arm_link/a2:blade; a2:adapter_plate/a2:arm_link; a2:handle
+      1 stops,    1 with release control active: excessive_proxy_penetration: a1:guard/world:floor

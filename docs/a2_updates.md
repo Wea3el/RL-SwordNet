@@ -7,6 +7,76 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-09, 16:20: 224 bouts of the best A2 policy against A1; why A2 fouls inside A1's environment: the release's limit control runs A2's reference 88% of the time
+
+Training: `main_m5_s0` unchanged (last job 26093980 started 15:54, resumed at update 1,385, ends about 21:30). The side run `main_m5b_s0` (stop cost per second 0.33) was moved from 2 to 15 CPUs at 16:00, as announced to Wesley at 14:45 (jobs 26143140 and 26143141, resumed at update 820, same 6,000 decisions per update, ends about 03:10 Thursday). The attack part stays stopped.
+
+**1. The batch of 384 bouts against A1** (all inside A1's unedited environment, 16 bouts per seed set with A1 on each side; `results/a2_in_a1/vs_a1_batch_dec9/`, totals in `totals.txt` from [`tools/a2_vs_a1_total.py`](../tools/a2_vs_a1_total.py)):
+
+| A2 player | Bouts | To 30 s | Hits, A2 : A1 | Points, A2 : A1 | Fouls by A2 : A1 | Full bouts won, A2 / A1 / drawn |
+|---|---|---|---|---|---|---|
+| **m1 seed 0, J5 kept 5° inside: all 224** (192 new + the 32 of 07:45) | 224 | 95 (42%) | 160 : 202 | 337 : 873 | 671 : 177 | 8 / 86 / 1 |
+| the same, the four seed sets shared with the next row | 128 | 53 (41%) | 81 : 122 | 169 : 529 | 407 : 88 | 5 / 48 / 0 |
+| m1 seed 0, J5 kept 3° inside | 128 | 32 (25%) | 92 : 108 | 193 : 434 | 326 : 101 | 3 / 29 / 0 |
+| m5, update 200 | 32 | 17 (53%) | 37 : 33 | 66 : 170 | 137 : 29 | 4 / 11 / 2 |
+| m5, update 250 | 32 | 15 (47%) | 14 : 32 | 31 : 147 | 115 : 17 | 1 / 14 / 0 |
+| attack part, update 2,160 (its last check) | 32 | 18 (56%) | 17 : 34 | 41 : 113 | 79 : 24 | 1 / 16 / 1 |
+
+- **The main number, on 224 bouts: A2's best policy wins 8 of the 95 bouts that reach 30 s, A1 wins 86.** A2 lands 0.8 hits for each hit by A1 (1.18 against 1.48 per 30 s of play) and gives away 4.9 fouls per 30 s.
+- **Correction to 07:45 and to what I told Wesley this morning:** "the starting policy lands more hits than A1 (32 : 28)" was the 32-bout sample. Over 224 bouts A1 lands more (202 : 160). What stands is the second half: fouls decide the bouts. 671 of A1's 873 points are A2's fouls; with A2 fouling as rarely as A1 the points would be about level (337 against about 380).
+- **J5 margin, 3° against 5°, on the same 64 seeds:** with 3° A2 hits more per second (1.36 against 1.03 per 30 s) and fouls a little less, but only 25% of the bouts reach 30 s against 41%, because the J5 joint-limit stops go from 29 to 54. Neither wins more (3 of 32 full bouts against 5 of 53). 5° stays.
+- **m5 at update 200** is the only snapshot with more hits than A1 on its 32 bouts (37 : 33) and four full bouts won, with the most fouls of all (137). By update 250 that is gone. The attack part's last snapshot still moves and hits against A1 (17 hits); "stands still" holds against the standing guard it trained on.
+
+**2. What A2's 671 fouls are** (kinematic replay of the 224 bouts, `tools/a2_in_a1_fouls.py`; `results/a2_in_a1/vs_a1_batch_dec9/fouls_m1_s0_J5m5_224.txt`, A1's in `fouls_a1_224.txt`):
+
+| | A2 (671 fouls) | A1 (177 fouls) |
+|---|---|---|
+| its own sword on its own arm | 314 (47%), mostly the blade on the second and third arm segment | 4 |
+| its own sword or arm on the floor | 120 (18%) | 7 |
+| contact between the two robots | 216 (32%), 113 of them charged to both | 155, 113 of them charged to both |
+| both of the first two kinds, or not found in the replay | 21 | 11 |
+
+Two thirds of A2's fouls (434) have nothing to do with the opponent.
+
+**3. Why: the release's shared limit control.** A1's environment filters every robot's reference through a joint-limit rule before the position servo (`runtime/sim/shared_limit_adapter.py`, `shared_limit_handoff.py`, profile `shared_limit_handoff_candidate_v3`, the same for both robots). From its code:
+
+- It switches on when a joint is within 20° of its limit (plus 0.2 s of its speed), is moving outward faster than 0.05 rad/s, and the commanded reference is pulling it back by more than the motor's torque cap allows (0.6° to 2.3° of lead, depending on the joint).
+- While on, the release moves the reference itself: first a retreat of the hand, then a hold, then it follows the player's command again, but with the reference's acceleration limited to 2 rad/s² (a full second from rest to full speed).
+- It hands the reference back only after the commanded rate has matched its own within 0.02 rad/s for 0.1 s.
+
+What the 224 bouts show (the release's own counters in each bout's terminal record, and [`tools/a2_takeover_stats.py`](../tools/a2_takeover_stats.py)):
+
+| | A2 player (m1 seed 0) | A1 |
+|---|---|---|
+| bouts in which the control switched on | 219 of 224 | 69 of 224 |
+| share of all control steps with the control on | **87.9%** | 12.4% |
+| times it switched on | 219 (once per bout: it never switches off again) | 71 |
+
+- **For the A2 player it switches on within the first seconds (median 1.8 s, 90% by 3.6 s) and stays on to the end of the bout.** My reading of why, from the code and not yet tested: a policy that samples a new action every 20 ms never holds its commanded rate still within 0.02 rad/s for 0.1 s, so the hand-back condition is never met. A1's commands are smooth curves, so for A1 it switches off again. The yield test below tests this reading.
+- **It is the same for every A2 policy checked, also when both robots are A2 players** (`release_control_other_policies.txt`): m1 seed 0 with J5 at 3° 86.2%; m5 at updates 200, 700 and 1,040: 88.8%, 84.5%, 86.7%; the attack part 85.1%; m5 update 1,040 against presser, striker, defender and itself: 95.2%, 88.2%, 81.1%, 95.5% of both robots' steps. So all the A2-against-A2 bouts and clips made inside A1's environment since Dec 8 were played under it too.
+- So for 88% of the time the A2 player's sword does not go where its action says: the reference lags the command with a 2 rad/s² limit, and a strike that the policy tries to stop keeps going for up to a second. That is the sword on its own arm and on the floor. 550 of 556 fouls with a recorded time, and 126 of 129 stops, happen with the control on.
+- Checked on one bout step by step (seed 20262005, A2 left, stopped at 2.4 s with its blade 5.5 mm into the floor): for the first 98 decisions the reference follows the action exactly; from decision 99 the control is on, the policy commands full speed upward on five joints and the reference keeps moving down for 0.46 s until the blade is in the floor. The foul and the stop are then charged to A2.
+- The starting guard that both robots share already has J1 1.8° and J5 16.5° from a limit, inside the 20° band, so a player cannot avoid the band; what it can do is command smoothly near it.
+- The policies trained in A2's own environment (m1, v6c) never met this control: A2's environment does not have it. m4 and m5 trained inside the release with it on nearly all the time, without knowing: the adapter replaces the public values that say "your reference is being managed" (values 42 to 48) with A2's own limiter flags.
+- **This is a property of the shared environment, not a rule of the game**, and the release labels the control a candidate that is not adopted. Whether a continuous player should be expected to satisfy the hand-back condition is a question for the team. I have not changed anything shared.
+
+**What I am testing now on the A2 side** (frozen bouts only, no training): `--a2-yield` in [`tools/a2_in_a1_env.py`](../tools/a2_in_a1_env.py), off by default. While the public flags say the release is managing the robot's reference, the A2 player sends a zero action, so that the hand-back condition is met and the policy gets its reference back. 64 bouts on two of the seed sets above (jobs 26143702 and 26143703, `outputs/a2_in_a1/yield_dec9/`), so the result can be set against 64 of the 224. It uses only public values and changes only what A2 sends.
+
+Also added and not pursued: `--a2-clearance-cm` (keeps the commanded posture's sword off the own arm and the floor). In the one bout it was tried on it changed nothing, because the release's control, not the A2 player, was moving the reference at the time. That is how the control was found.
+
+**4. Four more clips, all full 30 s bouts won by A2 (m1 seed 0) against A1** ([`media/a2_in_a1/wins_dec9/`](../media/a2_in_a1/wins_dec9/), jobs 26141852 to 26141857):
+
+| Folder | Result | Hits, A2 : A1 | Fouls, A2 : A1 | Note |
+|---|---|---|---|---|
+| `a_11to1` (seed 20262005, A2 right) | 11 : 1 | 10 : 1 | 0 : 1 | **Looked at by eye: from 16 s A2 holds its blade in A1's target area and touches it nine more times in 12 s; A1 does not clear it.** A clear win on the rules, not ten separate strikes. |
+| `b_8to4` (seed 20262411, A2 left) | 8 : 4 | 6 : 2 | 2 : 2 | |
+| `c_4to2_no_fouls` (seed 20262214, A2 left) | 4 : 2 | 4 : 2 | 0 : 0 | the cleanest exchange: six hits, no foul by either side |
+| `d_7to1_J5m3` (seed 20262310, A2 right, J5 margin 3°) | 7 : 1 | 7 : 1 | 0 : 0 | |
+
+These are the best of 8 wins in 95 full bouts (and 3 in 32 with the 3° margin), not typical bouts.
+
+**Still open, asked of Wesley at 14:45:** whether to build training of A2 directly against A1's policy. Not started.
+
 ## 2026-12-09, 14:45: the attack part is stopped (Wesley); 384 more bouts of A2 against A1 are queued
 
 **The attack part `main_m4atk_s0` is stopped**, on Wesley's instruction at 14:30 ("please stop it for now"). Jobs 26072024 (running) and 26072025 (waiting) were cancelled at 14:31. It stopped at update 2,185; the last saved state is update 2,180 (`outputs/a2_runs/main_m4atk_s0/match/latest.pt`, 218 snapshots in `pool/`), so it can be continued from there. The 32-bout check of its update 2,160 against A1 (job 26136278) was left to finish.
@@ -137,7 +207,7 @@ Nothing in training was changed. This entry fixes a decision rule before the dat
 | m5, update 300 | 10 of 32 | 21 : 32 | 43 : 124 | 92 | 0 of 10 |
 
 - With twice the bouts the picture of 07:05 holds: after 2.7 hours m5 is somewhat worse against A1 than the policy it started from, on every count.
-- The starting policy lands more hits than A1 (32 : 28) and still loses 54 : 104, because 76 of A1's points are A2's own fouls. By the replay of 00:30 these are mostly A2's sword on its own arm and on the floor. **A2's fouls, not A1's hits, are what decides these bouts.**
+- *(Corrected at 16:20: over 224 bouts A1 lands more hits, 202 : 160.)* The starting policy lands more hits than A1 (32 : 28) and still loses 54 : 104, because 76 of A1's points are A2's own fouls. By the replay of 00:30 these are mostly A2's sword on its own arm and on the floor. **A2's fouls, not A1's hits, are what decides these bouts.**
 - The last snapshot of the stopped defence part (update 910, 16 bouts, job 26063397): 4 of 16 to 30 s, hits 7 : 5, points 20 : 57, 52 fouls by A2. As expected from its earlier checks; nothing to use.
 
 **The rule.** *(Added at 11:00: the check failed this rule and the rule was not applied to m5; it was not mine to apply. See the 11:00 entry.)* m5's current 6-hour link ends at about 10:20. At 10:00 the newest snapshot (about update 850, 5 hours of training) is checked with the same 32 bouts.

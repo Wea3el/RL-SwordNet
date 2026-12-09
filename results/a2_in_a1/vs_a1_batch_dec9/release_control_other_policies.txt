@@ -1,0 +1,19 @@
+The release's shared limit control, from each bout's terminal record (shared_limit_control.slots).
+'control on' = active_calls / control_calls. A2-vs-A2 rows count both sides.
+
+m1 s0 J5m5 (224 bouts)           A1: sides 224, control on 12.4% of steps, switched on in 69, 71 times, still on at the end of 45
+m1 s0 J5m5 (224 bouts)           A2: sides 224, control on 87.9% of steps, switched on in 219, 219 times, still on at the end of 219
+m1 s0 J5m3 (128 bouts)           A1: sides 128, control on 10.4% of steps, switched on in 30, 32 times, still on at the end of 18
+m1 s0 J5m3 (128 bouts)           A2: sides 128, control on 86.2% of steps, switched on in 127, 127 times, still on at the end of 127
+m5 u1040 (32 bouts)              A1: sides 32, control on 8.4% of steps, switched on in 4, 4 times, still on at the end of 2
+m5 u1040 (32 bouts)              A2: sides 32, control on 86.7% of steps, switched on in 30, 30 times, still on at the end of 30
+m5 u700 (32 bouts)               A1: sides 32, control on 4.1% of steps, switched on in 7, 7 times, still on at the end of 7
+m5 u700 (32 bouts)               A2: sides 32, control on 84.5% of steps, switched on in 32, 32 times, still on at the end of 32
+m5 u200 (32 bouts)               A1: sides 32, control on 14.1% of steps, switched on in 14, 14 times, still on at the end of 12
+m5 u200 (32 bouts)               A2: sides 32, control on 88.8% of steps, switched on in 31, 31 times, still on at the end of 31
+attack part u2160 (32 bouts)     A1: sides 32, control on 14.8% of steps, switched on in 15, 18 times, still on at the end of 8
+attack part u2160 (32 bouts)     A2: sides 32, control on 85.1% of steps, switched on in 31, 31 times, still on at the end of 31
+m5 u1040 vs presser (8 bouts)    A2: sides 16, control on 95.2% of steps, switched on in 16, 16 times, still on at the end of 16
+m5 u1040 vs striker (8 bouts)    A2: sides 16, control on 88.2% of steps, switched on in 15, 15 times, still on at the end of 15
+m5 u1040 vs defender (8 bouts)   A2: sides 16, control on 81.1% of steps, switched on in 16, 16 times, still on at the end of 16
+m5 u1040 vs self (8 bouts)       A2: sides 16, control on 95.5% of steps, switched on in 16, 16 times, still on at the end of 16

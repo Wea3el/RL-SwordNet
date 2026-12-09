@@ -1,0 +1,57 @@
+A1 entry-25869641 vs A2 m5 u250 | A2 governor: a2: bouts 32, 30 s completed 15, stopped 17, errors 0, played 19.36 s (2.89-30.0), points [147, 31], hits [32, 14], fouls by [17, 115], unattributed 31960, {'sword_arm_safety_cutoff: actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance': 7, 'sword_arm_safety_cutoff: unrecognized_or_hard_native_fault': 10}
+{
+ "A1 entry-25869641 vs A2 m5 u250 | A2 governor: a2": {
+  "order": [
+   "A1 entry-25869641",
+   "A2 m5 u250"
+  ],
+  "a2_governor": "a2",
+  "bouts": 32,
+  "completed_30s": 15,
+  "stopped": 17,
+  "errors": 0,
+  "stop_reasons": {
+   "sword_arm_safety_cutoff: actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance": 7,
+   "sword_arm_safety_cutoff: unrecognized_or_hard_native_fault": 10
+  },
+  "points": [
+   147,
+   31
+  ],
+  "hits": [
+   32,
+   14
+  ],
+  "fouls_by": [
+   17,
+   115
+  ],
+  "unattributed_contacts": 31960,
+  "wins": [
+   14,
+   1
+  ],
+  "draws": 0,
+  "seeds": [
+   20261207,
+   20261208,
+   20261209,
+   20261210,
+   20261211,
+   20261212,
+   20261213,
+   20261214,
+   20261215,
+   20261216,
+   20261217,
+   20261218,
+   20261219,
+   20261220,
+   20261221,
+   20261222
+  ],
+  "played_s_mean": 19.36,
+  "played_s_min": 2.89,
+  "played_s_max": 30.0
+ }
+}
