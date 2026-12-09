@@ -7,6 +7,39 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-09, 03:10: m5 started: one policy against three fixed opponents in the two-way 30 s game; the defence part stopped
+
+Wesley: "start point 2 and 3 and try and see if it can finish by thursday", about 15 hours, started without further questions once the smoke test passed. He looks at the result around 03:00 on Thursday.
+
+**Running: `main_m5_s0`** (jobs 26089030, 26089031, 26089032; 15 CPUs; three links of 5.6 h, ends about 20:30 today). Launcher: [`tools/a2_launch_m5.sh`](../tools/a2_launch_m5.sh).
+
+| | |
+|---|---|
+| Game | the 30 s cumulative-score bout inside A1's environment, as m2 to m4. Reward: own new points minus the opponent's, the same in every bout, so a held-off attack pays only through the points that follow |
+| Learner | starts from m1 seed 0, the one policy with hits on a moving opponent in this environment |
+| Opponents | 85% the three fixed files in `outputs/a2_runs/fixed_m5/` (a third each), 15% the run's own earlier snapshots |
+| A2 player | policy + A2's limiter with J5 kept 5° inside, for the learner and the opponents (as m3, m4) |
+| Stop cost | training only, as m4: 1 point, plus 1 for every second not played, on the robot the stop names |
+
+The three fixed opponents:
+
+| File | What it is | Role in the plan |
+|---|---|---|
+| `presser_m1s0_u1360.pt` | m1 seed 0: goes to the target and stays there | the one that keeps pressing |
+| `striker_v6cs0_u410.pt` | v6c seed 0 strike policy (40 of 40 on each target in A2's environment), told a new target every 4 s and never the same twice in a row | the one that changes direction |
+| `defender_m3defs0_u330.pt` | the m3 defence part at update 330, its best check against A1 | stands in for the one that parries and counters |
+
+- **The third opponent is not what the plan asks for.** Nothing on the A2 side parries and then hits. The defender holds off and seldom scores. A1's policy does it and is not used, because it is the test opponent.
+- **Point 1 of the plan (demonstration clips and imitation) is not in this run.** The clips do not exist yet (entry of 02:55).
+- **What can still go wrong, as written at 02:55:** the re-arm rule of the release pays a robot for staying in the ball, so "press" can remain the best answer to all three opponents.
+- **New code, both off unless asked for** (commit 929f8e5): `--league-redirect` (class `Redirect` in `sim/a2_train.py`: the direction-changing opponent) and `--league-names` (one log line per opponent); `--redirect` in `tools/a2_in_a1_env.py` for the same opponent in frozen bouts. Smoke test (job 26088738): the target sequence of a 30 s bout was checked (held 4 s, never repeated), and two training updates ran with bouts against the striker and the defender.
+- **Progress, one line per opponent:** `python tools/a2_match_progress.py 50 outputs/a2_runs/main_m5_s0/match`
+- **Snapshot checks:** `sbatch --account=torch_pr_1066_general tools/a2_m5_check.sbatch main_m5_s0 fixed` (against the three opponents and itself) and `... main_m5_s0 a1` (against A1). Results go to `outputs/a2_in_a1/m5/`.
+
+**Stopped: `main_m3def_s0`, the defence part, at update 917** (jobs 26049753 to 26049755 cancelled at 03:07; everything is on disk and it can be resumed). The new run needed the CPUs of one of the two runs, and this was the weaker one: against A1 it reached 30 s in 10 of 16 bouts at update 330 and in 1 of 16 at update 660, and in training 21% of its bouts reached 30 s, won mostly on the fouls of the stopped attack run's snapshots. Its last snapshot still gets its check against A1 (job 26063397, 06:49).
+
+**Unchanged: `main_m4atk_s0`**, the attack part (ends about 00:20 Thursday). Its 3-hour check against A1 is job 26072223 (03:26).
+
 ## 2026-12-09, 02:55: is there a full A2 against A2 clip with attack and defence; what is training now; the proposed "complete sequences" plan
 
 Three questions from Wesley, who needs something presentable on Thursday 10 December. Nothing in training was changed.
