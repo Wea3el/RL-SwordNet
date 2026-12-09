@@ -7,6 +7,23 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-09, 01:10: the defence part has fallen back against A1; the new attack part survives and does not hit yet
+
+Nothing in training changed in this entry.
+
+**Defence part against A1** (frozen, 16 bouts each; `results/a2_in_a1/m3_vs_a1/`).
+
+| Defence snapshot | Training time | Played to 30 s | Mean time played | A2 wins | Hits A2 : A1 | Fouls by A2 |
+|---|---|---|---|---|---|---|
+| update 100 | 45 min | 5 | 13.3 s | 0 | 12 : 9 | 81 |
+| update 330 | 2 h 40 min | 10 | 21.2 s | 1 | 4 : 13 | 73 |
+| update 660 | 5 h 30 min | 1 | 5.0 s | 0 | 7 : 4 | 28 |
+
+- Update 660 stops within about 2 s in 13 of 16 bouts; seven of the stops name A2's J5 again. Update 330 is the best defence snapshot so far and its copy is kept (`outputs/a2_in_a1/m3_vs_a1/main_m3def_s0_u330/ckpt/`).
+- The likely cause is the one flagged at 22:25: its training opponents are the snapshots of the old attack run, which stop and foul within a second. In its last 10 updates the defence part gets 16.7 opponent fouls per 30 s and only 12% of its training bouts reach 30 s (30% around update 250). It is being paid for whatever makes those attackers foul, not for lasting against a real attack. This is a reading of the numbers, not a controlled test.
+
+**New attack part `main_m4atk_s0` after 40 minutes** (85 updates, 0.48 M decisions): 34 of its last 42 training bouts reach 30 s (81%), mean 26.1 s, against 33% in its first minutes and 0% for the old run. Its fouls are down from 5.7 to 4.1 per 30 s. It lands almost no hits on the standing guard (0.1 per 30 s). Its first test against A1 starts at 01:26.
+
 ## 2026-12-09, 01:05: what A1's fouls are
 
 Wesley asked how A1 fouls. Same replay as for A2 (`FOULS_OF=A1 python tools/a2_in_a1_fouls.py RUN ...`), over all 18 recorded sets of bouts against A1 (`results/a2_in_a1/fouls_dec9/fouls_a1.txt`). Nothing in training changed.
