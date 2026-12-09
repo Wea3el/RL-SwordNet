@@ -7,6 +7,28 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-09, 02:35: three things Wesley saw in the videos: pokes instead of swings, a sword through its own arm, shaking in the ball to score
+
+Checks on the 11 rendered bouts (`results/a2_in_a1/checks_dec9/`, scripts and outputs). Nothing in training or in any rule was changed.
+
+**Pokes, not swings.** In the 0.2 s before a hit the blade turns by about 3° and its tip travels about 5 cm (0.2 to 0.3 m/s), for A2 (38 hits, median 3.7°) and for A1 (10 hits, median 2.6°). A swing would turn the blade by tens of degrees. Nothing in the score asks for one: a point is any valid blade entering a target ball, at any speed, so the cheapest motion that gets the blade into the ball wins, and a fast cut costs more torque and risks a foul or a stop.
+
+**Does a sword go through its own robot?** In the physics, no: blade and guard collide with all seven arm segments of their own robot, and the deepest overlap in the 11 bouts is 0.4 mm; blade through the other blade is at most 2.8 mm. In the picture, sometimes: the collision shapes are slimmer than the drawn plates, so the drawn blade sinks into a drawn plate of its own arm (convex-hull measure, which overstates):
+
+| Video | Deepest overlap of a blade with its own drawn links |
+|---|---|
+| A1 wins 4:3 (`clean_dec9`), A2 wins 8:2 (`fix_dec8`), A2 wins 4:3 (`m1_final`), A2 wins 6:4 (`m3_dec8`), A2 wins 4:2 (`m4_dec9`) | none (blade at least 6 mm clear the whole bout) |
+| A2 wins 6:1 (`fix_dec8`) | A2, 18 mm, in the last half second |
+| A1 wins 7:3 (`m1_final`, m1 seed 2) | A2, 2 mm |
+| A2 wins 4:1 (`more_dec8`) | A1, 46 mm at 27.4 s (also a self-contact foul) |
+| A2 against itself, 7:1 and 6:0 (`selfplay_dec9`) | 0 mm and 43 mm (right robot at 3.0 s, sword held along its own arm) |
+
+Keeping the sword visibly off the arm needs either thicker collision shapes (the shared model, a team decision, and the A1 release's scene is fixed) or a training cost on A2's side for coming close to its own arm (a new training setting). Neither was done.
+
+**Shaking in the ball to score.** Both referees (A2's `sim/a2_env.py` and the A1 release) use the same re-arm rule: after a hit the same blade scores again once the whole blade has been 2 mm outside every target ball for 20 ms. Leaving by 2 mm and coming back is enough, which is the shaking: in A2's own environment m1 seed 2 against itself ends 237 : 240, and in the two A2-against-itself bouts inside the release the hits come 0.8 to 1.5 s apart with the blade staying at the ball. Over all bouts inside the release, 22 of 114 consecutive hits by the same robot are less than 0.5 s apart (median 3.9 s).
+
+Wesley asked for "enter the ball, then exit the ball" to score. Scoring on exit alone would not stop it, because shaking across the surface is an entry and an exit every time. What stops it is a real withdrawal before the next point, and the mechanism for that exists: larger numbers in the same rule (for example 10 cm outside every ball for 0.3 s instead of 2 mm for 20 ms). It is a shared scoring rule: A2's own environment could take it as a new rule version, the A1 release cannot be changed from this side, and the training that is running now is refereed by the release. Waiting for Wesley's decision on where it should apply.
+
 ## 2026-12-09, 02:00: first check of the m4 attack part against A1; A2 against itself for 30 s; bouts with few fouls for the presentation
 
 Nothing in training changed. Wesley asked for a way to show both robots with far fewer fouls, and for A2 against itself for 30 s.

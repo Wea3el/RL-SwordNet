@@ -1,0 +1,27 @@
+blade geoms per robot 105 | arm proxies ['arm_proxy_0', 'arm_proxy_1', 'arm_proxy_2', 'arm_proxy_3', 'arm_proxy_4', 'arm_proxy_5', 'arm_proxy_6']
+a1 blade collides with own ['arm_proxy_0', 'arm_proxy_1', 'arm_proxy_2', 'arm_proxy_3', 'arm_proxy_4', 'arm_proxy_5', 'arm_proxy_6'] | guard with own ['arm_proxy_0', 'arm_proxy_1', 'arm_proxy_2', 'arm_proxy_3', 'arm_proxy_4', 'arm_proxy_5', 'arm_proxy_6']
+a2 blade collides with own ['arm_proxy_0', 'arm_proxy_1', 'arm_proxy_2', 'arm_proxy_3', 'arm_proxy_4', 'arm_proxy_5', 'arm_proxy_6'] | guard with own ['arm_proxy_0', 'arm_proxy_1', 'arm_proxy_2', 'arm_proxy_3', 'arm_proxy_4', 'arm_proxy_5', 'arm_proxy_6']
+clean_dec9 | 641_gov-a2-J5m5_seed20261210 | left | A2 m1 seed 0 u1360 | deepest blade/own-arm overlap  -0.0 mm at  0.02 s () | >5 mm overlap  0.0% of the bout | self-contact steps 0
+clean_dec9 | 641_gov-a2-J5m5_seed20261210 | right | A1 entry-25869641 | deepest blade/own-arm overlap  -0.0 mm at  0.02 s () | >5 mm overlap  0.0% of the bout | self-contact steps 0
+fix_dec8 | 360_gov-a2-J5m3_seed20261207 | left | A1 entry-25869641 | deepest blade/own-arm overlap  -0.0 mm at  0.02 s () | >5 mm overlap  0.0% of the bout | self-contact steps 0
+fix_dec8 | 360_gov-a2-J5m3_seed20261207 | right | A2 m1 seed 0 u1360 | deepest blade/own-arm overlap  -0.0 mm at  0.02 s () | >5 mm overlap  0.0% of the bout | self-contact steps 0
+fix_dec8 | 641_gov-a2-J5m8_seed20261213 | left | A2 v6c seed 0 u410 | deepest blade/own-arm overlap  -0.0 mm at  0.02 s () | >5 mm overlap  0.0% of the bout | self-contact steps 0
+fix_dec8 | 641_gov-a2-J5m8_seed20261213 | right | A1 entry-25869641 | deepest blade/own-arm overlap  -0.0 mm at  0.02 s () | >5 mm overlap  0.0% of the bout | self-contact steps 0
+m1_final | 25869641_gov-a2_seed20261210 | left | A2 m1 seed 0 u1360 | deepest blade/own-arm overlap  -0.0 mm at  0.02 s () | >5 mm overlap  0.0% of the bout | self-contact steps 0
+m1_final | 25869641_gov-a2_seed20261210 | right | A1 entry-25869641 | deepest blade/own-arm overlap  -0.0 mm at  0.02 s () | >5 mm overlap  0.0% of the bout | self-contact steps 0
+m1_final | -0-u1360_gov-a2_seed20261210 | left | A1 entry-25869641 | deepest blade/own-arm overlap  -0.0 mm at  0.02 s () | >5 mm overlap  0.0% of the bout | self-contact steps 0
+m1_final | -0-u1360_gov-a2_seed20261210 | right | A2 m1 seed 0 u1360 | deepest blade/own-arm overlap  -0.0 mm at  0.02 s () | >5 mm overlap  0.0% of the bout | self-contact steps 8
+m1_final | -2-u1430_gov-a2_seed20261208 | left | A1 entry-25869641 | deepest blade/own-arm overlap  -0.0 mm at  0.02 s () | >5 mm overlap  0.0% of the bout | self-contact steps 0
+m1_final | -2-u1430_gov-a2_seed20261208 | right | A2 m1 seed 2 u1430 | deepest blade/own-arm overlap  -0.0 mm at  0.02 s () | >5 mm overlap  0.0% of the bout | self-contact steps 0
+m3_dec8 | 641_gov-a2-J5m5_seed20261212 | left | A2 m3 defence seed 0 u33 | deepest blade/own-arm overlap  -0.0 mm at  0.02 s () | >5 mm overlap  0.0% of the bout | self-contact steps 0
+m3_dec8 | 641_gov-a2-J5m5_seed20261212 | right | A1 entry-25869641 | deepest blade/own-arm overlap  -0.0 mm at  0.02 s () | >5 mm overlap  0.0% of the bout | self-contact steps 0
+m4_dec9 | 130_gov-a2-J5m5_seed20261207 | left | A1 entry-25869641 | deepest blade/own-arm overlap  -0.0 mm at  0.02 s () | >5 mm overlap  0.0% of the bout | self-contact steps 0
+m4_dec9 | 130_gov-a2-J5m5_seed20261207 | right | A2 m4 attack seed 0 u130 | deepest blade/own-arm overlap  -0.0 mm at  0.02 s () | >5 mm overlap  0.0% of the bout | self-contact steps 0
+more_dec8 | 641_gov-a2-J5m3_seed20261227 | left | A2 m1 seed 0 u1360 | deepest blade/own-arm overlap  -0.0 mm at  0.02 s () | >5 mm overlap  0.0% of the bout | self-contact steps 0
+more_dec8 | 641_gov-a2-J5m3_seed20261227 | right | A1 entry-25869641 | deepest blade/own-arm overlap   0.4 mm at 27.42 s (arm_proxy_2) | >5 mm overlap  0.0% of the bout | self-contact steps 6
+selfplay_dec9 | 360_gov-a2-J5m5_seed20261207 | left | A2 m1 seed 0 u1360 | deepest blade/own-arm overlap   0.3 mm at 17.12 s (arm_proxy_1) | >5 mm overlap  0.0% of the bout | self-contact steps 18
+selfplay_dec9 | 360_gov-a2-J5m5_seed20261207 | right | A2 m1 seed 0 u1360 | deepest blade/own-arm overlap  -0.0 mm at  0.02 s () | >5 mm overlap  0.0% of the bout | self-contact steps 0
+selfplay_dec9 | 360_gov-a2-J5m5_seed20261208 | left | A2 m1 seed 0 u1360 | deepest blade/own-arm overlap  -0.0 mm at  0.02 s () | >5 mm overlap  0.0% of the bout | self-contact steps 0
+selfplay_dec9 | 360_gov-a2-J5m5_seed20261208 | right | A2 m1 seed 0 u1360 | deepest blade/own-arm overlap  -0.0 mm at  0.02 s () | >5 mm overlap  0.0% of the bout | self-contact steps 8
+A1: 10 hits | blade turns in the 0.2 s before the hit: median 2.6 deg (25-75%: 2.4-2.7) | tip travel along the blade 0.1 cm, across 4.0 cm | tip speed 0.20 m/s
+A2: 38 hits | blade turns in the 0.2 s before the hit: median 3.7 deg (25-75%: 2.0-5.2) | tip travel along the blade 1.5 cm, across 5.1 cm | tip speed 0.27 m/s
