@@ -14,6 +14,7 @@
 #                the robot's own body is on that robot alone; before, the release named no robot and both paid
 # Usage: bash tools/a2_launch_m5.sh [CPUS=15] [LINKS=3] [ACCOUNT=torch_pr_1066_tandon_advanced]
 #   A2_AFTER=<job id>   add links to the existing run after its running link (tools/a2_launch_m2.sh)
+#   A2_M5_PER_S=<x>     the stop cost per second not played (default 1, as m4)
 # Progress (one line per opponent): python tools/a2_match_progress.py 50 outputs/a2_runs/main_m5_s0/match
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -21,5 +22,5 @@ F=outputs/a2_runs/fixed_m5
 ls $F/presser*.pt $F/striker*.pt $F/defender*.pt > /dev/null
 A2_ACCOUNT=${3:-torch_pr_1066_tandon_advanced} A2_INIT=outputs/a2_runs/main_m1_s0/match/latest.pt \
   bash tools/a2_launch_m2.sh "0" ${1:-15} ${2:-3} main_m1 m5 \
-  "--a2-governor --a2-margins-deg 5=5 --void-reward -1 --void-reward-per-s 1 --void-blame --void-blame-contact --opponents league=.85,pool=.15 --league-names --league-redirect striker 4" \
+  "--a2-governor --a2-margins-deg 5=5 --void-reward -1 --void-reward-per-s ${A2_M5_PER_S:-1} --void-blame --void-blame-contact --opponents league=.85,pool=.15 --league-names --league-redirect striker 4" \
   "$F/presser*.pt $F/striker*.pt $F/defender*.pt"
