@@ -1,0 +1,23 @@
+
+==== eed-0-u1360_gov-a2-J5m5_seed20261207.npz | decisions 1500 | final score [1 7]
+sword centre lines: closer than 4 cm (touching or nearly) 9.9 s in 8 spells; closer than 10 cm 17.3 s; median gap 7 cm
+-- left: points 1 | own blade within 2 cm of an opponent ball 0.0 s, within 10 cm 0.1 s, farther than 30 cm 19.8 s | tip speed median 0.25 m/s, above 0.5 m/s 19% of the time, max 2.5 | tip forward of own base: median 1.03 m (range 0.15 to 1.29)
+     score changes at ['4.42']
+-- right: points 7 | own blade within 2 cm of an opponent ball 6.7 s, within 10 cm 13.3 s, farther than 30 cm 4.5 s | tip speed median 0.28 m/s, above 0.5 m/s 18% of the time, max 2.5 | tip forward of own base: median 1.33 m (range 0.24 to 1.51)
+     approach  5.30-11.62 s: closest   -73 mm to ball right, inside a ball 2.12 s, points for it 3, swords closest 3 cm, opponent tip speed (median) 0.21 m/s
+     approach 11.84-16.80 s: closest   -30 mm to ball right, inside a ball 1.94 s, points for it 2, swords closest 2 cm, opponent tip speed (median) 0.47 m/s
+     approach 25.62-28.72 s: closest    13 mm to ball right, inside a ball 0.00 s, points for it 0, swords closest 3 cm, opponent tip speed (median) 0.21 m/s
+     score changes at ['4.42', '7.58', '9.06', '10.36', '13.42', '14.24', '17.12']
+
+==== eed-0-u1360_gov-a2-J5m5_seed20261208.npz | decisions 1500 | final score [6 0]
+sword centre lines: closer than 4 cm (touching or nearly) 3.8 s in 10 spells; closer than 10 cm 9.3 s; median gap 16 cm
+-- left: points 6 | own blade within 2 cm of an opponent ball 3.3 s, within 10 cm 10.3 s, farther than 30 cm 5.7 s | tip speed median 0.34 m/s, above 0.5 m/s 17% of the time, max 2.6 | tip forward of own base: median 1.30 m (range 0.24 to 1.46)
+     approach  8.10-13.18 s: closest   -20 mm to ball right, inside a ball 0.80 s, points for it 3, swords closest 11 cm, opponent tip speed (median) 0.20 m/s
+     approach 14.48-15.42 s: closest    44 mm to ball right, inside a ball 0.00 s, points for it 0, swords closest 9 cm, opponent tip speed (median) 0.33 m/s
+     approach 22.82-27.24 s: closest   -56 mm to ball right, inside a ball 1.04 s, points for it 2, swords closest 3 cm, opponent tip speed (median) 0.27 m/s
+     approach 28.10-30.00 s: closest    14 mm to ball left, inside a ball 0.00 s, points for it 0, swords closest 3 cm, opponent tip speed (median) 0.11 m/s
+     score changes at ['2.26', '10.66', '11.48', '12.34', '23.44', '26.30']
+-- right: points 0 | own blade within 2 cm of an opponent ball 0.0 s, within 10 cm 5.2 s, farther than 30 cm 11.0 s | tip speed median 0.26 m/s, above 0.5 m/s 14% of the time, max 2.5 | tip forward of own base: median 1.20 m (range 0.15 to 1.47)
+     approach 20.06-25.64 s: closest    41 mm to ball right, inside a ball 0.00 s, points for it 0, swords closest 3 cm, opponent tip speed (median) 0.40 m/s
+     approach 25.88-27.92 s: closest    26 mm to ball right, inside a ball 0.00 s, points for it 0, swords closest 11 cm, opponent tip speed (median) 0.38 m/s
+     score changes at []
