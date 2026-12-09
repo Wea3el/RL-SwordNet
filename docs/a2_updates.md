@@ -24,7 +24,7 @@ Nothing in training was changed. All three runs go on as started.
 
 - **It has learned to do nothing, safely.** In the last 60 updates 218 of 224 bouts are 0 : 0 draws over the full 30 s; the other 6 it loses on a foul. It never learned to hit: it had 0.09 hits per 30 s when it started and has none now.
 - Why, as far as the numbers go: the standing guard never scores, so standing still is worth exactly 0, and every way to a hit goes through the fouls and stops that cost it points at the start (3.8 fouls per 30 s, a quarter of its bouts stopped). With almost no hits to learn from, the only thing the reward could teach was to stop fouling, and it did.
-- Against A1 it was no better than its start at update 430 (07:05 entry: 5 hits to A1's 14 in 16 bouts, no bout won). A 32-bout check of its newest snapshot (update 2,160) is running, job 26136278.
+- Against A1 it was no better than its start at update 430 (04:45 entry: 5 hits to A1's 14 in 16 bouts, no bout won). A 32-bout check of its newest snapshot (update 2,160) is running, job 26136278.
 - It holds 14 CPUs until about 22:50. **My recommendation is to stop it; that is Wesley's decision** (asked at 10:55 and 11:45; at 14:20 he asked what is going on with it, which is a question, not a decision).
 
 **m5, update 1,040, 32 bouts against A1** (job 26130245; `results/a2_in_a1/m5/main_m5_s0_u1040/a1/`), next to the earlier checks:
