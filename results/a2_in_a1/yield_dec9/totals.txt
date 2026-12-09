@@ -44,3 +44,9 @@ plain: bouts 64, played median 28.0 s, longest 30.0 s
      1  deep contact: a1:blade/a2:arm_link
      1  deep contact: a1:arm_link/a1:blade; a1:handle/world:floor
 (In the contact lines a1 and a2 are the left and right robot, not the players.)
+
+Same seeds, same stretch of each bout (up to the shorter of the two bouts' lengths, 344 s in all):
+  without the option: A2 hits 12, A1 hits 26, fouls charged to A2 alone 38
+  with --a2-yield:    A2 hits 34, A1 hits 28, fouls charged to A2 alone 60
+Of the 33 bouts that stopped early without the option, 16 are identical with it.
+Of the 48 changed bouts: release handed the reference back at least once before the stop in 35 (22 of them reached 30 s without the option); never in 13 (9).
