@@ -1,0 +1,12 @@
+outputs/a2_runs/main_m4atk_s0/match: updates, bouts, to 30 s, mean played, per 30 s of play: hits learner : opponent, fouls learner : opponent, points learner : opponent
+      1-  200    879   74%   25.2 s   0.09 : 0.00    3.8 :  0.1    0.2 :  3.8   (stops 228, no result 0)
+    201-  400    807   84%   27.8 s   0.09 : 0.00    2.9 :  0.1    0.2 :  2.9   (stops 128, no result 0)
+    401-  600    778   91%   28.7 s   0.03 : 0.00    2.1 :  0.0    0.1 :  2.1   (stops 68, no result 0)
+    601-  800    759   96%   29.6 s   0.02 : 0.00    2.1 :  0.1    0.1 :  2.1   (stops 34, no result 0)
+    801- 1000    756   95%   29.3 s   0.01 : 0.00    1.6 :  0.0    0.0 :  1.6   (stops 36, no result 0)
+   1001- 1200    756   97%   29.6 s   0.00 : 0.00    1.6 :  0.0    0.0 :  1.6   (stops 19, no result 0)
+   1201- 1400    763   96%   29.4 s   0.01 : 0.00    1.7 :  0.0    0.0 :  1.7   (stops 27, no result 0)
+   1401- 1600    761   97%   29.5 s   0.00 : 0.00    1.3 :  0.0    0.0 :  1.3   (stops 23, no result 0)
+   1601- 1800    776   90%   28.6 s   0.01 : 0.00    1.1 :  0.0    0.0 :  1.1   (stops 74, no result 0)
+   1801- 2000    761   96%   29.5 s   0.01 : 0.00    0.5 :  0.0    0.0 :  0.5   (stops 28, no result 0)
+   2001- 2164    611   99%   30.0 s   0.00 : 0.00    0.1 :  0.0    0.0 :  0.1   (stops 8, no result 0)
