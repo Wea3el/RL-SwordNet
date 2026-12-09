@@ -69,11 +69,14 @@ FIX="--a2-governor --a2-margins-deg 5=5 --void-reward -1 --void-blame"
 bash tools/a2_launch_m2.sh "2" 14 4 main_v6c m3atk "$FIX --opponents static=1"
 bash tools/a2_launch_m2.sh "0" 15 4 main_v6c m3def "$FIX --opponents league=1" "outputs/a2_runs/main_m3atk_s2/match/pool/*.pt"
 
-# m4 attack part, proposed 2026-12-08 20:45 and NOT started (waits for Wesley's decision): the stop also costs 1 point per
-# second of the bout not played (--void-reward-per-s 1; with the flat -1 the attack part is paid for stopping early),
-# from the m1 seed 0 weights (A2_INIT), in place of main_m3atk_s2.
-# A2_ACCOUNT=torch_pr_1066_tandon_priority A2_INIT=outputs/a2_runs/main_m1_s0/match/latest.pt \
-#   bash tools/a2_launch_m2.sh "0" 14 4 main_m1 m4atk "$FIX --void-reward-per-s 1 --opponents static=1"
+# m4 attack part, running since 2026-12-09 00:22 in place of main_m3atk_s2 (stopped at update 274, kept): the stop also
+# costs 1 point per second of the bout not played (--void-reward-per-s 1; with the flat -1 the attack part was paid for
+# stopping early), from the m1 seed 0 weights (A2_INIT).
+A2_ACCOUNT=torch_pr_1066_tandon_priority A2_INIT=outputs/a2_runs/main_m1_s0/match/latest.pt \
+  bash tools/a2_launch_m2.sh "0" 14 4 main_m1 m4atk "$FIX --void-reward-per-s 1 --opponents static=1"
+
+# which parts touch at the fouls charged to A2 in recorded bouts (kinematic replay; one CPU, in a Slurm job)
+python tools/a2_in_a1_fouls.py outputs/a2_in_a1/NAME/mixed
 
 # one A2 policy against the frozen A1 policy inside the release (one CPU), with A2's limiter and a J5 margin, and a video of its full bouts
 sbatch --account=torch_pr_1066_general tools/a2_vs_a1.sbatch outputs/a2_in_a1/NAME 8 'A2 v6c seed 0 u410=checkpoints/a2_v6c/a2_v6c_s0_u00410.pt' --governor a2 --a2-margins-deg 5=5
