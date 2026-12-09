@@ -1,0 +1,7 @@
+........................................
+----------------------------------------------------------------------
+Ran 40 tests in 180.085s
+
+OK
+exact-check statuses ['foul_win', 'foul_win']
+random match bouts [('safety_stop', 'unidentified_joint_limit_assistance:a2_J5', {'a1': 1, 'a2': 0}, 1), ('safety_stop', 'excessive_proxy_penetration', {'a1': 4, 'a2': 1}, 5), ('safety_stop', 'excessive_proxy_penetration', {'a1': 0, 'a2': 1}, 1), ('safety_stop', 'excessive_proxy_penetration', {'a1': 1, 'a2': 0}, 1), ('safety_stop', 'excessive_proxy_penetration', {'a1': 1, 'a2': 1}, 2), ('safety_stop', 'excessive_proxy_penetration', {'a1': 0, 'a2': 1}, 1)]

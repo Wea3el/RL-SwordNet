@@ -7,6 +7,64 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-08, 19:15: why A2 stops itself inside A1's environment, the fix, and the retry against A1
+
+Wesley asked why the bouts stop on A2's own robot, then said to fix it, retry against A1 and see what happens.
+
+**Cause, from the release's code and the recorded bouts.**
+
+- The release ends a bout when a measured joint is on its limit (`actual_confirmed_joint_limit_exceeded`, tolerance 1e-6 rad) or the joint's end stop carries load (`unidentified_joint_limit_assistance`). For its continuous player it lets the reference of J5 reach the limit itself (15.0° in the traces).
+- A2's policies hold J5 (wrist) against its lower bound. A2's own limiter keeps that reference 1° inside the limit (1° on J1 and J5, 5° on the other joints; `A2Config.joint_margin_rad`). In A2's own environment a joint that rests on its end stop is tolerated.
+- With the action sent as it is, the reference goes to the limit, the joint follows, and the bout stops in under a second. With A2's limiter at 1°, the joint sags the remaining degree under load.
+- With the margin widened to 5° or 8°, the joint still sinks onto the limit at 14 to 110°/s while the limiter asks for full-rate return, and the release's reference sinks with it (about 2.4° ahead of the joint). The wrist motor is overpowered by the sword's load in these postures. A wider margin cannot fix that; the policy has to move differently.
+
+**Fix, all on A2's side (commit 0265a29).**
+
+1. The A2 player is now the policy plus A2's own reference limiter, in training (`sim/a2_a1env.py`, `--a2-governor`) as in the frozen bouts, with the J5 reference kept 5° inside its limit in training (`--a2-margins-deg 5=5`).
+2. Training-only stop cost: -1 at a safety stop for the robot the stop names, both robots if it names none (`--void-reward -1 --void-blame`). A recorded robot that is not named is cut and bootstrapped as before, and a discarded bout stays discarded. This departs from the A1 list of 7 December, which cuts and bootstraps every stop. It changes no rule and no score. Wesley's "please fix that" was taken as the go-ahead for this cost, which had been proposed to him twice.
+3. Smoke run and the 40 A2 unit tests pass (`results/a2_a1env/smoke_m3/`).
+
+**Retry against A1 with the frozen policies** (no retraining; A2's limiter on; 8 bouts per side; `results/a2_in_a1/fix_dec8/`). "Old" is the limiter with A2's 1° margin, from the runs of 8 December (`m1_final`, `vs_a1_dec8`).
+
+| A2 policy | J5 margin | Bouts | Played to 30 s | Mean time played | A2 wins | Hits A2 : A1 | Fouls by A2 |
+|---|---|---|---|---|---|---|---|
+| m1 seed 0 | 1° (old) | 8 | 2 | 13.1 s | 1 | 6 : 4 | 10 |
+| m1 seed 0 | 3° | 16 | 9 | 22.3 s | 1 | 12 : 15 | 53 |
+| m1 seed 0 | 5° | 16 | 7 | 18.7 s | 0 | 14 : 12 | 31 |
+| m1 seed 0 | 8° | 16 | 9 | 19.7 s | 0 | 1 : 13 | 40 |
+| m1 seed 2 | 1° (old) | 8 | 1 | 16.4 s | 0 | 2 : 4 | 64 |
+| m1 seed 2 | 5° | 16 | 3 | 17.7 s | 0 | 1 : 9 | 113 |
+| m1 seed 2 | 8° | 16 | 5 | 16.9 s | 0 | 2 : 12 | 117 |
+| v6c seed 0 | 1° (old) | 12 | 1 | 7.1 s | 0 | 6 : 3 | 24 |
+| v6c seed 0 | 3° | 16 | 2 | 8.8 s | 0 | 10 : 4 | 33 |
+| v6c seed 0 | 5° | 16 | 4 | 9.8 s | 0 | 9 : 5 | 41 |
+| v6c seed 0 | 8° | 16 | 6 | 13.7 s | 1 | 11 : 5 | 65 |
+| v6c seed 2 | 1° (old) | 12 | 0 | 1.3 s | 0 | 11 : 0 | 12 |
+| v6c seed 2 | 5° | 16 | 2 | 4.9 s | 0 | 16 : 3 | 35 |
+| v6c seed 2 | 8° | 16 | 0 | 1.7 s | 0 | 16 : 0 | 20 |
+
+- With the wider margin 47 of 160 bouts were played to 30 s (29%), against 4 of 40 with the 1° margin (10%). Every stop still names A2's robot or a contact of A2's robot; J5 is still the most frequent joint.
+- A1 won 44 of the 47 full bouts, mostly on A2's fouls. A2 won two (m1 seed 0 with 3°: 6:1, six hits and no foul; v6c seed 0 with 8°: 8:2, seven hits) and one was a 5:5 draw.
+- The attack snapshot trained without the limiter (m2 attack, update 10) stopped in all 24 bouts within 1.1 s.
+
+**Training restarted with the fix at 18:32.** Same reward and rules as m2 otherwise. The m2 runs are kept as they stopped (`main_m2atk_s2`, 24 updates, 4,972 bouts, none beyond a few seconds; `main_m2def_s0`, 11 updates).
+
+| Run | Opponents | Updates at 19:01 | Mean time played, last 10 updates | Played to 30 s, last 10 updates |
+|---|---|---|---|---|
+| `main_m3atk_s2` (attack part, from v6c seed 2) | static guard | 22 | 2.1 s (m2: 0.6 s) | 12 of 607 |
+| `main_m3def_s0` (defence part, from v6c seed 0) | frozen snapshots of the attack run | 29 | 13.6 s (m2: 0.9 s) | 20 of 89 |
+
+Longer bouts also make collection faster: the defence run collects about 150 decisions per second on 15 CPUs, against 50 to 60 in m2. First frozen test of the update-20 snapshots against A1 (after 25 minutes of training): the attack snapshot stops within about 1 s in 14 of 16 bouts; the defence snapshot played 2 of its first 7 bouts to 30 s. Later snapshots will be tested the same way (`outputs/a2_in_a1/m3_vs_a1/job.sbatch`).
+
+**A mistake on the way.** At 19:04 I cancelled both runs to restart them with 30 CPUs each and added a full-match run, because 46 CPUs had been running at once and I read the limit as 32 per account. It is 32 per user in total (`scontrol show assoc_mgr qos=cpu_short flags=qos` shows the counter). Both runs were back at 19:10 on 15 and 14 CPUs and resumed from their last update; about 7 minutes of training were lost. The full-match run (`main_m3_s1`) ran 8 minutes and is not running.
+
+**Videos** (`tools/a2_in_a1_video.py`; each frame names the players, the release, the limiter setting, score and clock):
+
+- `media/a2_in_a1/m1_final/`: the three full bouts of 8 December with the 1° margin (A2 m1 seed 0 4:3, A1 4:2, A1 7:3).
+- `media/a2_in_a1/fix_dec8/`: A2 m1 seed 0 beats A1 6:1 (3° margin). The 8:2 win of v6c seed 0 is rendering.
+
+**For the A1 side.** The release's continuous player can command a reference onto the joint limit, and the bout then stops at zero tolerance. Nothing in the release was changed; a margin on the release's side or a tolerance at the limit would be a team decision.
+
 ## 2026-12-08, 18:15: defence part started; the current A2 snapshots are playing A1 inside its environment; a video tool for those bouts
 
 Wesley asked whether training the parts separately is a proper way to train, then said to start both attack and defence, because a video is needed for a presentation on Thursday 10 December, ideally by 9 December. He also asked what happens if the current A2 results are simply put against A1 in a 30 s bout.

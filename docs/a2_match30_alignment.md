@@ -57,10 +57,21 @@ A1's release builds its environment on a copy of A2's environment from 29 Novemb
 bash tools/a2_launch_m1.sh CONTACT
 
 # m2: the same training with every step played inside the A1 release (15 CPUs per run, 4 links of 6 h)
-# running since 2026-12-08 17:40 as: seed 0 on the full match mix, seed 2 on attack practice against the static guard
+# ran 2026-12-08 17:40 to 18:26 (attack practice, full match mix, defence practice); every bout stopped within about a second
 # arguments: SEEDS, CPUS per seed, LINKS, SOURCE run, run NAME, extra trainer flags, extra league snapshots
 bash tools/a2_launch_m2.sh "2" 15 4 main_v6c m2atk "--opponents static=1"
 bash tools/a2_launch_m2.sh "0" 15 4 main_v6c m2 "" "outputs/a2_runs/main_m2atk_s2/match/pool/*.pt"
+
+# m3: m2 with the fix of 2026-12-08 19:15: the A2 player is the policy plus A2's own reference limiter (J5 kept 5 deg
+# inside its limit) and a safety stop costs -1 in training for the robot the stop names. Running since 18:32:
+# attack practice on seed 2, defence practice on seed 0 against the attack run's frozen snapshots. 32 CPUs per user in total.
+FIX="--a2-governor --a2-margins-deg 5=5 --void-reward -1 --void-blame"
+bash tools/a2_launch_m2.sh "2" 14 4 main_v6c m3atk "$FIX --opponents static=1"
+bash tools/a2_launch_m2.sh "0" 15 4 main_v6c m3def "$FIX --opponents league=1" "outputs/a2_runs/main_m3atk_s2/match/pool/*.pt"
+
+# one A2 policy against the frozen A1 policy inside the release (one CPU), with A2's limiter and a J5 margin, and a video of its full bouts
+sbatch --account=torch_pr_1066_general tools/a2_vs_a1.sbatch outputs/a2_in_a1/NAME 8 'A2 v6c seed 0 u410=checkpoints/a2_v6c/a2_v6c_s0_u00410.pt' --governor a2 --a2-margins-deg 5=5
+sbatch --account=torch_pr_1066_general tools/a2_in_a1_video.sbatch outputs/a2_in_a1/NAME/mixed media/a2_in_a1/NAME --completed
 
 # progress of the match training, per kind of opponent, over the last 50 updates
 python tools/a2_match_progress.py 50 outputs/a2_runs/main_m1_s{0,1,2}/match

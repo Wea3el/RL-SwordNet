@@ -1,0 +1,14 @@
+left	right	a2_governor	seed	played_s	score_at_stop	stop	robot_named	joint_named	contacts_at_stop	deepest_contact_mm	training_disposition
+A1 entry-25869641	A2 m1 seed 2 u1430	a2	20261207	21.92	2:1	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	right (A2 m1 seed 2 u1430)	J5	left arm_link/right blade	0.13	keep_prefix
+A1 entry-25869641	A2 m1 seed 2 u1430	a2	20261209	22.73	18:2	excessive_proxy_penetration			right arm_link/floor	5.26	keep_prefix
+A1 entry-25869641	A2 m1 seed 2 u1430	a2	20261210	20.98	5:1	excessive_proxy_penetration			right handle/floor	5.0	keep_prefix
+A1 entry-25869641	A2 m1 seed 2 u1430	a2	20261212	14.57	3:0	excessive_proxy_penetration			right arm_link/floor	5.02	keep_prefix
+A1 entry-25869641	A2 m1 seed 2 u1430	a2	20261214	8.27	8:0	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	right (A2 m1 seed 2 u1430)	J2	right blade/floor	0.66	keep_prefix
+A2 m1 seed 2 u1430	A1 entry-25869641	a2	20261207	17.21	1:3	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	left (A2 m1 seed 2 u1430)	J5	left blade/right arm_link	0.0	keep_prefix
+A2 m1 seed 2 u1430	A1 entry-25869641	a2	20261208	0.81	0:1	excessive_proxy_penetration			left blade/floor	5.01	keep_prefix
+A2 m1 seed 2 u1430	A1 entry-25869641	a2	20261209	20.08	1:12	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	left (A2 m1 seed 2 u1430)	J5	left handle/floor	0.01	keep_prefix
+A2 m1 seed 2 u1430	A1 entry-25869641	a2	20261210	25.45	2:8	excessive_proxy_penetration			left arm_link/left blade; left arm_link/floor	5.01	keep_prefix
+A2 m1 seed 2 u1430	A1 entry-25869641	a2	20261211	1.46	0:1	excessive_proxy_penetration			left handle/floor	5.01	keep_prefix
+A2 m1 seed 2 u1430	A1 entry-25869641	a2	20261212	6.64	0:1	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	left (A2 m1 seed 2 u1430)	J6	left guard/floor	0.58	keep_prefix
+A2 m1 seed 2 u1430	A1 entry-25869641	a2	20261213	11.37	0:4	excessive_proxy_penetration			left handle/floor	5.1	keep_prefix
+A2 m1 seed 2 u1430	A1 entry-25869641	a2	20261214	22.26	0:4	actual_confirmed_joint_limit_exceeded	left (A2 m1 seed 2 u1430)		left guard/floor	0.22	keep_prefix
