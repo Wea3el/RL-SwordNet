@@ -7,7 +7,34 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-09, 16:45: the yield test fails: with its reference handed back, the A2 player stops every bout within 10 s; correction to the 16:20 entry
+
+Training unchanged: `main_m5_s0` (ends about 21:30), side run `main_m5b_s0` on 15 CPUs (ends about 03:10 Thursday). The 16:15 check of m5 (snapshot update 1,410, 32 bouts against A1) is running as job 26146317.
+
+**The test** announced at 16:20: `--a2-yield`, the A2 player (m1 seed 0, J5 kept 5° inside) sends a zero action while the public flags say the release is managing its reference. 64 bouts against A1 on the seed sets 20262000 and 20262100, set against the same 64 seeds without the option (`results/a2_in_a1/yield_dec9/`, `totals.txt`; jobs 26143702 and 26143703):
+
+| Same 64 seeds | To 30 s | Median length | Hits, A2 : A1 | Points, A2 : A1 | Fouls by A2 : A1 | Per 30 s of play: A2 hits / A1 hits / A2 fouls | Release control on (A2 player) |
+|---|---|---|---|---|---|---|---|
+| without the option | 31 (48%) | 28.0 s | 46 : 68 | 94 : 272 | 204 : 48 | 1.10 / 1.62 / 4.87 | about 88% of steps, once per bout |
+| `--a2-yield` | **0** | 5.1 s (longest 10.0 s) | 34 : 28 | 55 : 103 | 75 : 21 | 2.97 / 2.44 / 6.55 | 39% of steps, 104 times in 64 bouts |
+
+How the 64 bouts ended: with the option 29 by the A2 player's own joint going past its limit, 32 by a deep contact, 3 by A1's joint limit; without it 12, 19 and 2, and 31 reached 30 s. The 19 bouts that stopped early anyway are unchanged where the stop came before the control first switched on.
+
+**What it shows.**
+
+- The reading of the hand-back condition at 16:20 was right: with a zero action the release does hand the reference back (on for 39% of steps instead of 88%, and it switches on 1.6 times per bout instead of once for good).
+- **Handing the reference back is worse, not better.** With its own reference the policy hits almost three times as often per second of play (2.97 against 1.10 per 30 s), fouls more (6.55 against 4.87) and ends every bout within 10 s, most often by driving one of its own joints past its limit.
+- This fits how the policy was trained. In A2's own environment over its last 200 updates (`python3 tools/a2_match_trend.py --block 200 --from 1167 outputs/a2_runs/main_m1_s0/match`): 2% of bouts reached 30 s, the mean bout lasted 2.6 s, with 13.9 hits per 30 s of play. It learned fast exchanges of two or three seconds that end in a stop. Nothing in its training asked it to last 30 s.
+
+**Correction to the 16:20 entry.** Its heading and the sentence "That is the sword on its own arm and on the floor" say the release's limit control is why A2 fouls. That is not shown. What stands: the control runs the A2 player's reference about 88% of the time, never switches off, and the reference then lags the action. What the test adds: that same control is also what lets this policy last 30 s in 42% of its bouts. Without it the bout stops within seconds. The honest sentence for Thursday: **A2's best policy was trained for short exchanges in its own environment; in A1's 30 s bout the release's limit control holds it on a slow reference most of the time, where it gives away fouls, and without that hold it stops the bout.**
+
+`--a2-yield` stays in the tool, off by default, as a failed option. No more player-side patches are planned: three have now been tried on the frozen policy (J5 margin 3°, clearance, yield) and none wins more.
+
+**What follows for training** (nothing started): the gap is between a policy trained for 2 s exchanges and a 30 s bout under the release's limit control. Closing it takes training inside the release, which m5 does, with the policy able to see what the release does to its reference, which m5 cannot (the adapter hides public values 42 to 48). A run with those values visible is the next candidate. It cannot give a result before Thursday, and it changes what the policy observes, so it needs a verdict and Wesley's word first.
+
 ## 2026-12-09, 16:20: 224 bouts of the best A2 policy against A1; why A2 fouls inside A1's environment: the release's limit control runs A2's reference 88% of the time
+
+*(Corrected at 16:45: the facts about the limit control below stand; that it is the reason for A2's fouls is not shown. With the reference handed back to the policy every bout stopped within 10 s. See the 16:45 entry.)*
 
 Training: `main_m5_s0` unchanged (last job 26093980 started 15:54, resumed at update 1,385, ends about 21:30). The side run `main_m5b_s0` (stop cost per second 0.33) was moved from 2 to 15 CPUs at 16:00, as announced to Wesley at 14:45 (jobs 26143140 and 26143141, resumed at update 820, same 6,000 decisions per update, ends about 03:10 Thursday). The attack part stays stopped.
 

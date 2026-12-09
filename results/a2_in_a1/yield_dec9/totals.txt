@@ -1,0 +1,46 @@
+label | bouts | to 30 s | played s | hits A2 : A1 | points A2 : A1 | fouls by A2 : A1 | full bouts won A2 / A1 / drawn | per 30 s of play: A2 hits, A1 hits, A2 fouls
+yield 64 | 64 | 0 (0%) | 344 | 34 : 28 | 55 : 103 | 75 : 21 | 0 / 0 / 0 | 2.97, 2.44, 6.55
+plain same seeds 64 | 64 | 31 (48%) | 1257 | 46 : 68 | 94 : 272 | 204 : 48 | 2 / 29 / 0 | 1.10, 1.62, 4.87
+
+yield: bouts 64, played median 5.1 s, longest 10.0 s
+   release control on 39% of the A2 player's steps, 104 activations; zero action sent in 6757 of 17213 decisions (39%)
+    29  joint limit exceeded by A2 player
+     7  deep contact: a1:blade/a2:arm_link
+     4  deep contact: a2:blade/world:floor
+     4  deep contact: a1:arm_link/a2:blade
+     3  joint limit exceeded by A1
+     3  deep contact: a1:blade/world:floor
+     2  deep contact: a2:handle/world:floor
+     2  deep contact: a1:arm_link/a2:blade; a1:blade/a2:arm_link
+     2  deep contact: a1:arm_link/a1:blade; a1:arm_link/world:floor
+     1  deep contact: a2:arm_link/world:floor; a2:blade/world:floor
+     1  deep contact: a1:blade/a2:guard; a2:adapter_plate/a2:arm_link
+     1  deep contact: a1:blade/a2:handle_collar; a2:blade/world:floor
+     1  deep contact: a1:blade/a2:arm_link; a1:handle/world:floor
+     1  deep contact
+     1  deep contact: a1:arm_link/a2:blade; a1:guard/a2:blade
+     1  deep contact: a1:arm_link/a2:blade; a2:adapter_plate/a2:arm_link
+     1  deep contact: a1:arm_link/a1:blade; a1:handle/world:floor
+plain: bouts 64, played median 28.0 s, longest 30.0 s
+    31  reached 30 s
+    12  joint limit exceeded by A2 player
+     2  joint limit exceeded by A1
+     2  deep contact: a1:arm_link/a1:blade; a1:arm_link/world:floor
+     1  deep contact: a2:arm_link/world:floor; a2:blade/world:floor
+     1  deep contact: a2:handle/world:floor
+     1  deep contact: a2:arm_link/world:floor; a2:guard/world:floor
+     1  deep contact
+     1  deep contact: a1:blade/world:floor
+     1  deep contact: a1:arm_link/world:floor; a1:blade/world:floor
+     1  deep contact: a1:arm_link/a2:blade; a1:guard/a2:blade
+     1  deep contact: a1:handle/world:floor
+     1  deep contact: a2:guard/world:floor; a2:handle/world:floor
+     1  deep contact: a1:arm_link/a2:blade; a1:blade/a2:arm_link
+     1  deep contact: a1:arm_link/a2:blade
+     1  deep contact: a1:arm_link/a2:blade; a2:adapter_plate/a2:arm_link
+     1  deep contact: a2:blade/world:floor
+     1  deep contact: a2:guard/world:floor
+     1  deep contact: a1:blade/a2:handle
+     1  deep contact: a1:blade/a2:arm_link
+     1  deep contact: a1:arm_link/a1:blade; a1:handle/world:floor
+(In the contact lines a1 and a2 are the left and right robot, not the players.)
