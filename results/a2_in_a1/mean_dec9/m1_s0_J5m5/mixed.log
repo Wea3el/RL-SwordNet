@@ -1,0 +1,11 @@
+physics graph_a1_vs_a1: MuJoCo 3.4.0, mjINT_RK4, 0.001 s, scene 0d15d6508503, live model 541c6daa4c97565c, edits to the scene file {'geom_solref': [([0.01, 1.0], 212)]} {}
+A1 policy loaded and verified (110 s)
+environment kind=mixed graph_slot=a1 built (44 s)
+physics mixed_graph-a1: MuJoCo 3.4.0, mjINT_RK4, 0.001 s, scene 0d15d6508503, live model 541c6daa4c97565c, edits to the scene file {'geom_solref': [([0.01, 1.0], 212)]} {}
+A1 entry-25869641 | A2 m1 seed 0 u1360 | mixed gov=a2 seed=20261207: completed_30s played 30.0 s score {'left': 6, 'right': 0} hits {'left': 0, 'right': 0} fouls {'left': 0, 'right': 6} 
+environment kind=mixed graph_slot=a2 built (45 s)
+physics mixed_graph-a2: MuJoCo 3.4.0, mjINT_RK4, 0.001 s, scene 0d15d6508503, live model 541c6daa4c97565c, edits to the scene file {'geom_solref': [([0.01, 1.0], 212)]} {}
+A2 m1 seed 0 u1360 | A1 entry-25869641 | mixed gov=a2 seed=20261207: completed_30s played 30.0 s score {'left': 0, 'right': 6} hits {'left': 0, 'right': 0} fouls {'left': 6, 'right': 0} 
+physics mixed_graph-a1: MuJoCo 3.4.0, mjINT_RK4, 0.001 s, scene 0d15d6508503, live model 541c6daa4c97565c, edits to the scene file {'geom_solref': [([0.01, 1.0], 212)]} {}
+physics mixed_graph-a2: MuJoCo 3.4.0, mjINT_RK4, 0.001 s, scene 0d15d6508503, live model 541c6daa4c97565c, edits to the scene file {'geom_solref': [([0.01, 1.0], 212)]} {}
+done (469 s)

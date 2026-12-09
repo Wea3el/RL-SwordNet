@@ -1,0 +1,39 @@
+A1 entry-25869641 vs A2 m1 seed 0 u1360 | A2 governor: a2: bouts 2, 30 s completed 2, stopped 0, errors 0, played 30.0 s (30.0-30.0), points [12, 0], hits [0, 0], fouls by [0, 12], unattributed 0, {}
+{
+ "A1 entry-25869641 vs A2 m1 seed 0 u1360 | A2 governor: a2": {
+  "order": [
+   "A1 entry-25869641",
+   "A2 m1 seed 0 u1360"
+  ],
+  "a2_governor": "a2",
+  "bouts": 2,
+  "completed_30s": 2,
+  "stopped": 0,
+  "errors": 0,
+  "stop_reasons": {},
+  "points": [
+   12,
+   0
+  ],
+  "hits": [
+   0,
+   0
+  ],
+  "fouls_by": [
+   0,
+   12
+  ],
+  "unattributed_contacts": 0,
+  "wins": [
+   2,
+   0
+  ],
+  "draws": 0,
+  "seeds": [
+   20261207
+  ],
+  "played_s_mean": 30.0,
+  "played_s_min": 30.0,
+  "played_s_max": 30.0
+ }
+}

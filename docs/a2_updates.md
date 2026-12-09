@@ -7,6 +7,36 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-09, 02:00: first check of the m4 attack part against A1; A2 against itself for 30 s; bouts with few fouls for the presentation
+
+Nothing in training changed. Wesley asked for a way to show both robots with far fewer fouls, and for A2 against itself for 30 s.
+
+**m4 attack part after 55 minutes against A1** (update 130, frozen, 16 bouts; `results/a2_in_a1/m3_vs_a1/main_m4atk_s0_u130/`), next to the policy it started from.
+
+| A2 policy | Played to 30 s | Mean time played | A2 wins | Hits A2 : A1 | Fouls by A2 | A2 fouls per 30 s |
+|---|---|---|---|---|---|---|
+| m1 seed 0 (start), same margin | 7 of 16 | 18.7 s | 0 | 14 : 12 | 31 | 3.1 |
+| m4 attack part, update 130 | 8 of 16 | 21.1 s | 1 | 7 : 20 | 46 | 4.1 |
+
+- Against the check written down at 20:45 (more full bouts than 7 of 16, fewer fouls, hits left) this is a mixed result, not a pass: one more full bout, half the hits, and more fouls against A1, although its fouls in training against the standing guard fell from 5.7 to 2.7 per 30 s. In training 80% of its bouts now reach 30 s and it still lands 0.1 hits per 30 s.
+- Its win is a clean one: 4:2 with three hits by A2, two by A1 and one foul in the whole bout (seed 20261207, A2 on the right). Video: `media/a2_in_a1/m4_dec9/`.
+- The run stays on until the 3-hour check at 03:26.
+
+**A2 against itself inside A1's environment** (m1 seed 0 on both sides, A2's limiter with J5 kept 5° inside, six bouts; `results/a2_in_a1/selfplay_dec9/`). Two bouts reach 30 s: 1:7 (five hits, three fouls) and 6:0 (five hits, one foul). The other four stop between 2 and 13 s. Videos of the two full bouts: `media/a2_in_a1/selfplay_dec9/`. Both robots carry the same name in the picture; the scoreboard is left : right.
+
+**Bouts against A1 with few fouls**, out of the 86 that reached 30 s by 01:10:
+
+| Bout | Hits A2 : A1 | Fouls | Video |
+|---|---|---|---|
+| A2 wins 6:1 (m1 seed 0) | 6 : 1 | 0 | `media/a2_in_a1/fix_dec8/` |
+| A2 wins 4:3 (m1 seed 0) | 3 : 2 | 2 | `media/a2_in_a1/m1_final/` |
+| A1 wins 4:3 (m1 seed 0, seed 20261210) | 3 : 2 | 2 | `media/a2_in_a1/clean_dec9/` |
+| A2 wins 4:2 (m4 attack part) | 3 : 2 | 1 | `media/a2_in_a1/m4_dec9/` |
+
+These are selected: only one of the 86 had at most one foul and three or more hits.
+
+**Playing without action noise does not help.** m1 seed 0 with mean actions on both sides (`results/a2_in_a1/mean_dec9/`): both bouts go 30 s and A2 lands no hit and is charged six fouls in each (0:6 both).
+
 ## 2026-12-09, 01:10: the defence part has fallen back against A1; the new attack part survives and does not hit yet
 
 Nothing in training changed in this entry.
