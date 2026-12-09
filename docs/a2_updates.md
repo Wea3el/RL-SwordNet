@@ -7,6 +7,21 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-09, 14:45: the attack part is stopped (Wesley); 384 more bouts of A2 against A1 are queued
+
+**The attack part `main_m4atk_s0` is stopped**, on Wesley's instruction at 14:30 ("please stop it for now"). Jobs 26072024 (running) and 26072025 (waiting) were cancelled at 14:31. It stopped at update 2,185; the last saved state is update 2,180 (`outputs/a2_runs/main_m4atk_s0/match/latest.pt`, 218 snapshots in `pool/`), so it can be continued from there. The 32-bout check of its update 2,160 against A1 (job 26136278) was left to finish.
+
+**More bouts of A2 against A1** (Wesley: "could you maybe cue more runs as of now for a2 vs a1?"; I read this as more bouts against A1, and queued them on the CPUs the attack part freed). Twelve jobs of 32 bouts each, inside A1's unedited environment, 16 with A1 on each side, job ids in `outputs/a2_in_a1/vs_a1_batch_dec9/jobs.txt`:
+
+| Jobs | A2 player | Seeds | Why |
+|---|---|---|---|
+| 6 | m1 seed 0 (the best A2 policy against A1 so far), limiter with J5 kept 5° inside | six new sets of 16 (20262000 to 20262500) | 192 more bouts for the main number (32 so far), and more full bouts to pick clips from |
+| 4 | the same policy, J5 kept 3° inside | the first four of those sets | which margin is better for the A2 player: the 16-bout checks of 8 December did not settle it |
+| 2 | m5 at updates 200 and 250 | the 16 of this morning's checks | the two snapshots from the stretch where m5's hits in training were highest |
+
+- These are bouts, not training. No training run was started or changed: `main_m5_s0` (15 CPUs, to about 21:30) and the side run `main_m5b_s0` (2 CPUs) go on.
+- Two of the twelve wait for memory, not CPUs: `cpu_short` also limits a user to 120 GB, and m5 (51 GB), the side run (12 GB) and eleven bout jobs (5 GB each) fill it.
+
 ## 2026-12-09, 14:30: the attack part has learned to stand still; m5 after 8.5 hours; the side run shows no difference yet
 
 Nothing in training was changed. All three runs go on as started.
