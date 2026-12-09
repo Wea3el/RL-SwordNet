@@ -1,0 +1,13 @@
+left	right	a2_governor	seed	played_s	score_at_stop	stop	robot_named	joint_named	contacts_at_stop	deepest_contact_mm	training_disposition
+A1 entry-25869641	A2 v6c seed 0 u410	a2	20261207	6.25	1:2	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	right (A2 v6c seed 0 u410)	J5	left arm_link/right blade	0.01	keep_prefix
+A1 entry-25869641	A2 v6c seed 0 u410	a2	20261208	4.04	0:0	actual_confirmed_joint_limit_exceeded	right (A2 v6c seed 0 u410)		left guard/right blade; left handle/right blade	0.09	keep_prefix
+A1 entry-25869641	A2 v6c seed 0 u410	a2	20261210	1.99	1:3	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	right (A2 v6c seed 0 u410)	J5	left arm_link/right blade	0.0	keep_prefix
+A1 entry-25869641	A2 v6c seed 0 u410	a2	20261211	9.98	0:0	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	left (A1 entry-25869641)	J3	left arm_link/right blade	0.06	keep_prefix
+A1 entry-25869641	A2 v6c seed 0 u410	a2	20261212	0.77	0:0	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	right (A2 v6c seed 0 u410)	J5			keep_prefix
+A1 entry-25869641	A2 v6c seed 0 u410	a2	20261213	0.78	0:0	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	right (A2 v6c seed 0 u410)	J5	left guard/right blade	1.16	keep_prefix
+A1 entry-25869641	A2 v6c seed 0 u410	a2	20261214	0.72	1:1	excessive_proxy_penetration			left handle/right blade	5.02	keep_prefix
+A2 v6c seed 0 u410	A1 entry-25869641	a2	20261207	2.08	0:1	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	left (A2 v6c seed 0 u410)	J5	left blade/right arm_link	0.32	keep_prefix
+A2 v6c seed 0 u410	A1 entry-25869641	a2	20261208	4.34	5:3	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	left (A2 v6c seed 0 u410)	J5	left blade/right arm_link	0.01	keep_prefix
+A2 v6c seed 0 u410	A1 entry-25869641	a2	20261209	3.4	0:1	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	left (A2 v6c seed 0 u410)	J5	left blade/right arm_link	0.01	keep_prefix
+A2 v6c seed 0 u410	A1 entry-25869641	a2	20261210	1.05	0:1	excessive_proxy_penetration			left blade/floor	5.19	keep_prefix
+A2 v6c seed 0 u410	A1 entry-25869641	a2	20261213	1.58	2:1	excessive_proxy_penetration			left blade/right arm_link	5.08	keep_prefix

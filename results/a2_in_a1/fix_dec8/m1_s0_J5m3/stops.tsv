@@ -1,0 +1,8 @@
+left	right	a2_governor	seed	played_s	score_at_stop	stop	robot_named	joint_named	contacts_at_stop	deepest_contact_mm	training_disposition
+A1 entry-25869641	A2 m1 seed 0 u1360	a2	20261208	21.28	4:1	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	right (A2 m1 seed 0 u1360)	J5	left handle/right blade	0.0	keep_prefix
+A1 entry-25869641	A2 m1 seed 0 u1360	a2	20261210	28.06	4:2	excessive_proxy_penetration			right guard/floor	5.12	keep_prefix
+A1 entry-25869641	A2 m1 seed 0 u1360	a2	20261211	3.27	1:1	excessive_proxy_penetration			left arm_link/right blade	5.02	keep_prefix
+A1 entry-25869641	A2 m1 seed 0 u1360	a2	20261213	9.38	2:0	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	left (A1 entry-25869641)	J5	left blade/right arm_link	0.04	keep_prefix
+A2 m1 seed 0 u1360	A1 entry-25869641	a2	20261207	3.19	1:0	excessive_proxy_penetration			left blade/right arm_link	5.45	keep_prefix
+A2 m1 seed 0 u1360	A1 entry-25869641	a2	20261208	3.7	1:2	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	left (A2 m1 seed 0 u1360)	J5	left blade/right arm_link	0.37	keep_prefix
+A2 m1 seed 0 u1360	A1 entry-25869641	a2	20261212	18.45	2:4	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	left (A2 m1 seed 0 u1360)	J5	left blade/right handle	0.02	keep_prefix

@@ -1,0 +1,26 @@
+outputs/a2_in_a1/fix_dec8/m1_s2_J5m5/bundles/A2-m1-seed-2-u1430: A2 m1 seed 2 u1430, 91 inputs, reads match state: True; numpy forward within 9.5e-07 of the torch policy, governor identical
+start 18:23:44 abb92c8 A1 9d8db0b A2 m1 seed 2 u1430 --governor a2 --a2-margins-deg 5=5
+A1 entry-25869641 | A2 m1 seed 2 u1430 | mixed gov=a2 seed=20261207: sword_arm_safety_cutoff played 21.92 s score {'left': 2, 'right': 1} hits {'left': 1, 'right': 0} fouls {'left': 1, 'right': 1} ['unidentified_joint_limit_assistance:a2_J5', 'actual_confirmed
+A1 entry-25869641 | A2 m1 seed 2 u1430 | mixed gov=a2 seed=20261208: completed_30s played 30.0 s score {'left': 16, 'right': 2} hits {'left': 0, 'right': 1} fouls {'left': 1, 'right': 16} 
+A1 entry-25869641 | A2 m1 seed 2 u1430 | mixed gov=a2 seed=20261209: sword_arm_safety_cutoff played 22.726 s score {'left': 18, 'right': 2} hits {'left': 0, 'right': 0} fouls {'left': 2, 'right': 18} ['unrecognized_or_hard_native_fault']
+A1 entry-25869641 | A2 m1 seed 2 u1430 | mixed gov=a2 seed=20261210: sword_arm_safety_cutoff played 20.977 s score {'left': 5, 'right': 1} hits {'left': 1, 'right': 0} fouls {'left': 1, 'right': 4} ['unrecognized_or_hard_native_fault']
+A1 entry-25869641 | A2 m1 seed 2 u1430 | mixed gov=a2 seed=20261211: completed_30s played 30.0 s score {'left': 11, 'right': 1} hits {'left': 2, 'right': 0} fouls {'left': 1, 'right': 9} 
+A1 entry-25869641 | A2 m1 seed 2 u1430 | mixed gov=a2 seed=20261212: sword_arm_safety_cutoff played 14.568 s score {'left': 3, 'right': 0} hits {'left': 0, 'right': 0} fouls {'left': 0, 'right': 3} ['unrecognized_or_hard_native_fault']
+A1 entry-25869641 | A2 m1 seed 2 u1430 | mixed gov=a2 seed=20261213: completed_30s played 30.0 s score {'left': 25, 'right': 0} hits {'left': 1, 'right': 0} fouls {'left': 0, 'right': 24} 
+A1 entry-25869641 | A2 m1 seed 2 u1430 | mixed gov=a2 seed=20261214: sword_arm_safety_cutoff played 8.269 s score {'left': 8, 'right': 0} hits {'left': 0, 'right': 0} fouls {'left': 0, 'right': 8} ['unidentified_joint_limit_assistance:a2_J2', 'actual_confirmed
+A2 m1 seed 2 u1430 | A1 entry-25869641 | mixed gov=a2 seed=20261207: sword_arm_safety_cutoff played 17.213 s score {'left': 1, 'right': 3} hits {'left': 0, 'right': 1} fouls {'left': 2, 'right': 1} ['unidentified_joint_limit_assistance:a1_J5', 'actual_confirme
+A2 m1 seed 2 u1430 | A1 entry-25869641 | mixed gov=a2 seed=20261208: sword_arm_safety_cutoff played 0.81 s score {'left': 0, 'right': 1} hits {'left': 0, 'right': 0} fouls {'left': 1, 'right': 0} ['unrecognized_or_hard_native_fault']
+A2 m1 seed 2 u1430 | A1 entry-25869641 | mixed gov=a2 seed=20261209: sword_arm_safety_cutoff played 20.079 s score {'left': 1, 'right': 12} hits {'left': 0, 'right': 0} fouls {'left': 12, 'right': 1} ['unidentified_joint_limit_assistance:a1_J5', 'actual_confir
+A2 m1 seed 2 u1430 | A1 entry-25869641 | mixed gov=a2 seed=20261210: sword_arm_safety_cutoff played 25.446 s score {'left': 2, 'right': 8} hits {'left': 0, 'right': 1} fouls {'left': 7, 'right': 2} ['unrecognized_or_hard_native_fault']
+A2 m1 seed 2 u1430 | A1 entry-25869641 | mixed gov=a2 seed=20261211: sword_arm_safety_cutoff played 1.461 s score {'left': 0, 'right': 1} hits {'left': 0, 'right': 0} fouls {'left': 1, 'right': 0} ['unrecognized_or_hard_native_fault']
+A2 m1 seed 2 u1430 | A1 entry-25869641 | mixed gov=a2 seed=20261212: sword_arm_safety_cutoff played 6.643 s score {'left': 0, 'right': 1} hits {'left': 0, 'right': 0} fouls {'left': 1, 'right': 0} ['unidentified_joint_limit_assistance:a1_J6', 'actual_confirmed
+A2 m1 seed 2 u1430 | A1 entry-25869641 | mixed gov=a2 seed=20261213: sword_arm_safety_cutoff played 11.373000000000001 s score {'left': 0, 'right': 4} hits {'left': 0, 'right': 1} fouls {'left': 3, 'right': 0} ['unrecognized_or_hard_native_fault']
+A2 m1 seed 2 u1430 | A1 entry-25869641 | mixed gov=a2 seed=20261214: sword_arm_safety_cutoff played 22.262 s score {'left': 0, 'right': 4} hits {'left': 0, 'right': 1} fouls {'left': 3, 'right': 0} ['actual_confirmed_joint_limit_exceeded:a1']
+A1 entry-25869641 vs A2 m1 seed 2 u1430 | A2 governor: a2: bouts 16, 30 s completed 3, stopped 13, errors 0, played 17.73 s (0.81-30.0), points [122, 11], hits [9, 1], fouls by [10, 113], unattributed 564, {'sword_arm_safety_cutoff: actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance': 5, 'sword_arm_safety_cutoff: unrecognized_or_hard_native_fault': 7, 'sword_arm_safety_cut
+{
+ "A1 entry-25869641 vs A2 m1 seed 2 u1430 | A2 governor: a2": {
+  "order": [
+outputs/a2_in_a1/fix_dec8/m1_s2_J5m5/mixed/physics_graph_a1_vs_a1.json: "live_model_digest": "541c6daa4c97565ca8765d0044ba41e19cb4f3a1b97ecd3f9cb91b3862dbea0c",
+outputs/a2_in_a1/fix_dec8/m1_s2_J5m5/mixed/physics_mixed_graph-a1.json: "live_model_digest": "541c6daa4c97565ca8765d0044ba41e19cb4f3a1b97ecd3f9cb91b3862dbea0c",
+outputs/a2_in_a1/fix_dec8/m1_s2_J5m5/mixed/physics_mixed_graph-a2.json: "live_model_digest": "541c6daa4c97565ca8765d0044ba41e19cb4f3a1b97ecd3f9cb91b3862dbea0c",
+done 18:48:34
