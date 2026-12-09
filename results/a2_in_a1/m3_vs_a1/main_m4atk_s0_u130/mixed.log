@@ -1,0 +1,25 @@
+physics graph_a1_vs_a1: MuJoCo 3.4.0, mjINT_RK4, 0.001 s, scene 0d15d6508503, live model 541c6daa4c97565c, edits to the scene file {'geom_solref': [([0.01, 1.0], 212)]} {}
+A1 policy loaded and verified (122 s)
+environment kind=mixed graph_slot=a1 built (44 s)
+physics mixed_graph-a1: MuJoCo 3.4.0, mjINT_RK4, 0.001 s, scene 0d15d6508503, live model 541c6daa4c97565c, edits to the scene file {'geom_solref': [([0.01, 1.0], 212)]} {}
+A1 entry-25869641 | A2 m4 attack seed 0 u130 | mixed gov=a2 seed=20261207: completed_30s played 30.0 s score {'left': 2, 'right': 4} hits {'left': 2, 'right': 3} fouls {'left': 1, 'right': 0} 
+A1 entry-25869641 | A2 m4 attack seed 0 u130 | mixed gov=a2 seed=20261208: sword_arm_safety_cutoff played 12.864 s score {'left': 0, 'right': 0} hits {'left': 0, 'right': 0} fouls {'left': 0, 'right': 0} ['unidentified_joint_limit_assistance:a2_J5', 'actual_confirmed_joint_limit_exceeded:a2']
+A1 entry-25869641 | A2 m4 attack seed 0 u130 | mixed gov=a2 seed=20261209: completed_30s played 30.0 s score {'left': 1, 'right': 0} hits {'left': 1, 'right': 0} fouls {'left': 0, 'right': 0} 
+A1 entry-25869641 | A2 m4 attack seed 0 u130 | mixed gov=a2 seed=20261210: sword_arm_safety_cutoff played 13.199 s score {'left': 2, 'right': 1} hits {'left': 1, 'right': 0} fouls {'left': 1, 'right': 1} ['unidentified_joint_limit_assistance:a1_J5', 'actual_confirmed_joint_limit_exceeded:a1']
+A1 entry-25869641 | A2 m4 attack seed 0 u130 | mixed gov=a2 seed=20261211: completed_30s played 30.0 s score {'left': 11, 'right': 2} hits {'left': 2, 'right': 0} fouls {'left': 2, 'right': 9} 
+A1 entry-25869641 | A2 m4 attack seed 0 u130 | mixed gov=a2 seed=20261212: completed_30s played 30.0 s score {'left': 12, 'right': 1} hits {'left': 3, 'right': 0} fouls {'left': 1, 'right': 9} 
+A1 entry-25869641 | A2 m4 attack seed 0 u130 | mixed gov=a2 seed=20261213: completed_30s played 30.0 s score {'left': 11, 'right': 2} hits {'left': 2, 'right': 1} fouls {'left': 1, 'right': 9} 
+A1 entry-25869641 | A2 m4 attack seed 0 u130 | mixed gov=a2 seed=20261214: completed_30s played 30.0 s score {'left': 7, 'right': 4} hits {'left': 1, 'right': 0} fouls {'left': 4, 'right': 6} 
+environment kind=mixed graph_slot=a2 built (49 s)
+physics mixed_graph-a2: MuJoCo 3.4.0, mjINT_RK4, 0.001 s, scene 0d15d6508503, live model 541c6daa4c97565c, edits to the scene file {'geom_solref': [([0.01, 1.0], 212)]} {}
+A2 m4 attack seed 0 u130 | A1 entry-25869641 | mixed gov=a2 seed=20261207: sword_arm_safety_cutoff played 3.001 s score {'left': 0, 'right': 0} hits {'left': 0, 'right': 0} fouls {'left': 0, 'right': 0} ['unidentified_joint_limit_assistance:a2_J5', 'actual_confirmed_joint_limit_exceeded:a2']
+A2 m4 attack seed 0 u130 | A1 entry-25869641 | mixed gov=a2 seed=20261208: sword_arm_safety_cutoff played 19.196 s score {'left': 0, 'right': 2} hits {'left': 0, 'right': 1} fouls {'left': 1, 'right': 0} ['unidentified_joint_limit_assistance:a1_J5', 'actual_confirmed_joint_limit_exceeded:a1']
+A2 m4 attack seed 0 u130 | A1 entry-25869641 | mixed gov=a2 seed=20261209: completed_30s played 30.0 s score {'left': 0, 'right': 6} hits {'left': 0, 'right': 1} fouls {'left': 5, 'right': 0} 
+A2 m4 attack seed 0 u130 | A1 entry-25869641 | mixed gov=a2 seed=20261210: sword_arm_safety_cutoff played 21.71 s score {'left': 0, 'right': 4} hits {'left': 0, 'right': 1} fouls {'left': 3, 'right': 0} ['unrecognized_or_hard_native_fault']
+A2 m4 attack seed 0 u130 | A1 entry-25869641 | mixed gov=a2 seed=20261211: sword_arm_safety_cutoff played 10.751 s score {'left': 3, 'right': 2} hits {'left': 2, 'right': 1} fouls {'left': 1, 'right': 1} ['unidentified_joint_limit_assistance:a1_J5', 'actual_confirmed_joint_limit_exceeded:a1']
+A2 m4 attack seed 0 u130 | A1 entry-25869641 | mixed gov=a2 seed=20261212: completed_30s played 30.0 s score {'left': 0, 'right': 4} hits {'left': 0, 'right': 3} fouls {'left': 1, 'right': 0} 
+A2 m4 attack seed 0 u130 | A1 entry-25869641 | mixed gov=a2 seed=20261213: sword_arm_safety_cutoff played 3.3160000000000003 s score {'left': 1, 'right': 1} hits {'left': 1, 'right': 0} fouls {'left': 1, 'right': 0} ['unrecognized_or_hard_native_fault']
+A2 m4 attack seed 0 u130 | A1 entry-25869641 | mixed gov=a2 seed=20261214: sword_arm_safety_cutoff played 13.886000000000001 s score {'left': 0, 'right': 1} hits {'left': 0, 'right': 1} fouls {'left': 0, 'right': 0} ['unidentified_joint_limit_assistance:a1_J5', 'actual_confirmed_joint_limit_exceeded:a1']
+physics mixed_graph-a1: MuJoCo 3.4.0, mjINT_RK4, 0.001 s, scene 0d15d6508503, live model 541c6daa4c97565c, edits to the scene file {'geom_solref': [([0.01, 1.0], 212)]} {}
+physics mixed_graph-a2: MuJoCo 3.4.0, mjINT_RK4, 0.001 s, scene 0d15d6508503, live model 541c6daa4c97565c, edits to the scene file {'geom_solref': [([0.01, 1.0], 212)]} {}
+done (1643 s)
