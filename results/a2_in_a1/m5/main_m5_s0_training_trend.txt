@@ -1,0 +1,28 @@
+outputs/a2_runs/main_m5_s0/match: updates, bouts, to 30 s, mean played, per 30 s of play: hits learner : opponent, fouls learner : opponent, points learner : opponent
+    141-  240    913   24%   12.9 s   2.11 : 1.84    3.9 :  4.4    6.5 :  5.8   (stops 682, no result 14)
+    241-  340    936   24%   12.8 s   1.48 : 2.38    4.3 :  4.6    6.1 :  6.6   (stops 706, no result 7)
+    341-  440    804   29%   14.9 s   1.46 : 1.83    3.8 :  4.5    6.0 :  5.7   (stops 568, no result 3)
+    441-  540    803   27%   14.9 s   0.94 : 2.19    4.4 :  5.4    6.3 :  6.6   (stops 589, no result 0)
+    541-  640    765   31%   15.7 s   0.91 : 1.94    4.3 :  4.6    5.5 :  6.3   (stops 529, no result 0)
+    641-  740    801   27%   14.9 s   0.87 : 2.28    4.0 :  4.6    5.4 :  6.3   (stops 581, no result 0)
+    741-  814    567   27%   15.3 s   0.71 : 1.98    3.9 :  4.5    5.2 :  5.9   (stops 415, no result 0)
+outputs/a2_runs/main_m5_s0/match [league:presser]: updates, bouts, to 30 s, mean played, per 30 s of play: hits learner : opponent, fouls learner : opponent, points learner : opponent
+    141-  340    546   32%   15.6 s   1.50 : 1.39    4.1 :  3.9    5.4 :  5.5   (stops 373, no result 1)
+    341-  540    453   40%   19.0 s   1.08 : 1.26    3.7 :  3.7    4.8 :  5.0   (stops 269, no result 1)
+    541-  740    423   35%   16.4 s   0.92 : 1.48    4.0 :  3.6    4.5 :  5.5   (stops 275, no result 0)
+    741-  814    156   30%   15.6 s   0.52 : 1.42    4.4 :  4.3    4.8 :  5.8   (stops 109, no result 0)
+outputs/a2_runs/main_m5_s0/match [league:striker]: updates, bouts, to 30 s, mean played, per 30 s of play: hits learner : opponent, fouls learner : opponent, points learner : opponent
+    141-  340    489   18%   11.4 s   2.17 : 1.20    4.4 :  4.8    7.0 :  5.6   (stops 392, no result 8)
+    341-  540    457   18%   12.3 s   1.22 : 1.14    4.0 :  5.4    6.6 :  5.2   (stops 373, no result 2)
+    541-  740    459   20%   13.2 s   1.33 : 1.05    4.1 :  5.2    6.5 :  5.1   (stops 365, no result 0)
+    741-  814    167   23%   14.8 s   0.97 : 1.35    4.0 :  4.4    5.4 :  5.3   (stops 129, no result 0)
+outputs/a2_runs/main_m5_s0/match [league:defender]: updates, bouts, to 30 s, mean played, per 30 s of play: hits learner : opponent, fouls learner : opponent, points learner : opponent
+    141-  340    536   15%    9.7 s   2.65 : 4.79    4.2 :  5.4    8.0 :  9.0   (stops 443, no result 12)
+    341-  540    442   17%   10.4 s   1.63 : 5.42    5.5 :  7.7    9.4 : 10.9   (stops 369, no result 0)
+    541-  740    425   22%   12.0 s   0.81 : 5.96    4.4 :  6.2    7.0 : 10.4   (stops 333, no result 0)
+    741-  814    164   21%   12.1 s   0.94 : 4.46    2.8 :  5.7    6.6 :  7.3   (stops 130, no result 0)
+outputs/a2_runs/main_m5_s0/match [pool]: updates, bouts, to 30 s, mean played, per 30 s of play: hits learner : opponent, fouls learner : opponent, points learner : opponent
+    141-  340    278   35%   16.4 s   0.93 : 1.52    3.7 :  4.3    5.2 :  5.2   (stops 180, no result 0)
+    341-  540    255   43%   20.1 s   0.98 : 1.16    3.8 :  4.1    5.1 :  4.9   (stops 146, no result 0)
+    541-  740    259   47%   22.9 s   0.49 : 0.62    4.2 :  3.8    4.3 :  4.8   (stops 137, no result 0)
+    741-  814     80   41%   22.2 s   0.37 : 0.85    4.5 :  3.4    3.8 :  5.3   (stops 47, no result 0)

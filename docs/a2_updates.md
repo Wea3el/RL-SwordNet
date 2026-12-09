@@ -7,6 +7,57 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-09, 11:00: m5 after 6 hours is losing its hits; the 07:45 rule failed and was not applied to m5; a small side run with the lower stop cost
+
+`main_m5_s0` is unchanged. Its second link started at 10:19 (job 26093979, resumed at update 743) and the run ends about 21:30. One new run was started beside it, `main_m5b_s0`, on 2 CPUs (below).
+
+**32 bouts against A1, same seeds for all** (16 with A1 on each side; `results/a2_in_a1/m5/main_m5_s0_u630_32/` and `.../main_m5_s0_u700/a1/`):
+
+| Policy | Bouts to 30 s | Mean played | Hits, A2 : A1 | Points, A2 : A1 | Fouls by A2 | Full bouts won by A2 |
+|---|---|---|---|---|---|---|
+| m1 seed 0, where m5 started | 14 of 32 | 18.2 s | 32 : 28 | 54 : 104 | 76 | 1 of 14 |
+| m5, update 300 (2.7 h) | 10 of 32 | 17.5 s | 21 : 32 | 43 : 124 | 92 | 0 of 10 |
+| m5, update 630 (4.7 h) | 14 of 32 | 19.4 s | 9 : 33 | 27 : 132 | 99 | 1 of 14 |
+| m5, update 700 (5.3 h) | 14 of 32 | 22.9 s | 8 : 40 | 20 : 143 | 103 | 0 of 14 |
+
+- **m5 is getting worse against A1, and steadily.** Its hits went from 32 to 8 while A1's went from 28 to 40; its fouls went from 76 to 103. The bouts last a little longer, which is the only count that moved the right way.
+
+**The same in training** (learner : opponent per 30 s of play, all opponents together, since the corrected stop charge at update 140; [`tools/a2_match_trend.py`](../tools/a2_match_trend.py), full output with one table per opponent in `results/a2_in_a1/m5/main_m5_s0_training_trend.txt`):
+
+| Updates | Bouts | Played to 30 s | Hits | Fouls | Points |
+|---|---|---|---|---|---|
+| 141–240 | 913 | 24% | 2.11 : 1.84 | 3.9 : 4.4 | 6.5 : 5.8 |
+| 241–340 | 936 | 24% | 1.48 : 2.38 | 4.3 : 4.6 | 6.1 : 6.6 |
+| 341–440 | 804 | 29% | 1.46 : 1.83 | 3.8 : 4.5 | 6.0 : 5.7 |
+| 441–540 | 803 | 27% | 0.94 : 2.19 | 4.4 : 5.4 | 6.3 : 6.6 |
+| 541–640 | 765 | 31% | 0.91 : 1.94 | 4.3 : 4.6 | 5.5 : 6.3 |
+| 641–740 | 801 | 27% | 0.87 : 2.28 | 4.0 : 4.6 | 5.4 : 6.3 |
+| 741–814 | 567 | 27% | 0.71 : 1.98 | 3.9 : 4.5 | 5.2 : 5.9 |
+
+- **The learner gave up two thirds of its hits and got nothing for it.** The share of bouts that reach 30 s did not rise (24% to 27%) and its own fouls did not fall (about 4 per 30 s throughout). The fall in hits is there against each of the three fixed opponents and against its own snapshots (updates 141–340 against 741–814: presser 1.50 to 0.52, striker 2.17 to 0.97, defender 2.65 to 0.94, own snapshots 0.93 to 0.37).
+- Most of the points on both sides are fouls, not hits (about 4 to 5 of the 5 to 6 points per 30 s).
+- **Frozen bouts of update 700 against the fixed opponents** (8 each, 4 per side; `results/a2_in_a1/m5/main_m5_s0_u700/fixed/`): presser 0 of 8 to 30 s, hits 6 : 8, points 24 : 11; striker 3 of 8, hits 2 : 4, points 16 : 17; defender 1 of 8, hits 7 : 13, points 31 : 30; against itself 5 of 8 to 30 s with 7 hits and 54 fouls in 211 s of play. Eight bouts each is too few to compare with update 300 (4 each); the one clear change is against itself, where the bouts now run long with almost no hits.
+- **Likely cause, not tested:** a charged stop costs the learner about 20 points on average, and the hits and fouls of a whole bout net out within a point or two (07:45). Going in to hit raises the chance of a stop, so it is not worth it. This reading predicts fewer hits; it does not explain why the stops did not become fewer.
+
+**The rule of 07:45: the check failed it, and I did not apply it to m5.**
+
+- The check it named (the newest snapshot at 09:20, update 630) had to beat the starting policy on two of three counts. It beat it on none: 14 bouts to 30 s (not more than 14), 9 hits (not more than 32), 99 fouls (not fewer than 76).
+- The rule said the two remaining links of m5 would then run with the stop cost per second at one third of a point. That would have meant cancelling the links of a run Wesley asked for and resubmitting them changed, while he was away. Changing or replacing a run he asked for is his decision (my standing note since 2026-12-08, when I tried the same with the attack run and it was refused). **The 07:45 entry should not have promised it; that was my mistake.** m5 runs on as it was started, with the stop cost per second at 1.
+
+**Side run `main_m5b_s0`: the lower stop cost next to m5, on the 2 CPUs that were free** (jobs 26115162 and 26115163, account `torch_pr_1066_general`, started 10:43, ends about 22:00).
+
+- What it is: a copy of m5's saved state at update 720 (weights, optimiser, pool list), continued with `--void-reward-per-s 0.33` instead of 1. Everything else is m5: A1's unedited environment, reward = own new points minus the opponent's, the three fixed opponents at 85% and own snapshots at 15%, A2's limiter with J5 kept 5° inside, the stop charged to the robot that caused it. Each update uses the same 6,000 decisions as m5 (2 workers × 3,000 instead of 15 × 400), so the two runs can be compared update for update. Launched with `A2_M5_NAME=m5b A2_M5_PER_S=0.33 A2_M5_EXTRA="--min-steps 3000" bash tools/a2_launch_m5.sh 2 2 torch_pr_1066_general` (the two new options default to m5's own values).
+- Is it a proper thing to run: yes as a test of the cause above. It changes one training-only cost; the game, the points, the opponents and A1's environment are as in m5; nothing shared is touched. The stop cost is not part of the team's rules and a policy trained with it has to be reported as such, like m4 and m5.
+- **What it cannot give:** a policy for Thursday. On 2 CPUs it makes about 16 updates an hour, about 180 by 22:00, which m5 covers in an hour and a half. It is one seed against one seed. It can show whether the learner's hits per 30 s turn up or keep falling over updates 721 to 900 compared with m5 over the same updates, and no more than that.
+- Why only 2 CPUs: the 32-CPU limit on `cpu_short` is taken by m5 (15) and the attack part (14), and one CPU has to stay free for the frozen checks. The `cs` partition would start a job of any size only at about 21:26 (asked with `sbatch --test-only`, all three accounts).
+- With a stop at 10 s the charge is now 1 + 6.6 points instead of 1 + 20; that is still more than a bout's hits are worth, so the lower cost may be too small a change to show anything. First update done at 10:48 (resumed at update 720, 27 decisions a second).
+
+**The attack part `main_m4atk_s0`** is at update 1,600: 227 bouts against the standing guard in the last 60 updates, 98% played to 30 s, no hit by the learner, 107 draws and 115 losses (it loses on its own fouls, 1 per 30 s). Nothing was changed; it holds 14 CPUs until about 00:20.
+
+**Asked of Wesley at 10:55, no answer yet:** stop the attack part and give its CPUs to the lower-cost run, so that it trains at full speed (about 1,100 updates by 21:30) next to the unchanged m5. Until he answers, all three runs stay as they are.
+
+**Next:** frozen checks of m5's newest snapshot at about 13:00, 16:00 and 19:00, one job at a time (two at once would hold up a link of m5 or of the attack part at its handover under the 32-CPU limit); final checks and the best bouts as video after 21:30. For the presentation nothing depends on m5 improving: the clips listed at 04:45 and before stand, and the starting policy is still the best A2 policy against A1.
+
 ## 2026-12-09, 07:45: a 32-bout reference against A1, and the rule for one possible change to m5 at 10:20
 
 Nothing in training was changed. This entry fixes a decision rule before the data it will be applied to exists.
@@ -22,7 +73,7 @@ Nothing in training was changed. This entry fixes a decision rule before the dat
 - The starting policy lands more hits than A1 (32 : 28) and still loses 54 : 104, because 76 of A1's points are A2's own fouls. By the replay of 00:30 these are mostly A2's sword on its own arm and on the floor. **A2's fouls, not A1's hits, are what decides these bouts.**
 - The last snapshot of the stopped defence part (update 910, 16 bouts, job 26063397): 4 of 16 to 30 s, hits 7 : 5, points 20 : 57, 52 fouls by A2. As expected from its earlier checks; nothing to use.
 
-**The rule.** m5's current 6-hour link ends at about 10:20. At 10:00 the newest snapshot (about update 850, 5 hours of training) is checked with the same 32 bouts.
+**The rule.** *(Added at 11:00: the check failed this rule and the rule was not applied to m5; it was not mine to apply. See the 11:00 entry.)* m5's current 6-hour link ends at about 10:20. At 10:00 the newest snapshot (about update 850, 5 hours of training) is checked with the same 32 bouts.
 
 - If it beats the starting policy on at least two of three counts (more than 14 bouts to 30 s; more hits than the 32 it started with; fewer than 76 fouls), m5 continues unchanged.
 - If not, the two remaining links (about 11 hours) run with the stop cost per second lowered from 1 point to one third of a point (`A2_M5_PER_S=0.33`, [`tools/a2_launch_m5.sh`](../tools/a2_launch_m5.sh)); everything else stays the same, and the snapshots trained under the present setting stay in the pool folder.
