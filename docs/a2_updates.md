@@ -7,6 +7,32 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-08, 22:25: the defence part after 2.7 hours against A1: twice as many full bouts, one win, and the failing attack run now distorts its training
+
+Third frozen test of `main_m3def_s0` against A1 (update 330, A2's limiter with J5 kept 5° inside, 8 bouts per side; `results/a2_in_a1/m3_vs_a1/main_m3def_s0_u330/`). Nothing in training changed; the question of the 20:45 entry is still open.
+
+| Defence snapshot | Training time | Played to 30 s | Mean time played | A2 wins | Hits A2 : A1 | Fouls by A2 | Fouls by A1 |
+|---|---|---|---|---|---|---|---|
+| update 20 | 15 min | 3 of 16 | 10.3 s | 0 | 11 : 7 | 54 | 10 |
+| update 100 | 45 min | 5 of 16 | 13.3 s | 0 | 12 : 9 | 81 | 11 |
+| update 330 | 2 h 40 min | 10 of 16 | 21.2 s | 1 | 4 : 13 | 73 | 12 |
+
+- It stays in the bout much longer: 10 of 16 bouts reach 30 s. Two of the six stops name A2's J5, one names A1's J5 (11.1 s, A1 leading 4:0), three name no robot.
+- It still loses on its own fouls (73 in 16 bouts), and it now hits less: 4 hits, against 12 at update 100. Nine of the ten full bouts are A1 wins, and A2 lands no hit in any of the nine.
+- The win is 6:4 with A2 on the left (seed 20261212): three hits by A2 (1.6 s, 12.6 s, 29.4 s), one by A1, three fouls each. It is the first full-bout win over A1 by a policy trained inside A1's environment. Video: `media/a2_in_a1/m3_dec8/`.
+
+**The attack run is now hurting the defence run.** The defence part trains against the attack run's snapshots. Those snapshots stop and foul more with every update, and it shows in the defence run's own numbers:
+
+| Defence updates | Training bouts played to 30 s | Fouls by the opponent per 30 s | Hits by the opponent per 30 s |
+|---|---|---|---|
+| 198 to 277 | 30% | 6.0 | 0.4 |
+| 318 to 357 | 20% | 10.5 | 0.4 |
+| 358 to 376 | 20% | 15.9 | 0.2 |
+
+The defender is collecting more of its points from the attacker's fouls and fewer bouts last long enough to practise against an attack that lands. This is one more reason for the swap proposed at 20:45, which is still waiting for Wesley's decision; the attack run itself is at 0% full bouts (2 of the last 956) with a mean of 1.2 s.
+
+**Next.** Defence snapshot tests against A1 are scheduled for about 00:55 and 06:55 on 9 December (jobs 26063396 and 26063397).
+
 ## 2026-12-08, 21:10: 32 more bouts of m1 seed 0 against A1, looking for bouts worth showing
 
 Same frozen policy and player as in the 19:15 table (A2's limiter, 8 bouts per side), new seeds 20261221 to 20261228 (`results/a2_in_a1/more_dec8/`). Nothing in training changed; the question of the 20:45 entry is still open.
