@@ -1,0 +1,12 @@
+environment kind=a2 graph_slot=a1 built (16 s)
+physics a2: MuJoCo 3.4.0, mjINT_RK4, 0.001 s, scene 0d15d6508503, live model 541c6daa4c97565c, edits to the scene file {'geom_solref': [([0.01, 1.0], 212)]} {}
+A2 m5 u1410 | A2 striker v6c s0 | a2 gov=a2 seed=20261400: sword_arm_safety_cutoff played 5.276 s score {'left': 1, 'right': 1} hits {'left': 0, 'right': 1} fouls {'left': 0, 'right': 1} ['unidentified_joint_limit_assistance:a2_J2', 'actual_confirmed_joint_limit_exceeded:a2']
+A2 m5 u1410 | A2 striker v6c s0 | a2 gov=a2 seed=20261401: sword_arm_safety_cutoff played 2.842 s score {'left': 1, 'right': 0} hits {'left': 0, 'right': 0} fouls {'left': 0, 'right': 1} ['unrecognized_or_hard_native_fault']
+A2 m5 u1410 | A2 striker v6c s0 | a2 gov=a2 seed=20261402: completed_30s played 30.0 s score {'left': 3, 'right': 5} hits {'left': 0, 'right': 1} fouls {'left': 4, 'right': 3} 
+A2 m5 u1410 | A2 striker v6c s0 | a2 gov=a2 seed=20261403: sword_arm_safety_cutoff played 3.585 s score {'left': 1, 'right': 1} hits {'left': 0, 'right': 1} fouls {'left': 0, 'right': 1} ['unrecognized_or_hard_native_fault']
+A2 striker v6c s0 | A2 m5 u1410 | a2 gov=a2 seed=20261400: sword_arm_safety_cutoff played 1.745 s score {'left': 1, 'right': 1} hits {'left': 0, 'right': 0} fouls {'left': 1, 'right': 1} ['unrecognized_or_hard_native_fault']
+A2 striker v6c s0 | A2 m5 u1410 | a2 gov=a2 seed=20261401: sword_arm_safety_cutoff played 9.331 s score {'left': 0, 'right': 0} hits {'left': 0, 'right': 0} fouls {'left': 0, 'right': 0} ['unidentified_joint_limit_assistance:a1_J5', 'actual_confirmed_joint_limit_exceeded:a1']
+A2 striker v6c s0 | A2 m5 u1410 | a2 gov=a2 seed=20261402: sword_arm_safety_cutoff played 17.751 s score {'left': 0, 'right': 3} hits {'left': 0, 'right': 3} fouls {'left': 0, 'right': 0} ['unidentified_joint_limit_assistance:a2_J5', 'actual_confirmed_joint_limit_exceeded:a2']
+A2 striker v6c s0 | A2 m5 u1410 | a2 gov=a2 seed=20261403: sword_arm_safety_cutoff played 4.433 s score {'left': 0, 'right': 1} hits {'left': 0, 'right': 0} fouls {'left': 1, 'right': 0} ['unidentified_joint_limit_assistance:a1_J5', 'actual_confirmed_joint_limit_exceeded:a1']
+physics a2: MuJoCo 3.4.0, mjINT_RK4, 0.001 s, scene 0d15d6508503, live model 541c6daa4c97565c, edits to the scene file {'geom_solref': [([0.01, 1.0], 212)]} {}
+done (325 s)

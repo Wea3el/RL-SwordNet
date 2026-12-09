@@ -1,0 +1,29 @@
+label | bouts | to 30 s | played s | hits A2 : A1 | points A2 : A1 | fouls by A2 : A1 | full bouts won A2 / A1 / drawn | per 30 s of play: A2 hits, A1 hits, A2 fouls
+m5 u200, 64 | 64 | 23 (36%) | 1118 | 45 : 58 | 96 : 225 | 167 : 51 | 4 / 17 / 2 | 1.21, 1.56, 4.48
+    A2 wins 10:5  hits 10:1  fouls 4:0  A2 left  outputs/a2_in_a1/m5_u200_more/m5_u200_J5m5_seed20262100  mixed_A2-m5-u200_vs_A1-entry-25869641_gov-a2-J5m5_seed20262113
+    A2 wins 9:7  hits 4:0  fouls 7:5  A2 right  outputs/a2_in_a1/m5_u200_more/m5_u200_J5m5_seed20262000  mixed_A1-entry-25869641_vs_A2-m5-u200_gov-a2-J5m5_seed20262005
+    A2 wins 4:1  hits 2:1  fouls 0:2  A2 left  outputs/a2_in_a1/m5_u200_more/m5_u200_J5m5_seed20262000  mixed_A2-m5-u200_vs_A1-entry-25869641_gov-a2-J5m5_seed20262000
+    A2 wins 6:4  hits 2:1  fouls 3:4  A2 left  outputs/a2_in_a1/m5_u200_more/m5_u200_J5m5_seed20262100  mixed_A2-m5-u200_vs_A1-entry-25869641_gov-a2-J5m5_seed20262101
+    draw    1:1  hits 0:0  fouls 1:1  A2 left  outputs/a2_in_a1/m5_u200_more/m5_u200_J5m5_seed20262000  mixed_A2-m5-u200_vs_A1-entry-25869641_gov-a2-J5m5_seed20262014
+    draw    3:3  hits 0:1  fouls 2:3  A2 right  outputs/a2_in_a1/m5_u200_more/m5_u200_J5m5_seed20262000  mixed_A1-entry-25869641_vs_A2-m5-u200_gov-a2-J5m5_seed20262006
+m1 s0 same seeds, 64 | 64 | 31 (48%) | 1257 | 46 : 68 | 94 : 272 | 204 : 48 | 2 / 29 / 0 | 1.10, 1.62, 4.87
+    A2 wins 11:1  hits 10:1  fouls 0:1  A2 right  outputs/a2_in_a1/vs_a1_batch_dec9/m1_s0_J5m5_seed20262000  mixed_A1-entry-25869641_vs_A2-m1-seed-0-u1360_gov-a2-J5m5_seed20262005
+    A2 wins 4:0  hits 3:0  fouls 0:1  A2 right  outputs/a2_in_a1/vs_a1_batch_dec9/m1_s0_J5m5_seed20262100  mixed_A1-entry-25869641_vs_A2-m1-seed-0-u1360_gov-a2-J5m5_seed20262112
+m5 u200, all 96 | 96 | 40 (42%) | 1789 | 82 : 91 | 162 : 395 | 304 : 80 | 8 / 28 / 4 | 1.38, 1.53, 5.10
+    A2 wins 10:5  hits 10:1  fouls 4:0  A2 left  outputs/a2_in_a1/m5_u200_more/m5_u200_J5m5_seed20262100  mixed_A2-m5-u200_vs_A1-entry-25869641_gov-a2-J5m5_seed20262113
+    A2 wins 5:2  hits 4:2  fouls 0:1  A2 left  outputs/a2_in_a1/vs_a1_batch_dec9/m5_u200_J5m5  mixed_A2-m5-u200_vs_A1-entry-25869641_gov-a2-J5m5_seed20261211
+    A2 wins 6:5  hits 4:2  fouls 3:2  A2 left  outputs/a2_in_a1/vs_a1_batch_dec9/m5_u200_J5m5  mixed_A2-m5-u200_vs_A1-entry-25869641_gov-a2-J5m5_seed20261208
+    A2 wins 9:7  hits 4:0  fouls 7:5  A2 right  outputs/a2_in_a1/m5_u200_more/m5_u200_J5m5_seed20262000  mixed_A1-entry-25869641_vs_A2-m5-u200_gov-a2-J5m5_seed20262005
+    A2 wins 5:4  hits 3:2  fouls 2:2  A2 right  outputs/a2_in_a1/vs_a1_batch_dec9/m5_u200_J5m5  mixed_A1-entry-25869641_vs_A2-m5-u200_gov-a2-J5m5_seed20261212
+    A2 wins 5:3  hits 3:1  fouls 2:2  A2 left  outputs/a2_in_a1/vs_a1_batch_dec9/m5_u200_J5m5  mixed_A2-m5-u200_vs_A1-entry-25869641_gov-a2-J5m5_seed20261215
+    A2 wins 4:1  hits 2:1  fouls 0:2  A2 left  outputs/a2_in_a1/m5_u200_more/m5_u200_J5m5_seed20262000  mixed_A2-m5-u200_vs_A1-entry-25869641_gov-a2-J5m5_seed20262000
+    A2 wins 6:4  hits 2:1  fouls 3:4  A2 left  outputs/a2_in_a1/m5_u200_more/m5_u200_J5m5_seed20262100  mixed_A2-m5-u200_vs_A1-entry-25869641_gov-a2-J5m5_seed20262101
+    draw    3:3  hits 2:1  fouls 2:1  A2 left  outputs/a2_in_a1/vs_a1_batch_dec9/m5_u200_J5m5  mixed_A2-m5-u200_vs_A1-entry-25869641_gov-a2-J5m5_seed20261217
+    draw    0:0  hits 0:0  fouls 0:0  A2 right  outputs/a2_in_a1/vs_a1_batch_dec9/m5_u200_J5m5  mixed_A1-entry-25869641_vs_A2-m5-u200_gov-a2-J5m5_seed20261207
+    draw    1:1  hits 0:0  fouls 1:1  A2 left  outputs/a2_in_a1/m5_u200_more/m5_u200_J5m5_seed20262000  mixed_A2-m5-u200_vs_A1-entry-25869641_gov-a2-J5m5_seed20262014
+    draw    3:3  hits 0:1  fouls 2:3  A2 right  outputs/a2_in_a1/m5_u200_more/m5_u200_J5m5_seed20262000  mixed_A1-entry-25869641_vs_A2-m5-u200_gov-a2-J5m5_seed20262006
+m1 s0 same 96 | 96 | 45 (47%) | 1840 | 78 : 96 | 148 : 376 | 280 : 70 | 3 / 42 / 0 | 1.27, 1.57, 4.57
+    A2 wins 11:1  hits 10:1  fouls 0:1  A2 right  outputs/a2_in_a1/vs_a1_batch_dec9/m1_s0_J5m5_seed20262000  mixed_A1-entry-25869641_vs_A2-m1-seed-0-u1360_gov-a2-J5m5_seed20262005
+    A2 wins 5:2  hits 4:2  fouls 0:1  A2 right  outputs/a2_in_a1/m5/ref_m1_s0_32  mixed_A1-entry-25869641_vs_A2-m1-seed-0-u1360_gov-a2-J5m5_seed20261215
+    A2 wins 4:0  hits 3:0  fouls 0:1  A2 right  outputs/a2_in_a1/vs_a1_batch_dec9/m1_s0_J5m5_seed20262100  mixed_A1-entry-25869641_vs_A2-m1-seed-0-u1360_gov-a2-J5m5_seed20262112
+

@@ -7,6 +7,48 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-09, 18:05: m5 at update 1,410 against A1; m5's update 200 loses fewer full bouts than the start on 96 shared seeds; the side run's small edge
+
+Training unchanged: `main_m5_s0` at update 1,570 (ends about 21:55), side run `main_m5b_s0` at update 990 (ends about 03:10 Thursday).
+
+**1. m5, snapshot of update 1,410, 32 bouts against A1** (job 26146317, the same seed set as every earlier m5 check; `results/a2_in_a1/m5/main_m5_s0_u1410/`):
+
+| m5 snapshot | To 30 s | Hits, A2 : A1 | Points, A2 : A1 | Fouls by A2 : A1 | Full bouts won, A2 / A1 / drawn | Per 30 s of play: A2 hits / A2 fouls |
+|---|---|---|---|---|---|---|
+| start (m1 seed 0) | 14 | 32 : 28 | 54 : 104 | 76 : 22 | 1 / 13 / 0 | 1.65 / 3.9 |
+| update 200 | 17 | 37 : 33 | 66 : 170 | 137 : 29 | 4 / 11 / 2 | 1.66 / 6.1 |
+| update 700 | 14 | 8 : 40 | 20 : 143 | 103 : 12 | 0 / 14 / 0 | 0.33 / 4.2 |
+| update 1,040 | 7 | 7 : 18 | 25 : 116 | 98 : 18 | 0 / 7 / 0 | 0.56 / 7.9 |
+| **update 1,410** | 7 | 24 : 18 | 57 : 146 | 128 : 33 | 2 / 5 / 0 | 1.82 / 9.7 |
+
+- At update 1,410 the hits against A1 are back (24, from 7 and 8), and so are two full-bout wins, but it fouls more than any snapshot so far (9.7 per 30 s of play) and only 7 bouts reach 30 s (14 by its own joint limit, 11 by a deep contact). It loses on points by more than before.
+- In training against its three opponents the hits are still falling: 0.74, 0.66, 0.55 per 30 s over the last three blocks of 100 updates (`main_m5_s0_training_trend.txt`). The frozen check and the training log disagree about direction here; 32 bouts on one seed set is the weaker of the two.
+- Against the fixed opponents (job 26149668, 8 bouts each): presser 2 : 3 hits, striker 3 : 3, defender 2 : 11, itself 4 hits and 71 fouls in 8 bouts. One to three of each eight reach 30 s.
+
+**2. m5 at update 200, on seeds the starting policy has played** (64 new bouts, jobs 26146669 and 26146670, plus its 32 of the batch; `results/a2_in_a1/m5_u200_more/`, `totals_96.txt`). Update 200 was picked at 16:20 because it looked best on 32 bouts, so the 64 new bouts are the fair test:
+
+| Same seeds | Bouts | To 30 s | Hits, A2 : A1 | Points, A2 : A1 | Fouls by A2 : A1 | Full bouts won, A2 / A1 / drawn |
+|---|---|---|---|---|---|---|
+| m5 update 200, the 64 new | 64 | 23 | 45 : 58 | 96 : 225 | 167 : 51 | 4 / 17 / 2 |
+| start, the same 64 | 64 | 31 | 46 : 68 | 94 : 272 | 204 : 48 | 2 / 29 / 0 |
+| m5 update 200, all 96 | 96 | 40 | 82 : 91 | 162 : 395 | 304 : 80 | 8 / 28 / 4 |
+| start, the same 96 | 96 | 45 | 78 : 96 | 148 : 376 | 280 : 70 | 3 / 42 / 0 |
+
+- **Hits, fouls and points are the same as the start's. What differs is who wins the bouts that reach 30 s:** update 200 wins or draws 12 of 40, the start 3 of 45 (Fisher's exact test, two-sided: p = 0.009). On the 64 new bouts alone it is 6 of 23 against 2 of 31 (p = 0.06), and counting wins only 4 of 23 against 2 of 31 (p = 0.38).
+- So: a modest edge, probably real, not yet firm. Its neighbours do not show it (update 140: 0 of 8 full bouts won on 16 bouts; update 250: 1 of 15), so it is a narrow early stretch of m5, about two hours into the run, before the hits fell.
+- To firm it up, 128 more bouts of update 200 are queued on the other four seed sets the start has played (jobs 26154178 to 26154181, two at a time on the two spare CPUs). That gives 224 bouts of each on the same seeds.
+- Two clips of its wins are rendering into `media/a2_in_a1/m5_u200_dec9/` (jobs 26154176 and 26154177): 10 : 5 with ten hits (seed 20262113), and 5 : 2 with four hits and no foul by A2 (seed 20261211, the seed on which update 300 loses 2 : 3 in `media/a2_in_a1/m5_dec9/`). I will look at the 10 : 5 one before describing it.
+
+**3. Side run m5b (stop cost per second 0.33) against m5 over the same updates** (`main_m5b_s0_training_trend.txt`):
+
+| Updates | m5b: hits per 30 s, to 30 s | m5: hits per 30 s, to 30 s |
+|---|---|---|
+| 721 to 820 | 0.94, 28% | 0.74, 27% |
+| 821 to 920 | 0.92, 24% | 0.80, 30% |
+| 921 to 987 / 1,020 | 0.95, 27% | 0.88, 24% |
+
+A little more hitting with the lower stop cost (about 0.94 against 0.81) and the same share of full bouts. Its first frozen check against A1 comes with the 19:00 check.
+
 ## 2026-12-09, 16:45: the yield test fails: with its reference handed back, the A2 player stops every bout within 10 s; correction to the 16:20 entry
 
 Training unchanged: `main_m5_s0` (ends about 21:30), side run `main_m5b_s0` on 15 CPUs (ends about 03:10 Thursday). The 16:15 check of m5 (snapshot update 1,410, 32 bouts against A1) is running as job 26146317.
