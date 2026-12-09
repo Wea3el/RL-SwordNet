@@ -7,6 +7,33 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-09, 00:20: the defence part moves less with every hour of training; state of the two runs
+
+Wesley asked why A2 hardly moves in the videos, and how the runs are doing. Nothing in training changed.
+
+**How much A2 moves against A1**, from the recorded bouts longer than 2 s (joint travel summed over the seven joints; "fast" = some joint above 30°/s; traces in `outputs/a2_in_a1/fix_dec8/` and `outputs/a2_in_a1/m3_vs_a1/`).
+
+| A2 policy | Joint travel | Time moving fast | Time still (all joints under 3°/s) | A1 in the same bouts |
+|---|---|---|---|---|
+| m1 seed 0, not retrained | 119°/s | 45% | 1% | 53°/s |
+| v6c seed 0, where the defence part started | 125°/s | 50% | 1% | 44°/s |
+| defence part, update 20 | 116°/s | 49% | 1% | 51°/s |
+| defence part, update 100 | 102°/s | 38% | 1% | 39°/s |
+| defence part, update 330 | 88°/s | 23% | 6% | 47°/s |
+
+- A2 still moves more than A1 in every bout (A1 stands still for 25 to 53% of the rendered bouts), but the retrained defence part has lost about half of its fast motion in 2.7 hours, and its hits fell with it (12 in 16 bouts at update 100, 4 at update 330).
+- Why: inside A1's environment almost everything that costs A2 a point comes from moving. A foul (its blade on A1's arm) gives A1 a point, and a stop on its own wrist costs 1 in training. Its own points in training come mostly from the opponent's fouls (11.6 per 30 s against 1.0 hits of its own in the last 10 updates), so holding a position and waiting is what pays. It is also only the defence part: its training opponents are attackers, and it is never rewarded for opening an attack against a robot that waits, which is what A1 does.
+- For a livelier video the policies that were not retrained are the better choice: the 6:1 and 8:2 bouts in `media/a2_in_a1/fix_dec8/`.
+
+**The two runs at 00:19** (5.1 hours in; the first of four jobs ends about 00:50 and the second resumes from the last update; both end about 19:10 today).
+
+| Run | Updates | Decisions | Training bouts played to 30 s, last 10 updates | Mean time played | Note |
+|---|---|---|---|---|---|
+| `main_m3def_s0` | 609 | 3.67 M | 17 of 86 (20%) | 13.4 s | points 12.6 : 4.3 per 30 s, most of them the opponent's fouls |
+| `main_m3atk_s2` | 271 | 1.53 M | 1 of 1,067 | 1.06 s | one hit, one foul, stop; still getting shorter (1.5 s at 20:45) |
+
+The swap of the attack part proposed at 20:45 on 8 December is still waiting for Wesley's decision.
+
 ## 2026-12-08, 22:25: the defence part after 2.7 hours against A1: twice as many full bouts, one win, and the failing attack run now distorts its training
 
 Third frozen test of `main_m3def_s0` against A1 (update 330, A2's limiter with J5 kept 5° inside, 8 bouts per side; `results/a2_in_a1/m3_vs_a1/main_m3def_s0_u330/`). Nothing in training changed; the question of the 20:45 entry is still open.
