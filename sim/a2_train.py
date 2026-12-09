@@ -194,6 +194,18 @@ class Scaled:
         return a*self.speed, logp
 
 
+def contact_blame(contact):
+    """Whose stop a too-deep contact is, from the A1 release's own record of the deepest contact:
+    the only robot in it, when its blade or arm is on the floor or on its own body. A contact
+    between the two robots names no robot: the record does not say who moved into whom, and
+    charging only one of them would let the other end a losing bout for free."""
+    if (not contact or contact.get('category') not in ('illegal_floor_contact', 'illegal_self_contact')
+            or 'illegal_contact_exceeded_unchanged_legacy_limit' not in (contact.get('reasons') or [])):
+        return set()
+    robots = {p[0] for p in contact.get('parts') or [] if p[0] in SLOTS}
+    return robots if len(robots) == 1 else set()
+
+
 class Redirect:
     """Fixed training/test opponent only: a frozen strike policy that is told a new target
     region every ``period_s`` seconds (never the same one twice in a row), by setting the
@@ -408,7 +420,16 @@ class Worker:
                 # set, training scores the void like a double foul for every
                 # recorded side, so exploration learns to stay inside the
                 # simulator's valid envelope instead of never seeing these games.
-                stats.append({'status': info['status'], 'fault': info['fault'], 'opponent': ep['label'],
+                contact, fault = info.get('stop_contact'), list(info['fault'] or [])
+                if contact and contact.get('reasons'):  # one more line in the log: the contact that stopped the bout
+                    who = {slot: 'own', opp: 'opponent'}
+                    fault.append('deepest_contact:'+'/'.join(sorted(f'{who.get(p[0], p[0])}_{p[1]}' for p in contact['parts'])))
+                # the robot a joint-limit stop names ('a2_J5'; inside the A1 release also '...:a2')
+                named = {s for s in SLOTS if any(f'{s}_J' in f or (self.release_env and f.endswith(f':{s}'))
+                                                 for f in info['fault'] or [])}
+                if named and self.release_env:
+                    fault.append('joint_limit_stop_names:'+('both' if len(named) > 1 else 'own' if slot in named else 'opponent'))
+                stats.append({'status': info['status'], 'fault': fault, 'opponent': ep['label'],
                               'goal': ep['goal'], 'tick': info['tick'], 'drill': ep['drill'],
                               'attacker': ep['attacker'], 'att_speed': ep['att_speed'],
                               'weapon_contact': self.env.weapon_contact_ticks > 0,
@@ -436,8 +457,11 @@ class Worker:
                     # bout stays discarded, above); the release names the robot whose joint is on its limit
                     # ('...:a2', '...:a2_J5'), and a recorded side that is not named is cut and bootstrapped
                     # as without the cost.
-                    blamed = {s for s in SLOTS if any(f'{s}_J' in f or (self.release_env and f.endswith(f':{s}'))
-                                                      for f in info['fault'])}
+                    blamed = set(named)
+                    if msg.get('void_blame_contact') and not blamed:
+                        # --void-blame-contact: a stop for a too-deep contact names no robot; the release's
+                        # record of the deepest contact does when only one robot is in it (floor, own body)
+                        blamed = contact_blame(contact)
                     if not (msg.get('void_blame') and blamed):
                         blamed = set(SLOTS)
                     for s, f in ep['frag'].items():
@@ -757,6 +781,10 @@ def main():
                         '(25%% of drills at 1); lo goes linearly from lo0 to lo1 over updates u0..u1')
     p.add_argument('--void-blame', action='store_true',
                    help='with --void-reward: a joint-limit fault scores only the robot it names')
+    p.add_argument('--void-blame-contact', action='store_true',
+                   help="with --void-blame and --env a1release: a stop for a too-deep contact (the release names no robot) "
+                        "scores only the robot whose blade or arm went into the floor or into its own body; a contact "
+                        "between the two robots still scores both")
     p.add_argument('--a2-governor', action='store_true',
                    help="--env a1release: the A2 player is the policy plus A2's own reference limiter (sim/a2_a1env.py)")
     p.add_argument('--a2-margins-deg', nargs='*', default=[], metavar='J=DEG',
@@ -802,6 +830,8 @@ def main():
         if args.a2_governor else None
     if args.void_reward_per_s and (args.void_reward is None or args.env != 'a1release' or args.void_reward_per_s < 0):
         raise SystemExit('--void-reward-per-s (>= 0) belongs to --void-reward with --env a1release')
+    if args.void_blame_contact and not (args.void_blame and args.env == 'a1release'):
+        raise SystemExit('--void-blame-contact belongs to --void-blame with --env a1release')
     if stage.get('match') and args.void_reward is not None:
         print("NOTE: --void-reward in stage 'match' is a training-only cost for a stopped bout"
               + (' on the robot the stop names (both if it names none).' if args.void_blame else ' on both sides.')
@@ -880,6 +910,7 @@ def main():
                    'league_names': args.league_names, 'redirect': args.league_redirect,
                    'attackers': [sorted(glob.glob(g)) for g in args.attackers], 'drill_s': args.drill_s,
                    'blind_attackers': not args.reactive_attackers, 'void_blame': args.void_blame,
+                   'void_blame_contact': args.void_blame_contact,
                    'drill_speed_lo': sp[0]+(sp[1]-sp[0])*(1. if sp[3] <= sp[2] else
                                                          float(np.clip((u-sp[2])/(sp[3]-sp[2]), 0, 1))),
                    'defend_shaping': args.defend_shaping*(fade := 1. if d1 <= d0 else

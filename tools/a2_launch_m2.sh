@@ -25,6 +25,7 @@
 #   LEAGUE_GLOBS  snapshot globs of other runs trained inside the release, added to the league
 #   A2_ACCOUNT    Slurm account for all seeds (default: the three 1066 accounts in turn)
 #   A2_INIT       checkpoint a new run starts from, instead of SOURCE's defend/latest.pt of the same seed
+#   A2_AFTER      job id the first link waits for (to add links to a run whose current link is still running)
 set -euo pipefail
 cd "$(dirname "$0")/.."
 SEEDS=(${1:-0 2})
@@ -51,7 +52,7 @@ for S in "${SEEDS[@]}"; do
   export A2_DUEL_INIT=${A2_INIT:-$R/${SRC}_s$S/defend/latest.pt}      # read when the first link starts
   # the later --workers / --min-steps override the chain script's own
   export A2_DUEL_ARGS="--env a1release --min-log-std -1.9 --workers $CPUS --min-steps 400 $EXTRA ${league:+--league $league}"
-  dep=""
+  dep=${A2_AFTER:+--dependency=afterany:$A2_AFTER}     # A2_AFTER=<job id>: the first link waits for that job
   for ((i = 0; i < LINKS; i++)); do
     id=$(sbatch --parsable --account=${A2_ACCOUNT:-${ACCOUNTS[$((n % 3))]}} --cpus-per-task=$CPUS --mem=$((CPUS*3+6))G \
          --job-name=a2${NAME}_s$S $dep tools/a2_chain.sbatch main_${NAME}_s$S $S)

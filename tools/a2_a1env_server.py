@@ -73,7 +73,37 @@ def own_state(env):
             'q_ref': np.stack([np.asarray(physics.q_ref[s], np.float64) for s in SLOTS])}
 
 
-def answer(obs, done, info):
+def stop_contact(info, parts):
+    """For a stop over a contact that went too deep: the release's own record of why and of the
+    deepest contact (its category and whose parts touched), or None. Read from the stop's evidence."""
+    try:
+        v = info.get('interaction_validity')
+        if not isinstance(v, dict):
+            v = info['round_isolation']['evidence']['original_result']['interaction_validity']
+        d = v['deepest_contact']
+        depth = d.get('distance_m')
+        return {'reasons': [str(r) for r in v['reasons']], 'category': str(d['category']),
+                'parts': [list(parts.get(str(g), ('?', '?'))) for g in d['geoms']],
+                'depth_m': -float(depth) if isinstance(depth, (int, float)) else None}
+    except (KeyError, TypeError, ValueError, AttributeError):
+        return None
+
+
+def discard_reason(info, contact):
+    """Short reason of a round the release returned no observation for: its own round discard
+    (status isolated_round_discard) or an invalid stop it could not classify (status invalid)."""
+    try:
+        iso = info.get('round_isolation')
+        c = iso.get('classification', {}) if isinstance(iso, dict) else {}
+        why = (contact or {}).get('reasons') or c.get('original_faults') or info.get('original_faults') or info.get('fault') \
+            or [c.get('reason')]
+        why = why if isinstance(why, (list, tuple)) else [why]
+        return f"{info.get('status')}:"+'+'.join(sorted(str(x) for x in why))
+    except (KeyError, TypeError, AttributeError):
+        return 'unknown'
+
+
+def answer(obs, done, info, parts=None):
     """What A2's trainer needs from one step, in plain values."""
     score = info.get('score') or info.get('score_at_invalid_stop') or {}
     isolation = info.get('round_isolation') if isinstance(info.get('round_isolation'), dict) else {}
@@ -85,6 +115,7 @@ def answer(obs, done, info):
             'events': [(str(e.get('kind')), [str(s) for s in e.get('credited_slots', [])]) for e in info.get('timed_events', [])],
             'unresolved': len(info.get('unresolved_contact_events', [])),
             'faults': [str(f) for f in (info.get('original_faults') or info.get('fault') or [])] if done else [],
+            'stop_contact': stop_contact(info, parts or {}) if done else None,
             'rebuild': bool(info.get('requires_environment_rebuild'))}
 
 
@@ -155,6 +186,13 @@ def main():
             return None
         return pickle.loads(sys.stdin.buffer.read(struct.unpack('<I', head)[0]))
 
+    try:                                            # whose part a contact geometry is, from the release's own catalogue
+        from sim.settled_contact_ledger import component_catalog
+        model = env.physics.scene.model
+        parts = {str(model.geom(g).name): (str(v[0]), str(v[1])) for g, v in component_catalog(model).items()}
+    except Exception:
+        parts = {}
+
     send({'ready': True, 'release_id': plain(receipt).get('release_id') if isinstance(receipt, dict) else str(receipt),
           'joint_low': np.asarray(env.physics.lo, np.float64).copy(), 'joint_high': np.asarray(env.physics.hi, np.float64).copy()})
     while True:
@@ -168,7 +206,17 @@ def main():
             elif msg[0] == 'step':
                 a = np.clip(np.asarray(msg[1], np.float64), -1., 1.)
                 obs, _, done, info = env.step({s: a[i].copy() for i, s in enumerate(SLOTS)})
-                out = {**answer(obs, done, info), **own_state(env)}
+                if obs is None and done and isinstance(info, dict):
+                    # The release's own verdict (status isolated_round_discard): the contact or numerical evidence
+                    # of this round cannot be trusted, so the whole round is discarded and the environment rebuilt.
+                    contact = stop_contact(info, parts)
+                    err = {'error': discard_reason(info, contact), 'discard': True, 'stop_contact': contact,
+                           'release_status': str(info.get('status'))}
+                    env.close()
+                    env = build()
+                    send(err)
+                    continue
+                out = {**answer(obs, done, info, parts), **own_state(env)}
                 if out['rebuild']:
                     env.close()
                     env = build()
