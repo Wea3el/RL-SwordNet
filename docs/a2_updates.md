@@ -7,6 +7,19 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-08, 21:10: 32 more bouts of m1 seed 0 against A1, looking for bouts worth showing
+
+Same frozen policy and player as in the 19:15 table (A2's limiter, 8 bouts per side), new seeds 20261221 to 20261228 (`results/a2_in_a1/more_dec8/`). Nothing in training changed; the question of the 20:45 entry is still open.
+
+| J5 margin | Bouts | Played to 30 s | Mean time played | A2 wins | Hits A2 : A1 | Fouls by A2 | Fouls by A1 |
+|---|---|---|---|---|---|---|---|
+| 3° | 16 | 3 | 14.7 s | 1 | 10 : 10 | 16 | 16 |
+| 5° | 16 | 5 | 17.3 s | 0 | 8 : 12 | 39 | 15 |
+
+- With the 48 bouts of the 19:15 table, m1 seed 0 has now played 80 bouts against A1 with the wider margin: 33 reached 30 s, A2 won 2 of them.
+- The new win is 4:1 (seed 20261227, A2 on the left). It is a weaker showing than the 6:1 bout: A2 lands one hit, at 28.2 s; its other three points are fouls by A1 (one of them a double foul that also gives A1 its point). The 6:1 bout (six hits, no foul) remains the one to show.
+- Video of the 4:1 bout: `media/a2_in_a1/more_dec8/`.
+
 ## 2026-12-08, 20:45: the retrained attack part still stops itself; the stop cost was too small; a corrected cost is ready and not in use
 
 Follow-up to the 19:15 entry. Both m3 runs are still running as Wesley asked for them; nothing in training was changed in this entry.
