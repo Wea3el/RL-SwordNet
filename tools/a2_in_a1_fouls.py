@@ -1,5 +1,6 @@
-"""Which contacts are present at the fouls charged to A2 (kinematic replay of recorded joint positions; penetrating contacts only)."""
-import json, re, sys, collections
+"""Which contacts are present at the fouls charged to A2, or to A1 with FOULS_OF=A1 (kinematic replay of recorded joint positions; penetrating contacts only)."""
+import json, os, re, sys, collections
+ME = os.environ.get('FOULS_OF', 'A2'); OPP = 'A1' if ME == 'A2' else 'A2'   # in the loop, a2/mine are ME's side
 import numpy as np, mujoco
 m = mujoco.MjModel.from_binary_path('outputs/a2_scene/scene.mjb'); d = mujoco.MjData(m)
 name = lambda g: mujoco.mj_id2name(m, mujoco.mjtObj.mjOBJ_GEOM, int(g)) or '?'
@@ -29,7 +30,7 @@ for run in sys.argv[1:]:
     cls, pairs, n = collections.Counter(), collections.Counter(), 0
     for b in rows:
         q = np.load(f"{run}/traces/{b['tag']}.npz", allow_pickle=True)['qpos']
-        a2 = 'left' if b['left'].startswith('A2') else 'right'; a1 = 'right' if a2 == 'left' else 'left'
+        a2 = 'left' if b['left'].startswith(ME) else 'right'; a1 = 'right' if a2 == 'left' else 'left'
         mine = {'left': 'a1', 'right': 'a2'}[a2]                # model prefix of the robot A2 plays
         for e in b['events']:
             if e['kind'] != 'foul' or a1 not in e['point_to']: continue
@@ -39,15 +40,15 @@ for run in sys.argv[1:]:
                 for kind, owner, a, b2 in contacts(q[k]):
                     if kind == 'cross':
                         x, y = (a, b2) if a.startswith(mine) else (b2, a)
-                        seen.add(('cross', f'A2 {part(x)} on A1 {part(y)}'))
+                        seen.add(('cross', f'{ME} {part(x)} on {OPP} {part(y)}'))
                     else:
-                        who = 'A2' if owner == mine else 'A1'
+                        who = ME if owner == mine else OPP
                         seen.add((f'{who} {kind}', f"{who} {kind}: {' / '.join(sorted((a, b2)))}"))
             kinds = {k for k, _ in seen}
             key = ('double foul: ' if double else '') + (' + '.join(sorted(kinds)) if kinds else 'nothing found in the replay')
             cls[key] += 1
             for _, p in seen: pairs[p] += 1
-    print(f"\n{run}: fouls charged to A2: {n}")
+    print(f"\n{run}: fouls charged to {ME}: {n}")
     for k, v in cls.most_common(): print(f"  {v:4d}  {k}")
     print('  contact pairs seen at those fouls:')
     for k, v in pairs.most_common(8): print(f"     {v:4d}  {k}")
