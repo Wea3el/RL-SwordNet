@@ -7,6 +7,18 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-09, 01:05: what A1's fouls are
+
+Wesley asked how A1 fouls. Same replay as for A2 (`FOULS_OF=A1 python tools/a2_in_a1_fouls.py RUN ...`), over all 18 recorded sets of bouts against A1 (`results/a2_in_a1/fouls_dec9/fouls_a1.txt`). Nothing in training changed.
+
+| Fouls charged to A1 | Contact between the two robots | of those, double fouls | A1 touching itself only | A1's sword on the floor only | Not found in the replay |
+|---|---|---|---|---|---|
+| 153 | 140 | 93 | 3 | 3 | 7 |
+
+- A1 almost never touches itself or the floor. Its fouls are contact with A2's robot, and 93 of the 153 are double fouls: the referee charges both robots and each gets a point.
+- Parts in contact at those fouls: A2's blade against A1's arm (segments 1 to 4) 71 times, A1's blade against A2's arm 29 times, A1's blade against A2's sword handle 18 times, A1's handle against A2's blade 14 times.
+- So A1's fouls mostly happen when A2's sword reaches A1's arm and the referee cannot tell which robot moved into the contact, and the rest when A1's own attack lands on A2's arm or handle instead of the target. Same limits as before: the replay shows overlapping parts near the foul's time, not the measured force or who was moving.
+
 ## 2026-12-09, 00:30: attack part restarted as m4 (Wesley's yes); what A2's fouls actually are
 
 **Swap of the attack part, as proposed at 20:45 on 8 December.** Wesley: "Stop the current attack run and restart the attack part from m1 seed 0 with the corrected stop cost yes do this".
