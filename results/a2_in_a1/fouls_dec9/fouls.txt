@@ -1,0 +1,76 @@
+arm proxies: ['arm_proxy_0', 'arm_proxy_1', 'arm_proxy_2', 'arm_proxy_3', 'arm_proxy_4', 'arm_proxy_5', 'arm_proxy_6']
+
+outputs/a2_in_a1/m3_vs_a1/main_m3def_s0_u330/mixed: fouls charged to A2: 73
+    59  A2 self
+     6  cross
+     6  double foul: cross
+     2  A2 floor
+  contact pairs seen at those fouls:
+       22  A2 self: arm_proxy_2 / blade
+       18  A2 self: arm_proxy_1 / blade
+       10  A2 self: arm_proxy_3 / blade
+        8  A2 self: adapter_plate / arm_proxy_5
+        4  A2 blade on A1 arm_proxy_3
+        3  A2 blade on A1 sword handle
+        3  A2 self: arm_proxy_3 / sword guard
+        2  A2 sword handle on A1 blade
+
+outputs/a2_in_a1/fix_dec8/m1_s0_J5m5/mixed: fouls charged to A2: 31
+    14  A2 self
+     7  A2 floor
+     5  cross
+     3  double foul: cross
+     1  A2 floor + A2 self
+     1  A2 self + cross
+  contact pairs seen at those fouls:
+        8  A2 self: arm_proxy_2 / blade
+        6  A2 self: arm_proxy_1 / blade
+        4  A2 floor: blade / floor
+        3  A2 floor: floor / sword handle
+        3  A2 floor: floor / sword guard
+        2  A2 arm_proxy_4 on A1 blade
+        2  A2 blade on A1 arm_proxy_2
+        1  A2 blade on A1 sword handle
+
+outputs/a2_in_a1/fix_dec8/m1_s0_J5m3/mixed: fouls charged to A2: 53
+    22  A2 self
+    16  A2 floor
+     5  cross
+     4  double foul: nothing found in the replay
+     4  double foul: cross
+     1  nothing found in the replay
+     1  A2 self + cross
+  contact pairs seen at those fouls:
+       12  A2 floor: floor / sword guard
+        9  A2 self: arm_proxy_2 / blade
+        8  A2 self: arm_proxy_1 / blade
+        7  A2 floor: blade / floor
+        4  A2 self: arm_proxy_3 / sword guard
+        3  A2 self: adapter_plate / arm_proxy_5
+        3  A2 blade on A1 arm_proxy_3
+        2  A2 blade on A1 sword handle
+
+outputs/a2_in_a1/fix_dec8/v6c_s0_J5m8/mixed: fouls charged to A2: 65
+    38  A2 self
+    10  double foul: cross
+     7  A2 floor
+     6  cross
+     3  nothing found in the replay
+     1  A2 floor + cross
+  contact pairs seen at those fouls:
+       20  A2 self: arm_proxy_2 / blade
+       12  A2 self: arm_proxy_1 / blade
+        8  A2 floor: blade / floor
+        6  A2 blade on A1 arm_proxy_3
+        6  A2 self: arm_proxy_3 / sword guard
+        3  A2 sword handle on A1 blade
+        2  A2 self: adapter_plate / arm_proxy_5
+        2  A2 self: arm_proxy_3 / blade
+
+outputs/a2_in_a1/m3_vs_a1/main_m3atk_s2_u50/mixed: fouls charged to A2: 17
+    16  cross
+     1  A2 floor
+  contact pairs seen at those fouls:
+       15  A2 blade on A1 arm_proxy_3
+        2  A2 blade on A1 arm_proxy_2
+        1  A2 floor: blade / floor

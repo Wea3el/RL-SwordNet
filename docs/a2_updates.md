@@ -7,6 +7,34 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-09, 00:30: attack part restarted as m4 (Wesley's yes); what A2's fouls actually are
+
+**Swap of the attack part, as proposed at 20:45 on 8 December.** Wesley: "Stop the current attack run and restart the attack part from m1 seed 0 with the corrected stop cost yes do this".
+
+- `main_m3atk_s2` stopped at 00:22 at update 274 (1.54 M decisions). It is kept on disk and can be resumed.
+- `main_m4atk_s0` started at 00:22 on the same 14 CPUs: from the m1 seed 0 weights (update 1366), attack practice on the standing guard, A2's limiter with J5 kept 5° inside, and a stop that costs 1 plus 1 point per second of the bout not played (`--void-reward -1 --void-reward-per-s 1 --void-blame`). Four 6-hour jobs (26072020, 26072021, 26072024, 26072025), ending about 00:20 on 10 December.
+- First four updates: 7 of 21 bouts reach 30 s, mean 13.8 s (the old run: 1.06 s). No hit yet against the standing guard, and 5.7 fouls per 30 s. The risk named at 20:45 stands: it may learn to avoid contact and not to attack.
+- Checks that decide whether it stays on: frozen snapshots against A1 after 1 h and 3 h (jobs 26072222 and 26072223) must beat m1 seed 0's 7 of 16 full bouts, with fewer fouls and with hits left.
+- The defence run was not touched. It still trains against the snapshots of the stopped attack run.
+
+**What A2's fouls are** (Wesley asked how the robot fouls). The referee allows two kinds of touch between the robots: blade on blade, and blade on the other sword's guard. Every other contact that presses with more than a small force is a foul: a sword on the opponent's arm or handle, a robot touching itself, a sword on the floor. A robot that touches itself or the floor is charged; for a contact between the robots the one moving into it is charged, both if that cannot be told apart. The other robot gets one point, and a contact that is held counts once.
+
+I replayed the recorded joint positions of the bouts against A1 and listed the penetrating contacts at each foul charged to A2 (`tools/a2_in_a1_fouls.py`, output in `results/a2_in_a1/fouls_dec9/fouls.txt`):
+
+| A2 policy | Fouls charged to A2 | A2 touching itself | A2's sword on the floor | Contact with A1's robot | Not found in the replay |
+|---|---|---|---|---|---|
+| defence part, update 330 | 73 | 59 | 2 | 12 | 0 |
+| m1 seed 0, J5 margin 5° | 31 | 16 | 8 | 9 | 0 |
+| m1 seed 0, J5 margin 3° | 53 | 23 | 16 | 10 | 5 |
+| v6c seed 0, J5 margin 8° | 65 | 38 | 8 | 17 | 3 |
+| attack part m3, update 50 | 17 | 0 | 1 | 16 | 0 |
+
+(A foul with two kinds of contact present is counted in each column.)
+
+- Most of A2's fouls are its own sword on its own arm: the blade against the second, third or fourth arm segment (`arm_proxy_1` to `arm_proxy_3`), and for the defence part also the sword's adapter plate against `arm_proxy_5`. For the defence part that is 59 of 73.
+- **This corrects what I wrote at 20:45 and 22:25**, that the defence part loses because its blade keeps touching A1's arm. That is true of the old attack part (16 of 17: the strike follows through onto A1's arm), not of the defence part or of m1 seed 0.
+- The replay is kinematic: it shows which parts overlap near the foul's time, not the force the referee measured, and the event times are matched within 0.1 s.
+
 ## 2026-12-09, 00:20: the defence part moves less with every hour of training; state of the two runs
 
 Wesley asked why A2 hardly moves in the videos, and how the runs are doing. Nothing in training changed.
