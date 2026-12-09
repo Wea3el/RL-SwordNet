@@ -85,8 +85,11 @@ def plain(value, depth=0):
 
 class A2Side:
     """One exported A2 policy on one robot of the release's environment."""
-    def __init__(self, name, bundle, standalone, margins_deg=None):
+    def __init__(self, name, bundle, standalone, margins_deg=None, redirect_s=None):
         self.name, self.bundle = name, Path(bundle)
+        # --redirect: this side is the fixed 'attacker that changes direction' of m5 training (sim.a2_train.Redirect):
+        # a strike policy told a new target region every redirect_s seconds; the bout stays the free match
+        self.redirect = max(1, round(redirect_s/.02)) if redirect_s else None
         self.policy = standalone.A2Policy(bundle)
         self.manifest = json.loads((self.bundle/'manifest.json').read_text())
         c = self.manifest['action']
@@ -105,9 +108,10 @@ class A2Side:
                 'policy_npz_sha256': hashlib.sha256((self.bundle/'policy.npz').read_bytes()).hexdigest(),
                 'source_checkpoint': self.manifest.get('source_checkpoint'), 'code': self.manifest.get('code', {}).get('git_commit')}
 
-    def start(self):
+    def start(self, seed=0):
         # per robot: one policy may play both sides of a bout
         self.memory = {s: (np.zeros(7), np.zeros(7)) for s in SLOTS}
+        self.told = {s: [0, None, np.random.default_rng([seed, 77, i])] for i, s in enumerate(SLOTS)}
 
     def act(self, public, physics, slot, rng, governor):
         public = np.asarray(public, np.float64)
@@ -116,6 +120,13 @@ class A2Side:
         x = public[:83].copy()
         if governor == 'a2':                         # A2's private control state, kept by the adapter
             x[35:42], x[42:49] = self.memory[slot]
+        if self.redirect:
+            t = self.told[slot]
+            if t[0] % self.redirect == 0:            # a new region, never the same twice in a row
+                t[1] = int(t[2].integers(3)) if t[1] is None else int((t[1]+1+t[2].integers(2)) % 3)
+            t[0] += 1
+            x[73:76] = 0.
+            x[73+t[1]] = 1.
         if self.policy.inputs >= 85:
             x = np.concatenate([x, [1., 1.]])        # both sides can score in a free match
         if self.policy.inputs == 91:
@@ -145,7 +156,7 @@ def play(env, sides, a1_policy, seed, sampled, governor, torch):
     gens = {s: torch.Generator().manual_seed(seed*2+i) for i, s in enumerate(SLOTS)} if torch else {}
     for side in sides.values():
         if side != 'a1':
-            side.start()
+            side.start(seed)
     trace = {k: [] for k in ('public', 'qpos', 'qvel', 'decided', 'sent', 'a1_action', 'q_ref', 'score', 'match_time_s')}
     events, unresolved, suppressed, a1_choices = [], 0, 0, {s: 0 for s in SLOTS}
     info, done, steps = {'status': 'not_started'}, False, 0
@@ -346,6 +357,9 @@ def main():
                         "bundle's margin, e.g. 5=5 (J5: 5 degrees instead of 1)")
     p.add_argument('--mean', action='store_true', help='mean actions on both sides instead of sampled')
     p.add_argument('--self-play', action='store_true', help='a2a2: also each A2 policy against itself')
+    p.add_argument('--redirect', nargs=2, default=None, metavar=('NAME_PART', 'SECONDS'),
+                   help='an A2 policy whose NAME contains NAME_PART is told a new target region every SECONDS '
+                        '(the direction-changing fixed opponent of m5)')
     p.add_argument('--out', required=True)
     a = p.parse_args()
     root, out = Path(a.release).resolve(), Path(a.out).resolve()
@@ -368,7 +382,8 @@ def main():
               f"live model {f['live_model_digest'][:16]}, edits to the scene file {edits} {f['options_changed_from_scene_file']}", flush=True)
     margins = {int(j): float(deg) for j, deg in (x.split('=') for x in a.a2_margins_deg)}
     margin_tag = ''.join(f'-J{j}m{deg:g}' for j, deg in sorted(margins.items()))
-    a2 = [A2Side(n, b, standalone, margins) for n, b in (x.split('=', 1) for x in a.a2)]
+    a2 = [A2Side(n, b, standalone, margins, float(a.redirect[1]) if a.redirect and a.redirect[0] in n else None)
+          for n, b in (x.split('=', 1) for x in a.a2)]
     peer = load_module(root/'peer.py', 'a1_release_peer')
     receipt = peer.verify_release(root)
     started = time.time()
@@ -400,7 +415,7 @@ def main():
             'release': str(root), 'release_receipt': plain(receipt), 'a1_policy': A1_NAME,
             'a1_policy_proof': plain({k: a1_proof[k] for k in ('completed_updates', 'completed_episodes', 'loader_version')
                                       if a1_proof and k in a1_proof}),
-            'a2_policies': {s.name: s.identity() for s in a2}, 'a2_margins_deg_with_governor_a2': margins, 'first_seed': a.seed, 'bouts_per_side_assignment': a.bouts,
+            'a2_policies': {s.name: s.identity() for s in a2}, 'a2_margins_deg_with_governor_a2': margins, 'first_seed': a.seed, 'redirect': a.redirect, 'bouts_per_side_assignment': a.bouts,
             'adapter': 'tools/a2_in_a1_env.py', 'adapter_sha256': hashlib.sha256(Path(__file__).read_bytes()).hexdigest()}
     (out/'meta.json').write_text(json.dumps(meta, indent=1))
     log = (out/'bouts.jsonl').open('a')
