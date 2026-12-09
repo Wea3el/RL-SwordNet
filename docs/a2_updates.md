@@ -7,6 +7,20 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-09, 11:45: two more clips for the presentation: a full 30 s bout that A2 wins against A1 without a foul, and a close one from m5
+
+Nothing in training was changed. Both bouts are from this morning's 32-bout checks against A1 (07:45 entry), played inside A1's unedited environment, and were picked from the 224 frozen check bouts of today as the long ones in which both robots land hits and few fouls fall. They are the cleanest bouts, not typical ones.
+
+| Clip | Who | Result | What happens |
+|---|---|---|---|
+| [`media/a2_in_a1/ref_dec9/`](../media/a2_in_a1/ref_dec9/) (seed 20261215) | A1 left, A2 right (m1 seed 0, the policy m5 started from) | **A2 wins 5 : 2 at 30 s** | Nothing for 15 s. A2 hits at 15.1 s, A1 at 17.9 s, A2 at 19.4 s and 20.3 s, A1 at 20.8 s, a foul by A1 at 22.4 s, A2 hits again at 29.0 s. Four hits to two, no foul by A2. |
+| [`media/a2_in_a1/m5_dec9/`](../media/a2_in_a1/m5_dec9/) (seed 20261211) | A2 left (m5, update 300), A1 right | A1 wins 3 : 2 at 30 s | A1 hits at 5.3 s, a foul by A2 at 13.3 s, A1 hits at 19.5 s, A2 hits at 26.7 s and 27.5 s. Two hits each. |
+
+- **The first one is the only full bout A2 won in that check** (1 of 14 that reached 30 s; A1 won the other 13). It shows what the starting policy can do in its best bout, not how it usually does: over the 32 bouts it lost 54 : 104 on its own fouls.
+- The second is the m5 run at 2.7 hours, before most of its hits were gone (11:00 entry).
+- Each folder has the mp4, a gif and `manifest.json` (the bout, the release it was played in, the render settings). Rendered by `tools/a2_in_a1_video.sbatch`, jobs 26116676 and 26118259; the end frame of the first was checked by eye (score line 2 : 5, "time up: A2 m1 seed 0 u1360 wins").
+- The attack part's second link started at 11:36 (job 26072024); m5 is at update 894 and the side run `main_m5b_s0` at update 736, too early to compare.
+
 ## 2026-12-09, 11:00: m5 after 6 hours is losing its hits; the 07:45 rule failed and was not applied to m5; a small side run with the lower stop cost
 
 `main_m5_s0` is unchanged. Its second link started at 10:19 (job 26093979, resumed at update 743) and the run ends about 21:30. One new run was started beside it, `main_m5b_s0`, on 2 CPUs (below).
