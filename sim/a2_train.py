@@ -194,6 +194,25 @@ class Scaled:
         return a*self.speed, logp
 
 
+class Redirect:
+    """Fixed training/test opponent only: a frozen strike policy that is told a new target
+    region every ``period_s`` seconds (never the same one twice in a row), by setting the
+    public-goal entries of the observation it reads. The bout itself stays the free match
+    (every region scores); only this opponent believes it has a named target. This is the
+    'attacker that changes direction' of the fixed-opponent set (--league-redirect)."""
+    def __init__(self, policy, period_s, rng):
+        self.policy, self.every, self.rng, self.k, self.goal = policy, max(1, round(period_s/.02)), rng, 0, None
+
+    def act(self, obs, rng, deterministic=False):
+        if self.k % self.every == 0:
+            self.goal = int(self.rng.integers(3)) if self.goal is None else int((self.goal+1+self.rng.integers(2)) % 3)
+        self.k += 1
+        obs = obs.copy()
+        obs[73:76] = 0.
+        obs[73+self.goal] = 1.
+        return self.policy.act(obs, rng, deterministic)
+
+
 def attacker_label(path):
     parts = Path(path).parts
     return parts[parts.index('a2_runs')+1] if 'a2_runs' in parts else Path(path).stem
@@ -292,7 +311,7 @@ class Worker:
             kind = 'pool' if msg['pool'] else 'latest'
         if kind == 'drill' and not any(msg.get('attackers', [])):
             kind = 'drill_latest'
-        speed, att = 1., None
+        speed, att, label = 1., None, None
         if kind in ('pool', 'league', 'drill'):
             if kind == 'pool':
                 path = msg['pool'][self.choice.integers(len(msg['pool']))]
@@ -307,6 +326,11 @@ class Worker:
                 opponent = Policy(msg['actor'], msg['norm'])
             if kind == 'drill' and msg.get('blind_attackers', True):
                 opponent = Blind(opponent, self.env.guard_opponent_obs)
+            if kind == 'league':
+                if msg.get('redirect') and msg['redirect'][0] in Path(path).name:
+                    opponent = Redirect(opponent, float(msg['redirect'][1]), self.choice)
+                if msg.get('league_names'):             # one line per fixed opponent in the log
+                    label = 'league:'+Path(path).stem
             if kind == 'drill':
                 att = attacker_label(path)
                 lo = msg.get('drill_speed_lo', 1.)
@@ -331,7 +355,7 @@ class Worker:
         obs = self.env.reset(goal, defender=slot if drill else None, match=msg.get('match', False),
                              episode_s=msg.get('drill_s') if drill else msg.get('practice_s') if practice else None)
         record = [slot, OTHER[slot]] if kind in ('latest', 'drill_latest') else [slot]
-        self.ep = {'slot': slot, 'opp': opponent, 'label': kind, 'goal': goal, 'obs': obs, 'record': record,
+        self.ep = {'slot': slot, 'opp': opponent, 'label': label or kind, 'goal': goal, 'obs': obs, 'record': record,
                    'drill': drill, 'practice': practice, 'frag': {s: Fragment() for s in record}, 'shaped': 0.,
                    'attacker': att, 'att_speed': speed,
                    'min_clear': self.env.attack_clearance(slot), 'min_threat': self.env.threat_clearance(slot),
@@ -700,6 +724,11 @@ def main():
                    help='override opponent mix, e.g. latest=.3,pool=.2,league=.4,static=.1')
     p.add_argument('--league', nargs='*', default=[],
                    help='snapshot globs (one group each, re-globbed every update), e.g. other runs\' pools')
+    p.add_argument('--league-names', action='store_true',
+                   help="log every league opponent on its own line ('league:<file stem>'): for a fixed opponent set")
+    p.add_argument('--league-redirect', nargs=2, default=None, metavar=('NAME_PART', 'SECONDS'),
+                   help='league snapshots whose file name contains NAME_PART play as class Redirect: a strike '
+                        'policy told a new target region every SECONDS')
     p.add_argument('--min-log-std', type=float, default=None, help='floor on the policy log_std (exploration)')
     p.add_argument('--goal-bag', default=','.join(REGIONS),
                    help='targeted-goal sampling bag, e.g. left,right,upper,upper')
@@ -848,6 +877,7 @@ def main():
                    'match': stage.get('match', False),
                    'void_reward': args.void_reward, 'void_reward_per_s': args.void_reward_per_s, 'goal_bag': goal_bag,
                    'league': [sorted(glob.glob(g)) for g in args.league],
+                   'league_names': args.league_names, 'redirect': args.league_redirect,
                    'attackers': [sorted(glob.glob(g)) for g in args.attackers], 'drill_s': args.drill_s,
                    'blind_attackers': not args.reactive_attackers, 'void_blame': args.void_blame,
                    'drill_speed_lo': sp[0]+(sp[1]-sp[0])*(1. if sp[3] <= sp[2] else
