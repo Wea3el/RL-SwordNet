@@ -7,6 +7,44 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-09, 14:30: the attack part has learned to stand still; m5 after 8.5 hours; the side run shows no difference yet
+
+Nothing in training was changed. All three runs go on as started.
+
+**The attack part `main_m4atk_s0`** (started 00:22 from m1 seed 0, practice on the standing guard only, on Wesley's yes of 00:30; now update 2,161, 14 hours). Per 30 s of play, from its own log ([`tools/a2_match_trend.py`](../tools/a2_match_trend.py); `results/a2_in_a1/m3_vs_a1/main_m4atk_s0_training_trend.txt`):
+
+| Updates | Bouts | Played to 30 s | Hits by the learner | Fouls by the learner |
+|---|---|---|---|---|
+| 1–200 | 879 | 74% | 0.09 | 3.8 |
+| 401–600 | 778 | 91% | 0.03 | 2.1 |
+| 801–1,000 | 756 | 95% | 0.01 | 1.6 |
+| 1,401–1,600 | 761 | 97% | 0.00 | 1.3 |
+| 1,801–2,000 | 761 | 96% | 0.01 | 0.5 |
+| 2,001–2,161 | 601 | 99% | 0.00 | 0.1 |
+
+- **It has learned to do nothing, safely.** In the last 60 updates 218 of 224 bouts are 0 : 0 draws over the full 30 s; the other 6 it loses on a foul. It never learned to hit: it had 0.09 hits per 30 s when it started and has none now.
+- Why, as far as the numbers go: the standing guard never scores, so standing still is worth exactly 0, and every way to a hit goes through the fouls and stops that cost it points at the start (3.8 fouls per 30 s, a quarter of its bouts stopped). With almost no hits to learn from, the only thing the reward could teach was to stop fouling, and it did.
+- Against A1 it was no better than its start at update 430 (07:05 entry: 5 hits to A1's 14 in 16 bouts, no bout won). A 32-bout check of its newest snapshot (update 2,160) is running, job 26136278.
+- It holds 14 CPUs until about 22:50. **My recommendation is to stop it; that is Wesley's decision** (asked at 10:55 and 11:45; at 14:20 he asked what is going on with it, which is a question, not a decision).
+
+**m5, update 1,040, 32 bouts against A1** (job 26130245; `results/a2_in_a1/m5/main_m5_s0_u1040/a1/`), next to the earlier checks:
+
+| Policy | Bouts to 30 s | Mean played | Hits, A2 : A1 | Points, A2 : A1 | Fouls by A2 | Full bouts won by A2 |
+|---|---|---|---|---|---|---|
+| m1 seed 0, where m5 started | 14 of 32 | 18.2 s | 32 : 28 | 54 : 104 | 76 | 1 of 14 |
+| m5, update 700 (5.3 h) | 14 of 32 | 22.9 s | 8 : 40 | 20 : 143 | 103 | 0 of 14 |
+| m5, update 1,040 (8.3 h) | 7 of 32 | 11.7 s | 7 : 18 | 25 : 116 | 98 | 0 of 7 |
+
+- **Worse again, in a new way: the bouts now stop early.** 25 of 32 stop, at a mean of 11.7 s. 15 are contacts deeper than 5 mm: in 10 it is A2's own sword or arm on the floor, in 3 A2's blade on A1's arm, 1 is A1's sword on the floor and 1 handle on handle. 10 are joint-limit stops, 9 of them at J5. Per 30 s of play A2 now fouls about 8 times, against about 4 for the policy it started from.
+- Against the fixed opponents (8 frozen bouts each, job 26132961; `.../main_m5_s0_u1040/fixed/`): presser 5 of 8 to 30 s, hits 5 : 9, points 16 : 27; striker 1 of 8, hits 0 : 2, points 18 : 19; defender 1 of 8, hits 0 : 21, points 20 : 36; itself 1 of 8, 7 hits and 35 fouls in 142 s.
+- In training the fall in hits has stopped but nothing has improved (learner : opponent per 30 s, all opponents; `results/a2_in_a1/m5/main_m5_s0_training_trend.txt`): updates 741–840 0.71 : 1.91, 841–940 0.89 : 2.10, 941–1,040 0.85 : 2.26, 1,041–1,140 0.90 : 2.10, 1,141–1,204 1.01 : 2.29. Bouts to 30 s stay between 24% and 29%.
+
+**The side run `main_m5b_s0`** (stop cost per second 0.33, 2 CPUs) is at update 792. Hits by the learner per 30 s over the same updates, side run against m5: updates 721–750 0.92 against 0.82, 751–780 0.69 against 0.81, 781–792 1.08 against 0.62 (m5: 781–810). **No difference that stands out of the noise after 72 updates**; `results/a2_in_a1/m5/main_m5b_s0_training_trend.txt`.
+
+**For the presentation** the starting policy (m1 seed 0) is still the best A2 policy against A1, and none of the three runs is on the way to beating it by tonight. The clips already made stand (11:45 and earlier).
+
+The session I work in restarted at about 14:20; the two check jobs of 13:00 had finished and nothing was lost. Next checks of m5 at about 16:15 and 19:00, final checks after 21:30.
+
 ## 2026-12-09, 11:45: two more clips for the presentation: a full 30 s bout that A2 wins against A1 without a foul, and a close one from m5
 
 Nothing in training was changed. Both bouts are from this morning's 32-bout checks against A1 (07:45 entry), played inside A1's unedited environment, and were picked from the 224 frozen check bouts of today as the long ones in which both robots land hits and few fouls fall. They are the cleanest bouts, not typical ones.
