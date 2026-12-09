@@ -268,6 +268,7 @@ class Worker:
     def __init__(self, rank, cfg):
         torch.set_num_threads(1)
         self.release_env = cfg.get('env') == 'a1release'
+        self.episode_s = cfg['episode_s']
         if self.release_env:                    # the A1 release's own environment, in its own process
             from .a2_a1env import A1ReleaseDuel
             self.env = A1ReleaseDuel(cfg['release'], governor=cfg.get('governor'))
@@ -401,6 +402,10 @@ class Worker:
                     steps += 1
                 elif msg.get('void_reward') is not None:
                     r = float(msg['void_reward'])
+                    # --void-reward-per-s: plus a cost for every second of the bout that the stop removed, so
+                    # that stopping early is never cheaper than playing on (with a flat -1, a robot that loses
+                    # more than a point in the rest of the bout is paid for stopping)
+                    r -= float(msg.get('void_reward_per_s') or 0.)*max(0., self.episode_s-info['tick']/1000.)
                     # --void-blame: a joint-limit fault names its robot; only that side gets
                     # the void score, the other side's data is dropped (a void is no result).
                     # Inside the A1 release (--env a1release) the cost is for a safety stop only (a discarded
@@ -685,6 +690,9 @@ def main():
     p.add_argument('--seed', type=int, default=0)
     p.add_argument('--void-reward', type=float, default=None,
                    help='training-only score for a voided game (default: drop its data)')
+    p.add_argument('--void-reward-per-s', type=float, default=0.,
+                   help="with --void-reward, --env a1release: a stopped bout costs this many more points per second "
+                        "of the bout that was not played (training only)")
     p.add_argument('--init-log-std', type=float, default=None,
                    help='with --init: reset the policy log_std (re-open exploration)')
     p.add_argument('--free-goal-prob', type=float, default=None, help='override the stage free-goal probability')
@@ -763,6 +771,8 @@ def main():
         raise SystemExit('--a2-governor belongs to --env a1release, --a2-margins-deg to --a2-governor')
     governor = {'margins_deg': {int(j): float(deg) for j, deg in (x.split('=') for x in args.a2_margins_deg)}} \
         if args.a2_governor else None
+    if args.void_reward_per_s and (args.void_reward is None or args.env != 'a1release' or args.void_reward_per_s < 0):
+        raise SystemExit('--void-reward-per-s (>= 0) belongs to --void-reward with --env a1release')
     if stage.get('match') and args.void_reward is not None:
         print("NOTE: --void-reward in stage 'match' is a training-only cost for a stopped bout"
               + (' on the robot the stop names (both if it names none).' if args.void_blame else ' on both sides.')
@@ -805,7 +815,9 @@ def main():
             'reward': 'own new points - opponent new points per 20 ms step',
             'stopped_bout': 'safety stop: cut at the last completed decision and bootstrapped with the critic; numerical or evidence fault: bout discarded' if args.void_reward is None
             else f'TRAINING-ONLY score {args.void_reward} for both sides (departs from the A1 list)' if not args.void_blame
-            else f'TRAINING-ONLY score {args.void_reward} at a safety stop for the robot the stop names (both if it names '
+            else f'TRAINING-ONLY score {args.void_reward}'
+                 + (f' and {-args.void_reward_per_s} per second of the bout not played' if args.void_reward_per_s else '')
+                 + ' at a safety stop for the robot the stop names (both if it names '
                  'none); a recorded robot that is not named is cut and bootstrapped; a discarded bout stays discarded '
                  '(departs from the A1 list)',
             **({'a2_player': 'policy + A2 reference limiter (sim.a2_env.govern: tracking leash, interior joint margins '
@@ -834,7 +846,7 @@ def main():
                    'pool': learner.pool[-args.pool_size:],
                    'free_goal_prob': stage['free_goal_prob'], 'shaping': shaping, 'min_steps': args.min_steps,
                    'match': stage.get('match', False),
-                   'void_reward': args.void_reward, 'goal_bag': goal_bag,
+                   'void_reward': args.void_reward, 'void_reward_per_s': args.void_reward_per_s, 'goal_bag': goal_bag,
                    'league': [sorted(glob.glob(g)) for g in args.league],
                    'attackers': [sorted(glob.glob(g)) for g in args.attackers], 'drill_s': args.drill_s,
                    'blind_attackers': not args.reactive_attackers, 'void_blame': args.void_blame,

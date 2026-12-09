@@ -1,0 +1,5 @@
+left	right	a2_governor	seed	played_s	score_at_stop	stop	robot_named	joint_named	contacts_at_stop	deepest_contact_mm	training_disposition
+A1 entry-25869641	A2 m3 attack seed 2 u70	a2	20261210	8.75	2:1	excessive_proxy_penetration			right blade/floor	5.33	keep_prefix
+A2 m3 attack seed 2 u70	A1 entry-25869641	a2	20261208	22.4	1:8	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	left (A2 m3 attack seed 2 u70)	J2			keep_prefix
+A2 m3 attack seed 2 u70	A1 entry-25869641	a2	20261209	14.39	1:2	excessive_proxy_penetration			left guard/floor	5.25	keep_prefix
+A2 m3 attack seed 2 u70	A1 entry-25869641	a2	20261210	6.85	0:1	excessive_proxy_penetration			left arm_link/floor; left guard/floor	5.22	keep_prefix

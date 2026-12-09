@@ -1,0 +1,19 @@
+NOTE: --void-reward in stage 'match' is a training-only cost for a stopped bout on the robot the stop names (both if it names none). The A1 list of 2026-12-07 cuts and bootstraps a stop instead; this run departs from it.
+A1 release environment: a1-entry-25869641, MuJoCo 3.4.0, live model 541c6daa4c97565c, labels {'timed_scoring_version': 'shared_timed_score_30s_contact_review_candidate_v3', 'reward_contract': 'shared_timed_score_difference_reward_v1', 'research_training_authorized': False, 'deployment': 'explicit_opt_in_diagnostic_only', 'interaction_candidate_version': 'shared_interaction_diagnostic_candidate_v1', 'interaction_candidate_only': True, 'profile_admitted_to_training': False, 'profile_admitted_to_formal_comparison': False, 'profile_profile_version': 'shared_timed_score_30s_contact_review_candidate_v3', 'profile_public_observation_version': 'shared_timed_score_public_v1', 'profile_continuous_public_observation_size': 89}
+initialised from outputs/a2_runs/main_m1_s0/match/latest.pt (log_std reset: None)
+{"update": 1, "env_steps": 600, "sps": 17.135414242378296, "std": 0.1496453434228897, "kl": 0.27006566524505615, "explained_var": 0.45135498046875, "invalid": 0, "safety_stop": 0, "outcomes": {}, "mean_episode_s": null, "hit_rate": null, "mean_min_clearance_m": null, "defence": {}, "practice": {}, "match": {}}
+{"update": 2, "env_steps": 1200, "sps": 47.88807926147182, "std": 0.14967237412929535, "kl": 0.04949009423454603, "explained_var": 0.056394338607788086, "invalid": 0, "safety_stop": 0, "outcomes": {}, "mean_episode_s": null, "hit_rate": null, "mean_min_clearance_m": null, "defence": {}, "practice": {}, "match": {}}
+{"update": 3, "env_steps": 1800, "sps": 42.14064309422122, "std": 0.14968416094779968, "kl": 0.033118680119514465, "explained_var": 0.869376003742218, "invalid": 0, "safety_stop": 0, "outcomes": {}, "mean_episode_s": null, "hit_rate": null, "mean_min_clearance_m": null, "defence": {}, "practice": {}, "match": {}}
+outputs/a2_runs/smoke_m4: update 3, 0.00 M decisions, 0.02 h, std 0.150; updates 1-3:
+{'stopped_bout': 'TRAINING-ONLY score -1.0 and -1.0 per second of the bout not played at a safety stop for the robot the stop names (both if it names none); a recorded robot that is not named is cut and bootstrapped; a discarded bout stays discarded (departs from the A1 list)', 'a2_player': 'policy + A2 reference limiter (sim.a2_env.govern: tracking leash, interior joint margins of A2Config with {5: 5.0} deg replaced), applied before the action is sent', 'reward': 'own new points - opponent new points per 20 ms step'}
+{'update': 1, 'samples': 600, 'sps': 17.135414242378296, 'episodes': 0, 'safety_stop': 0, 'v': 1.5760387778282166, 'explained_var': 0.45135498046875, 'mean_episode_s': None} {}
+{'update': 2, 'samples': 600, 'sps': 47.88807926147182, 'episodes': 0, 'safety_stop': 0, 'v': 0.9040110409259796, 'explained_var': 0.056394338607788086, 'mean_episode_s': None} {}
+{'update': 3, 'samples': 600, 'sps': 42.14064309422122, 'episodes': 0, 'safety_stop': 0, 'v': 0.8755893111228943, 'explained_var': 0.869376003742218, 'mean_episode_s': None} {}
+== refused without --void-reward
+--void-reward-per-s (>= 0) belongs to --void-reward with --env a1release
+== unit tests
+----------------------------------------------------------------------
+Ran 40 tests in 166.681s
+
+OK
+done 20:39:46

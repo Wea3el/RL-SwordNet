@@ -1,0 +1,44 @@
+A1 entry-25869641 vs A2 m3 attack seed 2 u70 | A2 governor: a2: bouts 8, 30 s completed 1, stopped 7, errors 0, played 4.57 s (0.88-30.0), points [17, 9], hits [1, 8], fouls by [1, 16], unattributed 2638, {'sword_arm_safety_cutoff: actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance': 7}
+{
+ "A1 entry-25869641 vs A2 m3 attack seed 2 u70 | A2 governor: a2": {
+  "order": [
+   "A1 entry-25869641",
+   "A2 m3 attack seed 2 u70"
+  ],
+  "a2_governor": "a2",
+  "bouts": 8,
+  "completed_30s": 1,
+  "stopped": 7,
+  "errors": 0,
+  "stop_reasons": {
+   "sword_arm_safety_cutoff: actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance": 7
+  },
+  "points": [
+   17,
+   9
+  ],
+  "hits": [
+   1,
+   8
+  ],
+  "fouls_by": [
+   1,
+   16
+  ],
+  "unattributed_contacts": 2638,
+  "wins": [
+   1,
+   0
+  ],
+  "draws": 0,
+  "seeds": [
+   20261207,
+   20261208,
+   20261209,
+   20261210
+  ],
+  "played_s_mean": 4.57,
+  "played_s_min": 0.88,
+  "played_s_max": 30.0
+ }
+}

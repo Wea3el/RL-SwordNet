@@ -7,6 +7,64 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-08, 20:45: the retrained attack part still stops itself; the stop cost was too small; a corrected cost is ready and not in use
+
+Follow-up to the 19:15 entry. Both m3 runs are still running as Wesley asked for them; nothing in training was changed in this entry.
+
+**Snapshots of the m3 runs against A1** (frozen, A2's limiter with J5 kept 5° inside, 8 bouts per side; `results/a2_in_a1/m3_vs_a1/`).
+
+| Snapshot | Training time | Bouts | Played to 30 s | Mean time played | A2 wins | Hits A2 : A1 | Fouls by A2 | Full bouts, A2 : A1 |
+|---|---|---|---|---|---|---|---|---|
+| attack, update 20 | 25 min | 16 | 0 | 2.1 s | 0 | 16 : 1 | 24 | none |
+| attack, update 50 | 45 min | 16 | 0 | 1.0 s | 0 | 16 : 0 | 17 | none |
+| defence, update 20 | 15 min | 16 | 3 | 10.3 s | 0 | 11 : 7 | 54 | 2:13, 2:8, 1:13 |
+| defence, update 100 | 45 min | 16 | 5 | 13.3 s | 0 | 12 : 9 | 81 | 2:12, 1:8, 2:16, 2:19, 1:9 |
+
+- The attack part hits once, fouls once and stops at 0.9 to 1.0 s in 15 of 16 bouts (score 1:1 every time). Every one of those stops names A2's J5.
+- The defence part lasts longer and loses on its own fouls: 81 fouls against 9 hits by A1 in 16 bouts. A1 waits for most of a bout (8 decisions other than "wait" in a full 30 s bout), and A2's blade keeps touching A1's arm.
+- One stop in the defence test names A1's own robot (J5, at 7.4 s, score A2 5 : A1 8). It is the first stop on A1's side in these bouts; the row is in `main_m3def_s0_u100/stops.tsv`.
+
+**Why the attack part stops, from the recorded bouts** (`results/a2_in_a1/m3_vs_a1/main_m3atk_s2_u50/mixed/traces/`).
+
+- The policy asks for J5 to move toward its lower limit (15°) at full rate from about 0.5 s on. The limiter holds the reference at 20.0°, 5° inside, and the joint follows it there.
+- The blade lands at about 0.85 s with the wrist at 20°. The contact pushes the wrist down at 50 to 95°/s, and it is on the limit about 0.1 s later. The blade is on A1's arm link at the stop, which is also the foul.
+- So the 5° margin is used up by the impact itself. A wider margin does not rescue this strike: replayed with the same snapshot (update 70, 8 bouts each, `results/a2_in_a1/m3_margin/`):
+
+| J5 margin | Played to 30 s | Mean time played | A2 hits | A2 fouls | Full bouts, A2 : A1 |
+|---|---|---|---|---|---|
+| 5° (as trained, update 50) | 0 of 16 | 1.0 s | 16 | 17 | none |
+| 10° | 1 of 8 | 4.6 s | 8 | 16 | 2:10 |
+| 15° | 1 of 8 | 13.9 s | 2 | 46 | 1:9 |
+| 25° | 4 of 8 | 21.5 s | 0 | 39 | 0:3, 0:1, 15:22, 3:5 |
+
+  The stops go away as the margin grows, and so do the hits: this strike needs the wrist near its limit.
+
+**The stop cost of -1 is too small, and for the attack part it points the wrong way.**
+
+- Whole attack run so far (87 updates): 6,087 bouts, 6,012 stopped (98.8%). Of the 75 that reached 30 s none was won: 5 draws, 70 losses, all on A2's own fouls against the standing guard (21 to 24 fouls per 30 s of play).
+- A stopped bout costs the policy about 1 point in total: one hit, one foul, the stop cost. A bout that goes on costs more, because the fouls keep coming. Stopping early is the cheaper outcome, so training moves toward it: the mean time played fell from 2.1 s (update 22) to 1.5 s (update 94) and the share of full bouts from 2% to 1%.
+- The defence part does not have this problem, because its points are about even (6.9 : 5.2 per 30 s), so a stop is a plain loss of 1. It keeps improving: 41% of its last 70 training bouts reached 30 s, mean 17.2 s (13.6 s at 19:01).
+
+**Corrected stop cost, in the code and not in use** (`sim/a2_train.py`, `--void-reward-per-s K`). A stop costs K more points for every second of the bout that was not played, on top of `--void-reward`. With K = 1 a stop at 1 s costs 30 and a stop at 29 s costs 2, which is above the highest foul rate measured (0.8 per second), so stopping can no longer be cheaper than playing on, and a later stop is always better than an earlier one. Training only: no rule, no score and no evaluation changes. Checked with two 3-update code tests inside the release and the 40 A2 unit tests (`results/a2_a1env/smoke_m4/`; in the second test the stops are scored and the value loss shows the larger cost).
+
+**Proposed for the attack part, waiting for Wesley's decision.** Stop `main_m3atk_s2` (kept on disk, it can be resumed) and start the attack part again on the same 14 CPUs with the corrected cost, from the m1 seed 0 weights instead of v6c seed 2:
+
+```bash
+A2_ACCOUNT=torch_pr_1066_tandon_priority A2_INIT=outputs/a2_runs/main_m1_s0/match/latest.pt \
+  bash tools/a2_launch_m2.sh "0" 14 4 main_m1 m4atk \
+  "--a2-governor --a2-margins-deg 5=5 --void-reward -1 --void-reward-per-s 1 --void-blame --opponents static=1"
+```
+
+- Why m1 seed 0: it is the one policy that already lands hits on A1 without stopping at this margin (7 of 16 bouts to 30 s, 14 hits; the 6:1 win is its bout). The v6c seed 2 strike cannot land at any margin without stopping or missing (table above).
+- What it does not promise: m1 seed 0 fouls more than it hits against A1 (3.1 fouls and 1.4 hits per 30 s), so the training could also settle on not attacking. The standing guard is not A1. One day in the release is about 12 million decisions, the size of the whole m1 run.
+- Check that decides whether it stays on: frozen snapshots against A1 after 1 h and 3 h must reach 30 s more often than m1 seed 0 does now (7 of 16) with fewer fouls and with hits left.
+
+I prepared this restart and did not make it: it replaces a run Wesley asked for, so it is his call. Until then the attack run keeps its 14 CPUs and, on the numbers above, is not expected to improve.
+
+**Videos.** The second A2 win is rendered: v6c seed 0 beats A1 8:2 over 30 s (`media/a2_in_a1/fix_dec8/`, with the 6:1 win of m1 seed 0). Two more replays of m1 seed 0 against A1 with new seeds (32 bouts, margins 3° and 5°) are running to look for more full bouts worth rendering (`outputs/a2_in_a1/more_dec8/`).
+
+**Running at 20:45.** `main_m3def_s0` (15 CPUs) and `main_m3atk_s2` (14 CPUs), both ending about 19:10 on 9 December; the two replays above (1 CPU each); the next defence snapshot test against A1 starts about 21:55.
+
 ## 2026-12-08, 19:15: why A2 stops itself inside A1's environment, the fix, and the retry against A1
 
 Wesley asked why the bouts stop on A2's own robot, then said to fix it, retry against A1 and see what happens.

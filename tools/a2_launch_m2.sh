@@ -24,6 +24,7 @@
 #   EXTRA_ARGS    more a2_train flags, e.g. "--opponents static=1" for attack practice only (same reward and rules)
 #   LEAGUE_GLOBS  snapshot globs of other runs trained inside the release, added to the league
 #   A2_ACCOUNT    Slurm account for all seeds (default: the three 1066 accounts in turn)
+#   A2_INIT       checkpoint a new run starts from, instead of SOURCE's defend/latest.pt of the same seed
 set -euo pipefail
 cd "$(dirname "$0")/.."
 SEEDS=(${1:-0 2})
@@ -47,7 +48,7 @@ for S in "${SEEDS[@]}"; do
   cp sim/a2_a1env.py sim/a2_train.py tools/a2_a1env_server.py tools/a2_launch_m2.sh tools/a2_chain.sbatch $RUN/
   others=$(for o in "${SEEDS[@]}"; do [ $o = $S ] || printf '%s ' "$R/main_${NAME}_s$o/match/pool/*.pt"; done)
   league="$others$LEAGUE"
-  export A2_DUEL_INIT=$R/${SRC}_s$S/defend/latest.pt      # read when the first link starts
+  export A2_DUEL_INIT=${A2_INIT:-$R/${SRC}_s$S/defend/latest.pt}      # read when the first link starts
   # the later --workers / --min-steps override the chain script's own
   export A2_DUEL_ARGS="--env a1release --min-log-std -1.9 --workers $CPUS --min-steps 400 $EXTRA ${league:+--league $league}"
   dep=""

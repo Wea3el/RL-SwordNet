@@ -1,0 +1,47 @@
+{
+ "purpose": "integration diagnostic: A2 policies inside the A1 release environment; not a formal comparison",
+ "release": "/scratch/wz2445/RL-SwordNet-a2/outputs/a1_check/tree/releases/a1-entry-25869641",
+ "release_receipt": {
+  "status": "verified",
+  "release_id": "a1-entry-25869641",
+  "model_label": "A1 entry-25869641",
+  "version": "a1_peer_inference_v1",
+  "release_manifest_sha256": "81c72cc0f11096672d61244b4904ece7773f8a4e22dccf3d5f1737442b6f0b7d",
+  "source_identity_sha256": "f89134fb4153ec56e54314a572e106727816597f31fb245973ab580f163b5afd",
+  "checkpoint_sha256": "ce12b877c0f1a1b90563bc30e6c6f8bc4bc4cca847327d83379346931ae576a9",
+  "weights_sha256": "b03eb40e6e56c2672576fe03c7160eedb068d42524152967d81880258b1aceff",
+  "scene_mjb_sha256": "0d15d650850306d089d1aac5c16acb3a453d38546dc4a949d9d45c4fe786b51d",
+  "compiled_scene_available": true,
+  "source_file_count": 328,
+  "release_file_count": 796,
+  "training_performed": false,
+  "mixed_A2_support_certified": false,
+  "capability_certified": false
+ },
+ "a1_policy": "A1 entry-25869641",
+ "a1_policy_proof": {
+  "completed_updates": 48,
+  "completed_episodes": 138,
+  "loader_version": "a1_peer_inference_v1"
+ },
+ "a2_policies": {
+  "A2 m3 attack seed 2 u50": {
+   "bundle": "outputs/a2_in_a1/m3_vs_a1/main_m3atk_s2_u50/bundles/A2-m3-attack-seed-2-u50",
+   "policy_inputs": 91,
+   "policy_npz_sha256": "0c74e061bf78e4c3ac6d6ab4c236e5b196392a561af91c51caae435e081fefd9",
+   "source_checkpoint": {
+    "path": "outputs/a2_in_a1/m3_vs_a1/main_m3atk_s2_u50/ckpt/u00050.pt",
+    "sha256": "b624137912761931dc172c510a0216214b6302ec5f74fa0407c390c7a6703138",
+    "update": 50
+   },
+   "code": "1032aa2b2272c529570ecae749e3e135b6f2b7c1"
+  }
+ },
+ "a2_margins_deg_with_governor_a2": {
+  "5": 5.0
+ },
+ "first_seed": 20261207,
+ "bouts_per_side_assignment": 8,
+ "adapter": "tools/a2_in_a1_env.py",
+ "adapter_sha256": "aaa5a0a54d92fd1ff1941a3879f8c679802f6af78021c5456c8a2835f8019ecc"
+}

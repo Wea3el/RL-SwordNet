@@ -1,0 +1,12 @@
+left	right	a2_governor	seed	played_s	score_at_stop	stop	robot_named	joint_named	contacts_at_stop	deepest_contact_mm	training_disposition
+A1 entry-25869641	A2 m3 defence seed 0 u100	a2	20261207	0.58	0:0	excessive_proxy_penetration			left blade/right blade	9.67	keep_prefix
+A1 entry-25869641	A2 m3 defence seed 0 u100	a2	20261208	1.7	1:1	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	right (A2 m3 defence seed 0 u100)	J5			keep_prefix
+A1 entry-25869641	A2 m3 defence seed 0 u100	a2	20261210	4.41	1:1	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	right (A2 m3 defence seed 0 u100)	J5	left arm_link/right blade	0.02	keep_prefix
+A1 entry-25869641	A2 m3 defence seed 0 u100	a2	20261211	1.7	1:1	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	right (A2 m3 defence seed 0 u100)	J5			keep_prefix
+A1 entry-25869641	A2 m3 defence seed 0 u100	a2	20261214	29.71	7:2	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	right (A2 m3 defence seed 0 u100)	J5			keep_prefix
+A2 m3 defence seed 0 u100	A1 entry-25869641	a2	20261207	7.44	5:8	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	right (A1 entry-25869641)	J5			keep_prefix
+A2 m3 defence seed 0 u100	A1 entry-25869641	a2	20261209	13.12	2:5	excessive_proxy_penetration			left arm_link/right handle	5.08	keep_prefix
+A2 m3 defence seed 0 u100	A1 entry-25869641	a2	20261210	0.68	0:1	excessive_proxy_penetration			left blade/right handle	5.16	keep_prefix
+A2 m3 defence seed 0 u100	A1 entry-25869641	a2	20261212	2.0	1:1	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	left (A2 m3 defence seed 0 u100)	J5			keep_prefix
+A2 m3 defence seed 0 u100	A1 entry-25869641	a2	20261213	1.55	2:1	excessive_proxy_penetration			left blade/right arm_link	5.13	keep_prefix
+A2 m3 defence seed 0 u100	A1 entry-25869641	a2	20261214	0.62	0:0	actual_confirmed_joint_limit_exceeded + unidentified_joint_limit_assistance	left (A2 m3 defence seed 0 u100)	J5	left blade/right blade	1.48	keep_prefix
