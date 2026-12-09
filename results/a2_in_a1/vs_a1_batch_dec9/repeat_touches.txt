@@ -1,0 +1,7 @@
+Hits that follow the same robot's previous hit within 1 s (repeat touches), and separate hits (the rest).
+  m1 s0, 224 bouts   A2: hits 160, repeat touches 35 (22%), separate hits 125
+  m1 s0, 224 bouts   A1: hits 202, repeat touches 0 (0%), separate hits 202
+  m1 s0, 224 bouts   full bouts by separate hits only (fouls ignored): more by A2 11, more by A1 70, level 14
+  m5 u200, 96 bouts  A2: hits 82, repeat touches 20 (24%), separate hits 62
+  m5 u200, 96 bouts  A1: hits 91, repeat touches 0 (0%), separate hits 91
+  m5 u200, 96 bouts  full bouts by separate hits only (fouls ignored): more by A2 10, more by A1 20, level 10

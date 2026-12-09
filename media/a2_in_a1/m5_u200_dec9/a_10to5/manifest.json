@@ -1,0 +1,194 @@
+{
+ "mixed_A2-m5-u200_vs_A1-entry-25869641_gov-a2-J5m5_seed20262113": {
+  "run": "outputs/a2_in_a1/m5_u200_more/m5_u200_J5m5_seed20262100/mixed",
+  "speed": 1.0,
+  "purpose": "integration diagnostic: A2 policies inside the A1 release environment; not a formal comparison",
+  "release_receipt": {
+   "status": "verified",
+   "release_id": "a1-entry-25869641",
+   "model_label": "A1 entry-25869641",
+   "version": "a1_peer_inference_v1",
+   "release_manifest_sha256": "81c72cc0f11096672d61244b4904ece7773f8a4e22dccf3d5f1737442b6f0b7d",
+   "source_identity_sha256": "f89134fb4153ec56e54314a572e106727816597f31fb245973ab580f163b5afd",
+   "checkpoint_sha256": "ce12b877c0f1a1b90563bc30e6c6f8bc4bc4cca847327d83379346931ae576a9",
+   "weights_sha256": "b03eb40e6e56c2672576fe03c7160eedb068d42524152967d81880258b1aceff",
+   "scene_mjb_sha256": "0d15d650850306d089d1aac5c16acb3a453d38546dc4a949d9d45c4fe786b51d",
+   "compiled_scene_available": true,
+   "source_file_count": 328,
+   "release_file_count": 796,
+   "training_performed": false,
+   "mixed_A2_support_certified": false,
+   "capability_certified": false
+  },
+  "bout": {
+   "left": "A2 m5 u200",
+   "right": "A1 entry-25869641",
+   "seed": 20262113,
+   "actions": "sampled",
+   "a2_governor": "a2",
+   "status": "completed_30s",
+   "completed_30s": true,
+   "decisions": 1500,
+   "played_s": 30.0,
+   "score": {
+    "left": 10,
+    "right": 5
+   },
+   "winner": "left",
+   "hits": {
+    "left": 10,
+    "right": 1
+   },
+   "fouls_by": {
+    "left": 4,
+    "right": 0
+   },
+   "unattributed_contacts": 3380,
+   "ticks_with_suppressed_hits": 0,
+   "stop": null,
+   "a1_non_wait_decisions": {
+    "right": 6
+   },
+   "events": [
+    {
+     "kind": "target_hit",
+     "match_time_s": null,
+     "tick": 3368,
+     "point_to": [
+      "left"
+     ]
+    },
+    {
+     "kind": "target_hit",
+     "match_time_s": null,
+     "tick": 3686,
+     "point_to": [
+      "left"
+     ]
+    },
+    {
+     "kind": "target_hit",
+     "match_time_s": null,
+     "tick": 4376,
+     "point_to": [
+      "left"
+     ]
+    },
+    {
+     "kind": "target_hit",
+     "match_time_s": null,
+     "tick": 4604,
+     "point_to": [
+      "left"
+     ]
+    },
+    {
+     "kind": "target_hit",
+     "match_time_s": null,
+     "tick": 4972,
+     "point_to": [
+      "left"
+     ]
+    },
+    {
+     "kind": "target_hit",
+     "match_time_s": null,
+     "tick": 5503,
+     "point_to": [
+      "left"
+     ]
+    },
+    {
+     "kind": "target_hit",
+     "match_time_s": null,
+     "tick": 6317,
+     "point_to": [
+      "left"
+     ]
+    },
+    {
+     "kind": "target_hit",
+     "match_time_s": null,
+     "tick": 6577,
+     "point_to": [
+      "left"
+     ]
+    },
+    {
+     "kind": "target_hit",
+     "match_time_s": null,
+     "tick": 8549,
+     "point_to": [
+      "right"
+     ]
+    },
+    {
+     "kind": "target_hit",
+     "match_time_s": null,
+     "tick": 10895,
+     "point_to": [
+      "left"
+     ]
+    },
+    {
+     "kind": "target_hit",
+     "match_time_s": null,
+     "tick": 18915,
+     "point_to": [
+      "left"
+     ]
+    },
+    {
+     "kind": "foul",
+     "match_time_s": null,
+     "tick": 21452,
+     "point_to": [
+      "right"
+     ]
+    },
+    {
+     "kind": "foul",
+     "match_time_s": null,
+     "tick": 22769,
+     "point_to": [
+      "right"
+     ]
+    },
+    {
+     "kind": "foul",
+     "match_time_s": null,
+     "tick": 23219,
+     "point_to": [
+      "right"
+     ]
+    },
+    {
+     "kind": "foul",
+     "match_time_s": null,
+     "tick": 26309,
+     "point_to": [
+      "right"
+     ]
+    }
+   ],
+   "a2_margins_deg": {
+    "J5": 5.0
+   },
+   "release_limit_control": {
+    "left": {
+     "control_calls": 3012,
+     "active_calls": 2346,
+     "activations": 1
+    },
+    "right": {
+     "control_calls": 3012,
+     "active_calls": 852,
+     "activations": 1
+    }
+   },
+   "kind": "mixed",
+   "tag": "mixed_A2-m5-u200_vs_A1-entry-25869641_gov-a2-J5m5_seed20262113",
+   "wall_s": 101.3
+  }
+ }
+}
