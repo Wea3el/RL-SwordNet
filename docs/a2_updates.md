@@ -7,6 +7,28 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-09, 18:45: two clips of m5's update 200 beating A1; a fifth of A2's hits are repeat touches
+
+Training unchanged (`main_m5_s0`, side run `main_m5b_s0`). The 128 extra bouts of update 200 are half done; the 19:00 check follows them.
+
+**1. Two clips, both full 30 s bouts won by m5's update 200 against A1** ([`media/a2_in_a1/m5_u200_dec9/`](../media/a2_in_a1/m5_u200_dec9/), jobs 26154176 and 26154177), each looked at frame by frame around its hits:
+
+| Folder | Result | Hits, A2 : A1 | Fouls, A2 : A1 | What the frames show |
+|---|---|---|---|---|
+| `a_10to5` (seed 20262113, A2 left) | 10 : 5 | 10 : 1 | 4 : 0 | **Eight of the ten hits fall between 3.3 s and 6.5 s with the two blades crossed in one posture: A2's blade stays on A1's target area and touches it again and again.** Two more hits at 10.8 s and 18.8 s; then four fouls by A2 from 21 s. Same pattern as the 11 : 1 clip of 16:20. |
+| `b_5to2` (seed 20261211, A2 left) | 5 : 2 | 4 : 2 | 0 : 1 | A1 scores first at 5.3 s. A2's hit at 11.8 s is a separate swing. Its hits at 14.9 s, 15.8 s and 16.4 s come from one engagement in one posture. A1 scores again at 18.2 s. No foul by A2. **The better clip to show**, and it is the seed on which update 300 loses 2 : 3 (`media/a2_in_a1/m5_dec9/`). |
+
+**2. Repeat touches in the numbers** (`results/a2_in_a1/vs_a1_batch_dec9/repeat_touches.txt`; a repeat touch here is a hit within 1 s of the same robot's previous hit):
+
+| | A2 hits | of them repeat touches | A2 separate hits | A1 hits | of them repeat touches |
+|---|---|---|---|---|---|
+| start (m1 seed 0), 224 bouts | 160 | 35 (22%) | 125 | 202 | 0 |
+| m5 update 200, 96 bouts | 82 | 20 (24%) | 62 | 91 | 0 |
+
+- A1 never touches twice within a second: its strikes come back to guard. A2 leaves the blade where it landed and the referee counts each new touch.
+- Every repeat touch is a hit under the release's rules, and the scores above stand. But when the slides say "A2 lands 0.8 hits for each hit by A1", the count of separate hits is 125 against 202, about 0.6.
+- Whether repeated touches from one position should each score is a rule question for the team. I have not changed how anything is counted.
+
 ## 2026-12-09, 18:05: m5 at update 1,410 against A1; m5's update 200 loses fewer full bouts than the start on 96 shared seeds; the side run's small edge
 
 Training unchanged: `main_m5_s0` at update 1,570 (ends about 21:55), side run `main_m5b_s0` at update 990 (ends about 03:10 Thursday).
