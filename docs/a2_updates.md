@@ -21,7 +21,7 @@ Training unchanged: `main_m5_s0` at update 1,570 (ends about 21:55), side run `m
 | update 1,040 | 7 | 7 : 18 | 25 : 116 | 98 : 18 | 0 / 7 / 0 | 0.56 / 7.9 |
 | **update 1,410** | 7 | 24 : 18 | 57 : 146 | 128 : 33 | 2 / 5 / 0 | 1.82 / 9.7 |
 
-- At update 1,410 the hits against A1 are back (24, from 7 and 8), and so are two full-bout wins, but it fouls more than any snapshot so far (9.7 per 30 s of play) and only 7 bouts reach 30 s (14 by its own joint limit, 11 by a deep contact). It loses on points by more than before.
+- At update 1,410 the hits against A1 are back (24, from 7 and 8), and so are two full-bout wins, but it fouls more than any snapshot so far (9.7 per 30 s of play) and only 7 bouts reach 30 s (12 stop by its own joint limit, 2 by A1's, 11 by a deep contact). It loses on points by more than before.
 - In training against its three opponents the hits are still falling: 0.74, 0.66, 0.55 per 30 s over the last three blocks of 100 updates (`main_m5_s0_training_trend.txt`). The frozen check and the training log disagree about direction here; 32 bouts on one seed set is the weaker of the two.
 - Against the fixed opponents (job 26149668, 8 bouts each): presser 2 : 3 hits, striker 3 : 3, defender 2 : 11, itself 4 hits and 71 fouls in 8 bouts. One to three of each eight reach 30 s.
 
