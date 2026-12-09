@@ -7,6 +7,67 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-09, 07:05: m5 two hours after the correction: first frozen checks, and a correction to the 04:45 entry
+
+Nothing in training was changed since 04:45. `main_m5_s0` is at update 358 (2.15 M decisions) and ends about 21:35.
+
+**Frozen checks against A1** (16 bouts each, same seeds, inside A1's environment; `results/a2_in_a1/m5/main_m5_s0_u140/` and `..._u300/`). Update 140 is the last snapshot before the stop charge was corrected.
+
+| Policy | Bouts to 30 s | Hits, A2 : A1 | Points, A2 : A1 | Fouls by A2 |
+|---|---|---|---|---|
+| m1 seed 0, where m5 started | 7 of 16 | 14 : 12 | 20 : 43 | 31 |
+| m5, update 140 | 8 of 16 | 3 : 9 | 13 : 55 | 46 |
+| m5, update 300 | 6 of 16 | 13 : 21 | 22 : 64 | 43 |
+
+- **m5 is not better than its starting point against A1 so far.** Its hits are back to where m1 seed 0 was; A1 hits it more often and it fouls more.
+- 16 bouts are a noisy measure: the same policy family gives 3 and 13 hits two hours apart. The final choice of snapshot will use 32 bouts.
+- Most of A1's points are A2's fouls (43 of 64 at update 300), as in every check since 8 December.
+
+**Frozen checks against the three training opponents and itself** (4 bouts each, m5 : opponent):
+
+| Opponent | Update 140: bouts to 30 s | hits | points | Update 300: bouts to 30 s | hits | points |
+|---|---|---|---|---|---|---|
+| presser | 1 of 4 | 1 : 3 | 7 : 14 | 2 of 4 | 1 : 1 | 6 : 21 |
+| striker | 0 of 4 | 0 : 0 | 5 : 6 | 1 of 4 | 6 : 2 | 11 : 6 |
+| defender | 1 of 4 | 2 : 3 | 6 : 6 | 0 of 4 | 0 : 4 | 1 : 5 |
+| itself | 1 of 4 | | | 0 of 4 | | |
+
+- Four bouts per opponent only show the direction. A larger sample against the defender (24 bouts per snapshot, one machine; `results/a2_in_a1/m5/defender_ab/`): bouts last longer at update 300 (median 6.1 s against 3.9 s) and m5 hits less and is hit more (hits 5 : 42 against 16 : 29).
+- Against itself, all four bouts at update 300 stop within 4.2 s. There is no m5 against m5 bout worth showing yet.
+
+**Training, the last 40 updates (319 to 358), learner : opponent:**
+
+| Opponent | Bouts | Played to 30 s | Won / drawn / lost | Hits per 30 s | Points per 30 s |
+|---|---|---|---|---|---|
+| presser | 117 | 38 (32%) | 17 / 3 / 18 | 1.4 : 1.1 | 5.2 : 4.8 |
+| striker | 92 | 15 (16%) | 11 / 1 / 3 | 2.3 : 1.4 | 7.6 : 5.0 |
+| defender | 86 | 5 (6%) | 1 / 0 / 4 | 1.8 : 6.7 | 8.0 : 10.2 |
+| own snapshots | 74 | 24 (32%) | 12 / 0 / 12 | 1.3 : 1.4 | 5.2 : 5.8 |
+
+- The learner is ahead of the striker, level with the presser and behind the defender, which now hits it almost four times as often as it is hit. The file that stands in for "parries and counters" is the opponent the learner has no answer to yet.
+- No trend in the share of bouts played to 30 s.
+
+**Who stops the bouts, now from the whole run since the correction** (updates 141 to 359, 2,000 bouts, 1,493 stops; the log names each one):
+
+| Why the bout stopped | Learner's own | Opponent's own | Between the two robots |
+|---|---|---|---|
+| Joint limit | 287 | 350 | |
+| Sword or arm more than 5 mm into the floor | 211 | 473 | |
+| Blade into the other robot, or blade on blade | | | 171 |
+| **1,493 stops** | 499 (33%) | 823 (55%) | 171 (11%) |
+
+- The learner is now charged for 670 of the 1,493 stops (45%). Under the old rule it would have been 1,143 (77%). The 40-bout sample of 04:45 gave the same picture.
+- More than half of all stops are the fixed opponent ending the bout by itself. That is the ceiling on bout length against the striker and the defender, whatever the learner does.
+- The stop cost is large next to the game: a charged stop costs about 20 points on average, while hits and fouls of a whole bout net out within a point or two. Most of what the learner is paid for is not stopping. I have not changed this; it is the one setting I would change if the later snapshots keep hits flat (1 point per second down to about a third, the rate at which the strongest opponent scores).
+
+**Correction to the 04:45 entry: "about one bout in eight against a blocking opponent ends with no result" does not hold as a general figure.** It was 13% of the bouts against the defender in the first 140 updates. Since the restart it is 23 of 2,000 bouts against all opponents (1.2%), and 1 of 48 in the frozen bouts against the defender. The drop came with the restart, within ten updates. The code change does not explain it (the 2-CPU test with the new code and the update-130 weights still had 3 of 40), and I have not found what does: the learner, the machine (the release decides between "stop" and "no result" by comparing recomputed contact numbers to 12 decimal places), or both. What stands: A1's environment returns no result for some blade-on-blade contacts, with the reasons listed at 04:45. How often is not established, and it should not go on a slide as 13%.
+
+**The search for a two-sided A2 against A2 bout is finished** (`results/a2_in_a1/exchange_dec9/cross2/`). The first job was slow because its machine gave it 6 minutes of CPU in 88 minutes; rerun elsewhere, the remaining 12 bouts took 6 minutes. Ten of them stop within 20 s, most inside 1.5 s on a too-deep contact; the one 30 s bout has no hits. The 8:8 bout of 04:45 stays the best two-sided clip.
+
+**Still running unchanged:** `main_m4atk_s0` (14 CPUs, to about 00:20 Thursday). The last check of the stopped defence part (job 26063397) started at 06:49.
+
+**Next:** the same frozen checks on a snapshot about every three hours; final checks with 32 bouts and videos after the run ends at about 21:35.
+
 ## 2026-12-09, 04:45: m5 after 90 minutes: who stops the bouts, a corrected stop charge, and a first clip where both robots score
 
 Nobody asked for a change; this is the first check of the run started at 03:10. One thing in it was wrong and is corrected.
@@ -37,7 +98,7 @@ Nobody asked for a change; this is the first check of the run started at 03:10. 
 | presser | 438 | 1 (0.2%) |
 
 - These bouts were discarded before the fix and still are, which is what A1's code asks for (no points, no retry, environment rebuilt). Only the label was wrong; it is now `release_gave_no_result:` plus the release's own reason.
-- This matters for the defence story on Thursday: a parry is a blade-on-blade contact, and inside A1's environment about one bout in eight against a blocking opponent ends with no result because of it. It is a property of the shared contact rules, not something the A2 side can change.
+- This matters for the defence story on Thursday: a parry is a blade-on-blade contact, and inside A1's environment about one bout in eight against a blocking opponent ends with no result because of it. It is a property of the shared contact rules, not something the A2 side can change. **Corrected at 07:05: the one-in-eight figure holds only for the first 140 updates; since the restart it is 1.2% of all bouts.**
 
 **m5's first 140 updates** (0.84 M decisions, 1.55 h; per opponent, learner : opponent):
 

@@ -1,0 +1,8 @@
+environment kind=a2 graph_slot=a1 built (16 s)
+physics a2: MuJoCo 3.4.0, mjINT_RK4, 0.001 s, scene 0d15d6508503, live model 541c6daa4c97565c, edits to the scene file {'geom_solref': [([0.01, 1.0], 212)]} {}
+A2 m5 u140 | A2 m5 u140 | a2 gov=a2 seed=20261400: sword_arm_safety_cutoff played 1.459 s score {'left': 0, 'right': 1} hits {'left': 0, 'right': 0} fouls {'left': 1, 'right': 0} ['unrecognized_or_hard_native_fault']
+A2 m5 u140 | A2 m5 u140 | a2 gov=a2 seed=20261401: completed_30s played 30.0 s score {'left': 7, 'right': 4} hits {'left': 2, 'right': 0} fouls {'left': 4, 'right': 5} 
+A2 m5 u140 | A2 m5 u140 | a2 gov=a2 seed=20261402: sword_arm_safety_cutoff played 17.942 s score {'left': 14, 'right': 15} hits {'left': 1, 'right': 3} fouls {'left': 12, 'right': 13} ['unrecognized_or_hard_native_fault']
+A2 m5 u140 | A2 m5 u140 | a2 gov=a2 seed=20261403: sword_arm_safety_cutoff played 2.45 s score {'left': 0, 'right': 0} hits {'left': 0, 'right': 0} fouls {'left': 0, 'right': 0} ['unrecognized_or_hard_native_fault']
+physics a2: MuJoCo 3.4.0, mjINT_RK4, 0.001 s, scene 0d15d6508503, live model 541c6daa4c97565c, edits to the scene file {'geom_solref': [([0.01, 1.0], 212)]} {}
+done (236 s)

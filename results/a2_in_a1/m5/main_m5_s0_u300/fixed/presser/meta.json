@@ -1,0 +1,58 @@
+{
+ "purpose": "integration diagnostic: A2 policies inside the A1 release environment; not a formal comparison",
+ "release": "/scratch/wz2445/RL-SwordNet-a2/outputs/a1_check/tree/releases/a1-entry-25869641",
+ "release_receipt": {
+  "status": "verified",
+  "release_id": "a1-entry-25869641",
+  "model_label": "A1 entry-25869641",
+  "version": "a1_peer_inference_v1",
+  "release_manifest_sha256": "81c72cc0f11096672d61244b4904ece7773f8a4e22dccf3d5f1737442b6f0b7d",
+  "source_identity_sha256": "f89134fb4153ec56e54314a572e106727816597f31fb245973ab580f163b5afd",
+  "checkpoint_sha256": "ce12b877c0f1a1b90563bc30e6c6f8bc4bc4cca847327d83379346931ae576a9",
+  "weights_sha256": "b03eb40e6e56c2672576fe03c7160eedb068d42524152967d81880258b1aceff",
+  "scene_mjb_sha256": "0d15d650850306d089d1aac5c16acb3a453d38546dc4a949d9d45c4fe786b51d",
+  "compiled_scene_available": true,
+  "source_file_count": 328,
+  "release_file_count": 796,
+  "training_performed": false,
+  "mixed_A2_support_certified": false,
+  "capability_certified": false
+ },
+ "a1_policy": "A1 entry-25869641",
+ "a1_policy_proof": {},
+ "a2_policies": {
+  "A2 m5 u300": {
+   "bundle": "outputs/a2_in_a1/m5/main_m5_s0_u300/fixed/bundles/A2-m5-u300",
+   "policy_inputs": 91,
+   "policy_npz_sha256": "241c71702bb546912820f3305ae41c010e37a35d39989ad768a8011fd15a7f7a",
+   "source_checkpoint": {
+    "path": "outputs/a2_in_a1/m5/main_m5_s0_u300/fixed/ckpt/u00300.pt",
+    "sha256": "9a537c2accb82a26bd95ad97e3b9267c59c3a3ce86e040f38f7bf50f88fbc8af",
+    "update": 300
+   },
+   "code": "4e207913e62e2eaf2864529ccc6926b5829fac56"
+  },
+  "A2 presser m1 s0": {
+   "bundle": "outputs/a2_in_a1/fix_dec8/m1_s0_J5m5/bundles/A2-m1-seed-0-u1360",
+   "policy_inputs": 91,
+   "policy_npz_sha256": "578b144c7be77fa56be68b0bef6c38a92c6cb8374cb4bf381e1e3f997f7f6dbe",
+   "source_checkpoint": {
+    "path": "checkpoints/a2_m1/a2_m1_s0_u01360.pt",
+    "sha256": "c9870593f049d9cf05d5c2db80b67628244e1b9a448935b47d773636fb88b54d",
+    "update": 1360
+   },
+   "code": "abb92c8ef9a40da36bad3a8dbedc6eba0d2445b7"
+  }
+ },
+ "a2_margins_deg_with_governor_a2": {
+  "5": 5.0
+ },
+ "first_seed": 20261400,
+ "redirect": [
+  "striker",
+  "4"
+ ],
+ "bouts_per_side_assignment": 2,
+ "adapter": "tools/a2_in_a1_env.py",
+ "adapter_sha256": "69a06142b0f3a20e304d08a789acf95b686eb7ba00db292cd5daedbe3f5f93b8"
+}
