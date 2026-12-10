@@ -7,6 +7,49 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-09, 22:45: m5 has finished and did not get better against A1; the update-200 edge fades on 224 bouts; which clips to show
+
+**State.** `main_m5_s0` finished at 21:32 at update 2,009 (12.0 million decisions inside the release). The side run `main_m5b_s0` is on its last job (26143141, ends about 03:10 Thursday). My session restarted during the evening and the waiter that was to start m5's final checks at 21:33 died with it; they were started by hand at 22:40 (snapshot of update 2,000: jobs 26176045 against A1, 26176046 against the fixed opponents). The scan of updates 160, 180 and 220 announced at 18:45 is dropped, for the reason in point 2.
+
+**1. The 19:00 checks, 32 bouts each against A1** (jobs 26159100 and 26159101, same seed set as all m5 checks; `results/a2_in_a1/m5/`):
+
+| Snapshot | To 30 s | Hits, A2 : A1 | Points, A2 : A1 | Fouls by A2 : A1 | Full bouts won, A2 / A1 |
+|---|---|---|---|---|---|
+| m5, update 1,720 | 6 | 14 : 18 | 28 : 96 | 78 : 14 | 1 / 5 |
+| m5b (stop cost per second 0.33), update 1,130 | 11 | 6 : 25 | 28 : 102 | 77 : 22 | 0 / 11 |
+
+- m5 over its last 500 updates in training: 0.55 to 0.77 hits per 30 s (it started at 2.1), 25% to 32% of bouts to 30 s, about 3.3 own fouls per 30 s (`main_m5_s0_training_trend.txt`). Against A1 it never passed the policy it started from.
+- **m5b's lower stop cost does not help against A1**: more full bouts (11 against 6 or 7 for m5 at the nearest checks), but 6 hits to A1's 25 and no win. The small edge in its training hits (18:05) does not carry over.
+
+**2. m5 at update 200 on all 224 bouts the start has played** (the last 128: jobs 26154178 to 26154181; `results/a2_in_a1/m5_u200_more/totals_224.txt`):
+
+| Same seeds | Bouts | To 30 s | Hits, A2 : A1 | Points, A2 : A1 | Fouls by A2 : A1 | Full bouts won, A2 / A1 / drawn |
+|---|---|---|---|---|---|---|
+| m5 update 200, the 192 played after it was picked | 192 | 68 | 138 : 168 | 292 : 673 | 505 : 154 | 7 / 56 / 5 |
+| start, the same 192 | 192 | 81 | 128 : 174 | 283 : 769 | 595 : 155 | 7 / 73 / 1 |
+| m5 update 200, all 224 | 224 | 85 | 175 : 201 | 358 : 843 | 642 : 183 | 11 / 67 / 7 |
+| start, the same 224 | 224 | 95 | 160 : 202 | 337 : 873 | 671 : 177 | 8 / 86 / 1 |
+
+- **The edge reported at 18:05 fades.** On the 192 bouts played after update 200 was picked it wins 7 full bouts, the start 7; it draws 5 against 1. Won or drawn: 12 of 68 against 8 of 81 (Fisher's exact test, two-sided, p = 0.23). The p = 0.009 of 18:05 leaned on the 32 bouts it was picked on.
+- What can be said: update 200 is level with the start against A1 (same hits, fouls and points), perhaps a little harder for A1 to beat over 30 s, not shown. **A1 wins about 85% to 90% of the bouts that reach 30 s against either.** The scan of neighbouring snapshots would not change that, so it is dropped.
+
+**3. The answer on m5 for Thursday.** Training against the three fixed opponents plus a little self-play inside A1's environment, 17 hours from the best A2 policy: level with its start after two hours, then steadily fewer hits and no fewer fouls. The best A2 player against A1 is still the starting policy (m1 seed 0), with m5's update 200 level with it.
+
+**4. Which clips of A2 against A1 to show.** I looked again, frame by frame around the hits, at every clip rendered so far. The starting policy's wins are mostly pressing: it puts its blade out over A1's target area and keeps it there, and the touches follow. That is its trained role (it is the "presser" among m5's opponents) and each touch is a hit under the rules, but only some clips show two robots trading separate hits.
+
+| Use | Clip | What it shows |
+|---|---|---|
+| **1, the exchange** | [`media/a2_in_a1/ref_dec9/`](../media/a2_in_a1/ref_dec9/) (seed 20261215, A1 left, A2 right) | A2 wins 5 : 2 over a full 30 s. Between 15 s and 21 s the hits alternate: A2, A1, A2, A2, A1, with both arms visibly moving between them. One foul in the bout, by A1 (sword on the floor at 22 s). |
+| **2, the clean win** | [`media/a2_in_a1/wins_dec9/c_4to2_no_fouls/`](../media/a2_in_a1/wins_dec9/c_4to2_no_fouls/) (seed 20262214, A2 left) | A2 wins 4 : 2, no foul by either side. A1 scores first at 5 s and 20 s, A2 answers with four hits from 21 s; two of the four come from one position. |
+| **3, the usual result** | [`media/a2_in_a1/clean_dec9/`](../media/a2_in_a1/clean_dec9/) (seed 20261210, A2 left) | A1 wins 4 : 3. A2 lands three hits to A1's two and loses on its own two fouls. This is the headline in one bout: fouls decide. |
+| **4, the m5 run, if wanted** | [`media/a2_in_a1/m5_u200_dec9/b_5to2/`](../media/a2_in_a1/m5_u200_dec9/b_5to2/) and [`media/a2_in_a1/m5_dec9/`](../media/a2_in_a1/m5_dec9/) (both seed 20261211, A2 left) | The same starting position two hours and three hours into m5: update 200 wins 5 : 2 without a foul, update 300 loses 2 : 3. |
+
+Not for the demo, or only with the caveat said aloud:
+
+- `wins_dec9/a_11to1` and `m5_u200_dec9/a_10to5`: the big scores are one blade resting on the target and touching again and again.
+- `wins_dec9/b_8to4`: looked at tonight. From 9 s to 23 s A2 holds its blade out over A1's target area in one posture while A1 moves under it; its six hits are touches from that position, 1.5 s to 5 s apart. A fair win, a static one.
+- `fix_dec8` (6 : 1 and 8 : 2) and `wins_dec9/d_7to1_J5m3`: played with other J5 margins (3° and 8°) than the 5° setting all the numbers use; the 8 : 2 is also five touches inside 1.5 s.
+
 ## 2026-12-09, 18:45: two clips of m5's update 200 beating A1; a fifth of A2's hits are repeat touches
 
 Training unchanged (`main_m5_s0`, side run `main_m5b_s0`). The 128 extra bouts of update 200 are half done; the 19:00 check follows them.
