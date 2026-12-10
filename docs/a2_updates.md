@@ -7,6 +7,10 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-09, 22:50: the demo clips of A2 against A1 in one folder
+
+At Wesley's request the five clips recommended at 22:45 are copied into one folder, [`media/a2_vs_a1_demo/`](../media/a2_vs_a1_demo/), as `.mp4` and `.gif`, numbered in the order to show them, with a [`README.md`](../media/a2_vs_a1_demo/README.md) that gives each bout's sides, score, hits, fouls, seed and source folder. Nothing was rendered again; the originals stay where they were.
+
 ## 2026-12-09, 22:45: m5 has finished and did not get better against A1; the update-200 edge fades on 224 bouts; which clips to show
 
 **State.** `main_m5_s0` finished at 21:32 at update 2,009 (12.0 million decisions inside the release). The side run `main_m5b_s0` is on its last job (26143141, ends about 03:10 Thursday). My session restarted during the evening and the waiter that was to start m5's final checks at 21:33 died with it; they were started by hand at 22:40 (snapshot of update 2,000: jobs 26176045 against A1, 26176046 against the fixed opponents). The scan of updates 160, 180 and 220 announced at 18:45 is dropped, for the reason in point 2.
