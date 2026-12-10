@@ -7,6 +7,38 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-09, 23:20: m5's last snapshot against A1 and the fixed opponents
+
+The final checks of `main_m5_s0` (snapshot of update 2,000; jobs 26176045 and 26176046; `results/a2_in_a1/m5/main_m5_s0_u2000/`). Only the side run `main_m5b_s0` is still training (ends about 03:10 Thursday).
+
+**Against A1, 32 bouts, the same seed set as every m5 check:**
+
+| m5 snapshot | To 30 s | Hits, A2 : A1 | Points, A2 : A1 | Fouls by A2 : A1 | Full bouts won, A2 / A1 / drawn |
+|---|---|---|---|---|---|
+| start (m1 seed 0) | 14 | 32 : 28 | 54 : 104 | 76 : 22 | 1 / 13 / 0 |
+| update 200 | 17 | 37 : 33 | 66 : 170 | 137 : 29 | 4 / 11 / 2 |
+| update 700 | 14 | 8 : 40 | 20 : 143 | 103 : 12 | 0 / 14 / 0 |
+| update 1,040 | 7 | 7 : 18 | 25 : 116 | 98 : 18 | 0 / 7 / 0 |
+| update 1,410 | 7 | 24 : 18 | 57 : 146 | 128 : 33 | 2 / 5 / 0 |
+| update 1,720 | 6 | 14 : 18 | 28 : 96 | 78 : 14 | 1 / 5 / 0 |
+| **update 2,000 (last)** | 8 | 20 : 21 | 34 : 94 | 73 : 14 | 0 / 5 / 3 |
+
+- The last snapshot is level with A1 on hits on this seed set (20 : 21), wins no full bout, draws three, and loses on points 34 : 94 because of its 73 fouls. 24 of the 32 bouts stop early: 9 by its own joint limit, 15 by a deep contact.
+- Over the second half of the run the snapshots stay in one band: 6 to 8 of 32 bouts reach 30 s (the start: 14), and at most two full bouts are won. This seed set flatters A2's hits (the start's 32 : 28 here is 160 : 202 over 224 bouts), so read the hit columns against the start's row, not as "level with A1".
+
+**Against the fixed opponents, 8 bouts each** (the striker told a new target every 4 s, as in training):
+
+| Opponent | To 30 s | Hits, m5 : opponent | Points, m5 : opponent | Fouls by m5 : opponent |
+|---|---|---|---|---|
+| presser (m1 seed 0) | 1 | 1 : 3 | 20 : 3 | 0 : 19 |
+| striker (v6c seed 0) | 3 | 6 : 2 | 26 : 15 | 13 : 20 |
+| defender (m3 defence) | 1 | 0 : 11 | 11 : 31 | 20 : 11 |
+| itself | 4 | 7 by both | | 42 by both |
+
+- Against the presser m5 now scores almost only from the presser's fouls (19 in 60 s of play) and commits none itself: the bouts last 3.5 s at the median. Against the defender it does not land a hit and is hit 11 times. Eight bouts each is a small sample.
+
+**Closing line for m5:** 17 hours and 2,009 updates of training inside A1's environment against three fixed opponents and a little self-play did not produce a better player against A1 than the policy it started from. The demo and the numbers for Thursday use the starting policy, with the m5 clips as the record of the run.
+
 ## 2026-12-09, 22:50: the demo clips of A2 against A1 in one folder
 
 At Wesley's request the five clips recommended at 22:45 are copied into one folder, [`media/a2_vs_a1_demo/`](../media/a2_vs_a1_demo/), as `.mp4` and `.gif`, numbered in the order to show them, with a [`README.md`](../media/a2_vs_a1_demo/README.md) that gives each bout's sides, score, hits, fouls, seed and source folder. Nothing was rendered again; the originals stay where they were.
