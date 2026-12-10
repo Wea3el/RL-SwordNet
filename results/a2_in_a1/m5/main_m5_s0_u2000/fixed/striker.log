@@ -1,0 +1,12 @@
+environment kind=a2 graph_slot=a1 built (15 s)
+physics a2: MuJoCo 3.4.0, mjINT_RK4, 0.001 s, scene 0d15d6508503, live model 541c6daa4c97565c, edits to the scene file {'geom_solref': [([0.01, 1.0], 212)]} {}
+A2 m5 u2000 | A2 striker v6c s0 | a2 gov=a2 seed=20261400: completed_30s played 30.0 s score {'left': 11, 'right': 1} hits {'left': 3, 'right': 0} fouls {'left': 1, 'right': 8} 
+A2 m5 u2000 | A2 striker v6c s0 | a2 gov=a2 seed=20261401: sword_arm_safety_cutoff played 20.025000000000002 s score {'left': 3, 'right': 4} hits {'left': 0, 'right': 0} fouls {'left': 4, 'right': 3} ['unidentified_joint_limit_assistance:a1_J5', 'actual_confirmed_joint_limit_exceeded:a1']
+A2 m5 u2000 | A2 striker v6c s0 | a2 gov=a2 seed=20261402: sword_arm_safety_cutoff played 2.469 s score {'left': 1, 'right': 0} hits {'left': 0, 'right': 0} fouls {'left': 0, 'right': 1} ['unrecognized_or_hard_native_fault']
+A2 m5 u2000 | A2 striker v6c s0 | a2 gov=a2 seed=20261403: sword_arm_safety_cutoff played 2.362 s score {'left': 1, 'right': 2} hits {'left': 0, 'right': 2} fouls {'left': 0, 'right': 1} ['unrecognized_or_hard_native_fault']
+A2 striker v6c s0 | A2 m5 u2000 | a2 gov=a2 seed=20261400: sword_arm_safety_cutoff played 13.162 s score {'left': 0, 'right': 2} hits {'left': 0, 'right': 0} fouls {'left': 2, 'right': 0} ['unrecognized_or_hard_native_fault']
+A2 striker v6c s0 | A2 m5 u2000 | a2 gov=a2 seed=20261401: completed_30s played 30.0 s score {'left': 4, 'right': 6} hits {'left': 0, 'right': 3} fouls {'left': 3, 'right': 4} 
+A2 striker v6c s0 | A2 m5 u2000 | a2 gov=a2 seed=20261402: sword_arm_safety_cutoff played 5.248 s score {'left': 0, 'right': 1} hits {'left': 0, 'right': 0} fouls {'left': 1, 'right': 0} ['unrecognized_or_hard_native_fault']
+A2 striker v6c s0 | A2 m5 u2000 | a2 gov=a2 seed=20261403: completed_30s played 30.0 s score {'left': 4, 'right': 1} hits {'left': 0, 'right': 0} fouls {'left': 1, 'right': 4} 
+physics a2: MuJoCo 3.4.0, mjINT_RK4, 0.001 s, scene 0d15d6508503, live model 541c6daa4c97565c, edits to the scene file {'geom_solref': [([0.01, 1.0], 212)]} {}
+done (429 s)
