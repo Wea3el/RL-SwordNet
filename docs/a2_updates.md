@@ -7,6 +7,23 @@ Two things to keep in mind when reading any number here:
 - **Two physics settings.** "Shared" is the team's current rule set. "C2" is a stiffer blade and sword-guard contact (`solref=(0.003, 1)`), a candidate from [a2_blade_contact_proposal_zh.md](a2_blade_contact_proposal_zh.md) that the team has not adopted. Defence is trained and evaluated under C2 because fast blade clashes void the game under the shared physics.
 - **Three seeds.** Seed 0, 1 and 2 are separate training runs. Numbers are per seed unless stated.
 
+## 2026-12-10, 03:50: the side run m5b finished; its last snapshot is no better against A1, and it opens most bouts by driving its blade into the floor
+
+`main_m5b_s0` (m5 with the stop cost per second lowered to 0.33, branched from m5 at update 720) finished at 03:14 at update 2,010 (job 26143141). The check of its last snapshot against A1 ran straight after (job 26195304, 32 bouts, the same seed set as every m5 check; `results/a2_in_a1/m5/main_m5b_s0_u2010/a1/`). **Nothing of A2 is training or queued now.**
+
+| Snapshot | To 30 s | Median bout | Hits, A2 : A1 | Points, A2 : A1 | Fouls by A2 : A1 | Full bouts won, A2 / A1 / drawn |
+|---|---|---|---|---|---|---|
+| start of m5 (m1 seed 0) | 14 | | 32 : 28 | 54 : 104 | 76 : 22 | 1 / 13 / 0 |
+| m5b, update 1,130 | 11 | 14.3 s | 6 : 25 | 28 : 102 | 77 : 22 | 0 / 11 / 0 |
+| **m5b, update 2,010 (last)** | 8 | 1.5 s | 8 : 15 | 25 : 87 | 72 : 17 | 1 / 7 / 0 |
+| m5, update 2,000 (last) | 8 | 11.5 s | 20 : 21 | 34 : 94 | 73 : 14 | 0 / 5 / 3 |
+
+- **No better than m5 and worse than the start.** 8 of 32 bouts reach 30 s, it lands 8 hits to A1's 15 and wins one full bout (4 : 3 on points, with 2 hits to 1).
+- **17 of the 32 bouts are over in under 2 seconds.** In 15 of them the bout is stopped about 1 s in with A2's own sword more than 5 mm into the floor (the blade in 14, guard and handle in 1); the same contact is called as A2's foul, so the bout ends 1 : 0 to A1 with no hit by either side. The same opening stop is there in the other snapshots but rare: 3 of 32 at m5b's update 1,130 and 5 of 32 at m5's last. Of the 24 early stops, 19 are deep contacts, 4 A2's joint limit and 1 A1's.
+- **In training the lower stop cost bought a few hits and cost full bouts.** Last 90 updates, m5b against m5 over the same updates (`main_m5b_s0_training_trend.txt`): bouts played to 30 s 20% against 31%, learner hits per 30 s of play 0.82 against 0.53, learner fouls 4.9 against 3.3. Neither run got back to the 2.1 hits per 30 s of updates 141–240.
+
+**Closing line for both runs:** neither m5 nor m5b produced a player that does better against A1 than the policy they started from. The player for Thursday stays the starting policy (m1 seed 0 with J5 held 5° inside): over 224 bouts 95 reach 30 s, A2 wins 8, A1 86, 1 drawn. The clips are in [`media/a2_vs_a1_demo/`](../media/a2_vs_a1_demo/).
+
 ## 2026-12-09, 23:20: m5's last snapshot against A1 and the fixed opponents
 
 The final checks of `main_m5_s0` (snapshot of update 2,000; jobs 26176045 and 26176046; `results/a2_in_a1/m5/main_m5_s0_u2000/`). Only the side run `main_m5b_s0` is still training (ends about 03:10 Thursday).
